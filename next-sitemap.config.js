@@ -1,7 +1,10 @@
 const { PrismaClient } = require("@prisma/client");
 const { hasSongList } = require("./lib/musicals/song-pages");
 const { hasArtworkList } = require("./lib/museums/artwork-list");
-const { museumSlugForAttraction } = require("./lib/museum-attraction-pairs");
+const {
+  attractionSlugForMuseum,
+  museumSlugForAttraction,
+} = require("./lib/museum-attraction-pairs");
 const { MASTERPIECE_PATHS } = require("./lib/masterpieces/indexable");
 const {
   unwrittenMonthPaths,
@@ -17,30 +20,138 @@ const prisma = new PrismaClient();
  * 季節の特集や週報を直しても再クロールの手がかりにならなかった。
  *
  * 本当の更新日を DB から言えるものだけ入れ、言えないものには出さない。
- * このファイルが出す URL のうち言えるのは /events(最新号の updatedAt)だけ。
  * 読み物・週報・月次号の各ページは app/sitemap-articles.xml/route.ts が
- * 自分の lastmod つきで出す(下の exclude を参照)。
+ * 自分の lastmod つきで出す(下の exclude を参照)。コードに本文がある
+ * ガイドは日付を持たないので出さない。
  *
- * コードに本文があるガイドは日付を持たないので出さない。スポット・美術館・
- * ミュージカルの updatedAt は 2026-10 まで閲覧の加算で動いていて、本文を
- * 直した日にならないので出さない。
+ * スポット・美術館・ミュージカルの詳細ページにも出す。2026-11 の時点で、
+ * 8〜9月に Next.js 既定のエラー画面として読まれたページ(正規URLが外部の
+ * カジノ等になったもの)や、7月の 4xx のままのページを Google が7〜9月から
+ * 一度も読み直しておらず、lastmod が無いので直したことも伝わっていなかった。
+ *
+ * ただしこの3つの表の updatedAt は、閲覧の加算が Prisma の update を
+ * 通っていたため、本番に修正(2c0c390)が入る 2026-10-22 までは「最後に
+ * 読まれた時刻」で動いていた。それより前の値は本文を直した日と言えないので、
+ * VIEW_SAFE_SINCE より後の値だけを使い、それ以前のままの行には出さない。
+ * 加算の対象外だったブランド・お土産・劇場の updatedAt は最初から正しい。
  *
  * transform は自動収集分(generateStaticParams 由来)と additionalPaths の
  * 両方から呼ばれるので、表は最初の呼び出しで1回だけ引く。
  */
+const VIEW_SAFE_SINCE = new Date("2026-10-22T00:00:00Z");
+
+/**
+ * 観光側と美術館側の2ページを /museums の1本にまとめた日(fc3b56d)。
+ * 統合した館のページはこの日に中身が大きく変わったが、Museum の行は
+ * 触っていないので updatedAt には表れない。
+ */
+const MUSEUM_PAIRS_MERGED_AT = new Date("2026-10-29T00:00:00Z");
+
+/** いちばん新しい日付。since より後のものが無ければ undefined。 */
+function latestAfter(since, dates) {
+  let latest;
+  for (const d of dates) {
+    if (d && d > since && (!latest || d > latest)) latest = d;
+  }
+  return latest;
+}
+
 let lastmodsPromise;
 function loadLastmods() {
   if (!lastmodsPromise) {
     lastmodsPromise = (async () => {
       const lastmods = new Map();
+      const set = (path, date) => {
+        if (date) lastmods.set(path, date.toISOString());
+      };
+      const updated = { select: { updatedAt: true } };
 
-      const latestBrief = await prisma.weeklyBrief.findFirst({
-        where: { published: true },
-        select: { updatedAt: true },
-        orderBy: { weekStart: "desc" },
-      });
-      if (latestBrief) {
-        lastmods.set("/events", latestBrief.updatedAt.toISOString());
+      const [latestBrief, attractions, museums, musicals, theatres, brands, souvenirs] =
+        await Promise.all([
+          prisma.weeklyBrief.findFirst({
+            where: { published: true },
+            select: { updatedAt: true },
+            orderBy: { weekStart: "desc" },
+          }),
+          prisma.attraction.findMany({
+            select: { slug: true, updatedAt: true, stories: updated },
+          }),
+          prisma.museum.findMany({ select: { slug: true, updatedAt: true } }),
+          prisma.musical.findMany({ select: { slug: true, updatedAt: true } }),
+          prisma.theatre.findMany({ select: { slug: true, updatedAt: true } }),
+          prisma.brand.findMany({
+            select: {
+              slug: true,
+              updatedAt: true,
+              items: updated,
+              images: updated,
+              stores: updated,
+              faqs: updated,
+            },
+          }),
+          prisma.souvenir.findMany({
+            select: { slug: true, updatedAt: true, picks: updated, faqs: updated },
+          }),
+        ]);
+
+      if (latestBrief) set("/events", latestBrief.updatedAt);
+
+      const dates = (rows) => rows.map((r) => r.updatedAt);
+
+      // 観光スポット。読み物(AttractionStory)は別の表なので一緒に見る。
+      // 美術館と組の館は /museums 側に出す(下)。
+      const attractionDates = new Map();
+      for (const a of attractions) {
+        attractionDates.set(a.slug, [a.updatedAt, ...dates(a.stories)]);
+      }
+      for (const a of attractions) {
+        if (museumSlugForAttraction(a.slug)) continue;
+        set(
+          `/sightseeing/${a.slug}`,
+          latestAfter(VIEW_SAFE_SINCE, attractionDates.get(a.slug)),
+        );
+      }
+
+      // 美術館。組の館は観光側の行(読み物・料金・所要時間)もこのページに出る。
+      for (const m of museums) {
+        const pairSlug = attractionSlugForMuseum(m.slug);
+        const pairDates = pairSlug
+          ? [MUSEUM_PAIRS_MERGED_AT, ...(attractionDates.get(pairSlug) ?? [])]
+          : [];
+        set(
+          `/museums/${m.slug}`,
+          latestAfter(VIEW_SAFE_SINCE, [m.updatedAt, ...pairDates]),
+        );
+      }
+
+      for (const m of musicals) {
+        const date = latestAfter(VIEW_SAFE_SINCE, [m.updatedAt]);
+        set(`/musicals/${m.slug}`, date);
+        set(`/musicals/${m.slug}/story`, date);
+      }
+
+      // 以下は閲覧の加算を受けていない表なので、日付をそのまま使う。
+      const always = new Date(0);
+      for (const t of theatres) {
+        set(`/musicals/theatres/${t.slug}`, latestAfter(always, [t.updatedAt]));
+      }
+      for (const b of brands) {
+        set(
+          `/brands/${b.slug}`,
+          latestAfter(always, [
+            b.updatedAt,
+            ...dates(b.items),
+            ...dates(b.images),
+            ...dates(b.stores),
+            ...dates(b.faqs),
+          ]),
+        );
+      }
+      for (const s of souvenirs) {
+        set(
+          `/souvenirs/${s.slug}`,
+          latestAfter(always, [s.updatedAt, ...dates(s.picks), ...dates(s.faqs)]),
+        );
       }
 
       return lastmods;
