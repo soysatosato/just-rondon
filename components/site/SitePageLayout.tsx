@@ -36,7 +36,7 @@ export type SiteSection = {
   title: string;
   content: string[];
   links?: { label: string; href: string }[];
-  /** ページ内リンクの飛び先。記事の署名が /about#editorial を指している。 */
+  /** ページ内リンクの飛び先。記事の署名と実務ページの「確認」が /about#operator を指している。 */
   id?: string;
 };
 

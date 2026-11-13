@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, absoluteImage } from "@/lib/seo";
+import { AUTHOR_JSONLD, SITE_NAME, SITE_URL, absoluteImage } from "@/lib/seo";
 import {
   OG_PHOTO_RATIOS,
   modernBritainOgImage,
@@ -50,7 +50,7 @@ export function modernBritainArticleJsonLd(content: {
           ),
         )
       : [absoluteImage(modernBritainOgImage(content).url)],
-    author: MODERN_BRITAIN_PUBLISHER,
+    author: AUTHOR_JSONLD,
     publisher: MODERN_BRITAIN_PUBLISHER,
   };
 }

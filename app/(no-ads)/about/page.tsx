@@ -4,13 +4,13 @@ import {
   SiteSections,
   type SiteSection,
 } from "@/components/site/SitePageLayout";
-import { buildPageMetadata } from "@/lib/seo";
+import { AUTHOR_NAME, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   path: "/about",
   title: "このサイトについて",
   description:
-    "ジャスト・ロンドンは、ロンドンの観光と、ビザ・住まい・仕事など在住者の実務を日本語でまとめているサイトです。サイト名の由来と、記事の書き方・訂正の受け付けについて説明します。",
+    "ジャスト・ロンドンは、ロンドンの観光と、ビザ・住まい・仕事など在住者の実務を日本語でまとめているサイトです。運営者、サイト名の由来、記事の書き方と訂正の受け付けについて説明します。",
 });
 
 const sections: SiteSection[] = [
@@ -30,6 +30,18 @@ const sections: SiteSection[] = [
     ],
   },
   {
+    // 記事の署名と実務ページの「確認」が #operator を指している(lib/seo.ts)。
+    // 書くのは本人が確かめた事実だけ。在英歴・地域・経歴は本人から聞くまで
+    // 足さない。審判所の記録への言及とリンクは本人の判断で置かない。
+    id: "operator",
+    title: "運営者",
+    content: [
+      `ジャスト・ロンドンは、ロンドンに住む ${AUTHOR_NAME}(ペンネーム)が一人で運営しています。読み物の署名と、実務ページの冒頭にある「確認」の名前は、この運営者です。`,
+      "ご連絡はお問い合わせフォームから受け付けています。",
+    ],
+    links: [{ label: "お問い合わせ", href: "/contact" }],
+  },
+  {
     // 何をしているかだけを書く。「価値のある内容を目指す」のような、
     // どのサイトにも当てはまる文は置かない。
     title: "運営方針",
@@ -42,6 +54,7 @@ const sections: SiteSection[] = [
     title: "編集方針",
     content: [
       "読み物は、公開されている資料をもとに書いています。議会の議事録、法令、官報、当時の論文、所蔵館の記録など、元の資料を開いて主な日付・数字・引用を確かめられた記事には、末尾に「参考資料」として確認に使った資料を載せています。",
+      "料金・営業時間・ビザや医療の制度のように変わりやすい情報は、公式サイトや政府の発表で確かめ、ページの冒頭に「◯年◯月時点の情報」として基準の時点を示しています。",
       "記事の誤りにお気づきの際は、お問い合わせフォームからお知らせください。確認のうえ本文を訂正します。",
     ],
     links: [{ label: "お問い合わせ", href: "/contact" }],
@@ -56,7 +69,7 @@ export default function AboutPage() {
       <SitePageHeader
         kicker="About"
         title="ジャスト・ロンドンについて"
-        lede="このサイトに何が載っているか、サイト名の由来、記事の書き方について。"
+        lede="このサイトに何が載っているか、誰が運営しているか、サイト名の由来、記事の書き方について。"
       />
 
       <SiteSections sections={sections} />

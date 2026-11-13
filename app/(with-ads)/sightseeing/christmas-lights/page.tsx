@@ -456,7 +456,7 @@ export default function ChristmasLightsPage() {
               点灯日は各通りの公式発表によります。発表の無いものは「未発表」と書いています。出典は各通りの欄にあります。
             </p>
             <p>
-              順路の立ち寄り先の位置は OpenStreetMap から取りました。編集部が歩いて測った時間ではなく、距離から出した目安です。
+              順路の立ち寄り先の位置は OpenStreetMap から取りました。実際に歩いて測った時間ではなく、距離から出した目安です。
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(SEASON_CHECKED)}</p>
           </div>

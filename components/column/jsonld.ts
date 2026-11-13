@@ -1,6 +1,5 @@
 import {
-  EDITORIAL_NAME,
-  EDITORIAL_PATH,
+  AUTHOR_JSONLD,
   SITE_NAME,
   SITE_URL,
   absoluteImage,
@@ -17,12 +16,8 @@ export const COLUMN_PUBLISHER = {
   url: SITE_URL,
 };
 
-/** 記事ページの署名と同じ名義。発行者はサイト、書き手は編集部。 */
-export const COLUMN_AUTHOR = {
-  "@type": "Organization",
-  name: EDITORIAL_NAME,
-  url: `${SITE_URL}${EDITORIAL_PATH}`,
-};
+/** 記事ページの署名と同じ名義。発行者はサイト、書き手は運営者。 */
+export const COLUMN_AUTHOR = AUTHOR_JSONLD;
 
 export function columnPath(slug: string) {
   return `${COLUMN_BASE}/${slug}`;

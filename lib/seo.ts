@@ -14,11 +14,21 @@ export const SITE_NAME = "ジャスト・ロンドン";
 export const TWITTER_HANDLE = "@just_rondon";
 
 /**
- * 読み物の署名。誰がどう作っているかは /about の「編集方針」に書く。
- * 実在しない筆者や経歴を立てない(AdSense 監査で創作の体験談が問題になった)。
+ * 運営者のペンネーム。読み物の署名と、実務ページの「確認」に出す。
+ * 誰がどう作っているかは /about の「運営者」「編集方針」に書く。
+ * 本人が確かめた事実のほかに経歴を足さない(AdSense 監査で創作の体験談が
+ * 問題になった)。審判所の記録(/jobs/service-charges/case-story)には
+ * 付けない。記録とペンネームが結びつくと本名にたどり着けてしまうため。
  */
-export const EDITORIAL_NAME = "ジャスト・ロンドン編集部";
-export const EDITORIAL_PATH = "/about#editorial";
+export const AUTHOR_NAME = "Sato Hitosaji";
+export const AUTHOR_PATH = "/about#operator";
+
+/** 読み物の構造化データの author。発行者はサイト(Organization)のまま。 */
+export const AUTHOR_JSONLD = {
+  "@type": "Person",
+  name: AUTHOR_NAME,
+  url: `${SITE_URL}${AUTHOR_PATH}`,
+};
 
 /**
  * OG画像のデフォルト。自前の画像を持たないページすべてがこれを指す。

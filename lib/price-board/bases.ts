@@ -87,7 +87,7 @@ export const PRICE_BASES: Record<PriceBasisId, PriceBasis> = {
   estimate: {
     id: "estimate",
     name: "目安",
-    what: "公式の統計も公表価格も無い品目。編集部が複数の店やサイトの価格から置いた見積もり。",
+    what: "公式の統計も公表価格も無い品目。当サイトが複数の店やサイトの価格から置いた見積もり。",
     why: "店と時期で幅が大きいので、予算の当たりをつける程度に使ってください。",
   },
 };

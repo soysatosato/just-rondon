@@ -161,6 +161,10 @@ const RESERVED_AUTHOR_WORDS = [
   "管理者",
   "公式",
   "編集部",
+  // 運営者のペンネーム(lib/seo.ts の AUTHOR_NAME)。
+  "satohitosaji",
+  "佐藤ひとさじ",
+  "砂糖ひとさじ",
   "ジャストロンドン",
   "じゃすとろんどん",
   "justrondon",

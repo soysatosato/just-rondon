@@ -10,7 +10,7 @@ import AdjacentContentNav from "@/components/content/AdjacentContentNav";
 import type { AdjacentContent } from "@/utils/actions/contents";
 import ArticleDates from "@/components/reading/ArticleDates";
 import { IMAGE_SIZES, responsiveImage } from "@/lib/wikimedia-image";
-import { EDITORIAL_NAME, EDITORIAL_PATH } from "@/lib/seo";
+import { AUTHOR_NAME, AUTHOR_PATH } from "@/lib/seo";
 import { publishedDateOf } from "@/lib/publish-schedule";
 import { readingMinutes } from "@/lib/reading-time";
 import type { RelatedCandidate } from "@/lib/reading-related";
@@ -100,10 +100,10 @@ export default function ModernBritainDetail({
           <span>
             文{" "}
             <Link
-              href={EDITORIAL_PATH}
+              href={AUTHOR_PATH}
               className="text-neutral-700 underline decoration-neutral-300 underline-offset-4 hover:decoration-current dark:text-neutral-300 dark:decoration-neutral-600"
             >
-              {EDITORIAL_NAME}
+              {AUTHOR_NAME}
             </Link>
           </span>
           <span aria-hidden className="text-neutral-300 dark:text-neutral-600">
