@@ -10,6 +10,17 @@ const { mergedArtworkRedirects } = mergedArtworks;
 const nextConfig = {
   async redirects() {
     return [
+      // Vercel の既定ドメイン。本番と同じページを 200 で返していた。
+      // canonical は www を指すので重複扱いにはならないが、Google が
+      // 2つのホストを別々にクロールする理由を残さないよう、本番へ送る。
+      // プレビュー(just-rondon-git-… など)はホスト名が違うので対象外。
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "just-rondon.vercel.app" }],
+        destination: "https://www.just-rondon.com/:path*",
+        permanent: true,
+      },
+
       // /lyrixplorer は just-lyrics.com へ転送していたが、2026-10 にやめて
       // app/lyrixplorer/[[...rest]]/route.ts で 410 を返すようにした。
       // 歌詞全文を載せるサイトとの結びつきを AdSense の審査対象から外すため。

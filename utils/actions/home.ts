@@ -4,6 +4,7 @@ import { unstable_cache } from "next/cache";
 
 import db from "../db";
 import { publishedWhere } from "@/lib/publish-schedule";
+import { attractionPagePath } from "@/lib/museum-attraction-pairs";
 
 /**
  * トップページの写真列(PhotoRail)に渡す1枚ぶん。
@@ -38,13 +39,20 @@ type PhotoRow = {
 
 // 画像が無い行は列に混ぜない。写真の棚に文字だけのカードが
 // 1枚混ざると、その1枚のせいで列全体が崩れて見える。
+//
+// 観光の行は attractionPagePath() を通す。大英博物館のように美術館側へ
+// まとめた館を `/sightseeing/<slug>` で張ると、トップから308転送を挟む
+// リンクになり、Google が転送先の /museums を見つけにくくなる。
 function toItems(rows: PhotoRow[], base: string): RailItem[] {
   return rows
     .filter((row) => Boolean(row.image))
     .map((row) => ({
       id: row.id,
       slug: row.slug,
-      href: `${base}/${row.slug}`,
+      href:
+        base === "/sightseeing"
+          ? attractionPagePath(row.slug)
+          : `${base}/${row.slug}`,
       name: row.name,
       engName: row.engName ?? null,
       image: row.image as string,
