@@ -6,11 +6,11 @@ import type { SeasonItem } from "./types";
  * レスター・スクエアとバタシー発電所のリンクはマーケット比較のデータ
  * (markets.ts)が持っていて、特集では hubKind で「リンク」の段に置く。
  *
- * ハンプトン・コート宮殿の公式ページ(hrp.org.uk)は WebFetch が403を返すので、
- * 2026-10-18 は検索エンジン経由の写しで会期と時間を確かめた。
+ * ハンプトン・コート宮殿の公式ページ(hrp.org.uk)は WebFetch が403を返し、
+ * リンクの運営会社のサイトも 425 を返すので、会期と時間は検索エンジン経由の
+ * 写しとリッチモンドの観光局(visitrichmond.co.uk)で確かめた(2026-11-15)。
+ * 発売の状況と料金は確かめられなかったので、書いていない。
  */
-
-const CHECKED = "2026-10-18";
 
 export const christmasRinks: SeasonItem[] = [
   {
@@ -31,22 +31,28 @@ export const christmasRinks: SeasonItem[] = [
         year: 2026,
         start: "2026-11-11",
         end: "2027-01-10",
-        price: "大人£13〜£28.50、子ども£11〜£15(1枚につき手数料£1.50)",
+        price: "大人£13〜£28.50、子ども(12歳以下)£11〜£15(1枚につき手数料£1.50)",
+        christmasDay: "closed",
         booking: {
           status: "9月25日から発売中",
           url: "https://somersethouse.org.uk/whats-on/skate-somerset-house",
         },
+        notes: ["12月24日と31日は最後の回が17:00から。26日と1月1日は12:00から。"],
         sources: [
           {
             label: "Somerset House – Skate",
             url: "https://somersethouse.org.uk/whats-on/skate-somerset-house",
           },
           {
+            label: "Somerset House – Skate times, tickets & FAQs",
+            url: "https://somersethouse.org.uk/skate-times-tickets-faqs",
+          },
+          {
             label: "Somerset House – Skate 2026/27 のお知らせ",
             url: "https://www.somersethouse.org.uk/press/skate-at-somerset-house-with-virgin-holidays-returns-for-an-unforgettable-festive-season",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: "2026-11-15",
       },
     ],
     places: [{ spot: "somerset-house", relation: "here" }],
@@ -69,11 +75,11 @@ export const christmasRinks: SeasonItem[] = [
         year: 2026,
         start: "2026-11-20",
         end: "2027-01-03",
-        hours: "10:00〜20:00(時間ごとの入れ替え制)",
+        hours: "最初の回が10:00、最後の回が20:00(時間ごとの入れ替え制)",
         christmasDay: "closed",
         booking: {
-          status: "10月18日時点では「まもなく発売」の案内",
-          url: "https://www.hrp.org.uk/hampton-court-palace/whats-on/hampton-court-palace-ice-rink/",
+          status: "日時指定の券を、リンクの公式サイトで予約する",
+          url: "https://hamptoncourtpalaceicerink.co.uk/",
         },
         notes: ["リンクの券に宮殿の入場は含まれない。"],
         sources: [
@@ -81,8 +87,12 @@ export const christmasRinks: SeasonItem[] = [
             label: "Historic Royal Palaces – Hampton Court Palace ice rink",
             url: "https://www.hrp.org.uk/hampton-court-palace/whats-on/hampton-court-palace-ice-rink/",
           },
+          {
+            label: "Visit Richmond – Hampton Court Palace Ice Rink",
+            url: "https://www.visitrichmond.co.uk/events/hampton-court-palace-ice-rink-p2010711",
+          },
         ],
-        checkedAt: CHECKED,
+        checkedAt: "2026-11-15",
       },
     ],
     places: [{ spot: "hampton-court-palace", relation: "here" }],

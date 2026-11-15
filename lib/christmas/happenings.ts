@@ -9,7 +9,9 @@ import type { SeasonItem } from "./types";
  *
  * キュー(kew.org)とハンプトン・コート(hrp.org.uk)、スタジオツアーの
  * 公式ページは WebFetch が403/404を返すので、2026-10-18 は検索エンジン
- * 経由の写しで確かめた。
+ * 経由の写しで確かめた。2026-11-15 の見直しでも公式ページは読めず、
+ * 検索エンジンの写しで会期が変わっていないことだけを確かめた(checkedAt は
+ * 10-18 のまま)。
  */
 
 const CHECKED = "2026-10-18";
@@ -106,26 +108,35 @@ export const christmasHappenings: SeasonItem[] = [
     station: "スローン・スクエア駅",
     href: "/sightseeing/chelsea-winter-village",
     free: false,
-    entry: "有料(日時指定)",
+    entry: "光の小道は有料(日時指定)、ビレッジは無料",
     usualTiming: "例年11月下旬〜12月下旬",
     editions: [
       {
         year: 2026,
         start: "2026-11-25",
         end: "2026-12-28",
-        price: "大人£18〜£29.95、子ども£12〜£19.95(2歳未満は無料)",
+        hours: "16:30〜22:00(光の小道の入場は20:00〜20:30まで)",
+        christmasDay: "closed",
+        price: "光の小道は大人£18〜£29.95、子ども£12〜£19.95",
         booking: {
           status: "発売中",
           url: "https://events.liveit.io/chelsea-winter-village/chelsea-winter-illuminations/",
         },
-        notes: ["今年は会場が病院の敷地内の広い場所に移る。"],
+        notes: [
+          "屋台の並ぶウィンター・ビレッジは入場無料で、券が要るのは光の小道だけ。",
+          "今年は会場が病院の敷地内の広い場所に移る。",
+        ],
         sources: [
+          {
+            label: "Chelsea Winter Village(公式サイト)",
+            url: "https://www.chelseawintervillage.com/",
+          },
           {
             label: "Chelsea Winter Illuminations(主催者の券売ページ)",
             url: "https://events.liveit.io/chelsea-winter-village/chelsea-winter-illuminations/",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: "2026-11-15",
       },
     ],
   },
@@ -194,18 +205,28 @@ export const christmasHappenings: SeasonItem[] = [
     editions: [
       {
         year: 2026,
+        start: "2026-12-23",
+        end: "2026-12-24",
+        hours: "12月23日18:00〜19:00、24日16:00〜17:00",
         booking: {
-          status: "券は11月16日(月)と18日(水)の9:30と14:30に配られる",
-          url: "https://www.westminster-abbey.org/worship-and-music/services-and-times/advent-and-christmas",
+          status: "無料だが券が要る。11月16日(月)と18日(水)の9:30と14:30に公式サイトで配る",
+          url: "https://www.westminster-abbey.org/abbey-events/advent-and-christmas/2026/december/lessons-carols-abbey-2026/",
         },
-        notes: ["礼拝の日時は、まだ案内されていない。"],
+        notes: [
+          "24日18:00には、寺院の隣のセント・マーガレット教会でも同じ礼拝があり、こちらは券なしで入れる。",
+          "寺院は、幼い子ども連れには向かない礼拝だとしている。",
+        ],
         sources: [
           {
-            label: "Westminster Abbey – Christmas",
+            label: "Westminster Abbey – A Service of Lessons and Carols 2026",
+            url: "https://www.westminster-abbey.org/abbey-events/advent-and-christmas/2026/december/lessons-carols-abbey-2026/",
+          },
+          {
+            label: "Westminster Abbey – Advent and Christmas",
             url: "https://www.westminster-abbey.org/worship-and-music/services-and-times/advent-and-christmas",
           },
         ],
-        checkedAt: "2026-11-03",
+        checkedAt: "2026-11-15",
       },
     ],
     places: [{ spot: "westminster-abbey", relation: "here" }],
@@ -230,12 +251,12 @@ export const christmasHappenings: SeasonItem[] = [
         end: "2026-12-24",
         hours: "両日とも16:00〜17:00",
         booking: {
-          status: "無料だがチケット制。配り方はまだ案内されていない",
+          status: "無料だが券が要り、抽選で配る。申し込みは11月26日まで",
           url: "https://www.stpauls.co.uk/whats-on/christmas-carol-service-3",
         },
         notes: [
           "券なしで入れるキャロルの礼拝もある。11月28日(土)と29日(日)の Advent Carol Service、12月12日(土)のブリテン『キャロルの祭典』は、いずれも17:00〜18:00。",
-          "12月19日(土)11:00の Family Carols は抽選で券を配る。",
+          "12月19日(土)11:00の Family Carols も抽選で券を配る(11月26日まで)。",
         ],
         sources: [
           {
@@ -250,8 +271,12 @@ export const christmasHappenings: SeasonItem[] = [
             label: "St Paul's Cathedral – Christmas Carol Service(12月24日)",
             url: "https://www.stpauls.co.uk/whats-on/christmas-carol-service-4",
           },
+          {
+            label: "St Paul's Cathedral – Family Carols",
+            url: "https://www.stpauls.co.uk/whats-on/family-carols-2",
+          },
         ],
-        checkedAt: "2026-11-03",
+        checkedAt: "2026-11-15",
       },
     ],
     places: [{ spot: "st-pauls-cathedral", relation: "here" }],

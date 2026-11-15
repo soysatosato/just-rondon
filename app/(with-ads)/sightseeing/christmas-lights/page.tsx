@@ -243,21 +243,26 @@ export default function ChristmasLightsPage() {
             <li className="rounded-xl border border-neutral-200 p-4 text-sm leading-relaxed dark:border-neutral-700">
               <p className="font-bold">ハリー・ポッターの灯り</p>
               <p className="mt-1 text-neutral-700 dark:text-neutral-300">
-                オックスフォード・ストリートの今年の飾りの一部は、ハリー・ポッターにちなんだものになると、通りの公式サイトが告知しています。点灯日と飾りの中身はまだ発表されていません。スタジオツアーの冬の催し「ホグワーツ・イン・ザ・スノー」と合わせて、
+                11月9日に点いたオックスフォード・ストリートの灯りは、おなじみの星空の飾りに、ハリー・ポッターの飾りを重ねたものです。通りから少し入ったハノーヴァー・スクエアには、ハリー・ポッターのツリーが1月5日まで立ちます。スタジオツアーの冬の催し「ホグワーツ・イン・ザ・スノー」と合わせて、
                 <Link href="/sightseeing/harry-potter" className="mx-1 text-link underline underline-offset-2">
                   ハリー・ポッターのロンドン
                 </Link>
                 を回る冬にもできます。
               </p>
               <SourceLine
-                sources={[{ label: "Oxford Street(公式サイト)", url: "https://www.oxfordstreet.co.uk/" }]}
+                sources={[
+                  {
+                    label: "Oxford Street – Harry Potter x Oxford Street Christmas",
+                    url: "https://www.oxfordstreet.co.uk/whats-happening/harry-potter-x-oxford-street-christmas/",
+                  },
+                ]}
                 checkedAt={SEASON_CHECKED}
               />
             </li>
             <li className="rounded-xl border border-neutral-200 p-4 text-sm leading-relaxed dark:border-neutral-700">
-              <p className="font-bold">リージェント・ストリートの点灯の夜</p>
+              <p className="font-bold">10周年の天使と、車の入らない土曜</p>
               <p className="mt-1 text-neutral-700 dark:text-neutral-300">
-                点灯の日(11月5日)は17:00〜21:00に通りが車両通行止めになり、歩いて回れます。天使の灯りは2016年から続くもので、今年は新しい趣向が加わると発表されています。
+                リージェント・ストリートの天使の灯りは、2016年に始まって今年で10周年です。記念の新しい飾りが加わりましたが、何が新しいかは通りの公式サイトも明かさず、歩いて探してほしいとしています。12月5日(土)は終日、通りが車両通行止めになり、車道まで広がって灯りを見上げられます。
               </p>
               <SourceLine
                 sources={[

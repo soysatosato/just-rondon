@@ -8,13 +8,16 @@ import type { SeasonItem } from "./types";
  * summary には毎年変わらない劇場の性格だけを書く(ミュージカルのガイドの
  * 「作品名を本文に直書きしない」と同じ考え方)。
  *
- * 12月25日の公演の有無は、どの劇場もまだ書いていないので christmasDay は
- * 省いてある(画面では「25日は未確認」になる)。
+ * 12月25日の公演の有無は、公演日の一覧で確かめられたものだけ christmasDay を
+ * 入れる(一覧が読めないものは省き、画面では「25日は未確認」になる)。公演の
+ * ない日が一覧で分かるものは closedDates に入れる。
  *
  * 毎年秋にやること: 各劇場の新しい年の演目と会期を確かめ、editions に1件足す。
  */
 
 const CHECKED = "2026-10-18";
+/** 2026-11-15 に公式の公演日の一覧まで見直したもの。 */
+const RECHECKED = "2026-11-15";
 
 export const christmasShows: SeasonItem[] = [
   {
@@ -79,7 +82,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://www.hackneyempire.co.uk/events/jack-and-the-beanstalk",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: RECHECKED,
       },
     ],
   },
@@ -101,7 +104,7 @@ export const christmasShows: SeasonItem[] = [
         year: 2026,
         start: "2026-12-03",
         end: "2027-01-13",
-        price: "£10〜£238",
+        price: "£36〜£238",
         booking: {
           status: "公式サイトで購入できる",
           url: "https://www.rbo.org.uk/production/the-nutcracker-peter-wright",
@@ -116,7 +119,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://www.rbo.org.uk/production/the-nutcracker-peter-wright",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: RECHECKED,
       },
     ],
     places: [{ spot: "royal-ballet-opera-london", relation: "here" }],
@@ -139,9 +142,14 @@ export const christmasShows: SeasonItem[] = [
         year: 2026,
         start: "2026-12-17",
         end: "2027-01-10",
+        christmasDay: "closed",
+        closedDates: ["2026-12-21", "2026-12-26", "2027-01-01", "2027-01-04"],
         price: "£27.25〜(手数料込み)。16歳未満は25%引き",
         booking: { status: "公式サイトで購入できる", url: "https://www.ballet.org.uk/production/nutcracker/" },
-        notes: ["上演時間は休憩20分を含めて約2時間。5歳から。"],
+        notes: [
+          "上演時間は休憩20分を含めて約2時間。5歳から。",
+          "12月25・26日と1月1日は公演がない。24日と31日は昼の1回だけ。",
+        ],
         sources: [
           {
             label: "English National Ballet – Nutcracker",
@@ -152,7 +160,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://londoncoliseum.org/events/nutcracker-2026/",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: RECHECKED,
       },
     ],
   },
@@ -174,11 +182,13 @@ export const christmasShows: SeasonItem[] = [
         year: 2026,
         start: "2026-11-10",
         end: "2027-01-09",
+        price: "£19.50〜£91.50",
         booking: {
-          status: "公式サイトで購入できる",
+          status: "公式サイトで購入できる(残りわずかの回あり)",
           url: "https://www.oldvictheatre.com/stage/a-christmas-carol-2026/",
         },
         notes: [
+          "2026年のスクルージはジャイルズ・テレラ。",
           "11月10〜23日はプレビュー公演、1月1〜9日は安めのオフピークの公演。",
           "上演時間は休憩20分を含めて約2時間。",
         ],
@@ -188,7 +198,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://www.oldvictheatre.com/stage/a-christmas-carol-2026/",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: RECHECKED,
       },
     ],
   },
@@ -210,19 +220,38 @@ export const christmasShows: SeasonItem[] = [
         year: 2026,
         start: "2026-11-21",
         end: "2027-01-03",
+        christmasDay: "closed",
+        closedDates: [
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-21",
+          "2026-12-28",
+          "2027-01-01",
+        ],
         price: "£18〜(別に手数料£4)",
         booking: {
           status: "公式サイトで購入できる",
           url: "https://www.sadlerswells.com/whats-on/the-snowman-2026/",
         },
-        notes: ["2026年は新しい演出の初演になる。"],
+        notes: [
+          "2026年は新しい演出の初演になる。",
+          "12月25日と1月1日は公演がない。週末と年末は1日に2〜3回ある。",
+        ],
         sources: [
           {
             label: "Sadler's Wells – The Snowman",
             url: "https://www.sadlerswells.com/whats-on/the-snowman-2026/",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: RECHECKED,
       },
     ],
   },
@@ -248,7 +277,7 @@ export const christmasShows: SeasonItem[] = [
         hours: "11月21日(土)15:00、26日(木)17:00、12月11日(金)20:00",
         price: "£29",
         booking: {
-          status: "発売中。毎年すぐ売り切れると案内されている",
+          status: "3回とも売り切れ",
           url: "https://dickensmuseum.com/blogs/all-events/a-christmas-carol-dickens-decendents-2026",
         },
         notes: ["マーク・ディケンズとオリヴァー・ディケンズが演じる。上演は60分。"],
@@ -258,7 +287,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://dickensmuseum.com/blogs/all-events/a-christmas-carol-dickens-decendents-2026",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: RECHECKED,
       },
     ],
     places: [{ museum: "charles-dickens-museum", relation: "here" }],

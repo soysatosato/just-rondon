@@ -1,6 +1,6 @@
 import { addDays, daysBetween, formatShortDay, statusOn } from "./season";
 import type { ResolvedItem } from "./index";
-import type { SpecialDay } from "./days";
+import type { RailNotice, SpecialDay } from "./days";
 import { isClosedOn, isLongTermClosed } from "./closures";
 import type { VenueClosure } from "./types";
 
@@ -59,6 +59,8 @@ export type StayResult = {
   longTerm: string[];
   /** 滞在中の、旅程に響く日。 */
   specialDays: { date: string; day: SpecialDay }[];
+  /** 滞在中に当たる、その年の鉄道の運休と工事。dates は滞在と重なる日。 */
+  railNotices: { notice: RailNotice; dates: string[] }[];
   /** 滞在中の祝日(gov.uk)。 */
   bankHolidays: { date: string; title: string; substitute: boolean }[];
 };
@@ -102,6 +104,7 @@ export function evaluateStay(
     items: ResolvedItem[];
     closures: VenueClosure[];
     specialDays: SpecialDay[];
+    railNotices: RailNotice[];
     bankHolidays: { date: string; title: string; substitute: boolean }[];
   },
 ): StayResult {
@@ -114,6 +117,7 @@ export function evaluateStay(
     closures: [],
     longTerm: [],
     specialDays: [],
+    railNotices: [],
     bankHolidays: [],
   };
 
@@ -153,6 +157,11 @@ export function evaluateStay(
   for (const date of dates) {
     const day = data.specialDays.find((d) => d.monthDay === date.slice(5));
     if (day) result.specialDays.push({ date, day });
+  }
+
+  for (const notice of data.railNotices) {
+    const hit = dates.filter((date) => notice.from <= date && date <= notice.to);
+    if (hit.length > 0) result.railNotices.push({ notice, dates: hit });
   }
 
   result.bankHolidays = data.bankHolidays.filter((b) => dates.includes(b.date));

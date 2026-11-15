@@ -21,7 +21,13 @@ import {
   type SeasonSource,
 } from "@/lib/christmas";
 import { closedOn, venueClosures } from "@/lib/christmas/closures";
-import { SPECIAL_DAYS, type SpecialDay } from "@/lib/christmas/days";
+import {
+  SPECIAL_DAYS,
+  railNoticesFor,
+  railNoticesOn,
+  type DayNote,
+  type SpecialDay,
+} from "@/lib/christmas/days";
 import {
   LIGHTS_ROUTES,
   routeDistanceKm,
@@ -92,7 +98,13 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-/** 12月24日〜1月1日の日めくり。ふつうの日はまとめて1枚にする。 */
+/**
+ * 12月24日〜1月1日の日めくり。ふつうの日はまとめて1枚にする。
+ *
+ * その年の鉄道の運休(RAIL_NOTICES)はどの札にも足す。ふつうの日も、
+ * 運休が当たる日は「交通もほぼ平日どおり」とは書かない(2026年は29・30日に
+ * ヒースロー・エクスプレスが止まる)。まとめるのは、当たる運休が同じ日どうし。
+ */
 function buildAdventTiles(
   year: number,
   items: ResolvedItem[],
@@ -100,6 +112,12 @@ function buildAdventTiles(
 ): AdventTile[] {
   const tiles: AdventTile[] = [];
   let plain: string[] = [];
+  let plainRail: DayNote[] = [];
+
+  const railOn = (date: string): DayNote[] =>
+    railNoticesOn(date).map((notice) => ({ text: notice.text, source: notice.sources[0] }));
+  const sameNotes = (a: DayNote[], b: DayNote[]) =>
+    a.map((n) => n.text).join("\n") === b.map((n) => n.text).join("\n");
 
   const flushPlain = () => {
     if (plain.length === 0) return;
@@ -107,24 +125,33 @@ function buildAdventTiles(
     const last = plain[plain.length - 1];
     const [, , d1] = first.split("-").map(Number);
     const [, , d2] = last.split("-").map(Number);
+    const disrupted = plainRail.length > 0;
     tiles.push({
       key: first,
       dayLabel: plain.length === 1 ? String(d1) : `${d1}〜${d2}`,
       dateLabel:
         plain.length === 1 ? formatDay(first) : `${formatDay(first)}〜${formatDay(last)}`,
-      tone: "plain",
-      headline: "ふだんどおりに近い",
-      transport: [],
-      life: [{ text: "美術館・博物館は開き、交通もほぼ平日どおり。年末なので、休みや短縮営業の店はある。" }],
+      tone: disrupted ? "warn" : "plain",
+      headline: disrupted ? "美術館は開くが、鉄道に工事の運休" : "ふだんどおりに近い",
+      transport: plainRail,
+      life: [
+        {
+          text: disrupted
+            ? "美術館・博物館は開く。年末なので、休みや短縮営業の店はある。"
+            : "美術館・博物館は開き、交通もほぼ平日どおり。年末なので、休みや短縮営業の店はある。",
+        },
+      ],
       closed: [],
       happenings: [],
       links: [],
     });
     plain = [];
+    plainRail = [];
   };
 
   for (let i = 0; i <= 8; i++) {
     const date = addDays(`${year}-12-24`, i);
+    const rail = railOn(date);
     const special: SpecialDay | undefined = SPECIAL_DAYS.find(
       (d) => d.monthDay === date.slice(5),
     );
@@ -153,7 +180,7 @@ function buildAdventTiles(
         name: special.name,
         tone: special.tone,
         headline: special.headline,
-        transport: special.transport,
+        transport: [...special.transport, ...rail],
         life: special.life,
         closed,
         happenings,
@@ -168,9 +195,14 @@ function buildAdventTiles(
         name: "振替休日",
         tone: "warn",
         headline: `${bank.title}の振替休日`,
-        transport: [
-          { text: "連休の鉄道工事で、運休・バス代行になる区間がある。乗る前に National Rail で確かめる。" },
-        ],
+        transport:
+          rail.length > 0
+            ? rail
+            : [
+                {
+                  text: "連休の鉄道工事で、運休・バス代行になる区間がある。乗る前に National Rail で確かめる。",
+                },
+              ],
         life: [{ text: "銀行と役所は休み。店は日曜並みの短縮営業が多い。" }],
         closed,
         happenings,
@@ -183,8 +215,12 @@ function buildAdventTiles(
         dayLabel: String(Number(date.slice(8))),
         dateLabel: formatDay(date),
         tone: "plain",
-        headline: isSunday ? "日曜の営業時間" : "ふだんどおりに近い",
-        transport: [],
+        headline: isSunday
+          ? "日曜の営業時間"
+          : rail.length > 0
+            ? "鉄道に工事の運休"
+            : "ふだんどおりに近い",
+        transport: rail,
         life: isSunday
           ? [{ text: "大型店は日曜の決まりで、10:00〜18:00のうち6時間だけ開く。" }]
           : [],
@@ -193,7 +229,9 @@ function buildAdventTiles(
         links: [],
       });
     } else {
+      if (plain.length > 0 && !sameNotes(plainRail, rail)) flushPlain();
       plain.push(date);
+      plainRail = rail;
     }
   }
   flushPlain();
@@ -249,11 +287,15 @@ function buildBookingRows(items: ResolvedItem[], year: number, today: string): B
   if (shows.length > 0) {
     const first = shows.map((i) => i.edition!.start!).sort()[0];
     const last = shows.map((i) => i.edition!.end ?? i.edition!.start!).sort().reverse()[0];
+    const soldOut = shows.filter((i) => i.edition?.booking?.status.includes("売り切れ")).length;
     rows.push({
       key: "shows",
       title: "クリスマスの舞台(パント・バレエ・芝居)",
       when: `${formatDay(first)}〜${formatDay(last)}`,
-      status: `${shows.length}演目、どれも劇場の公式サイトで発売中`,
+      status:
+        soldOut > 0
+          ? `${shows.length}演目。劇場の公式サイトで発売中(${soldOut}演目は売り切れ)`
+          : `${shows.length}演目、どれも劇場の公式サイトで発売中`,
       href: "/musicals/christmas-shows",
     });
   }
@@ -270,7 +312,7 @@ function buildBookingRows(items: ResolvedItem[], year: number, today: string): B
 }
 
 /** 各項目と休館日の出典を、重ならないように集める。 */
-function collectSources(items: ResolvedItem[]): SeasonSource[] {
+function collectSources(items: ResolvedItem[], year: number): SeasonSource[] {
   const seen = new Map<string, SeasonSource>();
   for (const item of items) {
     for (const source of item.edition?.sources ?? []) seen.set(source.url, source);
@@ -280,6 +322,9 @@ function collectSources(items: ResolvedItem[]): SeasonSource[] {
     for (const note of [...day.transport, ...day.life]) {
       if (note.source) seen.set(note.source.url, note.source);
     }
+  }
+  for (const notice of railNoticesFor(year)) {
+    for (const source of notice.sources) seen.set(source.url, source);
   }
   return [...seen.values()];
 }
@@ -328,7 +373,8 @@ export default async function ChristmasPage() {
 
   const tiles = buildAdventTiles(year, items, bankHolidays);
   const bookings = buildBookingRows(items, year, today);
-  const sources = collectSources(items);
+  const sources = collectSources(items, year);
+  const railNotices = railNoticesFor(year);
 
   const sections = [
     { id: "stay", navLabel: "日程で調べる" },
@@ -435,6 +481,7 @@ export default async function ChristmasPage() {
               items,
               closures: venueClosures,
               specialDays: SPECIAL_DAYS,
+              railNotices,
               bankHolidays,
             }}
           />
@@ -516,7 +563,11 @@ export default async function ChristmasPage() {
         >
           <AdventDays tiles={tiles} />
           <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-            交通は TfL と National Rail の案内から書いています。{year}年の年末年始の運行は例年11月下旬に発表されるので、それまでは前の年の案内をもとにした「例年」の書き方です。休館は、毎年同じ決まりとして公式サイトに書かれている館だけを載せています。
+            交通は TfL と National Rail の案内から書いています。
+            {railNotices.length > 0
+              ? `鉄道(National Rail とエリザベス線)の運休と工事は${year}年の案内からです。地下鉄とバスの${year}年の運行は TfL が例年11月下旬〜12月上旬に発表するので、それまでは前の年の案内をもとにした「例年」の書き方です。`
+              : `${year}年の年末年始の運行は例年11月下旬〜12月上旬に発表されるので、それまでは前の年の案内をもとにした「例年」の書き方です。`}
+            休館は、公式サイトに書かれている館だけを載せています。
           </p>
         </XmasSection>
 
@@ -679,6 +730,16 @@ export default async function ChristmasPage() {
                 href: "/column/the-first-christmas-card-in-1843-was-a-flop-henry-cole-a-toasting-child-and-the-temperance-critics",
                 label: "コラム",
                 title: "1843年、世界初のクリスマスカードは売れなかった",
+              },
+              {
+                href: "/column/when-parliament-abolished-christmas-in-1647",
+                label: "コラム",
+                title: "クリスマスを禁じたのはクロムウェルではなく議会",
+              },
+              {
+                href: "/column/boxing-day-and-the-christmas-box",
+                label: "コラム",
+                title: "ボクシングデーの「ボクシング」は箱のこと",
               },
               {
                 href: "/column/the-founder-of-harrods-was-convicted-over-stolen-currants-in-1836-the-london-department-store-story-part-1",

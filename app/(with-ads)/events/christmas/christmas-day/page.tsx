@@ -13,7 +13,7 @@ import {
   type SeasonSource,
 } from "@/lib/christmas";
 import { isClosedOn, venueClosures } from "@/lib/christmas/closures";
-import { SPECIAL_DAYS } from "@/lib/christmas/days";
+import { SPECIAL_DAYS, railNoticesFor, railNoticesOn } from "@/lib/christmas/days";
 import { getMonthDays } from "@/lib/london-months/holidays";
 import { getDusk } from "@/lib/london-months/sun";
 import { SIGHTSEEING_PUBLISHER } from "@/components/sightseeing/jsonld";
@@ -58,6 +58,14 @@ const SOURCES = {
     label: "National Rail – Bank Holiday Information(Elizabeth line)",
     url: "https://www.nationalrail.co.uk/travel-information/bank-holiday-information-elizabeth-line/",
   },
+  nationalRailChristmas: {
+    label: "National Rail – Christmas and New Year travel",
+    url: "https://www.nationalrail.co.uk/travel-information/christmas/",
+  },
+  heathrowExpress: {
+    label: "National Rail – Bank Holiday Information(Heathrow Express)",
+    url: "https://www.nationalrail.co.uk/travel-information/bank-holiday-information-heathrow-express",
+  },
   taxiCard: {
     label: "TfL – Taxi fares from 25 April 2026(料金表)",
     url: "https://tfl.gov.uk/cdn/static/cms/documents/taxi-fare-card-2026.pdf",
@@ -65,10 +73,6 @@ const SOURCES = {
   taxiTariffs: {
     label: "TfL – Taxi tariffs",
     url: "https://tfl.gov.uk/modes/taxis-and-minicabs/taxi-fares/tariffs",
-  },
-  heathrow: {
-    label: "Heathrow – Christmas 2025(2025年の案内)",
-    url: "https://www.heathrow.com/at-the-airport/christmas-2025",
   },
   nationalExpress: {
     label: "National Express – Christmas",
@@ -195,6 +199,19 @@ export default async function ChristmasDayPage() {
       if (note.source) sources.set(note.source.url, note.source);
     }
   }
+  const railNotices = railNoticesFor(year);
+  for (const notice of railNotices) {
+    for (const source of notice.sources) sources.set(source.url, source);
+  }
+  const airportNotices = railNotices.filter((notice) => notice.airport);
+  const airportSources = [
+    SOURCES.heathrowExpress,
+    SOURCES.nationalRail,
+    SOURCES.tfl2025,
+    ...airportNotices.flatMap((notice) => notice.sources),
+  ].filter((source, i, all) => all.findIndex((s) => s.url === source.url) === i);
+  const noticeWhen = (notice: { from: string; to: string }) =>
+    notice.from === notice.to ? formatDay(notice.from) : `${formatDay(notice.from)}〜${formatDay(notice.to)}`;
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -264,12 +281,17 @@ export default async function ChristmasDayPage() {
           lead="この日に使えるのは、歩くことと、タクシーと、貸自転車くらいです。宿は歩いて見どころに出られる場所にしておくと、この日の過ごし方がぐっと広がります。"
         >
           <ul className="space-y-3">
-            <Fact title="地下鉄・バス・鉄道は止まる" sources={[SOURCES.tfl2025, SOURCES.travelWatch, SOURCES.nationalRail]}>
+            <Fact
+              title="地下鉄・バス・鉄道は止まる"
+              sources={[SOURCES.tfl2025, SOURCES.travelWatch, SOURCES.nationalRailChristmas, SOURCES.nationalRail]}
+            >
               <p>
                 TfL の地下鉄・バス・エリザベス線・DLR・オーバーグラウンド・トラム・川のボートは、例年25日はすべて運休します。ナショナル・レールの鉄道も走りません。26日も鉄道はほとんどの路線が運休し、地下鉄とバスは本数を減らして動きます。
               </p>
               <p>
-                {year}年の運行は例年11月下旬に TfL が発表します。それまでは前の年の案内をもとにした書き方です。
+                {railNotices.length > 0
+                  ? `鉄道は${year}年の案内が出ています。空港との行き来は下の欄に、日ごとの運休は特集の日めくりにまとめました。地下鉄とバスの${year}年の運行は TfL が例年11月下旬〜12月上旬に発表するので、それまでは前の年の案内をもとにした書き方です。`
+                  : `${year}年の運行は例年11月下旬〜12月上旬に TfL が発表します。それまでは前の年の案内をもとにした書き方です。`}
               </p>
             </Fact>
             <Fact title="タクシーは割増になる" sources={[SOURCES.taxiCard, SOURCES.taxiTariffs]}>
@@ -297,14 +319,26 @@ export default async function ChristmasDayPage() {
           lead="25日に着く便は、空港から宿までの足を先に決めてから取ってください。鉄道が止まるので、空港の案内に並んでも乗れる列車はありません。"
         >
           <ul className="space-y-3">
-            <Fact title="ヒースローは鉄道が止まる" sources={[SOURCES.heathrow]}>
+            <Fact title="ヒースローは鉄道が止まる" sources={airportSources}>
               <p>
-                例年、25日はヒースロー・エクスプレス、エリザベス線、地下鉄ピカデリー線のどれも中心部との間を走りません。26日はピカデリー線だけが本数を減らして走ります。空港の中のターミナルどうしは、無料の列車でつながっています。
+                25日はヒースロー・エクスプレスもエリザベス線も走らず、地下鉄も止まるので、中心部との間を行き来する鉄道はありません。
               </p>
+              {airportNotices.length > 0 && (
+                <>
+                  <p className="font-semibold text-neutral-900 dark:text-neutral-100">{year}年は25日のあとも工事で止まります</p>
+                  <ul className="list-disc space-y-1 pl-5">
+                    {airportNotices.map((notice) => (
+                      <li key={`${notice.from}-${notice.text}`}>
+                        <span className="font-semibold">{noticeWhen(notice)}</span>: {notice.text}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </Fact>
             <Fact title="代わりの足" sources={[SOURCES.nationalExpress, SOURCES.taxiCard]}>
               <p>
-                タクシーか、事前に予約する送迎になります。長距離バスのナショナル・エクスプレスは、例年クリスマス当日も一部の便を走らせるので、空港を通る便があるかを日付を入れて調べてください。ほかの空港(ガトウィック、スタンステッドなど)も、鉄道は同じように止まります。
+                タクシーか、事前に予約する送迎になります。長距離バスのナショナル・エクスプレスは、例年クリスマス当日も一部の便を走らせるので、空港を通る便があるかを日付を入れて調べてください。ほかの空港(ガトウィック、スタンステッドなど)も、25日は鉄道が同じように止まります。
               </p>
             </Fact>
           </ul>
@@ -372,7 +406,7 @@ export default async function ChristmasDayPage() {
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
                     {day.headline}。
-                    {[...day.transport, ...day.life].map((note) => note.text).join("")}
+                    {[...day.transport, ...railNoticesOn(date), ...day.life].map((note) => note.text).join("")}
                   </p>
                   {closed > 0 && (
                     <p className="mt-1.5 text-xs text-neutral-600 dark:text-neutral-400">
@@ -428,10 +462,13 @@ export default async function ChristmasDayPage() {
         <XmasSection n={n("basis")} id="basis" title="基準と出典">
           <div className="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
             <p>
-              営業は各館の公式サイトに書かれていることだけを載せています。年末年始の扱いを公式に確かめられなかった館(ケンジントン宮殿、スタジオツアー、ザ・シャードなど)は、表から外しました。年末の営業は10〜11月に出そろうので、11月にもう一度見直します。
+              営業は各館の公式サイトに書かれていることだけを載せています。年末年始の扱いを公式に確かめられなかった館(ケンジントン宮殿、スタジオツアー、ザ・シャードなど)は、表から外しました。年末の営業は12月にかけて出そろうので、出たものから足していきます。
             </p>
             <p>
-              交通は TfL・National Rail・ヒースロー空港の案内からです。{year}年の運行が発表されるまでは、前の年の案内をもとに「例年」と書いています。
+              交通は TfL と National Rail の案内からです。
+              {railNotices.length > 0
+                ? `鉄道の運休と工事は${year}年の案内から、地下鉄とバスは${year}年の運行が発表されるまで、前の年の案内をもとに「例年」と書いています。`
+                : `${year}年の運行が発表されるまでは、前の年の案内をもとに「例年」と書いています。`}
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(SEASON_CHECKED)}</p>
           </div>

@@ -95,7 +95,7 @@ export type ChristmasMarket = {
  * 発表の無いマーケットを「未発表」と書くときの、確かめた日。
  * 全マーケットの公式サイトを見直したら、ここを直す。
  */
-export const LAST_CHECKED = "2026-11-03";
+export const LAST_CHECKED = "2026-11-15";
 
 /** 地図リンク。住所の表記をそのまま検索語にする。 */
 function map(label: string): string {
@@ -135,15 +135,20 @@ export const christmasMarkets: ChristmasMarket[] = [
         start: "2026-11-12",
         label: "点灯は",
         notes: [
-          "公式は、点灯からの7週間をクリスマスの催しの期間としている。終わりの日は発表されていない。",
+          "今年の飾りの題は「劇場のクリスマス(The Theatre of Christmas)」。公式は、点灯からの7週間をクリスマスの催しの期間としている。終わりの日は発表されていない。",
+          "12月4〜31日は、正午から21:00まで毎正時に、広場で雪を降らせる演出がある。",
         ],
         sources: [
           {
             label: "Covent Garden – Lights Switch On",
             url: "https://www.coventgarden.london/event/covent-garden-lights-switch-on",
           },
+          {
+            label: "Covent Garden – Christmas in Covent Garden",
+            url: "https://www.coventgarden.london/experience/christmas-in-covent-garden",
+          },
         ],
-        checkedAt: "2026-10-11",
+        checkedAt: "2026-11-15",
       },
     ],
   },
@@ -178,13 +183,17 @@ export const christmasMarkets: ChristmasMarket[] = [
         start: "2026-11-02",
         end: "2027-01-03",
         hours: "屋台 11:00〜22:00、バー 11:00〜23:00",
+        // 公式ページは WebFetch が403。休みの日は検索エンジン経由の写しで確かめた(2026-11-15)。
+        christmasDay: "closed",
+        closedDates: ["2026-12-31", "2027-01-01"],
+        notes: ["12月31日と1月1日も休み。"],
         sources: [
           {
             label: "Southbank Centre – Winter Market",
             url: "https://www.southbankcentre.co.uk/activity/winter-market/",
           },
         ],
-        checkedAt: "2026-10-11",
+        checkedAt: "2026-11-15",
       },
     ],
   },
@@ -236,10 +245,10 @@ export const christmasMarkets: ChristmasMarket[] = [
         year: 2026,
         start: "2026-11-10",
         end: "2027-01-03",
-        hours: "11:00〜22:00(12月24日は17:00まで、12月31日は21:00まで)",
+        hours: "11:00〜22:00(12月24日と1月3日は17:00まで、12月31日は21:00まで)",
         christmasDay: "closed",
         notes: [
-          "2階建てのバー「クラブハウス」と、ロンドン・ブリッジ・シティの桟橋にカーリングのレーン(6本)が出る。",
+          "ポップアップのバーが2つ出て、その1つは2階建ての「クラブハウス」。ロンドン・ブリッジ・シティの桟橋には、カーリングのレーン(6本、1回50分)が出る。",
         ],
         sources: [
           {
@@ -247,7 +256,7 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://www.londonbridgecity.co.uk/events/2026/november/winter-by-the-river-2026",
           },
         ],
-        checkedAt: "2026-10-18",
+        checkedAt: "2026-11-15",
       },
     ],
   },
@@ -318,6 +327,7 @@ export const christmasMarkets: ChristmasMarket[] = [
         end: "2027-01-03",
         hours: "10:00〜22:00(11月26日までの平日は12:00から)",
         christmasDay: "closed",
+        price: "リンクは£10〜",
         notes: ["12月24日は18:00まで、12月26日と1月1日は12:00から。"],
         sources: [
           {
@@ -325,7 +335,7 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://www.skateleicestersquare.co.uk/",
           },
         ],
-        checkedAt: "2026-10-11",
+        checkedAt: "2026-11-15",
       },
     ],
   },
@@ -356,19 +366,25 @@ export const christmasMarkets: ChristmasMarket[] = [
         year: 2026,
         start: "2026-11-19",
         end: "2027-01-03",
-        hours: "10:00〜22:00(遅く開く日あり)",
+        hours: "10:00〜22:00(遅く開く日あり)、最終入場21:30",
         christmasDay: "closed",
+        price: "入場£1〜£8.25(時間帯で変わる。予約手数料込み)",
         booking: {
           status: "入場は日時指定の予約制(時間帯で料金が変わる)",
           url: "https://hydeparkwinterwonderland.com/tickets-guide/",
         },
+        notes: ["11月27日と、12月28日〜1月1日は11:00から開く。"],
         sources: [
           {
             label: "Hyde Park Winter Wonderland – Tickets guide",
             url: "https://hydeparkwinterwonderland.com/tickets-guide/",
           },
+          {
+            label: "Hyde Park Winter Wonderland(公式サイト)",
+            url: "https://hydeparkwinterwonderland.com/",
+          },
         ],
-        checkedAt: "2026-10-18",
+        checkedAt: "2026-11-15",
       },
     ],
   },
@@ -422,16 +438,21 @@ export const christmasMarkets: ChristmasMarket[] = [
         start: "2026-11-06",
         end: "2027-01-03",
         label: "スケートリンクは",
+        price: "リンクは£19.56〜、家族券£59.84〜(別に予約手数料)",
         notes: [
-          "屋台のマーケットの日程は発表されていない(2025年は3つの週末だけだった)。",
+          "作り手の店が集まるクリスマスマーケットは、今年は発電所の建物の中(リバーサイド・ウォーク側の入口の1階と上の階)で、12月5〜22日に毎日開く。月〜土11:00〜20:00、日曜11:00〜18:00、入場無料。",
         ],
         sources: [
           {
-            label: "Glide at Battersea Power Station(Ticketmaster)",
-            url: "https://www.ticketmaster.co.uk/glide",
+            label: "Battersea Power Station – Glide",
+            url: "https://batterseapowerstation.co.uk/events/glide-at-battersea-power-station/",
+          },
+          {
+            label: "Battersea Power Station – Curated Makers Christmas Market",
+            url: "https://batterseapowerstation.co.uk/events/curated-makers-christmas-market/",
           },
         ],
-        checkedAt: "2026-10-11",
+        checkedAt: "2026-11-15",
       },
     ],
   },
@@ -522,16 +543,21 @@ export const christmasMarkets: ChristmasMarket[] = [
         year: 2026,
         start: "2026-11-11",
         label: "点灯は",
+        christmasDay: "closed",
         notes: [
-          "点灯の催しは16:30〜19:30。クリスマスの市の日程は発表されていない。",
+          "年末は、12月24日がヴィンテージの市だけで9:00〜17:00、31日は17:00まで。26日と1月1日は屋台が休み(一部の飲食店と店は開く)。",
         ],
         sources: [
           {
-            label: "Old Spitalfields Market – Christmas 2026 Light Switch On Party",
-            url: "https://oldspitalfieldsmarket.com/",
+            label: "Old Spitalfields Market – Christmas 2026 Light Switch On",
+            url: "https://oldspitalfieldsmarket.com/events/christmas-2026-light-switch-on",
+          },
+          {
+            label: "Old Spitalfields Market – Christmas 2026 & New Year opening times",
+            url: "https://oldspitalfieldsmarket.com/journal/our-christmas-2026-new-year-opening-times",
           },
         ],
-        checkedAt: "2026-10-18",
+        checkedAt: "2026-11-15",
       },
     ],
   },
@@ -575,7 +601,7 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://www.kingstonchristmasmarket.co.uk/",
           },
         ],
-        checkedAt: "2026-10-11",
+        checkedAt: "2026-11-15",
       },
     ],
   },

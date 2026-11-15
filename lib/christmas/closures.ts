@@ -9,18 +9,22 @@ import type { SeasonSource, VenueClosure } from "./types";
  * (公式が「◯日以外は毎日開く」と書いている館)だけ「開」にする。それ以外は
  * 「記載なし」のまま——書かれていない日を開館と言い切らない。
  *
- * 載せていない館は「休まない」という意味ではない。2026-10-18 の時点で
- * 年末年始の扱いを公式に確かめられなかった館(ケンジントン宮殿、
- * スタジオツアー、ザ・シャード、シーライフ、大英図書館、コートールド、
- * ソーン美術館など)は外してある。年末の営業は10〜11月に出るので、
- * 11月にもう一度見直すこと。
+ * 載せていない館は「休まない」という意味ではない。年末年始の扱いを公式に
+ * 確かめられなかった館(2026-11-15 の時点で、ケンジントン宮殿、スタジオツアー、
+ * ザ・シャード、シーライフ、ソーン美術館)は外してある。大英図書館と
+ * コートールドは、11月に2026年の案内が出たので足した。年末の営業は12月に
+ * かけても出るので、見つけたら足すこと。
  *
  * キュー(kew.org)とハンプトン・コート(hrp.org.uk)、ロイヤル・ミュージアムズ・
  * グリニッジの一部、Royal Mail は WebFetch が403を返すので、2026-10-18 は
- * 検索エンジン経由の写しで確かめた。
+ * 検索エンジン経由の写しで確かめた。2026-11-15 に公式ページを読み直せた館は
+ * checkedAt を RECHECKED にした。大英博物館・NPG・IWM の3館・交通博物館・
+ * HRP・Merlin のサポート・ZSL・キューは403で読めず、10-18 の確認のまま。
  */
 
 const CHECKED = "2026-10-18";
+/** 2026-11-15 に公式ページを読み直して、変わっていないことを確かめた。 */
+const RECHECKED = "2026-11-15";
 const DEC_24_26 = ["12-24", "12-25", "12-26"];
 
 const IWM: SeasonSource = { label: "IWM London", url: "https://www.iwm.org.uk/visits/iwm-london" };
@@ -58,7 +62,7 @@ export const venueClosures: VenueClosure[] = [
       label: "National Gallery – Plan your visit",
       url: "https://www.nationalgallery.org.uk/visiting/plan-your-visit",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "national-portrait-gallery",
@@ -81,7 +85,7 @@ export const venueClosures: VenueClosure[] = [
       { museum: "tate-modern", relation: "here" },
     ],
     source: TATE,
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "tate-britain",
@@ -94,7 +98,7 @@ export const venueClosures: VenueClosure[] = [
       { museum: "tate-britain", relation: "here" },
     ],
     source: TATE,
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "victoria-and-albert-museum",
@@ -107,7 +111,7 @@ export const venueClosures: VenueClosure[] = [
       label: "V&A – Visit V&A South Kensington",
       url: "https://www.vam.ac.uk/south-kensington/visit",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "natural-history-museum",
@@ -120,7 +124,7 @@ export const venueClosures: VenueClosure[] = [
       { museum: "natural-history-museum", relation: "here" },
     ],
     source: { label: "Natural History Museum – Visit", url: "https://www.nhm.ac.uk/visit.html" },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "science-museum",
@@ -133,7 +137,7 @@ export const venueClosures: VenueClosure[] = [
       { museum: "science-museum", relation: "here" },
     ],
     source: { label: "Science Museum – Visit", url: "https://www.sciencemuseum.org.uk/visit" },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "imperial-war-museum",
@@ -169,7 +173,7 @@ export const venueClosures: VenueClosure[] = [
     openOtherDays: true,
     places: [{ museum: "the-wallace-collection", relation: "here" }],
     source: { label: "The Wallace Collection – Visit", url: "https://www.wallacecollection.org/visit/" },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "design-museum",
@@ -183,7 +187,7 @@ export const venueClosures: VenueClosure[] = [
       label: "Design Museum – Opening hours",
       url: "https://designmuseum.org/plan-your-visit/opening-hours",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "london-transport-museum",
@@ -212,7 +216,7 @@ export const venueClosures: VenueClosure[] = [
       label: "London Museum Docklands – Need to know",
       url: "https://www.londonmuseum.org.uk/docklands/visit/need-to-know/",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "cutty-sark",
@@ -228,7 +232,7 @@ export const venueClosures: VenueClosure[] = [
       label: "Royal Museums Greenwich – Plan your visit to Cutty Sark",
       url: "https://www.rmg.co.uk/cutty-sark/plan-your-visit",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "royal-observatory",
@@ -261,25 +265,63 @@ export const venueClosures: VenueClosure[] = [
       label: "Sherlock Holmes Museum – Christmas Opening Hours",
       url: "https://www.sherlock-holmes.co.uk/christmas-opening-hours/",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "charles-dickens-museum",
     name: "チャールズ・ディケンズ博物館",
     group: "museum",
-    closed: ["12-25", "12-26"],
+    closed: ["12-25", "12-26", "01-01"],
+    // 12月の案内は1日ずつ営業を書いていて、早見表の5日(24・25・26・31・1日)は
+    // どれも載っている。31日は「10:00〜17:00に開く」なので、開として出す。
+    openOtherDays: true,
     season: 2026,
     hours: [{ day: "12-24", text: "特別公開(予約制)" }],
     notes: [
-      "24日はイブの特別公開で、15分ごとの時間指定(大人£25)。",
-      "12月は火曜も開き、2〜23日は18:00まで開く。",
+      "24日はイブの特別公開で、ふつうの入館券では入れない(15分ごとの時間指定、大人£25)。",
+      "12月は火曜も開き、1〜23日はおおむね18:00まで開く。7・14・21日の月曜は休み。",
     ],
     places: [{ museum: "charles-dickens-museum", relation: "here" }],
     source: {
-      label: "Charles Dickens Museum – Planned Closures",
-      url: "https://dickensmuseum.com/pages/planned-closures-1",
+      label: "Charles Dickens Museum – Christmas opening hours",
+      url: "https://dickensmuseum.com/pages/christmas-opening-hours",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
+  },
+  {
+    id: "british-library",
+    name: "大英図書館",
+    group: "museum",
+    closed: ["12-24", "12-25", "12-26", "01-01"],
+    season: 2026,
+    hours: [{ day: "12-31", text: "9:30〜17:00" }],
+    places: [{ museum: "british-library", relation: "here" }],
+    source: {
+      label: "British Library – Visit(Christmas and New Year opening times)",
+      url: "https://www.bl.uk/visit",
+    },
+    checkedAt: RECHECKED,
+  },
+  {
+    id: "courtauld-gallery",
+    name: "コートールド・ギャラリー",
+    group: "museum",
+    closed: ["12-25", "12-26"],
+    season: 2026,
+    hours: [
+      { day: "12-24", text: "10:00〜15:00" },
+      { day: "12-31", text: "10:00〜15:00" },
+      { day: "01-01", text: "12:00〜18:00" },
+    ],
+    places: [
+      { spot: "courtauld-gallery", relation: "here" },
+      { museum: "courtauld-gallery", relation: "here" },
+    ],
+    source: {
+      label: "The Courtauld – Plan your visit(Christmas and New Year 2026/27)",
+      url: "https://courtauld.ac.uk/gallery/plan-your-visit/",
+    },
+    checkedAt: RECHECKED,
   },
 
   /* ---------------- 名所・眺め・動物 ---------------- */
@@ -308,7 +350,7 @@ export const venueClosures: VenueClosure[] = [
       label: "Tower Bridge – Visitor information",
       url: "https://www.towerbridge.org.uk/plan-your-visit",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "hms-belfast",
@@ -329,7 +371,7 @@ export const venueClosures: VenueClosure[] = [
     notes: ["日曜も礼拝のためだけに開き、観光の見学はできない。"],
     places: [{ spot: "westminster-abbey", relation: "here" }],
     source: { label: "Westminster Abbey – FAQ", url: "https://www.westminster-abbey.org/faq" },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "st-pauls-cathedral",
@@ -345,7 +387,7 @@ export const venueClosures: VenueClosure[] = [
       label: "St Paul's Cathedral – Advent and Christmas",
       url: "https://www.stpauls.co.uk/christmas",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "london-eye",
@@ -358,7 +400,7 @@ export const venueClosures: VenueClosure[] = [
       label: "London Eye – Opening & Closing Times",
       url: "https://www.londoneye.com/plan-your-visit/before-you-visit/opening-hours/",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "sky-garden",
@@ -371,7 +413,7 @@ export const venueClosures: VenueClosure[] = [
       label: "Sky Garden – Closure Dates",
       url: "https://skygarden.london/sky-garden-closure-dates/",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "madame-tussauds",
@@ -384,7 +426,7 @@ export const venueClosures: VenueClosure[] = [
       label: "Madame Tussauds London – Opening Times",
       url: "https://www.madametussauds.com/london/plan-your-visit/before-you-visit/opening-hours/",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
   {
     id: "london-dungeon",
@@ -494,16 +536,22 @@ export const venueClosures: VenueClosure[] = [
     id: "borough-market",
     name: "バラ・マーケット",
     group: "shop",
-    closed: ["12-25", "12-26", "12-27"],
+    closed: ["12-25", "12-26", "12-27", "01-01"],
     season: 2026,
-    hours: [{ day: "12-24", text: "8:00〜15:00" }],
-    notes: ["11月30日から12月いっぱいは、日曜を含めて毎日開く(25〜27日を除く)。"],
+    hours: [
+      { day: "12-24", text: "8:00〜15:00" },
+      { day: "12-31", text: "10:00〜15:00" },
+    ],
+    notes: [
+      "11月30日から12月いっぱいは、日曜を含めて毎日開く(25〜27日を除く)。23日は18:00まで。",
+      "1月2日からふだんの営業に戻る。",
+    ],
     places: [{ spot: "borough-market", relation: "here" }],
     source: {
-      label: "Borough Market – Christmas opening times",
-      url: "https://boroughmarket.org.uk/events/christmas-opening-times",
+      label: "Borough Market – Festive opening times 2026",
+      url: "https://boroughmarket.org.uk/events/bank-holiday-opening-times/",
     },
-    checkedAt: CHECKED,
+    checkedAt: RECHECKED,
   },
 ];
 

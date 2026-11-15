@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CalendarRange, Check, Clock3, Link2, TriangleAlert, X } from "lucide-react";
 import { useUrlState, type UrlStateCodec } from "@/hooks/use-url-state";
 import type { ResolvedItem } from "@/lib/christmas";
-import type { SpecialDay } from "@/lib/christmas/days";
+import type { RailNotice, SpecialDay } from "@/lib/christmas/days";
 import { KIND_LABELS, KIND_ORDER } from "@/lib/christmas/kinds";
 import { daysBetween, formatDay } from "@/lib/christmas/season";
 import {
@@ -45,6 +45,8 @@ export type StayPayload = {
   items: ResolvedItem[];
   closures: VenueClosure[];
   specialDays: SpecialDay[];
+  /** そのシーズンの鉄道の運休と工事(lib/christmas/days.ts の RAIL_NOTICES)。 */
+  railNotices: RailNotice[];
   bankHolidays: { date: string; title: string; substitute: boolean }[];
 };
 
@@ -231,6 +233,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
             </p>
 
             {(result.specialDays.length > 0 ||
+              result.railNotices.length > 0 ||
               result.bankHolidays.length > 0 ||
               result.closures.length > 0 ||
               result.longTerm.length > 0) && (
@@ -243,6 +246,17 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
                   {result.specialDays.map(({ date, day }) => (
                     <li key={date}>
                       <span className="font-semibold">{formatDay(date)} {day.name}</span>: {day.headline}
+                    </li>
+                  ))}
+                  {result.railNotices.map(({ notice, dates }) => (
+                    <li key={`${notice.from}-${notice.text}`}>
+                      <span className="font-semibold">
+                        {dates.length === 1
+                          ? formatDay(dates[0])
+                          : `${formatDay(dates[0])}〜${formatDay(dates[dates.length - 1])}`}{" "}
+                        鉄道
+                      </span>
+                      : {notice.text}
                     </li>
                   ))}
                   {result.bankHolidays

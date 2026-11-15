@@ -13,7 +13,7 @@ import type { SeasonItem } from "./types";
  * 毎年秋にやること: 各通りの公式サイトで点灯日を確かめ、editions に1件足す。
  */
 
-const CHECKED = "2026-10-18";
+const CHECKED = "2026-11-15";
 
 export const christmasLights: SeasonItem[] = [
   {
@@ -34,10 +34,11 @@ export const christmasLights: SeasonItem[] = [
         year: 2026,
         start: "2026-11-04",
         label: "点灯は",
+        notes: ["今年の飾りは、90年代を題材にした「Press Play on Christmas」。"],
         sources: [
           {
-            label: "This is Soho – Carnaby Street",
-            url: "https://www.thisissoho.co.uk/carnaby-street/",
+            label: "This is Soho – Carnaby Street Lights Switch On",
+            url: "https://www.thisissoho.co.uk/christmas-in-soho/carnaby-street-light-switch-on/",
           },
         ],
         checkedAt: CHECKED,
@@ -67,12 +68,12 @@ export const christmasLights: SeasonItem[] = [
         start: "2026-11-05",
         label: "点灯は",
         notes: [
-          "点灯の日は17:00〜21:00に通りが車両通行止めになり、歩いて回れる。",
-          "2016年から続く「スピリット・オブ・クリスマス」の飾りに、今年は新しい趣向が加わると発表されている。",
+          "12月5日(土)は終日、通りが車両通行止めになる。",
+          "2016年に始まった「スピリッツ・オブ・クリスマス」の飾りは今年で10周年。記念の新しい飾りが加わったが、中身は公式も明かしていない。",
         ],
         sources: [
           {
-            label: "Regent Street – The Festive Spirits return for 2026(2026年10月1日)",
+            label: "Regent Street – The Festive Spirits return for 2026",
             url: "https://www.regentstreetonline.com/news/festive-spirits-return-for-2026",
           },
         ],
@@ -104,7 +105,7 @@ export const christmasLights: SeasonItem[] = [
         start: "2026-11-09",
         label: "点灯は",
         notes: [
-          "今年の飾りの一部はハリー・ポッターにちなんだもの。点灯の催しは11月9日(月)16:30から。",
+          "今年の灯りは、おなじみの星空の飾りにハリー・ポッターの飾りを重ねたもの。近くのハノーヴァー・スクエアには、ハリー・ポッターのツリーが1月5日まで立つ。",
           "オーチャード・ストリート(セルフリッジズの角)からグレート・ポートランド・ストリートまでの区間は、10月26日から車両通行止めになっている。",
         ],
         sources: [
@@ -113,11 +114,15 @@ export const christmasLights: SeasonItem[] = [
             url: "https://www.oxfordstreet.co.uk/whats-happening/harry-potter-x-oxford-street-christmas-switch-on-event/",
           },
           {
+            label: "Oxford Street – Harry Potter x Oxford Street Christmas",
+            url: "https://www.oxfordstreet.co.uk/whats-happening/harry-potter-x-oxford-street-christmas/",
+          },
+          {
             label: "TfL – Oxford Street",
             url: "https://tfl.gov.uk/modes/driving/oxford-street",
           },
         ],
-        checkedAt: "2026-11-03",
+        checkedAt: CHECKED,
       },
     ],
     // 2026年は飾りの一部がハリー・ポッター仕様なので、関連のスポットにも出す。
@@ -145,10 +150,11 @@ export const christmasLights: SeasonItem[] = [
         year: 2026,
         start: "2026-11-12",
         label: "点灯は",
+        notes: ["王冠の宝石をかたどった今の飾り(クラウン・ジュエルズ)は、今年が最後になる。"],
         sources: [
           {
-            label: "Bond Street(公式サイト)",
-            url: "https://www.bondstreet.co.uk/",
+            label: "Bond Street – Bond Street's magical Christmas lights",
+            url: "https://www.bondstreet.co.uk/articles/bond-streets-magical-christmas-lights",
           },
         ],
         checkedAt: CHECKED,

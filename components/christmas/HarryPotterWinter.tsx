@@ -121,15 +121,20 @@ export default function HarryPotterWinter({
             <p>{fact.body}</p>
             <p className="mt-1.5 text-xs text-neutral-600 dark:text-neutral-400">
               出典:{" "}
-              <a
-                href={fact.source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-link underline underline-offset-2"
-              >
-                {fact.source.label}
-                <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
+              {fact.sources.map((source, i) => (
+                <span key={source.url}>
+                  {i > 0 && "、"}
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 text-link underline underline-offset-2"
+                  >
+                    {source.label}
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </span>
+              ))}
               ({formatFullDate(fact.checkedAt)}確認)
             </p>
           </Row>
