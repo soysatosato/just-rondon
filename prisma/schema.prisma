@@ -796,7 +796,6 @@ model Attraction {
   isPublished Boolean             @default(true)
   isForKids   Boolean             @default(false)
   isFree      Boolean             @default(false)
-  sections    AttractionSection[]
 
   /// -------------------------------------------------------------------
   /// ロンドンパス(Go City All-Inclusive)の対象かどうか。
@@ -1633,23 +1632,6 @@ model BrandItem {
   updatedAt DateTime @updatedAt
 
   @@index([brandId, displayOrder])
-}
-
-/// ★ 移行中: AttractionStory に置き換える。新規に書き足さないこと。
-///
-/// title が自由文字列であることが構造上の欠陥で、同じ話題に172種類の
-/// 見出しが生まれた。移行の経緯と割り当ては
-/// scripts/PLAN-attraction-story.md と scripts/survey-attraction-sections.ts
-/// を参照。表示側が AttractionStory へ切り替わり、本番で問題がないことを
-/// 確認できたら、このモデルは別途削除する。
-model AttractionSection {
-  id           Int        @id @default(autoincrement())
-  title        String
-  description  String?
-  displayOrder Int
-  attractionId String
-  createdAt    DateTime   @default(now())
-  attraction   Attraction @relation(fields: [attractionId], references: [id])
 }
 
 model Content {

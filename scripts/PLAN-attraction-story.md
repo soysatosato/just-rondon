@@ -8,7 +8,7 @@
 - [x] `AttractionStory` 追加（`20260817000000_add_attraction_story`）
 - [x] 移行スクリプト（`migrate-sections-to-stories.ts`）と投入
 - [x] 表示側を `AttractionStory` へ切り替え
-- [ ] `AttractionSection` の削除 ← **本番で問題がないことを確認してから別コミットで**
+- [x] `AttractionSection` の削除(2026-11-23、migration 20261123000000_drop_attraction_section。移行用のスクリプトも削除し、中身は git の履歴と backup-db に残る)
 
 `AttractionAccess`（交通手段ごとの分解）は**見送り**。
 ファクトバーが現状機能しており、読み物の構造変更と同時にやると
