@@ -4,6 +4,7 @@ import {
   SIGHTSEEING_PUBLISHER,
   sightseeingBreadcrumbJsonLd,
 } from "../jsonld";
+import { BUS, gbp } from "@/lib/transport/rates";
 import type { TransportGuideArticle } from "./types";
 
 export { SITE_URL };
@@ -100,7 +101,7 @@ export const transportGuides: TransportGuideMeta[] = [
     eyebrow: "Buses",
     label: "バスとトラム",
     blurb:
-      "どこまで乗っても均一運賃。降車時のタッチは不要。60分以内の乗り継ぎは無料。観光にも通勤にも効く乗り物ですが、2026年11月1日に値上げされます。",
+      `どこまで乗っても均一運賃。降車時のタッチは不要。60分以内の乗り継ぎは無料。観光にも通勤にも効く乗り物です。運賃は2026年11月1日に1回${gbp(BUS.single)}へ上がりました。`,
   },
   {
     slug: "cycling",

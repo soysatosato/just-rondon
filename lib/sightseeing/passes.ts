@@ -151,7 +151,7 @@ export const BREAK_EVEN_LADDER = [
     where: "西郊・半日",
   },
   // 王立天文台(GREENWICH.observatory)はパスの対象だが、2026年11月2日から
-  // 改修で全館休館(再開日は未発表。lib/christmas/closures.ts)。入れない施設を
+  // 改修で全館休館(中庭は2027年夏、全体は2028年春に再開の予定。lib/christmas/closures.ts)。入れない施設を
   // 積むとパスが実際より得に見えるので、休館中は梯子から外している。
   // 再開したら、カティサークの前に戻すこと。
   {
