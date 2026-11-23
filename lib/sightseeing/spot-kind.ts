@@ -201,6 +201,18 @@ const OVERRIDES: Record<string, ProfileOverride> = {
   // 無料だが日時指定の予約制の展望ギャラリー(category は architecture)。
   "horizon-22": { kind: "attraction", priceLabel: "入場料" },
   "barbican-centre": { kind: "attraction" },
+  // バービカンと同じく、券が無くてもホワイエに入れる複合施設。
+  "southbank-centre": { kind: "attraction" },
+  // 観劇のほかにガイドツアーがある。料金と時間の欄はツアーのもの。
+  "national-theatre-london": { kind: "attraction", priceLabel: "見学ツアー", hoursLabel: "見学ツアー" },
+  // 有料・時間制の保護区(category は garden)。
+  "wwt-london-wetland-centre": {
+    kind: "attraction",
+    priceLabel: "入場料",
+    hoursLabel: "開園時間",
+    closedLabel: "休園日",
+    openDaysLabel: "開園日",
+  },
   "sea-life-london-aquarium": { kind: "attraction" },
   "madame-tussauds-london": { kind: "attraction" },
   "london-zoo": {
