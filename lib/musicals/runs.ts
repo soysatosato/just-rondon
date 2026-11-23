@@ -154,6 +154,89 @@ export const MUSICAL_RUNS: readonly MusicalRun[] = [
       },
     ],
   },
+  // ---- 2026-11-23 に足した分(scripts/add-musicals-2026-11.ts / fix-facts-2026-11-23.ts) ----
+  {
+    // マーブル・アーチの仮設劇場で再演。2/14 は「scheduled to run until」で、
+    // 券は 3/7 まで出ているので千秋楽としては入れない。
+    slug: "the-choir-of-man",
+    opens: "2026-12-10",
+    checkedAt: "2026-11-23",
+    sources: [
+      {
+        label: "Official London Theatre",
+        url: "https://officiallondontheatre.com/show/choir-of-man-tickets-111429032/",
+      },
+    ],
+  },
+  {
+    // 4/24 は「limited West End season」の予約の終わりで、千秋楽とは書かれていない。
+    slug: "dirty-dancing",
+    opens: "2027-01-19",
+    checkedAt: "2026-11-23",
+    sources: [{ label: "London Theatre", url: "https://www.londontheatre.co.uk/show/48269-dirty-dancing" }],
+  },
+  {
+    // 7/31 は「Booking Until」。
+    slug: "billy-elliot-the-musical",
+    opens: "2027-02-12",
+    checkedAt: "2026-11-23",
+    sources: [
+      {
+        label: "Official London Theatre",
+        url: "https://officiallondontheatre.com/show/billy-elliot-the-musical-111472396/",
+      },
+    ],
+  },
+  {
+    // 劇場はジュディ・デンチ劇場(2027年2月にシャフツベリー劇場から改名)。
+    slug: "the-notebook",
+    opens: "2027-03-10",
+    checkedAt: "2026-11-23",
+    sources: [
+      {
+        label: "Official London Theatre",
+        url: "https://officiallondontheatre.com/show/the-notebook-a-new-musical-111478138/",
+      },
+    ],
+  },
+  {
+    // 「for just 9 weeks」の期間限定なので、5/22 を千秋楽として入れる。
+    slug: "legally-blonde",
+    opens: "2027-03-22",
+    closes: "2027-05-22",
+    checkedAt: "2026-11-23",
+    sources: [
+      {
+        label: "Official London Theatre",
+        url: "https://officiallondontheatre.com/show/legally-blonde-the-musical-111477225/",
+      },
+    ],
+  },
+  {
+    // 2028/1/8 は予約の終わり。
+    slug: "miss-saigon",
+    opens: "2027-05-13",
+    checkedAt: "2026-11-23",
+    sources: [
+      {
+        label: "Official London Theatre",
+        url: "https://officiallondontheatre.com/show/miss-saigon-111474529/",
+      },
+    ],
+  },
+  {
+    // 「a strictly limited season ... from 4 June to 18 September 2027」。
+    slug: "charlie-and-the-chocolate-factory",
+    opens: "2027-06-04",
+    closes: "2027-09-18",
+    checkedAt: "2026-11-23",
+    sources: [
+      {
+        label: "Official London Theatre",
+        url: "https://officiallondontheatre.com/show/charlie-and-the-chocolate-factory-111476525/",
+      },
+    ],
+  },
   {
     // 2026年夏の公演は終わっていて isOnShow は false。再演の初日を過ぎたら
     // 人が確かめて true に戻す(ここでは戻さない)。
