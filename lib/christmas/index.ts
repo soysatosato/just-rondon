@@ -4,6 +4,7 @@ import { marketSeasonItems } from "./markets";
 import { christmasRinks } from "./rinks";
 import { christmasShows } from "./shows";
 import { venueClosures } from "./closures";
+import { revealedLabel, windowsFor } from "./windows";
 import { KIND_ORDER } from "./kinds";
 import {
   addDays,
@@ -37,7 +38,7 @@ export * from "./season";
  * 特集全体を最後に見直した日。全項目の公式サイトを見直したら直す。
  * ページの「基準と出典」に出す。
  */
-export const SEASON_CHECKED = "2026-11-15";
+export const SEASON_CHECKED = "2026-11-30";
 
 export { KIND_LABELS, KIND_ORDER } from "./kinds";
 
@@ -270,6 +271,19 @@ export function seasonBandFor(
       note: notes.length > 0 ? notes.join("。") : undefined,
       relation: place.relation,
       href: item.href,
+    });
+  }
+
+  // デパートのショーウィンドウ(windows.ts)。その店のページにだけ出す。
+  for (const shopWindow of windowsFor(year, today)) {
+    if (!target.spot || shopWindow.spot !== target.spot) continue;
+    entries.push({
+      title: "クリスマスのショーウィンドウ",
+      when: revealedLabel(shopWindow),
+      // 正式な題が無い店は中身を言い表した語なので、「題は」とは書かない。
+      note: shopWindow.theme,
+      relation: "here",
+      href: `/sightseeing/christmas-lights#window-${shopWindow.id}`,
     });
   }
 

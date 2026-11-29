@@ -1,8 +1,8 @@
 import type { EventGuide } from "../types";
 
 const MAYOR_NYE = {
-  label: "Mayor of London – London New Year's Eve",
-  url: "https://www.london.gov.uk/events/london-new-years-eve-2025",
+  label: "Mayor of London – London New Year's Eve 2026",
+  url: "https://www.london.gov.uk/events/london-new-years-eve-2026",
 };
 const TICKETMASTER_NYE = {
   label: "Ticketmaster – Mayor of London's New Year's Eve Fireworks",
@@ -64,22 +64,26 @@ export const newYearsEveFireworks: EventGuide = {
     {
       year: 2026,
       dates: [{ date: "2026-12-31", time: "20:00〜22:30に入場、24:00から花火" }],
+      // 最終弾の日時はロンドン市の発表(2026年11月13日)による。発表のページは
+      // 2026-11-30 に WebFetch で開けず(404)、検索エンジンの写しで読んだ。
+      // 催しのページは「最終弾を発売中」としている。
       notes: [
-        "チケットの第1弾は2026年10月23日(金)の正午にTicketmasterで売り出される。年内にもう1回、少ない枚数の最終弾が出る(日付は未発表)。",
+        "チケットは2026年10月23日(金)の正午に第1弾、11月20日(金)の正午に最終弾が、どちらもTicketmasterで売り出された。",
         "値段は前回から据え置きで、ブルー・ピンク・ホワイトが£55(ロンドン在住者は£35)、レッド・グリーン・オレンジが£40(同£20)。別に手数料がかかる。",
       ],
       glance: [
         { label: "値段", value: "£20〜£55", sub: "ロンドン在住者は割引" },
-        { label: "発売", value: "10月23日(金)正午", sub: "最終弾は年内に別に" },
+        { label: "発売", value: "11月20日(金)正午に最終弾", sub: "売り切れたら公式リセールだけ" },
       ],
       sources: [
         {
           label: "Mayor of London – 第1弾の発売(2026年10月16日)",
           url: "https://www.london.gov.uk/media-centre/mayors-press-release/Mayor-announces-tickets-for-London%E2%80%99s-world-famous-New-Year%E2%80%99s-Eve-fireworks-go-on-sale-next-week",
         },
+        MAYOR_NYE,
         TICKETMASTER_NYE,
       ],
-      checkedAt: "2026-10-18",
+      checkedAt: "2026-11-30",
     },
   ],
   tickets: {
@@ -88,7 +92,7 @@ export const newYearsEveFireworks: EventGuide = {
     items: [
       {
         title: "発売は秋に2回。どちらもすぐ売り切れる",
-        body: "例年、10月中旬に第1弾、11月下旬に最終弾が英国時間の正午(日本時間の夜8〜9時)に売り出されます。ロンドン市のページで通知を登録しておくと、発売日が決まったときにメールが届きます。",
+        body: "例年、10月中旬〜下旬に第1弾、11月中旬〜下旬に最終弾が英国時間の正午(日本時間の夜8〜9時)に売り出されます。ロンドン市のページで通知を登録しておくと、発売日が決まったときにメールが届きます。",
       },
       {
         title: "1回に4枚まで。連れとはエリアをそろえる",
@@ -261,8 +265,8 @@ export const newYearsEveFireworks: EventGuide = {
     MAYOR_NYE,
     TICKETMASTER_NYE,
     {
-      label: "Mayor of London – 住民・事業者向けの規制の案内",
-      url: "https://www.london.gov.uk/events/london-new-years-eve-2025/london-new-years-eve-2025-information-businesses-and-residents",
+      label: "Mayor of London – 住民・事業者向けの規制の案内(2026年)",
+      url: "https://www.london.gov.uk/events/london-new-years-eve-2026/london-new-years-eve-2026-information-businesses-and-residents",
     },
     {
       label: "TfL – 年末年始の運行(2025年12月)",

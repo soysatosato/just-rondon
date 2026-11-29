@@ -16,8 +16,11 @@ import type { SeasonItem } from "./types";
  */
 
 const CHECKED = "2026-10-18";
-/** 2026-11-15 に公式の公演日の一覧まで見直したもの。 */
-const RECHECKED = "2026-11-15";
+/**
+ * 2026-11-30 に公式の公演日の一覧まで見直したもの。パラディアム(lwtheatres)と
+ * ハックニー・エンパイアは 11-30 に403で読めず、それぞれ 10-18・11-15 のまま。
+ */
+const RECHECKED = "2026-11-30";
 
 export const christmasShows: SeasonItem[] = [
   {
@@ -82,7 +85,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://www.hackneyempire.co.uk/events/jack-and-the-beanstalk",
           },
         ],
-        checkedAt: RECHECKED,
+        checkedAt: "2026-11-15",
       },
     ],
   },
@@ -110,7 +113,7 @@ export const christmasShows: SeasonItem[] = [
           url: "https://www.rbo.org.uk/production/the-nutcracker-peter-wright",
         },
         notes: [
-          "上演時間は休憩を含めて約2時間20分。5歳から。",
+          "上演時間は休憩を含めて約2時間10分。5歳から。",
           "振付のピーター・ライトの生誕100年の年にあたる。",
         ],
         sources: [
@@ -184,13 +187,13 @@ export const christmasShows: SeasonItem[] = [
         end: "2027-01-09",
         price: "£19.50〜£91.50",
         booking: {
-          status: "公式サイトで購入できる(残りわずかの回あり)",
+          status: "公式サイトで購入できる",
           url: "https://www.oldvictheatre.com/stage/a-christmas-carol-2026/",
         },
         notes: [
           "2026年のスクルージはジャイルズ・テレラ。",
           "11月10〜23日はプレビュー公演、1月1〜9日は安めのオフピークの公演。",
-          "上演時間は休憩20分を含めて約2時間。",
+          "上演時間は休憩20分を含めて約2時間。8歳から。",
         ],
         sources: [
           {
@@ -243,6 +246,7 @@ export const christmasShows: SeasonItem[] = [
         },
         notes: [
           "2026年は新しい演出の初演になる。",
+          "上演時間は休憩20分を含めて約1時間40分。年齢の制限はなく、2歳から券が要る。",
           "12月25日と1月1日は公演がない。週末と年末は1日に2〜3回ある。",
         ],
         sources: [

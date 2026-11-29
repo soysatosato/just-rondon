@@ -21,6 +21,7 @@ import {
   type SeasonSource,
 } from "@/lib/christmas";
 import { closedOn, venueClosures } from "@/lib/christmas/closures";
+import { windowsFor } from "@/lib/christmas/windows";
 import {
   SPECIAL_DAYS,
   railNoticesFor,
@@ -367,6 +368,7 @@ export default async function ChristmasPage() {
   const markets = items.filter((i) => i.kind === "market");
   const rinks = items.filter((i) => i.kind === "rink");
   const free = items.filter((i) => i.free);
+  const windows = windowsFor(year, today);
   const nextLight = lights
     .filter((i) => i.edition?.start && i.edition.start > today)
     .sort((a, b) => a.edition!.start!.localeCompare(b.edition!.start!))[0];
@@ -622,6 +624,16 @@ export default async function ChristmasPage() {
               </li>
             ))}
           </ul>
+
+          {windows.length > 0 && (
+            <p className="mt-4 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              {windows.map((w) => w.store).join("、")}のショーウィンドウも、通りから無料で見られます。今年の題と中身は
+              <Link href="/sightseeing/christmas-lights#windows" className="mx-1 text-link underline underline-offset-2">
+                イルミネーションのページ
+              </Link>
+              にまとめています。
+            </p>
+          )}
         </XmasSection>
 
         <XmasSection

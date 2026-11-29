@@ -22,6 +22,7 @@ import {
   routeDistanceKm,
   routeWalkMinutes,
 } from "@/lib/christmas/routes";
+import { revealedLabel, windowsFor } from "@/lib/christmas/windows";
 import { getDusk } from "@/lib/london-months/sun";
 import { encodePlan } from "@/lib/plan";
 import { SIGHTSEEING_PUBLISHER } from "@/components/sightseeing/jsonld";
@@ -160,6 +161,7 @@ export default function ChristmasLightsPage() {
   const items = resolveItems(year);
   const lights = items.filter((i) => i.kind === "lights");
   const bySlug = new Map(items.map((i) => [i.slug, i]));
+  const windows = windowsFor(year, today);
 
   const dusk = duskDates(year).map((date) => {
     const [y, m, d] = date.split("-").map(Number);
@@ -169,6 +171,7 @@ export default function ChristmasLightsPage() {
   const sections = [
     { id: "dates", navLabel: "点灯日" },
     { id: "this-year", navLabel: "今年の見どころ" },
+    ...(windows.length > 0 ? [{ id: "windows", navLabel: "ショーウィンドウ" }] : []),
     { id: "dusk", navLabel: "映える時間" },
     ...LIGHTS_ROUTES.map((route, i) => ({ id: route.slug, navLabel: `順路${i + 1}` })),
     { id: "tips", navLabel: "歩くときのコツ" },
@@ -219,7 +222,7 @@ export default function ChristmasLightsPage() {
           n={n("dates")}
           id="dates"
           title="通りごとの点灯日"
-          lead="終わりの日はどこも発表しませんが、例年1月上旬に外されます。"
+          lead="通りの灯りは終わりの日を発表しませんが、例年1月上旬に外されます。"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             {lights.map((item) => (
@@ -276,6 +279,44 @@ export default function ChristmasLightsPage() {
             </li>
           </ul>
         </XmasSection>
+
+        {windows.length > 0 && (
+          <XmasSection
+            n={n("windows")}
+            id="windows"
+            title="デパートのショーウィンドウ"
+            lead="ロンドンの大きな店は、毎年秋に通りに面した窓をクリスマスの飾りに替えます。歩道から見るだけなら無料です。題も中身も毎年替わり、片付ける日はどの店も発表していません。"
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              {windows.map((shopWindow) => (
+                <article
+                  key={shopWindow.id}
+                  id={`window-${shopWindow.id}`}
+                  className="scroll-mt-28 rounded-2xl border border-red-200 bg-gradient-to-br from-red-50 to-white p-5 dark:border-red-900/50 dark:from-red-950/20 dark:to-neutral-950"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-lg font-bold leading-snug">{shopWindow.store}</h3>
+                    <span className="shrink-0 pt-1 text-xs tabular-nums text-neutral-600 dark:text-neutral-400">
+                      {revealedLabel(shopWindow)}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-base font-semibold text-red-900 dark:text-red-200">{shopWindow.theme}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{shopWindow.body}</p>
+                  <p className="mt-3 flex items-center gap-1.5 text-sm text-neutral-700 dark:text-neutral-300">
+                    <MapPin className="h-4 w-4 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
+                    {shopWindow.station}
+                  </p>
+                  <p className="mt-2 text-sm">
+                    <Link href={attractionPagePath(shopWindow.spot)} className="text-link underline underline-offset-2">
+                      {shopWindow.store}の案内
+                    </Link>
+                  </p>
+                  <SourceLine sources={shopWindow.sources} checkedAt={shopWindow.checkedAt} />
+                </article>
+              ))}
+            </div>
+          </XmasSection>
+        )}
 
         <XmasSection
           n={n("dusk")}
@@ -458,7 +499,7 @@ export default function ChristmasLightsPage() {
         <XmasSection n={n("basis")} id="basis" title="基準と出典">
           <div className="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
             <p>
-              点灯日は各通りの公式発表によります。発表の無いものは「未発表」と書いています。出典は各通りの欄にあります。
+              点灯日は各通りの公式発表によります。発表の無いものは「未発表」と書いています。出典は各通りの欄にあります。デパートのショーウィンドウは、各店の発表を伝えた報道によります。
             </p>
             <p>
               順路の立ち寄り先の位置は OpenStreetMap から取りました。実際に歩いて測った時間ではなく、距離から出した目安です。

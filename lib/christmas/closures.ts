@@ -10,21 +10,24 @@ import type { SeasonSource, VenueClosure } from "./types";
  * 「記載なし」のまま——書かれていない日を開館と言い切らない。
  *
  * 載せていない館は「休まない」という意味ではない。年末年始の扱いを公式に
- * 確かめられなかった館(2026-11-15 の時点で、ケンジントン宮殿、スタジオツアー、
- * ザ・シャード、シーライフ、ソーン美術館)は外してある。大英図書館と
+ * 確かめられなかった館(2026-11-30 の時点で、ケンジントン宮殿、スタジオツアー、
+ * ザ・シャード、シーライフ、ソーン美術館)は外してある。11-30 に見たときも、
+ * スタジオツアー・ザ・シャード・シーライフの公式の営業日の表は、その日と翌日の
+ * 時間しか出さず、ソーン美術館はふだんの開館日しか書いていなかった。大英図書館と
  * コートールドは、11月に2026年の案内が出たので足した。年末の営業は12月に
  * かけても出るので、見つけたら足すこと。
  *
  * キュー(kew.org)とハンプトン・コート(hrp.org.uk)、ロイヤル・ミュージアムズ・
  * グリニッジの一部、Royal Mail は WebFetch が403を返すので、2026-10-18 は
- * 検索エンジン経由の写しで確かめた。2026-11-15 に公式ページを読み直せた館は
+ * 検索エンジン経由の写しで確かめた。2026-11-30 に公式ページを読み直せた館は
  * checkedAt を RECHECKED にした。大英博物館・NPG・IWM の3館・交通博物館・
  * HRP・Merlin のサポート・ZSL・キューは403で読めず、10-18 の確認のまま。
+ * ウェストミンスター寺院も 11-30 は403で、11-15 の確認のまま。
  */
 
 const CHECKED = "2026-10-18";
-/** 2026-11-15 に公式ページを読み直して、変わっていないことを確かめた。 */
-const RECHECKED = "2026-11-15";
+/** 2026-11-30 に公式ページを読み直して、変わっていないことを確かめた。 */
+const RECHECKED = "2026-11-30";
 const DEC_24_26 = ["12-24", "12-25", "12-26"];
 
 const IWM: SeasonSource = { label: "IWM London", url: "https://www.iwm.org.uk/visits/iwm-london" };
@@ -278,8 +281,9 @@ export const venueClosures: VenueClosure[] = [
     season: 2026,
     hours: [{ day: "12-24", text: "特別公開(予約制)" }],
     notes: [
-      "24日はイブの特別公開で、ふつうの入館券では入れない(15分ごとの時間指定、大人£25)。",
+      "24日はイブの特別公開(10:00〜18:00)で、ふつうの入館券では入れず、特別公開の券が要る。",
       "12月は火曜も開き、1〜23日はおおむね18:00まで開く。7・14・21日の月曜は休み。",
+      "27〜30日と1月2・3日は10:00〜17:00に開く。1月4・5日は休み。",
     ],
     places: [{ museum: "charles-dickens-museum", relation: "here" }],
     source: {
@@ -292,9 +296,11 @@ export const venueClosures: VenueClosure[] = [
     id: "british-library",
     name: "大英図書館",
     group: "museum",
-    closed: ["12-24", "12-25", "12-26", "01-01"],
+    // 12日・13日(土・日)はセント・パンクラスの建物ごと閉まる。27・28日も休み。
+    closed: ["12-12", "12-13", "12-24", "12-25", "12-26", "12-27", "12-28", "01-01"],
     season: 2026,
     hours: [{ day: "12-31", text: "9:30〜17:00" }],
+    notes: ["29・30日はふだんどおり開く。"],
     places: [{ museum: "british-library", relation: "here" }],
     source: {
       label: "British Library – Visit(Christmas and New Year opening times)",
@@ -371,7 +377,7 @@ export const venueClosures: VenueClosure[] = [
     notes: ["日曜も礼拝のためだけに開き、観光の見学はできない。"],
     places: [{ spot: "westminster-abbey", relation: "here" }],
     source: { label: "Westminster Abbey – FAQ", url: "https://www.westminster-abbey.org/faq" },
-    checkedAt: RECHECKED,
+    checkedAt: "2026-11-15",
   },
   {
     id: "st-pauls-cathedral",
@@ -380,7 +386,8 @@ export const venueClosures: VenueClosure[] = [
     closed: [],
     season: 2026,
     notes: [
-      "25日は11:00からの聖餐式と15:00からの夕べの祈りに、無料・予約なしで加われる。観光の見学の扱いは、まだ案内されていない。",
+      "24日23:00からの深夜の聖餐式と、25日11:00からの聖餐式、15:00からの夕べの祈りには、無料・券なしで加われる。",
+      "年末年始の観光の見学の時間は、まだ案内されていない(12月は見学の時間が変わることがある、としている)。",
     ],
     places: [{ spot: "st-pauls-cathedral", relation: "here" }],
     source: {

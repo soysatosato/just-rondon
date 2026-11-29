@@ -9,7 +9,8 @@ import type { SeasonItem } from "./types";
  * ハンプトン・コート宮殿の公式ページ(hrp.org.uk)は WebFetch が403を返し、
  * リンクの運営会社のサイトも 425 を返すので、会期と時間は検索エンジン経由の
  * 写しとリッチモンドの観光局(visitrichmond.co.uk)で確かめた(2026-11-15)。
- * 発売の状況と料金は確かめられなかったので、書いていない。
+ * 発売の状況と料金は確かめられなかったので、書いていない(2026-11-30 も、
+ * リンクのサイトは 425、券売の See Tickets は 403 で読めなかった)。
  */
 
 export const christmasRinks: SeasonItem[] = [
@@ -37,7 +38,9 @@ export const christmasRinks: SeasonItem[] = [
           status: "9月25日から発売中",
           url: "https://somersethouse.org.uk/whats-on/skate-somerset-house",
         },
-        notes: ["12月24日と31日は最後の回が17:00から。26日と1月1日は12:00から。"],
+        notes: [
+          "12月24日と31日は最後の回が17:00から。26日と1月1日は12:00から。27〜30日は9:00から、最後の回は22:00から。",
+        ],
         sources: [
           {
             label: "Somerset House – Skate",
@@ -52,7 +55,7 @@ export const christmasRinks: SeasonItem[] = [
             url: "https://www.somersethouse.org.uk/press/skate-at-somerset-house-with-virgin-holidays-returns-for-an-unforgettable-festive-season",
           },
         ],
-        checkedAt: "2026-11-15",
+        checkedAt: "2026-11-30",
       },
     ],
     places: [{ spot: "somerset-house", relation: "here" }],

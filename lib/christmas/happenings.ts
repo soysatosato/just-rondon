@@ -7,11 +7,10 @@ import type { SeasonItem } from "./types";
  * ハイド・パークのウィンター・ワンダーランドはマーケット比較のデータ
  * (markets.ts)が持っていて、特集では hubKind で「催し」の段に置く。
  *
- * キュー(kew.org)とハンプトン・コート(hrp.org.uk)、スタジオツアーの
- * 公式ページは WebFetch が403/404を返すので、2026-10-18 は検索エンジン
- * 経由の写しで確かめた。2026-11-15 の見直しでも公式ページは読めず、
- * 検索エンジンの写しで会期が変わっていないことだけを確かめた(checkedAt は
- * 10-18 のまま)。
+ * キュー(kew.org)とハンプトン・コート(hrp.org.uk)の公式ページは WebFetch が
+ * 403を返すので、2026-10-18 は検索エンジン経由の写しで確かめた。2026-11-15 と
+ * 11-30 の見直しでも公式ページは読めず、checkedAt は 10-18 のまま。スタジオ
+ * ツアーの催しのページは 11-30 に読めた。
  */
 
 const CHECKED = "2026-10-18";
@@ -88,7 +87,7 @@ export const christmasHappenings: SeasonItem[] = [
             url: "https://www.wbstudiotour.co.uk/the-experience/whats-on/hogwarts-in-the-snow/",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: "2026-11-30",
       },
     ],
     places: [
@@ -136,7 +135,7 @@ export const christmasHappenings: SeasonItem[] = [
             url: "https://events.liveit.io/chelsea-winter-village/chelsea-winter-illuminations/",
           },
         ],
-        checkedAt: "2026-11-15",
+        checkedAt: "2026-11-30",
       },
     ],
   },
@@ -208,8 +207,10 @@ export const christmasHappenings: SeasonItem[] = [
         start: "2026-12-23",
         end: "2026-12-24",
         hours: "12月23日18:00〜19:00、24日16:00〜17:00",
+        // 公式ページは 11-30 に WebFetch が403で読めなかった。券を配る日が過ぎたので
+        // 書き方だけ過去にした(残りの有無は確かめていない)。
         booking: {
-          status: "無料だが券が要る。11月16日(月)と18日(水)の9:30と14:30に公式サイトで配る",
+          status: "無料だが券が要り、11月16日と18日に公式サイトで配った",
           url: "https://www.westminster-abbey.org/abbey-events/advent-and-christmas/2026/december/lessons-carols-abbey-2026/",
         },
         notes: [
@@ -251,17 +252,22 @@ export const christmasHappenings: SeasonItem[] = [
         end: "2026-12-24",
         hours: "両日とも16:00〜17:00",
         booking: {
-          status: "無料だが券が要り、抽選で配る。申し込みは11月26日まで",
+          status: "抽選は締め切り。受け取られなかった券を12月に配る(1人2枚まで、日付は未発表)",
           url: "https://www.stpauls.co.uk/whats-on/christmas-carol-service-3",
         },
         notes: [
-          "券なしで入れるキャロルの礼拝もある。11月28日(土)と29日(日)の Advent Carol Service、12月12日(土)のブリテン『キャロルの祭典』は、いずれも17:00〜18:00。",
-          "12月19日(土)11:00の Family Carols も抽選で券を配る(11月26日まで)。",
+          "抽選の結果は12月2日(水)までにメールで届き、当たった人は7日のうちに券を受け取る。",
+          "券なしで入れる礼拝もある。12月12日(土)17:00のブリテン『キャロルの祭典』、13日(日)17:00のメシアン『主の降誕』、20日(日)15:00の飼い葉桶の祝福(大聖堂のツリーの点灯つき)、24日(木)23:00の深夜の聖餐式。",
+          "12月19日(土)11:00の Family Carols も抽選で、申し込みは締め切った。",
         ],
         sources: [
           {
             label: "St Paul's Cathedral – Advent and Christmas",
             url: "https://www.stpauls.co.uk/christmas",
+          },
+          {
+            label: "St Paul's Cathedral – Christmas FAQs(抽選と券の受け取り)",
+            url: "https://www.stpauls.co.uk/faqs-christmas",
           },
           {
             label: "St Paul's Cathedral – Christmas Carol Service(12月23日)",
@@ -276,7 +282,7 @@ export const christmasHappenings: SeasonItem[] = [
             url: "https://www.stpauls.co.uk/whats-on/family-carols-2",
           },
         ],
-        checkedAt: "2026-11-15",
+        checkedAt: "2026-11-30",
       },
     ],
     places: [{ spot: "st-pauls-cathedral", relation: "here" }],

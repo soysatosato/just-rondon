@@ -13,7 +13,7 @@ import type { SeasonItem } from "./types";
  * 毎年秋にやること: 各通りの公式サイトで点灯日を確かめ、editions に1件足す。
  */
 
-const CHECKED = "2026-11-15";
+const CHECKED = "2026-11-30";
 
 export const christmasLights: SeasonItem[] = [
   {
@@ -106,6 +106,7 @@ export const christmasLights: SeasonItem[] = [
         label: "点灯は",
         notes: [
           "今年の灯りは、おなじみの星空の飾りにハリー・ポッターの飾りを重ねたもの。近くのハノーヴァー・スクエアには、ハリー・ポッターのツリーが1月5日まで立つ。",
+          "ツリーには30分ごとに雪が降る(日〜水曜は11:00〜16:00、木〜土曜は11:00〜20:30)。",
           "オーチャード・ストリート(セルフリッジズの角)からグレート・ポートランド・ストリートまでの区間は、10月26日から車両通行止めになっている。",
         ],
         sources: [
