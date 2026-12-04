@@ -4,14 +4,15 @@ import type { SeasonSource } from "./types";
  * 12月24日から1月1日までの、旅程に響く日の事実。
  *
  * 交通は TfL と National Rail の案内から。TfL のその年の年末年始の運行は
- * 例年11月下旬〜12月上旬に発表されるので(2025年は12月2日)、それまでは
- * 前の年の案内を出典にして「例年」と書く。2026-11-30 の時点で、TfL の
- * Christmas and New Year travel のページは2026年版に替わったが、中身は
- * 「24日〜1月3日は大半の路線と道路が開く」の1文だけで、日ごとの運行はまだ
- * 出ていない。発表が出たら出典と文面を直すこと。
+ * 例年11月下旬〜12月上旬に発表される(2025年は12月2日、2026年は12月1日)。
+ * SPECIAL_DAYS は毎年同じ決まりなので、いちばん新しい TfL の案内を出典にして
+ * 「例年」と書く。その年の案内が出たら、その年だけの運休と時刻を RAIL_NOTICES に
+ * 足し、TFL_PUBLISHED_SEASONS にシーズン年を入れる(ページの「例年の書き方です」
+ * の断り書きが消える)。
  *
  * ここ(SPECIAL_DAYS)には毎年同じ決まりだけを書く。その年の工事による
- * 運休は RAIL_NOTICES に season つきで持つ(National Rail は11月に出す)。
+ * 運休は RAIL_NOTICES に season つきで持つ(National Rail は11月、TfL は
+ * 12月初めに出す)。
  *
  * 美術館の休みはここに書かない。closures.ts の休館日から日ごとに数える。
  * 振替休日も書かない。gov.uk の祝日データ(lib/london-months/holidays.ts)から
@@ -33,10 +34,25 @@ export type SpecialDay = {
   links?: { href: string; label: string }[];
 };
 
-const TFL_FESTIVE_2025: SeasonSource = {
-  label: "TfL – 2025年の年末年始の運行",
-  url: "https://tfl-newsroom.prgloo.com/news/majority-of-tfl-services-running-over-christmas-and-new-year-to-help-customers-make-the-most-of-london-this-festive-season",
+/**
+ * いちばん新しい TfL の年末年始の案内。毎年12月初めに差し替える。
+ *
+ * 2026年の発表ページ(tfl.gov.uk)は WebFetch では見出しと1文しか読めず、
+ * 日ごとの運行は、公的機関の発表をそのまま転載する wired-gov.net の写し
+ * (2026年12月2日)で読んだ(2026-12-04)。
+ */
+export const TFL_FESTIVE: SeasonSource = {
+  label: "TfL – 2026年の年末年始の運行(2026年12月1日)",
+  url: "https://tfl.gov.uk/info-for/media/press-releases/2026/december/tfl-ready-to-keep-london-moving-throughout-the-festive-season",
 };
+
+/** TfL がその年の年末年始の運行を発表し、RAIL_NOTICES に反映したシーズン。 */
+const TFL_PUBLISHED_SEASONS = [2026];
+
+/** そのシーズンの TfL の案内を読んで反映したか。ページの断り書きを切り替える。 */
+export function tflFestivePublished(season: number): boolean {
+  return TFL_PUBLISHED_SEASONS.includes(season);
+}
 
 const NATIONAL_RAIL_BANK_HOLIDAYS: SeasonSource = {
   label: "National Rail – Bank Holiday Information(Elizabeth line)",
@@ -72,7 +88,7 @@ export const SPECIAL_DAYS: SpecialDay[] = [
     transport: [
       {
         text: "地下鉄・バスは動くが、例年いつもより早く終わる。",
-        source: TFL_FESTIVE_2025,
+        source: TFL_FESTIVE,
       },
     ],
     life: [
@@ -87,7 +103,7 @@ export const SPECIAL_DAYS: SpecialDay[] = [
     transport: [
       {
         text: "地下鉄・バス・エリザベス線など、TfL の交通は例年ほぼすべて運休。動くのは貸自転車のサンタンデール・サイクルとタクシーくらいになる。",
-        source: TFL_FESTIVE_2025,
+        source: TFL_FESTIVE,
       },
       {
         text: "鉄道も走らない。空港と市内を結ぶ列車も止まるので、この日に着く便は移動の手配が要る。",
@@ -113,7 +129,7 @@ export const SPECIAL_DAYS: SpecialDay[] = [
     transport: [
       {
         text: "地下鉄・バスは本数を減らして動く。エリザベス線など、運休する路線もある。",
-        source: TFL_FESTIVE_2025,
+        source: TFL_FESTIVE,
       },
       {
         text: "鉄道はほとんどの路線が運休し、動く路線もごくわずか。",
@@ -149,20 +165,23 @@ export const SPECIAL_DAYS: SpecialDay[] = [
 ];
 
 /* ============================================================
- * その年だけの鉄道の運休と工事
+ * その年だけの運休と工事(鉄道と TfL)
  * ========================================================== */
 
 /**
- * National Rail がその年の年末年始の案内で出した運休と工事。
+ * National Rail と TfL がその年の年末年始の案内で出した運休と工事、時刻。
  *
  * SPECIAL_DAYS の「例年」の書き方では、年ごとに場所の変わる工事が書けない
  * (2026年はヒースロー・エクスプレスが26〜30日に止まる)。日めくりの札・
- * 滞在日を入れる道具・25日のページの空港の欄が、日付で引いて出す。
- * 案内に書かれていることだけを入れ、地下鉄とバス(TfL)はここに入れない。
+ * 滞在日を入れる道具・25日のページが、日付で引いて出す。案内に書かれている
+ * ことだけを入れる。名前は RAIL_NOTICES のままだが、TfL の地下鉄・バス・
+ * 長距離バスの発着の知らせも入れる(2026-12 から)。
  *
  * 毎年11月にやること: National Rail の Christmas の案内と、エリザベス線・
  * ヒースロー・エクスプレス・ガトウィック・エクスプレスの祝日の案内を見て、
  * 旅行者に響くもの(空港との行き来、ロンドンの終着駅)を足す。
+ * 12月初めにやること: TfL の発表を見て、中心部と空港に響くものだけを足す
+ * (郊外の区間の工事は1件ずつ書かず、ほかにもあると書くにとどめる)。
  */
 export type RailNotice = {
   season: number;
@@ -229,6 +248,46 @@ export const RAIL_NOTICES: RailNotice[] = [
     text: "パディントン駅を発着する列車(西イングランド、南ウェールズ、テムズ・バレー方面)は、スラウ近くの工事で大きく変わる。日帰りの遠出は、乗る前に確かめる。",
     sources: [NATIONAL_RAIL_CHRISTMAS],
     checkedAt: "2026-11-15",
+  },
+  {
+    season: 2026,
+    from: "2026-12-24",
+    to: "2026-12-24",
+    text: "TfL の地下鉄・バスは18時ごろから本数が減り始める。",
+    sources: [TFL_FESTIVE],
+    checkedAt: "2026-12-04",
+  },
+  {
+    season: 2026,
+    from: "2026-12-25",
+    to: "2026-12-25",
+    text: "長距離バスは、ヴィクトリア・コーチ・ステーションからロンドンの空港や英国の主な都市、ヨーロッパへの便が一部だけ出る。",
+    sources: [TFL_FESTIVE],
+    checkedAt: "2026-12-04",
+  },
+  {
+    season: 2026,
+    from: "2026-12-26",
+    to: "2026-12-26",
+    text: "ロンドン・オーバーグラウンドはリバティ、ライオネス、サフラジェット、ウィーバーの4路線が運休し、ほかにも工事で止まる区間がある。夜通しの地下鉄(ナイト・チューブ)は、26日の夜から27日の朝は走らない。",
+    sources: [TFL_FESTIVE],
+    checkedAt: "2026-12-04",
+  },
+  {
+    season: 2026,
+    from: "2026-12-31",
+    to: "2026-12-31",
+    text: "TfL のほとんどの路線が夜通し走る。道路の規制は昼から始まり、一部は元日のパレードのあとまで続く。花火のチケットが無い人はヴィクトリア・エンバンクメントの辺りに来ないよう、TfL も呼びかけている。",
+    sources: [TFL_FESTIVE],
+    checkedAt: "2026-12-04",
+  },
+  {
+    season: 2026,
+    from: "2027-01-01",
+    to: "2027-01-01",
+    text: "1日の夜から2日の朝は、ナイト・チューブが走らない。",
+    sources: [TFL_FESTIVE],
+    checkedAt: "2026-12-04",
   },
 ];
 

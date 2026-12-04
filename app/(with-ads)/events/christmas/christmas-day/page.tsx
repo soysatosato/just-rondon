@@ -13,7 +13,13 @@ import {
   type SeasonSource,
 } from "@/lib/christmas";
 import { isClosedOn, venueClosures } from "@/lib/christmas/closures";
-import { SPECIAL_DAYS, railNoticesFor, railNoticesOn } from "@/lib/christmas/days";
+import {
+  SPECIAL_DAYS,
+  TFL_FESTIVE,
+  railNoticesFor,
+  railNoticesOn,
+  tflFestivePublished,
+} from "@/lib/christmas/days";
 import { getMonthDays } from "@/lib/london-months/holidays";
 import { getDusk } from "@/lib/london-months/sun";
 import { SIGHTSEEING_PUBLISHER } from "@/components/sightseeing/jsonld";
@@ -37,8 +43,8 @@ import HolidayTable from "@/components/christmas/HolidayTable";
  * 探して来る人の答えになるページ。
  *
  * 営業は lib/christmas/closures.ts、交通の事実は lib/christmas/days.ts が持つ。
- * TfL のその年の年末年始の運行は例年11月下旬に出るので、それまでは前の年の
- * 案内をもとに「例年」と書いている。
+ * TfL のその年の年末年始の運行は例年11月下旬〜12月上旬に出るので、それまでは
+ * 前の年の案内をもとに「例年」と書く(出たかどうかは tflFestivePublished)。
  */
 export const revalidate = 60 * 60;
 
@@ -46,10 +52,7 @@ const PATH = "/events/christmas/christmas-day";
 const TITLE = "12月25日と年末年始のロンドン";
 
 const SOURCES = {
-  tfl2025: {
-    label: "TfL – 2025年の年末年始の運行",
-    url: "https://tfl-newsroom.prgloo.com/news/majority-of-tfl-services-running-over-christmas-and-new-year-to-help-customers-make-the-most-of-london-this-festive-season",
-  },
+  tfl: TFL_FESTIVE,
   travelWatch: {
     label: "London TravelWatch – Christmas and New Year travel(2025年)",
     url: "https://www.londontravelwatch.org.uk/news/christmas-and-new-year-travel-disruption/",
@@ -167,6 +170,9 @@ export default async function ChristmasDayPage() {
   const bankHolidays = [...december, ...january].filter((d) => d.kind === "bank");
 
   const dusk = getDusk(year, 12, 25);
+  const tflPublished = tflFestivePublished(year);
+  // 25日の、その年だけの知らせ(長距離バスの発着など)。空港の欄に出すものは除く。
+  const christmasNotices = railNoticesOn(christmas).filter((notice) => !notice.airport);
   const museumsClosed = venueClosures.filter(
     (c) => c.group === "museum" && isClosedOn(c, christmas),
   ).length;
@@ -183,7 +189,11 @@ export default async function ChristmasDayPage() {
   const n = (id: string) => sections.findIndex((s) => s.id === id) + 1;
 
   const glance = [
-    { label: "25日の交通", value: "ほぼすべて運休", sub: "地下鉄・バス・鉄道(例年)" },
+    {
+      label: "25日の交通",
+      value: "ほぼすべて運休",
+      sub: tflPublished ? `地下鉄・バス・鉄道(${year}年の案内)` : "地下鉄・バス・鉄道(例年)",
+    },
     { label: "大型店", value: "25日は休業", sub: "法律で280㎡超の店は開けない" },
     { label: "美術館・博物館", value: `${museumsClosed}館が休館`, sub: "この表に載せた館のうち、25日" },
     { label: "タクシー", value: "£4の割増", sub: "24日20時〜27日6時の乗車" },
@@ -207,7 +217,7 @@ export default async function ChristmasDayPage() {
   const airportSources = [
     SOURCES.heathrowExpress,
     SOURCES.nationalRail,
-    SOURCES.tfl2025,
+    SOURCES.tfl,
     ...airportNotices.flatMap((notice) => notice.sources),
   ].filter((source, i, all) => all.findIndex((s) => s.url === source.url) === i);
   const noticeWhen = (notice: { from: string; to: string }) =>
@@ -283,15 +293,24 @@ export default async function ChristmasDayPage() {
           <ul className="space-y-3">
             <Fact
               title="地下鉄・バス・鉄道は止まる"
-              sources={[SOURCES.tfl2025, SOURCES.travelWatch, SOURCES.nationalRailChristmas, SOURCES.nationalRail]}
+              sources={[SOURCES.tfl, SOURCES.travelWatch, SOURCES.nationalRailChristmas, SOURCES.nationalRail]}
             >
               <p>
                 TfL の地下鉄・バス・エリザベス線・DLR・オーバーグラウンド・トラム・川のボートは、例年25日はすべて運休します。ナショナル・レールの鉄道も走りません。26日も鉄道はほとんどの路線が運休し、地下鉄とバスは本数を減らして動きます。
               </p>
+              {christmasNotices.length > 0 && (
+                <ul className="list-disc space-y-1 pl-5">
+                  {christmasNotices.map((notice) => (
+                    <li key={notice.text}>{notice.text}</li>
+                  ))}
+                </ul>
+              )}
               <p>
-                {railNotices.length > 0
-                  ? `鉄道は${year}年の案内が出ています。空港との行き来は下の欄に、日ごとの運休は特集の日めくりにまとめました。地下鉄とバスの${year}年の運行は TfL が例年11月下旬〜12月上旬に発表するので、それまでは前の年の案内をもとにした書き方です。`
-                  : `${year}年の運行は例年11月下旬〜12月上旬に TfL が発表します。それまでは前の年の案内をもとにした書き方です。`}
+                {tflPublished
+                  ? `${year}年は TfL と鉄道の案内が出ています。空港との行き来は下の欄に、日ごとの運休は特集の日めくりにまとめました。`
+                  : railNotices.length > 0
+                    ? `鉄道は${year}年の案内が出ています。空港との行き来は下の欄に、日ごとの運休は特集の日めくりにまとめました。地下鉄とバスの${year}年の運行は TfL が例年11月下旬〜12月上旬に発表するので、それまでは前の年の案内をもとにした書き方です。`
+                    : `${year}年の運行は例年11月下旬〜12月上旬に TfL が発表します。それまでは前の年の案内をもとにした書き方です。`}
               </p>
             </Fact>
             <Fact title="タクシーは割増になる" sources={[SOURCES.taxiCard, SOURCES.taxiTariffs]}>
@@ -299,7 +318,7 @@ export default async function ChristmasDayPage() {
                 ブラックキャブ(黒いタクシー)は、祝日の料金(タリフ3)に加えて、24日20:00〜27日6:00と、31日20:00〜1月2日6:00に乗ると£4の割増がかかります。配車アプリ(プライベート・ハイヤー)はこの割増の対象外で、各社が独自の料金をかけます。
               </p>
             </Fact>
-            <Fact title="動いているもの" sources={[SOURCES.tfl2025]}>
+            <Fact title="動いているもの" sources={[SOURCES.tfl]}>
               <p>
                 貸自転車のサンタンデール・サイクルは、年末年始のあいだも使えます。中心部の見どころどうしは歩いて回れる距離に集まっているので、灯りを見て歩く順路は25日もそのまま使えます。
               </p>
@@ -466,9 +485,11 @@ export default async function ChristmasDayPage() {
             </p>
             <p>
               交通は TfL と National Rail の案内からです。
-              {railNotices.length > 0
-                ? `鉄道の運休と工事は${year}年の案内から、地下鉄とバスは${year}年の運行が発表されるまで、前の年の案内をもとに「例年」と書いています。`
-                : `${year}年の運行が発表されるまでは、前の年の案内をもとに「例年」と書いています。`}
+              {tflPublished
+                ? `${year}年の運休と工事、時刻は、TfL と National Rail の${year}年の案内からです。毎年変わらない決まりは「例年」と書いています。`
+                : railNotices.length > 0
+                  ? `鉄道の運休と工事は${year}年の案内から、地下鉄とバスは${year}年の運行が発表されるまで、前の年の案内をもとに「例年」と書いています。`
+                  : `${year}年の運行が発表されるまでは、前の年の案内をもとに「例年」と書いています。`}
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(SEASON_CHECKED)}</p>
           </div>

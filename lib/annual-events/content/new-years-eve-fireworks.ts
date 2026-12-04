@@ -269,8 +269,8 @@ export const newYearsEveFireworks: EventGuide = {
       url: "https://www.london.gov.uk/events/london-new-years-eve-2026/london-new-years-eve-2026-information-businesses-and-residents",
     },
     {
-      label: "TfL – 年末年始の運行(2025年12月)",
-      url: "https://tfl.gov.uk/info-for/media/press-releases/2025/december/majority-of-tfl-services-running-over-christmas-and-new-year",
+      label: "TfL – 年末年始の運行(2026年12月1日)",
+      url: "https://tfl.gov.uk/info-for/media/press-releases/2026/december/tfl-ready-to-keep-london-moving-throughout-the-festive-season",
     },
   ],
 };

@@ -26,6 +26,7 @@ import {
   SPECIAL_DAYS,
   railNoticesFor,
   railNoticesOn,
+  tflFestivePublished,
   type DayNote,
   type SpecialDay,
 } from "@/lib/christmas/days";
@@ -102,7 +103,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * 12月24日〜1月1日の日めくり。ふつうの日はまとめて1枚にする。
  *
- * その年の鉄道の運休(RAIL_NOTICES)はどの札にも足す。ふつうの日も、
+ * その年の鉄道と TfL の運休(RAIL_NOTICES)はどの札にも足す。ふつうの日も、
  * 運休が当たる日は「交通もほぼ平日どおり」とは書かない(2026年は29・30日に
  * ヒースロー・エクスプレスが止まる)。まとめるのは、当たる運休が同じ日どうし。
  */
@@ -566,9 +567,11 @@ export default async function ChristmasPage() {
           <AdventDays tiles={tiles} />
           <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
             交通は TfL と National Rail の案内から書いています。
-            {railNotices.length > 0
-              ? `鉄道(National Rail とエリザベス線)の運休と工事は${year}年の案内からです。地下鉄とバスの${year}年の運行は TfL が例年11月下旬〜12月上旬に発表するので、それまでは前の年の案内をもとにした「例年」の書き方です。`
-              : `${year}年の年末年始の運行は例年11月下旬〜12月上旬に発表されるので、それまでは前の年の案内をもとにした「例年」の書き方です。`}
+            {tflFestivePublished(year)
+              ? `${year}年の運休と工事、時刻は、TfL と National Rail の${year}年の案内からです。郊外の区間の工事は載せていないので、乗る前に TfL Go などで確かめてください。`
+              : railNotices.length > 0
+                ? `鉄道(National Rail とエリザベス線)の運休と工事は${year}年の案内からです。地下鉄とバスの${year}年の運行は TfL が例年11月下旬〜12月上旬に発表するので、それまでは前の年の案内をもとにした「例年」の書き方です。`
+                : `${year}年の年末年始の運行は例年11月下旬〜12月上旬に発表されるので、それまでは前の年の案内をもとにした「例年」の書き方です。`}
             休館は、公式サイトに書かれている館だけを載せています。
           </p>
         </XmasSection>
