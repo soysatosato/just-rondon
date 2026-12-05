@@ -82,11 +82,11 @@ export const MEAL_DEALS = {
  */
 export const ONS_LONDON_PRICES = {
   /** 調査月。 */
-  surveyMonth: "2026-09",
+  surveyMonth: "2026-10",
   /** ラガーの1パイント(4.3〜7.5%)。Peroni・Camden Hells・Madri の帯。ONS の品目名は PREMIUM LAGER - PINT 4.3-7.5%。 */
-  lagerPint: { median: 7.2, quotes: 51 },
+  lagerPint: { median: 7.15, quotes: 52 },
   /** カフェ・レストランのコーヒー1杯。種類の指定はない。ONS の品目名は RESTAURANT CUP OF COFFEE。 */
-  coffee: { median: 3.5, quotes: 31 },
+  coffee: { median: 3.55, quotes: 30 },
 } as const;
 
 /**

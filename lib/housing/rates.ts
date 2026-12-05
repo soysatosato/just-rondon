@@ -112,12 +112,12 @@ export const HOUSING_PENALTIES = {
 export const LONDON_RENT = {
   /**
    * グレーターロンドンの平均月額家賃(全物件・ONS の Price Index of Private Rents)。
-   * 新規の募集額ではなく、契約中の賃貸も含めた平均。2026年11月3日に
-   * 10月21日公表の分で確認。
+   * 新規の募集額ではなく、契約中の賃貸も含めた平均。2026年12月5日に
+   * 11月18日公表の分で確認。
    */
-  onsGreaterLondonMonthly: 2338,
+  onsGreaterLondonMonthly: 2350,
   /** 上の値が指す月。記事では値の横に必ず添える。 */
-  onsPeriod: "2026年9月",
+  onsPeriod: "2026年10月",
   /** インナーロンドンのシェア1部屋あたり平均月額(SpareRoom、2026年Q3)。2026年11月3日に確認。 */
   roomInnerLondonMonthly: 1002,
   /** アウターロンドンのシェア1部屋あたり平均月額(同上)。 */
