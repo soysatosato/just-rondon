@@ -32,6 +32,12 @@ import {
  * 4. npx tsx scripts/check-fixtures.ts
  * 予定日を1週間過ぎても 2 をしていないと、ページが「まだ反映していない」と出す。
  *
+ * 発表は予定の週より早いことがある(第21〜23節は「11月30日の週」の予定が
+ * 11月19日)。記事が見つからないときは、公式の Publications
+ * (premierleague.com/en/media/publications)に号数つきで並ぶ PDF
+ * 「Fixture Amendments N」を見る。変わった試合だけが載り、載っていない
+ * 試合は日程表の日時のまま。
+ *
  * シーズンが替わったら、ROWS を新しい日程表(「All 380 fixtures for …」)で
  * 入れ直し、昇降格は lib/football/clubs.ts の LONDON_CLUBS で直す。
  */
@@ -102,7 +108,8 @@ type Row = [
  * 第10〜12節: Fixture amendments … in November(2026-09-21)
  * 第13〜16節: Fixture amendments … in December(2026-10-19)
  * 第17〜20節: SEVEN Boxing Day matches confirmed …(2026-10-19)
- * 第21〜38節: All 380 fixtures for 2026/27(週末の節は15:00、平日の節は20:00。
+ * 第21〜23節: Fixture Amendments 9(2026-11-19)。載っていない試合は土曜15:00のまま
+ * 第24〜38節: All 380 fixtures for 2026/27(週末の節は15:00、平日の節は20:00。
  *             最終節だけは開幕前から全試合16:00と決まっている)
  */
 const ROWS: Row[] = [
@@ -150,17 +157,17 @@ const ROWS: Row[] = [
   [20, "2027-01-06", "19:30", "crystal-palace", "chelsea", "Sky Sports"],
   [20, "2027-01-06", "19:30", "fulham", "tottenham", "Sky Sports"],
 
-  [21, "2027-01-16", "15:00", "brentford", "brighton"],
   [21, "2027-01-16", "15:00", "chelsea", "sunderland"],
-  [21, "2027-01-16", "15:00", "tottenham", "leeds"],
+  [21, "2027-01-17", "16:30", "tottenham", "leeds", "Sky Sports"],
+  [21, "2027-01-18", "20:00", "brentford", "brighton", "Sky Sports"],
 
-  [22, "2027-01-23", "15:00", "arsenal", "newcastle"],
-  [22, "2027-01-23", "15:00", "crystal-palace", "tottenham"],
   [22, "2027-01-23", "15:00", "fulham", "aston-villa"],
+  [22, "2027-01-23", "17:30", "arsenal", "newcastle", "Sky Sports"],
+  [22, "2027-01-24", "14:00", "crystal-palace", "tottenham", "Sky Sports"],
 
-  [23, "2027-01-30", "15:00", "brentford", "man-utd"],
-  [23, "2027-01-30", "15:00", "chelsea", "nottm-forest"],
-  [23, "2027-01-30", "15:00", "tottenham", "sunderland"],
+  [23, "2027-01-30", "17:30", "chelsea", "nottm-forest", "Sky Sports"],
+  [23, "2027-01-31", "14:00", "tottenham", "sunderland", "Sky Sports"],
+  [23, "2027-02-01", "20:00", "brentford", "man-utd", "Sky Sports"],
 
   [24, "2027-02-06", "15:00", "arsenal", "liverpool"],
   [24, "2027-02-06", "15:00", "crystal-palace", "coventry"],
@@ -227,12 +234,7 @@ const ROWS: Row[] = [
  * 発表後でも条件しだいで動く試合(公式の「Possible Premier League fixture
  * changes in 2026/27」に載っているもの)。キーは「節-ホーム」。
  */
-const CONDITIONAL: Record<string, Pick<Fixture, "mayMoveTo" | "note">> = {
-  "16-chelsea": {
-    mayMoveTo: "2026-12-19",
-    note: "EFLカップの日程しだいで、12月19日(土)20:00に移ります(公式発表)。",
-  },
-};
+const CONDITIONAL: Record<string, Pick<Fixture, "mayMoveTo" | "note">> = {};
 
 export const FIXTURES: readonly Fixture[] = ROWS.map(
   ([matchweek, date, kickoff, home, away, tv]) => ({
@@ -248,8 +250,8 @@ export const FIXTURES: readonly Fixture[] = ROWS.map(
 
 /** 放映カードの発表で日時が決まった最後の節と、その発表の日。 */
 export const CONFIRMED_THROUGH = {
-  matchweek: 20,
-  announcedOn: "2026-10-19",
+  matchweek: 23,
+  announcedOn: "2026-11-19",
 } as const;
 
 /** 最終節。全試合が同じ時刻(16:00)で、開幕前から決まっている。 */
@@ -276,7 +278,7 @@ export const ANNOUNCEMENTS: readonly {
 ];
 
 /** 最後に公式の記事と照らした日。 */
-export const FIXTURES_CHECKED_ON = "2026-11-03";
+export const FIXTURES_CHECKED_ON = "2026-12-05";
 
 export const FIXTURE_SOURCES = [
   {
@@ -302,6 +304,10 @@ export const FIXTURE_SOURCES = [
   {
     label: "Premier League – Festive fixtures (26 December – 7 January)",
     url: "https://www.premierleague.com/en/news/4713230",
+  },
+  {
+    label: "Premier League – Season 2026/27 Fixture Amendments 9(1月の第21〜23節、PDF)",
+    url: "https://resources.premierleague.pulselive.com/premierleague/document/2026/11/19/37618fa1-5caf-4b54-b41c-780fd251fd40/Fixture-Amendments-9-Season-2026-27.pdf",
   },
   {
     label: "Premier League – Possible fixture changes in 2026/27",
