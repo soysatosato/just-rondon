@@ -38,16 +38,19 @@ export const SPOT_NOTICES: readonly SpotNotice[] = [
     sources: [{ label: "Monopoly Lifesized", url: "https://monopolylifesized.com/" }],
   },
   {
+    // 11/5 の時点では 12/4 開業と案内していた。12/6 時点の公式は「Coming Soon」「will open on 12th February」
+    // (年の表記なし)。10/30 の点検で公式 FAQ が 2027年2月12日と明記していた。
+    // 開業したら Attraction.closedNote(「それまでは入れない」)を null に戻す。
     slug: "phantom-peak",
-    tone: "moving",
-    title: "2026年12月4日にストラットフォードの新会場で開業",
-    body: "ウェストフィールド・ストラットフォード・シティの新しい会場で、12月4日に開業します。公式サイトの案内は新会場だけになっていて、このページの住所と最寄駅も新会場のものです。",
-    checkedAt: "2026-11-05",
+    tone: "closed",
+    title: "2027年2月12日にストラットフォードの新会場で開業",
+    body: "ウェストフィールド・ストラットフォード・シティの新しい会場は、2027年2月12日に開業する予定で、それまでは入れません。券は発売中です。このページの住所と最寄駅は新会場のものです。",
+    checkedAt: "2026-12-06",
     sources: [
       { label: "Phantom Peak – Stratford", url: "https://www.phantompeak.com/stratford/" },
-      { label: "Phantom Peak – Where to find us", url: "https://www.phantompeak.com/help-faqs/where-to-find-us/" },
+      { label: "Phantom Peak – Find tickets", url: "https://www.phantompeak.com/tickets-prices/find-tickets/" },
     ],
-    until: "2026-12-04",
+    until: "2027-02-11",
   },
   {
     slug: "lambeth-palace",

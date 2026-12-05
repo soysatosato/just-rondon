@@ -52,7 +52,7 @@ export const newYearsDayParade: EventGuide = {
     },
     {
       year: 2027,
-      dates: [{ date: "2027-01-01", time: "2026年と同じなら13:00に出発" }],
+      dates: [{ date: "2027-01-01", time: "出発の時刻は未発表(2026年は13:00)" }],
       notes: ["出発の時刻と観覧席の値段は、公式サイトで確かめてください。"],
       sources: [LONDON_PARADE],
       checkedAt: "2026-10-05",

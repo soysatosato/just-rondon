@@ -126,7 +126,8 @@ export const ADMISSIONS = {
   stPaulsCathedral: 27,
   /** 同上。当日窓口の価格。オンラインは日によって£29から。 */
   londonEye: 39,
-  churchillWarRooms: 33,
+  /** 2026-12-06 に公式で確認(2026年9月2日〜2027年3月31日の料金)。 */
+  churchillWarRooms: 34,
   kewGardens: 22,
   windsorCastle: 36,
   towerBridge: 18,
@@ -143,6 +144,8 @@ export const ADMISSIONS = {
 export const ADMISSION_CHANGES = {
   /** 2027年の来場日の大人料金。公式のチケットページに2026年分と並べて出ている。 */
   harryPotterStudio: { from: "2027-01-01", price: 61 },
+  /** 公式の予約ページに、2027年4月1日〜2028年3月31日の大人£35(子ども£17.50)が出ている。 */
+  churchillWarRooms: { from: "2027-04-01", price: 35 },
 } as const;
 
 /**
