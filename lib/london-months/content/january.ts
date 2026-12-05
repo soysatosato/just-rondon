@@ -75,6 +75,7 @@ export const january: MonthGuide = {
     },
   ],
   links: [
+    { href: "/events/new-year", label: "ロンドンのお正月特集(元日の営業と交通)" },
     { href: "/events/new-years-day-parade", label: "元日のロンドン・パレード" },
     { href: "/events/christmas/christmas-day", label: "年末年始の営業と交通(1月1日まで)" },
     { href: "/events/christmas", label: "ロンドンのクリスマス特集(会期の終わる日)" },

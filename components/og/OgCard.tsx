@@ -116,6 +116,16 @@ export const OG_THEMES = {
     panelGradient: "linear-gradient(160deg, #0b1d33 0%, #0f3b2e 55%, #b91c1c 100%)",
     pageGradient: "linear-gradient(135deg, #fef2f2 0%, #ffffff 52%, #ecfdf5 100%)",
   },
+  /*
+    お正月特集。ページの見出しの帯と同じ、夜明け前の紺から初日の出の朱へ。
+    金は水引や青海波の色。
+  */
+  "new-year": {
+    badgeBg: "#991b1b",
+    accent: "#f59e0b",
+    panelGradient: "linear-gradient(160deg, #111a3a 0%, #2a1240 50%, #b91c1c 100%)",
+    pageGradient: "linear-gradient(135deg, #fef2f2 0%, #ffffff 52%, #fffbeb 100%)",
+  },
 } satisfies Record<string, OgCardTheme>;
 
 export type OgThemeName = keyof typeof OG_THEMES;

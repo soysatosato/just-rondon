@@ -105,12 +105,17 @@ const TREE = {
   "/events/calendar": { label: "年間イベントカレンダー", parent: "/events" },
   // 年中行事の「参加・観戦の実務ガイド」。各ガイドは /events/<slug>。
   "/events/guides": { label: "年中行事ガイド", parent: "/events" },
+  // 季節の特集の一覧。各特集は /events/<slug> で、登録表は lib/features.js。
+  // 月のガイドが年間カレンダーの下、年中行事ガイドが一覧の下にあるのと同じ形。
+  "/events/features": { label: "季節の特集", parent: "/events" },
   // クリスマス特集のハブ。イルミネーションとマーケット比較は URL どおり「観光」の下。
-  "/events/christmas": { label: "ロンドンのクリスマス", parent: "/events" },
+  "/events/christmas": { label: "ロンドンのクリスマス", parent: "/events/features" },
   "/events/christmas/christmas-day": {
     label: "12月25日と年末年始",
     parent: "/events/christmas",
   },
+  // お正月特集のハブ。子ページ(年賀状など)は自分のタイトルを current で渡す。
+  "/events/new-year": { label: "ロンドンのお正月", parent: "/events/features" },
 
   // ---- 英国を読む ----------------------------------------------------
   "/column": { label: "コラム", parent: "/reading" },

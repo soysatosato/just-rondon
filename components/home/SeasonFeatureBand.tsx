@@ -11,6 +11,8 @@ import {
 } from "@/lib/christmas";
 import LightString from "@/components/christmas/LightString";
 import styles from "@/components/christmas/christmas.module.css";
+import { bandFeature, featurePath } from "@/lib/features";
+import NewYearBand from "./NewYearBand";
 
 /** 次に始まるものを読むときの動詞。 */
 const START_VERB: Record<SeasonKind, string> = {
@@ -21,24 +23,35 @@ const START_VERB: Record<SeasonKind, string> = {
   show: "初日",
 };
 
-/** トップに出す時期(ロンドンの月)。特集のハブと同じく10月から1月まで。 */
-const SEASON_MONTHS = [10, 11, 12, 1];
-
 /**
- * 帯を出す日か。トップは帯が出ている間、「今月のロンドン」の札から
- * 特集へのリンクを外すので、同じ判定をここで1つにしておく。
+ * 帯を出す日か。どの特集を出すかは登録表(lib/features.js)の bandFrom〜bandTo で
+ * 決まる(クリスマスは10月1日〜12月26日、お正月は12月27日〜1月7日)。
+ * クリスマスは、その年の催しがすべて終わっていたら出さない。
+ *
+ * トップは帯が出ている間、「今月のロンドン」の札から同じ特集へのリンクを
+ * 外すので、同じ判定をここで1つにしておく。
  *
  * @param today ロンドンの日付 "YYYY-MM-DD"
  */
 export function isSeasonBandVisible(today: string): boolean {
-  const month = Number(today.slice(5, 7));
-  if (!SEASON_MONTHS.includes(month)) return false;
-  const year = seasonYear(today);
-  return seasonPulse(resolveItems(year), today, year).phase !== "after";
+  const feature = bandFeature(today);
+  if (!feature) return false;
+  if (feature.slug === "christmas") {
+    const year = seasonYear(today);
+    return seasonPulse(resolveItems(year), today, year).phase !== "after";
+  }
+  return true;
+}
+
+/** 帯に出している特集のハブ。出していなければ null。 */
+export function seasonBandHref(today: string): string | null {
+  const feature = bandFeature(today);
+  return feature && isSeasonBandVisible(today) ? featurePath(feature) : null;
 }
 
 /**
- * トップの季節の特集の帯。いまはクリスマス特集(/events/christmas)だけ。
+ * トップの季節の特集の帯。クリスマス特集(/events/christmas)の帯がここで、
+ * お正月特集は NewYearBand。どちらを出すかは登録表の期間で決まる。
  *
  * 以前は「今月のロンドン」の札3枚のうちの1枚で、スマホでは3画面目に
  * あった。特集はハブと子ページ、34館の年末年始の営業までそろえたもので、
@@ -52,6 +65,7 @@ export function isSeasonBandVisible(today: string): boolean {
  */
 export default function SeasonFeatureBand({ today }: { today: string }) {
   if (!isSeasonBandVisible(today)) return null;
+  if (bandFeature(today)?.slug === "new-year") return <NewYearBand today={today} />;
 
   const year = seasonYear(today);
   const items = resolveItems(year);

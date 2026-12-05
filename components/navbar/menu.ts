@@ -23,6 +23,8 @@
  * 非居住者専用で「周遊する人」だけが必要なので Beyond London に置く。
  */
 
+import { FEATURES, featurePath } from "@/lib/features";
+
 /** アクセント色はトップページのセクションと揃える。Tailwind が拾えるよう文字列で持つ。 */
 export type NavAccent = {
   text: string;
@@ -154,15 +156,11 @@ export const NAV_SECTIONS: NavSection[] = [
             href: "/sightseeing/kids-free-activities",
             label: "子どもと無料で楽しむ",
           },
-          { href: "/events/christmas", label: "ロンドンのクリスマス" },
-          {
-            href: "/sightseeing/christmas-lights",
-            label: "クリスマスのイルミネーション",
-          },
-          {
-            href: "/sightseeing/christmas-markets",
-            label: "クリスマスマーケット",
-          },
+          // 季節の特集。一覧と各特集のハブを登録表(lib/features.js)から並べる。
+          // 日付で出し分けないのは、このメニューがフッターやトップの索引にも
+          // 使われ、作り置きのページと実行時で中身が食い違わないようにするため。
+          { href: "/events/features", label: "季節の特集" },
+          ...FEATURES.map((feature) => ({ href: featurePath(feature), label: feature.title })),
           { href: "/events/calendar", label: "年間イベントカレンダー" },
         ],
       },

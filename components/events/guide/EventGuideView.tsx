@@ -27,6 +27,8 @@ import PagePhoto from "@/components/shared/PagePhoto";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbListJsonLd } from "@/components/navigation/tree";
 import { cn } from "@/lib/utils";
+import { featureTabFor } from "@/lib/features";
+import FeatureSeriesNav from "@/components/features/FeatureSeriesNav";
 
 /**
  * 年中行事ガイド(/events/<slug>)の本体。
@@ -48,6 +50,7 @@ export default function EventGuideView({
   const earlier = guide.editions.filter((e) => e.year < edition.year);
   const previous = earlier[earlier.length - 1];
   const path = eventGuidePath(guide);
+  const featureTab = featureTabFor(path);
 
   const sections = [
     { id: "schedule", navLabel: "日程" },
@@ -112,6 +115,15 @@ export default function EventGuideView({
       <JsonLd data={articleJsonLd} />
 
       <Breadcrumbs path="/events/guides" current={guide.title} className="mb-6" />
+
+      {/* 季節の特集のタブに載っているガイド(年越し花火・元日のパレード)は、特集の帯を出す。 */}
+      {featureTab && (
+        <FeatureSeriesNav
+          feature={featureTab.feature.slug}
+          current={featureTab.tab.key}
+          className="mb-6"
+        />
+      )}
 
       <header>
         <p className="text-xs font-semibold tracking-wide text-emerald-700 dark:text-emerald-400">

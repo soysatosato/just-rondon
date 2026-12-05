@@ -1,0 +1,29 @@
+/*
+ * 季節の特集の装飾のうち、クリスマス以外のもの。クリスマスの夜空と雪は
+ * components/christmas/christmas.module.css にある(見た目を変えないため動かさない)。
+ *
+ * 色と余白は Tailwind で書き、ここには Tailwind で書きにくい重ね塗りと模様だけを置く。
+ */
+
+/*
+ * お正月。夜明け前の紺から、初日の出の朱と金へ。白い文字の読みやすさは、
+ * いちばん明るい右下の朱(#c2410c 付近)でも 4.5:1 を超える。
+ */
+.dawn {
+  background:
+    radial-gradient(70% 90% at 100% 110%, rgba(251, 191, 36, 0.32) 0%, rgba(251, 191, 36, 0) 60%),
+    radial-gradient(55% 60% at 92% 100%, rgba(220, 38, 38, 0.5) 0%, rgba(220, 38, 38, 0) 70%),
+    linear-gradient(160deg, #111a3a 0%, #2a1240 48%, #7f1d1d 100%);
+}
+
+/*
+ * 青海波。同心円の波を、半分ずつずらして重ねる。金を薄く置くだけで、
+ * 文字の後ろでは目立たない。
+ */
+.seigaiha {
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 38%, rgba(253, 230, 138, 0.16) 39% 41%, transparent 42% 52%, rgba(253, 230, 138, 0.12) 53% 55%, transparent 56% 66%, rgba(253, 230, 138, 0.09) 67% 69%, transparent 70%),
+    radial-gradient(circle at 50% 100%, transparent 38%, rgba(253, 230, 138, 0.16) 39% 41%, transparent 42% 52%, rgba(253, 230, 138, 0.12) 53% 55%, transparent 56% 66%, rgba(253, 230, 138, 0.09) 67% 69%, transparent 70%);
+  background-size: 64px 32px;
+  background-position: 0 0, 32px 16px;
+}

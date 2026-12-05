@@ -93,6 +93,29 @@ export const OG_HUBS = {
     glyph: "灯",
     theme: "christmas",
   },
+  /* 季節の特集の一覧(/events/features)。/events の配下なので週報の色。 */
+  features: {
+    badge: "SEASONAL FEATURES",
+    head: "季節の特集",
+    tail: "ロンドンのクリスマスとお正月を、日付で引ける特集にまとめています。",
+    glyph: "季",
+    theme: "weekly",
+  },
+  /* お正月特集(/events/new-year)と、日本へ年賀状を送るページ。文面に年を入れない。 */
+  "new-year": {
+    badge: "NEW YEAR IN LONDON",
+    head: "ロンドンのお正月",
+    tail: "日本へ年賀状を送る期限、年越し花火と元日のパレード、大晦日と元日の交通と営業。",
+    glyph: "正",
+    theme: "new-year",
+  },
+  nengajo: {
+    badge: "NENGAJO TO JAPAN",
+    head: "イギリスから日本へ年賀状を送る",
+    tail: "元日に届けるなら日本で投函。イギリスから出す方法と、宛名の書き方、期限の早見。",
+    glyph: "賀",
+    theme: "new-year",
+  },
   "salary-calculator": {
     badge: "TAKE-HOME PAY",
     head: "イギリスの手取り計算機",

@@ -41,6 +41,7 @@ import {
   eventGuidePath,
 } from "@/lib/annual-events";
 import { buildEventGuideMetadata } from "@/lib/annual-events/seo";
+import { assertNoFeatureSlugCollision } from "@/lib/features";
 import { months as travelTipsMonths } from "@/components/sightseeing/guides/travel-tips/content";
 import { SIGHTSEEING_PUBLISHER } from "@/components/sightseeing/jsonld";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
@@ -161,10 +162,11 @@ function generatedWeather(month: number): string {
 // ISR のキャッシュに載らず、revalidate を書いても毎回描画になる。
 // 月名12本と年中行事ガイド。どちらもコードの中に一覧がある。
 export function generateStaticParams() {
-  return [
-    ...EVENT_MONTH_NAMES.map((slug) => ({ slug })),
-    ...allEventGuides().map(({ slug }) => ({ slug })),
-  ];
+  const slugs = [...EVENT_MONTH_NAMES, ...allEventGuides().map(({ slug }) => slug)];
+  // 季節の特集(/events/<slug>)と名前が重なると、特集の側が勝ってこちらが
+  // 見えなくなる。重なったらビルドで止める(lib/features.js)。
+  assertNoFeatureSlugCollision(slugs);
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({

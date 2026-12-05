@@ -12,6 +12,7 @@ import PlanPromo from "@/components/home/PlanPromo";
 import RailTabs from "@/components/home/RailTabs";
 import SeasonFeatureBand, {
   isSeasonBandVisible,
+  seasonBandHref,
 } from "@/components/home/SeasonFeatureBand";
 import SiteIndexGroup from "@/components/home/SiteIndexGroup";
 import WeeklyCard from "@/components/home/WeeklyCard";
@@ -75,7 +76,7 @@ export const metadata = buildPageMetadata({
  *
  *   1. 今日          LiveStrip。天気・運行・為替の要約。ヘッダーの直下
  *   2. ヒーロー      言い切りの見出し + 検索 + 近道 + その月の場所の写真
- *   3. 季節の特集    10〜1月はクリスマス特集(SeasonFeatureBand)
+ *   3. 季節の特集    10/1〜12/26 はクリスマス、12/27〜1/7 はお正月(SeasonFeatureBand)
  *   4. 使う          旅程を組む / 今週のロンドン(項目つき)/ 今月のロンドン
  *   5. 英国を読む    自分たちが書いたものが主役。旧は10ブロック中の9番目だった
  *   6. 見る・する    写真の棚を区分の切り替えで2本に(RailTabs)
@@ -174,13 +175,13 @@ const SITE_INDEX = [
  * 会期・発売日は各ページが出典つきで持つので、ここはリンクだけ。
  * 行事のページを足したら、ここにも出す月を足す。
  *
- * クリスマス特集は、季節の特集の帯(SeasonFeatureBand)が出ている間は
- * ここから外す。同じ行き先が帯と札の両方に並ぶため。
+ * 季節の特集のハブは、トップの季節の帯(SeasonFeatureBand)にその特集が
+ * 出ている間はここから外す。同じ行き先が帯と札の両方に並ぶため。
  */
-const CHRISTMAS_HUB = "/events/christmas";
 const SEASONAL_LINKS: { months: number[]; href: string; label: string }[] = [
   { months: [10, 11], href: "/events/bonfire-night", label: "ボンファイア・ナイトの花火" },
-  { months: [10, 11, 12, 1], href: CHRISTMAS_HUB, label: "ロンドンのクリスマス特集" },
+  { months: [10, 11, 12, 1], href: "/events/christmas", label: "ロンドンのクリスマス特集" },
+  { months: [12, 1], href: "/events/new-year", label: "ロンドンのお正月特集" },
   { months: [10, 11, 12], href: "/sightseeing/christmas-markets", label: "クリスマスマーケット" },
   { months: [11, 12], href: "/sightseeing/christmas-lights", label: "イルミネーション" },
   { months: [11, 12], href: "/sightseeing/hyde-park-winter-wonderland", label: "ウィンター・ワンダーランド" },
@@ -250,13 +251,12 @@ export default async function Page() {
   const musicals = byWeeklyViews(rails.musicals, weeklyMusicals);
 
   const showSeasonBand = isSeasonBandVisible(today);
+  const bandHref = seasonBandHref(today);
 
   // 今月の帯。本文を書いた月(lib/london-months)か、行事のある時期にだけ出す。
   const monthGuide = getMonthGuide(month);
   const seasonal = SEASONAL_LINKS.filter(
-    (link) =>
-      link.months.includes(month) &&
-      !(showSeasonBand && link.href === CHRISTMAS_HUB),
+    (link) => link.months.includes(month) && link.href !== bandHref,
   );
   const thisMonth =
     monthGuide || seasonal.length > 0
@@ -359,7 +359,7 @@ export default async function Page() {
         </div>
       </section>
 
-      {/* 3. 季節の特集。10〜1月はクリスマス特集。シーズン外は何も出さない。 */}
+      {/* 3. 季節の特集。どの特集かは登録表(lib/features.js)の期間で決まる。期間外は何も出さない。 */}
       {showSeasonBand && (
         <section
           data-home-module="season"

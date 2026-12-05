@@ -10,6 +10,7 @@ const {
   unwrittenMonthPaths,
   writtenMonthPaths,
 } = require("./lib/london-months/written-months");
+const { featureSitemapPaths } = require("./lib/features");
 const prisma = new PrismaClient();
 
 /**
@@ -343,9 +344,9 @@ module.exports = {
       "/privacy",
       "/events",
       "/events/calendar",
-      // クリスマス特集のハブ。子ページのイルミネーションは観光の並びにある。
-      "/events/christmas",
-      "/events/christmas/christmas-day",
+      // 季節の特集(一覧・各ハブ・ハブの下の子ページ)。登録表 lib/features.js から。
+      // イルミネーションのように特集の外に住む子ページは、それぞれの区分の並びにある。
+      ...featureSitemapPaths(),
       // 年中行事ガイド。並びは lib/annual-events/index.ts の GUIDES と
       // 一致させること(このファイルは CJS なので TS を読めない)。
       "/events/guides",

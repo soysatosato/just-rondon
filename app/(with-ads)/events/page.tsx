@@ -16,6 +16,7 @@ import { issuePhotoOgImage, weeklyOgImage } from "@/lib/og";
 import { formatWeekRange } from "@/lib/weekly";
 import { buildBriefJsonLd } from "@/lib/weeklyJsonLd";
 import { eventMonthPath } from "@/lib/events";
+import { currentFeatures, featurePath } from "@/lib/features";
 import { londonDate } from "@/lib/publish-schedule";
 import { fetchForecastForWeek } from "@/lib/weather/forecast";
 import WeeklyBriefView from "@/components/events/WeeklyBriefView";
@@ -109,7 +110,10 @@ export default async function EventsPage() {
     fetchLatestChangeIssue(),
   ]);
 
-  const thisMonth = Number(londonDate(new Date()).slice(5, 7));
+  const today = londonDate(new Date());
+  const thisMonth = Number(today.slice(5, 7));
+  // 期間中の季節の特集(lib/features.js)。号の上に1行だけ案内する。
+  const seasonFeatures = currentFeatures(today);
 
   // 号そのものは /events/week/<slug> にも同じ内容で出る。検索エンジンには
   // 毎週更新されるこの /events を正とみなしてほしいので、記事の JSON-LD も
@@ -146,6 +150,32 @@ export default async function EventsPage() {
           </span>
           <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
         </Link>
+      )}
+
+      {/*
+       * 期間中の季節の特集。次号の予告と同じ細い1行にして、号の本体より
+       * 強く見せない。特集は会期と年末年始の営業をまとめた別のページ群で、
+       * 号の中の「今週の催し」とは役目が違う。
+       */}
+      {seasonFeatures.length > 0 && (
+        <div className="mb-5 flex items-baseline gap-3 border-b border-border pb-3">
+          <span className="shrink-0 font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+            Season
+          </span>
+          <ul className="flex min-w-0 flex-1 flex-wrap gap-x-4 gap-y-1">
+            {seasonFeatures.map((feature) => (
+              <li key={feature.slug}>
+                <Link
+                  href={featurePath(feature)}
+                  className="group inline-flex items-center gap-1.5 text-xs font-bold leading-snug hover:underline dark:text-neutral-200"
+                >
+                  {feature.title}特集
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       <WeeklyBriefView brief={brief} staples={staples} forecast={forecast} />
@@ -207,6 +237,9 @@ export default async function EventsPage() {
             </Button>
             <Button asChild variant="ghost" size="sm">
               <Link href="/events/guides">年中行事の実務ガイド →</Link>
+            </Button>
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/events/features">季節の特集 →</Link>
             </Button>
           </div>
         </div>

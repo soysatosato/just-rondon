@@ -458,6 +458,12 @@ export default async function ChristmasDayPage() {
               <p>
                 クリスマスに届けるための最終投函日は、Royal Mail が国とサービスごとに出しています。国際便は国内より何日も早く締め切られるので、日本へのカードや荷物は12月の初めに確かめてください。
               </p>
+              <p>
+                年賀状を元日に届けたいなら、イギリスからではなく日本で投函してもらう必要があります。
+                <Link href="/events/new-year/nengajo" className="mx-1 text-link underline underline-offset-2">
+                  イギリスから日本へ年賀状を送る
+                </Link>
+              </p>
             </Fact>
             <Fact title="体調を崩したら" sources={[SOURCES.nhs111]}>
               <p>
