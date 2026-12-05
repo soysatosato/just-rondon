@@ -7,6 +7,7 @@ import {
   ELECTRICITY_VAT_CUT,
   HOUSEHOLD_ENERGY_PAYMENT,
   ENERGY_CAP,
+  NEXT_ENERGY_CAP,
   ENERGY_COMPLAINT_WEEKS,
   ENERGY_STANDING_PER_MONTH,
   WARM_HOME_DISCOUNT,
@@ -201,7 +202,14 @@ Ofgem（エネルギー規制機関）が上限をかけているのは、次の
         ENERGY_CAP.previousTypicalAnnual
       )}）から${ENERGY_CAP.changePercent}%上がりました
 - 単価は地域と支払い方法で少しずつ違います。上の表は全国平均です
-- 次の改定は **${ENERGY_CAP.nextChange}** です。3か月ごとに変わります
+- 次の改定は **${ENERGY_CAP.nextChange}** です。3か月ごとに変わります${
+        NEXT_ENERGY_CAP
+          ? `
+- Ofgem は${NEXT_ENERGY_CAP.announcedOn}に、${NEXT_ENERGY_CAP.period}の上限を発表しました。典型的な世帯の年額は${gbp(
+              NEXT_ENERGY_CAP.typicalAnnual
+            )}で、${NEXT_ENERGY_CAP.changePercent}%の値上げです。単価は電気${NEXT_ENERGY_CAP.electricity.unitPence}p/kWh、ガス${NEXT_ENERGY_CAP.gas.unitPence}p/kWh。中東の紛争で卸売のガス価格が上がったためで、ガスの値上がりが大きくなります`
+          : ""
+      }
 
 ### 基本料金は使わなくても発生する
 
@@ -219,7 +227,9 @@ ${ELECTRICITY_VAT_CUT.from}から${ELECTRICITY_VAT_CUT.until}まで、家庭の�
 
 ### ${HOUSEHOLD_ENERGY_PAYMENT.from}から£${HOUSEHOLD_ENERGY_PAYMENT.amount}の給付
 
-${HOUSEHOLD_ENERGY_PAYMENT.from}から、Council Tax の band ${HOUSEHOLD_ENERGY_PAYMENT.bands} の物件に住んで Council Tax を払っている世帯に、1回限りの Household Energy Payment（£${HOUSEHOLD_ENERGY_PAYMENT.amount}）が支払われます。対象はイングランドです。Council Tax を Direct Debit で払っていれば手続きは要らず、口座に振り込まれます。それ以外の払い方なら、区から申請の案内が届きます。自分の物件の band は Council Tax の請求書に書いてあります。`,
+${HOUSEHOLD_ENERGY_PAYMENT.from}から、区が1回限りの Household Energy Payment（£${HOUSEHOLD_ENERGY_PAYMENT.amount}）を支払います。対象はイングランドで、${HOUSEHOLD_ENERGY_PAYMENT.eligibleOn}の時点で Council Tax の band ${HOUSEHOLD_ENERGY_PAYMENT.bands} の物件を主な住まいにしている世帯です。学生の世帯も含まれます。
+
+Council Tax を Direct Debit で払っていて、区が口座を確認できていれば、手続きは要らず口座に振り込まれます。明細には「GOV ENERGY PAYMENT」と出ます。それ以外の世帯は、区の案内に沿って口座を届け出ます。${HOUSEHOLD_ENERGY_PAYMENT.bankDetailsBy}までに届け出がなければ、原則として Council Tax の口座に入ります。自分の物件の band は Council Tax の請求書に書いてあります。給付を口実に口座番号を聞き出す詐欺のメッセージには注意してください。`,
     },
     {
       id: "monthly-cost",

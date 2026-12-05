@@ -13,14 +13,15 @@
  * 2. 改定時はこのファイルと RATES_AS_OF / RATES_UPDATED_AT だけを更新する。
  * 3. 出典は VISA_SOURCES に持つ。裏取りせずに数値を書き換えないこと。
  *
- * すべて GBP。数値は 2026年8月4日に gov.uk で確認。
+ * すべて GBP。数値は 2026年8月4日に gov.uk で確認。Student の生活費は
+ * 2026年11月30日の改定(HC 584)を12月5日に反映した。
  */
 
 /** 情報の基準時点。記事の dataAsOf バッジに出る。 */
 export const RATES_AS_OF = "2026年8月";
 
 /** ISO日付。記事の updatedAt(Article.dateModified)に出る。 */
-export const RATES_UPDATED_AT = "2026-08-04";
+export const RATES_UPDATED_AT = "2026-12-05";
 
 /**
  * 申請料。
@@ -126,17 +127,17 @@ export const VISA_THRESHOLDS = {
   },
 
   student: {
-    /** ロンドン内の教育機関。月額 × 最大9ヶ月。 */
-    maintenanceLondonPerMonth: 1529,
-    /** ロンドン外の教育機関。月額 × 最大9ヶ月。 */
-    maintenanceOutsideLondonPerMonth: 1171,
     /**
-     * 2026年11月30日から適用される額(HC 584、2026年10月5日に gov.uk で確認)。
-     * その日を過ぎたら上の2つをこの値に置き換え、このブロックは消す。
+     * ロンドン内の教育機関。月額 × 最大9ヶ月。
+     * 2026年11月30日から(HC 584、2026年10月5日に gov.uk で確認)。
      */
-    from2026Nov30: {
-      maintenanceLondonPerMonth: 1570,
-      maintenanceOutsideLondonPerMonth: 1203,
+    maintenanceLondonPerMonth: 1570,
+    /** ロンドン外の教育機関。月額 × 最大9ヶ月。同上。 */
+    maintenanceOutsideLondonPerMonth: 1203,
+    /** 2026年11月29日までの申請に適用された額。月次の改定まとめの「前」に使う。 */
+    before2026Nov30: {
+      maintenanceLondonPerMonth: 1529,
+      maintenanceOutsideLondonPerMonth: 1171,
     },
     maintenanceMaxMonths: 9,
     /** 資金を連続保持すべき日数。 */

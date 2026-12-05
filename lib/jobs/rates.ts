@@ -16,13 +16,27 @@
  *
  * 2026年8月13日に gov.uk で確認。2027年4月からのレートは
  * 2026年10月28日の発表(LPC の勧告を政府が全面的に受け入れ)を11月3日に確認。
+ * 不当解雇の資格期間の短縮(EMPLOYMENT_RIGHTS_DATES)は2026年12月5日に
+ * business.gov.uk と Acas で確認。
  */
 
 /** 情報の基準時点。記事の dataAsOf バッジに出る。 */
-export const JOBS_AS_OF = "2026年11月";
+export const JOBS_AS_OF = "2026年12月";
 
 /** ISO日付。記事の updatedAt(Article.dateModified)に出る。 */
-export const JOBS_UPDATED_AT = "2026-11-03";
+export const JOBS_UPDATED_AT = "2026-12-05";
+
+/**
+ * Employment Rights Act 2025 の施行日のうち、雇用の権利が変わる日。
+ *
+ * unfairDismissalSixMonthsFrom: 不当解雇を争える継続勤務の期間が2年から
+ * 6か月になり、補償額(compensatory award)の上限がなくなる日。基準は雇用が
+ * 終わった日(effective date of termination)で、それがこの日より前なら2年のまま。
+ */
+export const EMPLOYMENT_RIGHTS_DATES = {
+  unfairDismissalSixMonthsFrom: "2027-01-01",
+  source: "https://www.business.gov.uk/campaign/employment-changes/employee/unfair-dismissal-rights",
+} as const;
 
 /** 現行レートの適用開始日。改定のたびに更新する。 */
 export const WAGE_RATES_EFFECTIVE_FROM = "2026年4月1日";

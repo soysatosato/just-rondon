@@ -2,10 +2,16 @@ import { TRANSPORT_KEY_DATES, BUS, gbp } from "@/lib/transport/rates";
 import { VISA_KEY_DATES, VISA_THRESHOLDS } from "@/lib/visa/rates";
 import {
   ENERGY_CAP,
+  NEXT_ENERGY_CAP,
   ELECTRICITY_VAT_CUT,
   HOUSEHOLD_ENERGY_PAYMENT,
 } from "@/lib/bills/rates";
-import { NEXT_WAGE_RATES, WAGE_BANDS, hourlyGbp } from "@/lib/jobs/rates";
+import {
+  EMPLOYMENT_RIGHTS_DATES,
+  NEXT_WAGE_RATES,
+  WAGE_BANDS,
+  hourlyGbp,
+} from "@/lib/jobs/rates";
 import { ALCOHOL_DUTY_RISE } from "@/lib/food/prices";
 import type { ChangeAudience, ChangeKind } from "@/lib/changes";
 
@@ -158,13 +164,26 @@ export function buildScheduledChanges(now: Date = new Date()): ScheduledChange[]
 
   const energy = parseJaDate(ENERGY_CAP.nextChange);
   if (energy) {
+    // 次の期間の上限が発表済みで、日付が合っていれば金額まで出す。
+    const next =
+      NEXT_ENERGY_CAP && NEXT_ENERGY_CAP.startsOn === energy.date ? NEXT_ENERGY_CAP : null;
     list.push({
       id: "energy-cap-next",
       ...energy,
       kind: "bills",
       audience: "resident",
-      title: "ガス・電気の料金上限(Ofgem price cap)の改定",
-      note: "上限は3か月ごとに改定される。金額は改定のおよそ5週間前(2・5・8・11月の下旬)に発表される。",
+      title: next
+        ? `ガス・電気の料金上限(Ofgem price cap)が${next.changePercent}%上がる`
+        : "ガス・電気の料金上限(Ofgem price cap)の改定",
+      ...(next
+        ? {
+            before: `年£${ENERGY_CAP.typicalAnnual.toLocaleString("en-GB")}`,
+            after: `年£${next.typicalAnnual.toLocaleString("en-GB")}`,
+            note: `${next.announcedOn}に Ofgem が発表。典型的な使用量の世帯(ガス＋電気、Direct Debit)の年額。`,
+          }
+        : {
+            note: "上限は3か月ごとに改定される。金額は改定のおよそ5週間前(2・5・8・11月の下旬)に発表される。",
+          }),
       sitePath: "/bills/energy",
     });
   }
@@ -217,9 +236,9 @@ export function buildScheduledChanges(now: Date = new Date()): ScheduledChange[]
     kind: "visa",
     audience: "resident",
     title: "Student visa の生活費の要件額が上がる(ロンドン・月額)",
-    before: `£${student.maintenanceLondonPerMonth.toLocaleString("en-GB")}`,
-    after: `£${student.from2026Nov30.maintenanceLondonPerMonth.toLocaleString("en-GB")}`,
-    note: `この日から適用。ロンドン外は£${student.maintenanceOutsideLondonPerMonth.toLocaleString("en-GB")}から£${student.from2026Nov30.maintenanceOutsideLondonPerMonth.toLocaleString("en-GB")}に。最大9か月分。`,
+    before: `£${student.before2026Nov30.maintenanceLondonPerMonth.toLocaleString("en-GB")}`,
+    after: `£${student.maintenanceLondonPerMonth.toLocaleString("en-GB")}`,
+    note: `この日から適用。ロンドン外は£${student.before2026Nov30.maintenanceOutsideLondonPerMonth.toLocaleString("en-GB")}から£${student.maintenanceOutsideLondonPerMonth.toLocaleString("en-GB")}に。最大9か月分。`,
     sitePath: "/visa/student",
   });
 
@@ -234,6 +253,19 @@ export function buildScheduledChanges(now: Date = new Date()): ScheduledChange[]
     after: "18か月",
     note: "この日以降の申請分から。博士課程修了者は3年のまま。",
     sitePath: "/visa/student",
+  });
+
+  list.push({
+    id: "unfair-dismissal-six-months",
+    date: EMPLOYMENT_RIGHTS_DATES.unfairDismissalSixMonthsFrom,
+    precision: "day",
+    kind: "wage",
+    audience: "resident",
+    title: "不当解雇を争える勤続期間が2年から6か月に",
+    before: "2年",
+    after: "6か月",
+    note: "雇用が終わった日がこの日以降なら新しい期間。補償額の上限も同じ日になくなる。",
+    sitePath: "/jobs/employment-contract",
   });
 
   list.push({

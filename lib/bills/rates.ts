@@ -24,13 +24,15 @@
  * 2026年9月13日に Ofgem・GOV.UK・MHCLG の統計・Thames Water・
  * Wandsworth 区の公表資料で確認。電気の VAT 0% の延長と
  * Household Energy Payment は2026年11月3日に GOV.UK(10月28日の予算)で確認。
+ * 2027年1〜3月の price cap(NEXT_ENERGY_CAP)と Household Energy Payment の
+ * 支払い開始日は2026年12月5日に Ofgem・GOV.UK で確認。
  */
 
 /** 情報の基準時点。記事の dataAsOf バッジに出る。 */
-export const BILLS_AS_OF = "2026年11月";
+export const BILLS_AS_OF = "2026年12月";
 
 /** ISO日付。記事の updatedAt(Article.dateModified)に出る。 */
-export const BILLS_UPDATED_AT = "2026-11-03";
+export const BILLS_UPDATED_AT = "2026-12-05";
 
 /** 1か月の平均日数。日額の基本料金を月額に直すときに使う。 */
 const DAYS_PER_MONTH = 365 / 12;
@@ -72,6 +74,38 @@ export const ENERGY_CAP = {
 } as const;
 
 /**
+ * 発表済みの次の期間の price cap。Ofgem が改定の約5週間前に発表する。
+ *
+ * 2027年1月1日〜3月31日の分は2026年11月25日に発表された(26%上がる)。
+ * 理由は中東の紛争による卸売のガス価格の上昇で、ガスは電気より大きく上がる。
+ * 1月1日を過ぎたら、ENERGY_CAP をこの値に置き換え(previousTypicalAnnual に
+ * いまの typicalAnnual を入れる)、ここを null にする。次の期間(4〜6月)は
+ * 2027年2月23日までに発表される。
+ */
+export const NEXT_ENERGY_CAP: {
+  period: string;
+  startsOn: string;
+  announcedOn: string;
+  typicalAnnual: number;
+  changePercent: number;
+  electricity: { unitPence: number; standingPence: number };
+  gas: { unitPence: number; standingPence: number };
+  source: string;
+} | null = {
+  period: "2027年1月1日〜3月31日",
+  startsOn: "2027-01-01",
+  announcedOn: "2026年11月25日",
+  /** 典型的な使用量の世帯の年額(ガス＋電気、Direct Debit)。 */
+  typicalAnnual: 2166,
+  changePercent: 26,
+  /** 電気は VAT 0%(ELECTRICITY_VAT_CUT)のまま。 */
+  electricity: { unitPence: 32.69, standingPence: 54.77 },
+  /** VAT 5% 込み。 */
+  gas: { unitPence: 10.96, standingPence: 29.65 },
+  source: "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027",
+};
+
+/**
  * 電気の VAT 撤廃(時限措置)。
  *
  * 当初は2027年3月31日まで。2026年10月28日の予算で延長が決まった。
@@ -90,16 +124,24 @@ export const ELECTRICITY_VAT_CUT = {
 /**
  * Household Energy Payment。2026年10月28日の予算で決まった1回限りの給付。
  *
- * 対象はイングランドで、Council Tax の band A〜D の物件を主な住まいにして
- * Council Tax を払っている世帯。Direct Debit で払っていれば口座に自動で
- * 振り込まれ、それ以外は区から申請の案内が来る。細かい要件は後日公表。
+ * 対象はイングランドで、eligibleOn の時点で Council Tax の band A〜D の物件を
+ * 主な住まいにしている世帯。Council Tax を Direct Debit で払い、区が口座を
+ * 確認できていれば自動で振り込まれる(明細の表示は "GOV ENERGY PAYMENT")。
+ * それ以外の世帯は区に口座を届け出る。bankDetailsBy までに届け出がなければ、
+ * 区は原則として Council Tax の口座に£100を入れる。
+ * 2026年11月25日の政府の案内(factsheet)で、支払い開始日が決まった。大半は
+ * 2027年3月31日までに支払われ、制度は5月31日に締め切られる。
  */
 export const HOUSEHOLD_ENERGY_PAYMENT = {
   amount: 100,
-  /** 支払いが始まる月。日付は公表されていない。 */
-  from: "2027年1月",
+  /** 区が支払いを始める日。 */
+  from: "2027年1月4日",
+  /** この日に band A〜D の物件を主な住まいにしていることが条件。 */
+  eligibleOn: "2027年1月4日",
+  /** 口座の届け出の期限。過ぎると Council Tax の口座に入る。 */
+  bankDetailsBy: "2027年3月1日",
   bands: "A〜D",
-  source: "https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills",
+  source: "https://www.gov.uk/government/news/100-household-energy-payment-factsheet",
 } as const;
 
 /** 光熱費の支援制度。対象は資力調査のある給付の受給者に限られる。 */
@@ -301,6 +343,8 @@ export const BILLS_SOURCES = {
   energy: [
     { label: "Ofgem - Energy price cap unit rates and standing charges", url: "https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges" },
     { label: "Ofgem - Energy price cap will rise by 4% from October 2026", url: "https://www.ofgem.gov.uk/press-release/energy-price-cap-will-rise-4-october-2026" },
+    { label: "Ofgem - Energy price cap to rise by 26% from January 2027", url: "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027" },
+    { label: "GOV.UK - £100 Household Energy Payment factsheet", url: "https://www.gov.uk/government/news/100-household-energy-payment-factsheet" },
     { label: "GOV.UK - Breathing space on your energy bill (VAT on electricity)", url: "https://www.gov.uk/government/news/breathing-space-on-your-energy-bill" },
     { label: "Citizens Advice - Find out who your gas or electricity supplier is", url: "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/moving-home-your-energy-supply/find-out-who-your-gas-or-electricity-supplier-is/" },
     { label: "Citizens Advice - Moving home: dealing with your energy supply", url: "https://www.citizensadvice.org.uk/consumer/energy/energy-supply/moving-home-your-energy-supply/moving-home-dealing-with-your-energy-supply/" },
