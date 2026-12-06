@@ -1,4 +1,5 @@
 import AdSenseLoader from "@/components/ads/AdSenseLoader";
+import SafeIsland from "@/components/shared/SafeIsland";
 import type { ReactNode } from "react";
 
 /**
@@ -9,7 +10,10 @@ export default function MuseumsLayout({ children }: { children: ReactNode }) {
   return (
     <>
       {children}
-      <AdSenseLoader />
+      {/* 広告の部品が読み込めなくても本文を巻き込まない(SafeIsland.tsx)。 */}
+      <SafeIsland>
+        <AdSenseLoader />
+      </SafeIsland>
     </>
   );
 }

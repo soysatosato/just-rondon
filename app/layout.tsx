@@ -12,6 +12,8 @@ import SiteJsonLd from "@/components/seo/SiteJsonLd";
 import SearchDialog from "@/components/search/SearchDialog";
 import ConsentDefaults from "@/components/consent/ConsentDefaults";
 import BrokenImageGuard from "@/components/shared/BrokenImageGuard";
+import SafeIsland from "@/components/shared/SafeIsland";
+import { Toaster } from "@/components/ui/toaster";
 
 export const metadata = defaultMetadata;
 
@@ -51,7 +53,17 @@ export default function RootLayout({
         </head>
         <body className="bg-background text-foreground transition-colors duration-300">
           <SiteJsonLd />
+          {/*
+            ここから下の部品は SafeIsland で1つずつ包む。Google の描画で JS の
+            分割ファイルが1つ欠けただけで、ここの部品が落ちて global-error が
+            ページ全体(head と canonical を含む)を置き換えていた
+            (components/shared/SafeIsland.tsx)。
+          */}
           <Providers>
+            {/* 通知のトースト。Providers の外に出したのは SafeIsland.tsx を参照。 */}
+            <SafeIsland>
+              <Toaster />
+            </SafeIsland>
             {/*
               本文へのスキップリンク。キーボードで最初に止まる位置に置く。
               ナビは区分だけで10項目以上あり、無いと毎ページそれを全部
@@ -63,9 +75,13 @@ export default function RootLayout({
             >
               本文へスキップ
             </a>
-            <MainNav />
+            <SafeIsland>
+              <MainNav />
+            </SafeIsland>
             {/* サイト内検索の画面。どこから開いても同じ1つを使う。 */}
-            <SearchDialog />
+            <SafeIsland>
+              <SearchDialog />
+            </SafeIsland>
             {/*
               main はここの1つだけ。ページ側の本文の入れ物は
               data-page-main の div にしてある(main が入れ子になると、
@@ -79,13 +95,22 @@ export default function RootLayout({
             >
               {children}
             </main>
-            <MainFooter />
+            {/* フッター自体はサーバーで描くが、中にブラウザ側の部品を含む。 */}
+            <SafeIsland>
+              <MainFooter />
+            </SafeIsland>
             {/* 組みかけの旅程はどのページからでも開ける。空なら何も出ない。 */}
-            <PlanFloatingBar />
+            <SafeIsland>
+              <PlanFloatingBar />
+            </SafeIsland>
             {/* ログインしていれば、どのページで変えたプランもアカウントへ送る。 */}
-            <PlanSync />
+            <SafeIsland>
+              <PlanSync />
+            </SafeIsland>
             {/* 読み込めなかった画像の「壊れた画像」の印と代替文字を消す。 */}
-            <BrokenImageGuard />
+            <SafeIsland>
+              <BrokenImageGuard />
+            </SafeIsland>
           </Providers>
 
           {/*
@@ -94,7 +119,11 @@ export default function RootLayout({
             なる。読み込みは components/ads/AdSenseLoader.tsx を参照。
           */}
 
-          {isProduction && GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+          {isProduction && GA_ID && (
+            <SafeIsland>
+              <GoogleAnalytics gaId={GA_ID} />
+            </SafeIsland>
+          )}
         </body>
       </html>
     </ClerkProvider>

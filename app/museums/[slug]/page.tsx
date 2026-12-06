@@ -38,6 +38,7 @@ import AttractionVisitFlow from "@/components/sightseeing/AttractionVisitFlow";
 import AttractionSpotRail from "@/components/sightseeing/AttractionSpotRail";
 import AttractionColumnLinks from "@/components/sightseeing/AttractionColumnLinks";
 import AddToPlanButton from "@/components/attractions/plan/AddToPlanButton";
+import SafeIsland from "@/components/shared/SafeIsland";
 import {
   visibleStories,
   withUniqueHeadings,
@@ -309,11 +310,13 @@ export default async function MuseumDetailsPage({
       */}
       <div className="mt-6 flex flex-wrap items-start gap-x-4 gap-y-3">
         {attraction && (
-          <AddToPlanButton
-            slug={attraction.slug}
-            name={attraction.name}
-            variant="detail"
-          />
+          <SafeIsland>
+            <AddToPlanButton
+              slug={attraction.slug}
+              name={attraction.name}
+              variant="detail"
+            />
+          </SafeIsland>
         )}
         <StampButton
           variant="inline"

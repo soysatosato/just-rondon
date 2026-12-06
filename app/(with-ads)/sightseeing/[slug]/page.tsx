@@ -36,6 +36,7 @@ import {
   attractionPath,
 } from "@/components/sightseeing/jsonld";
 import AddToPlanButton from "@/components/attractions/plan/AddToPlanButton";
+import SafeIsland from "@/components/shared/SafeIsland";
 import StampButton from "@/components/stamps/StampButton";
 import AttractionVisitFlow from "@/components/sightseeing/AttractionVisitFlow";
 import AttractionColumnLinks from "@/components/sightseeing/AttractionColumnLinks";
@@ -390,11 +391,13 @@ export default async function AttractionDetail({
             (スタンプ)を1つの行に並べる。機能はそれぞれ独立している。
           */}
           <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
-            <AddToPlanButton
-              slug={attraction.slug}
-              name={attraction.name}
-              variant="detail"
-            />
+            <SafeIsland>
+              <AddToPlanButton
+                slug={attraction.slug}
+                name={attraction.name}
+                variant="detail"
+              />
+            </SafeIsland>
             <StampButton
               variant="inline"
               type="attraction"

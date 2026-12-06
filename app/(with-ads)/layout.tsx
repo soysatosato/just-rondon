@@ -1,5 +1,6 @@
 import AdMaxSwitch from "@/components/ads/AdMaxSwitch";
 import AdSenseLoader from "@/components/ads/AdSenseLoader";
+import SafeIsland from "@/components/shared/SafeIsland";
 import type { ReactNode } from "react";
 
 /**
@@ -18,9 +19,14 @@ export default function WithAdsLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       {children}
-      <AdSenseLoader />
+      {/* 広告の部品が読み込めなくても本文を巻き込まない(SafeIsland.tsx)。 */}
+      <SafeIsland>
+        <AdSenseLoader />
+      </SafeIsland>
       <div className="mt-2 print:hidden">
-        <AdMaxSwitch id="32ceb65479d99deacb56072aecc7aa0b" />
+        <SafeIsland>
+          <AdMaxSwitch id="32ceb65479d99deacb56072aecc7aa0b" />
+        </SafeIsland>
       </div>
     </div>
   );
