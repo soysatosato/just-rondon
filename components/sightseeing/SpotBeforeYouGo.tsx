@@ -59,7 +59,7 @@ export default function SpotBeforeYouGo({
       {tickets && (
         <div
           id={ticketsId}
-          className="scroll-mt-24 rounded-2xl border border-border p-4 sm:p-5"
+          className="scroll-mt-24 card-panel p-4 sm:p-5"
         >
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="heading-box">

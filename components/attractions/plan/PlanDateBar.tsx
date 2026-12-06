@@ -62,7 +62,7 @@ export default function PlanDateBar({ dayCount }: { dayCount: number }) {
       : null;
 
   return (
-    <div className="space-y-2 rounded-2xl border border-border px-4 py-3 print:hidden">
+    <div className="space-y-2 card-panel px-4 py-3 print:hidden">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <div className="flex items-center gap-2">
           <label

@@ -49,7 +49,7 @@ export default function BudgetModels() {
         <div
           key={tier.id}
           hidden={tier.id !== active}
-          className="mt-4 rounded-xl border border-border bg-card p-5"
+          className="mt-4 card-box bg-card p-5"
         >
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <p className="text-2xl font-bold text-foreground">

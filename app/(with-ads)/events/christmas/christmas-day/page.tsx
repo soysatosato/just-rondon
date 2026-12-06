@@ -130,7 +130,7 @@ function Fact({
   sources?: SeasonSource[];
 }) {
   return (
-    <li className="rounded-xl border border-border p-4">
+    <li className="card-box p-4">
       <p className="text-sm font-bold text-foreground">{title}</p>
       <div className="mt-1 space-y-1.5 text-sm leading-relaxed text-body">
         {children}
@@ -419,7 +419,7 @@ export default async function ChristmasDayPage() {
               const date = day.monthDay.startsWith("01") ? `${year + 1}-${day.monthDay}` : `${year}-${day.monthDay}`;
               const closed = venueClosures.filter((c) => isClosedOn(c, date) && !c.closedFrom).length;
               return (
-                <li key={day.monthDay} className="rounded-xl border border-border p-4">
+                <li key={day.monthDay} className="card-box p-4">
                   <p className="text-sm font-bold">
                     {formatDay(date)} {day.name}
                   </p>
@@ -499,7 +499,7 @@ export default async function ChristmasDayPage() {
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(SEASON_CHECKED)}</p>
           </div>
-          <details className="mt-4 rounded-xl border border-border p-4">
+          <details className="mt-4 card-box p-4">
             <summary className="cursor-pointer text-sm font-semibold">出典の一覧({sources.size}件)</summary>
             <ul className="mt-3 space-y-1.5 text-sm">
               {[...sources.values()].map((source) => (

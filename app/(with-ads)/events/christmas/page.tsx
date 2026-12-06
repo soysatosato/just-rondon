@@ -548,7 +548,7 @@ export default async function ChristmasPage() {
             ).map(([label, rows, key]) => (
               <div
                 key={key}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-bold">
                   {label}
@@ -631,7 +631,7 @@ export default async function ChristmasPage() {
           </ul>
 
           <h3 className="mt-6 heading-box">通りの点灯日</h3>
-          <ul className="mt-2 divide-y divide-border rounded-xl border border-border">
+          <ul className="mt-2 divide-y divide-border card-box">
             {lights.map((item) => (
               <li key={item.slug} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
                 <Link href={item.href} className="min-w-0 truncate underline-offset-2 hover:underline">
@@ -681,7 +681,7 @@ export default async function ChristmasPage() {
             </>
           }
         >
-          <ul className="divide-y divide-border rounded-xl border border-border">
+          <ul className="divide-y divide-border card-box">
             {markets.map((item) => (
               <li key={item.slug} className="px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
@@ -712,7 +712,7 @@ export default async function ChristmasPage() {
             </>
           }
         >
-          <ul className="divide-y divide-border rounded-xl border border-border">
+          <ul className="divide-y divide-border card-box">
             {items
               .filter((item) => item.kind === "show")
               .map((item) => (
@@ -809,7 +809,7 @@ export default async function ChristmasPage() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex h-full flex-col rounded-xl border border-border p-4 transition hover:border-red-300 dark:hover:border-red-800"
+                  className="flex h-full flex-col card-box p-4 transition hover:border-red-300 dark:hover:border-red-800"
                 >
                   <span className="text-xs font-semibold text-red-800 dark:text-red-300">{link.label}</span>
                   <span className="mt-1 text-sm font-bold leading-snug">{link.title}</span>
@@ -829,7 +829,7 @@ export default async function ChristmasPage() {
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(SEASON_CHECKED)}</p>
           </div>
-          <details className="mt-4 rounded-xl border border-border p-4">
+          <details className="mt-4 card-box p-4">
             <summary className="cursor-pointer text-sm font-semibold">出典の一覧({sources.length}件)</summary>
             <ul className="mt-3 space-y-1.5 text-sm">
               {sources.map((source) => (

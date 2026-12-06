@@ -83,7 +83,7 @@ export default async function HomePage() {
             <li key={story.slug}>
               <Link
                 href={story.path}
-                className="flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
+                className="flex h-full flex-col card-panel bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
               >
                 <span className="text-base font-semibold">
                   {story.name}のあらすじ

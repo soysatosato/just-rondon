@@ -113,7 +113,7 @@ export default function MusicalFinder({
   };
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
+    <section className="card-panel bg-card p-5 shadow-sm sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="flex items-center gap-2 heading-section">
@@ -177,7 +177,7 @@ export default function MusicalFinder({
           </p>
 
           {matched.length === 0 ? (
-            <p className="mt-4 rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+            <p className="mt-4 card-box border-dashed p-6 text-center text-sm text-muted-foreground">
               条件に合う作品がありません。条件を減らしてお試しください。
             </p>
           ) : (
@@ -248,7 +248,7 @@ function MatchCard({ musical }: { musical: BrowseMusical }) {
   return (
     <Link
       href={`/musicals/${musical.slug}`}
-      className="group flex h-full flex-col rounded-xl border border-border bg-background p-4 transition hover:border-primary hover:shadow-sm"
+      className="group flex h-full flex-col card-box bg-background p-4 transition hover:border-primary hover:shadow-sm"
     >
       <div className="flex items-start justify-between gap-2">
         <span className="font-semibold leading-snug">{musical.name}</span>

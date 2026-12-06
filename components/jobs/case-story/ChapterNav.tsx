@@ -19,7 +19,7 @@ export default function ChapterNav({
         {prev ? (
           <Link
             href={chapterPath(prev.slug, locale)}
-            className="rounded-xl border border-border p-4 hover:bg-muted"
+            className="card-box p-4 hover:bg-muted"
           >
             <span className="text-xs text-muted-foreground">
               {strings.prevChapter}
@@ -35,7 +35,7 @@ export default function ChapterNav({
         {next && (
           <Link
             href={chapterPath(next.slug, locale)}
-            className="rounded-xl border border-border p-4 text-right hover:bg-muted sm:col-start-2"
+            className="card-box p-4 text-right hover:bg-muted sm:col-start-2"
           >
             <span className="text-xs text-muted-foreground">
               {strings.nextChapter}

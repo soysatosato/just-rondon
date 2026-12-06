@@ -148,7 +148,7 @@ export default function GuardSchedule({
     return (
       <section
         aria-labelledby="guard-schedule"
-        className="rounded-2xl border border-border bg-muted/40 p-4 sm:p-5"
+        className="card-panel bg-muted/40 p-4 sm:p-5"
       >
         <h2
           id="guard-schedule"
@@ -172,7 +172,7 @@ export default function GuardSchedule({
   return (
     <section
       aria-labelledby="guard-schedule"
-      className="rounded-2xl border border-border bg-muted/40 p-4 sm:p-5"
+      className="card-panel bg-muted/40 p-4 sm:p-5"
     >
       <h2
         id="guard-schedule"

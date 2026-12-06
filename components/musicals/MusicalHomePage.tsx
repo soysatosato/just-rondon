@@ -79,7 +79,7 @@ function MusicalPosterCard({ musical }: { musical: BrowseMusical }) {
   return (
     <Link
       href={`/musicals/${musical.slug}`}
-      className="group block h-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+      className="group block h-full overflow-hidden card-panel bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
     >
       {/*
         地は濃い色にしておく。画像が欠けた・まだ読み込めていないときに、
@@ -335,7 +335,7 @@ export default function MusicalHomePage({
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Link
             href="/musicals/west-end-tickets"
-            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
+            className="group flex items-center gap-4 card-panel bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
           >
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Ticket className="h-6 w-6" />
@@ -352,7 +352,7 @@ export default function MusicalHomePage({
           </Link>
           <Link
             href="/musicals/west-end-etiquette"
-            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
+            className="group flex items-center gap-4 card-panel bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
           >
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Theater className="h-6 w-6" />
@@ -369,7 +369,7 @@ export default function MusicalHomePage({
           </Link>
           <Link
             href="/musicals/theatres"
-            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
+            className="group flex items-center gap-4 card-panel bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
           >
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
               <MapPin className="h-6 w-6" />
@@ -493,7 +493,7 @@ export default function MusicalHomePage({
           </div>
 
           {filteredMusicals.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border py-16 text-center">
+            <div className="flex flex-col items-center justify-center card-panel border-dashed py-16 text-center">
               <Search className="h-8 w-8 text-muted-foreground" />
               <p className="mt-3 text-muted-foreground">
                 該当するミュージカルはありません。検索条件を変更してお試しください。
@@ -506,7 +506,7 @@ export default function MusicalHomePage({
               ))}
             </div>
           ) : (
-            <Accordion type="single" collapsible className="rounded-2xl border border-border">
+            <Accordion type="single" collapsible className="card-panel">
               {filteredMusicals.map((musical, idx) => (
                 <AccordionItem key={musical.id} value={musical.name}>
                   <AccordionTrigger className="px-4 hover:no-underline">

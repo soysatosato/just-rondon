@@ -68,7 +68,7 @@ export default function AdventDays({ tiles }: { tiles: AdventTile[] }) {
       {tiles.map((tile) => (
         <li
           key={tile.key}
-          className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
+          className="flex flex-col overflow-hidden card-panel bg-card shadow-sm"
         >
           <div className={cn("flex items-end justify-between gap-3 px-4 pb-2 pt-3", HEADER[tile.tone])}>
             <p className="text-4xl font-black leading-none tabular-nums">{tile.dayLabel}</p>

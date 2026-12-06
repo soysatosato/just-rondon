@@ -45,7 +45,7 @@ export default function MonthClimate({
         {stats.map((s) => (
           <li
             key={s.label}
-            className="rounded-xl border border-border p-3"
+            className="card-box p-3"
           >
             <p className="text-xs text-muted-foreground">{s.label}</p>
             <p className="mt-0.5 text-lg font-bold tabular-nums text-foreground">

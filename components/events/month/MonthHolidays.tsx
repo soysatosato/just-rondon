@@ -47,7 +47,7 @@ export default function MonthHolidays({
           {days.map((d) => (
             <li
               key={`${d.date}-${d.englishTitle}`}
-              className="rounded-xl border border-border p-4"
+              className="card-box p-4"
             >
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 <span className="text-sm font-bold tabular-nums text-foreground">

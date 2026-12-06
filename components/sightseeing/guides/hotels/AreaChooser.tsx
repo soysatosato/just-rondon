@@ -62,7 +62,7 @@ export default function AreaChooser({
 
   return (
     <div>
-      <div className="rounded-xl border border-border bg-muted p-5">
+      <div className="card-box bg-muted p-5">
         <div className="space-y-4">
           {QUESTIONS.map((q) => (
             <fieldset key={q.id}>
@@ -136,7 +136,7 @@ export default function AreaChooser({
       </ul>
 
       {ranked.length === 0 && (
-        <p className="mt-5 rounded-xl border border-border p-5 text-sm text-muted-foreground">
+        <p className="mt-5 card-box p-5 text-sm text-muted-foreground">
           その組み合わせに当てはまるエリアはありません。条件を減らしてみてください。
         </p>
       )}

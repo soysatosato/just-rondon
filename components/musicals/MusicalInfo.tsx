@@ -38,7 +38,7 @@ export default function MusicalInfo({
 }) {
   const verified = canAssertOnShow(lastVerifiedAt);
   return (
-    <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+    <section className="card-panel bg-card p-6 sm:p-8">
       <h2 className="heading-section text-foreground mb-6">
         基本情報
       </h2>

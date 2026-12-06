@@ -71,7 +71,7 @@ export default function HolidayTable({
 }) {
   return (
     <div>
-      <div className="overflow-x-auto rounded-2xl border border-border">
+      <div className="overflow-x-auto card-panel">
         <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
           <thead className="bg-neutral-50 text-xs text-body dark:bg-neutral-800/60">
             <tr>

@@ -63,7 +63,7 @@ export default function UsernameSection({
   return (
     <section
       aria-labelledby="username-heading"
-      className="rounded-xl border border-border p-5 sm:p-6"
+      className="card-box p-5 sm:p-6"
     >
       <h2 id="username-heading" className="heading-box">
         ユーザーネーム

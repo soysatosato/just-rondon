@@ -149,7 +149,7 @@ export default function MuseumInfo({
         <h2 className="mt-3 heading-section">基本情報</h2>
       </div>
 
-      <dl className="grid grid-cols-1 gap-x-6 gap-y-4 rounded-xl border border-border bg-card p-5 sm:grid-cols-2">
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-4 card-box bg-card p-5 sm:grid-cols-2">
         {/* 各組は div > dt + dd に限る。アイコンは dt の中で左へ絶対配置。 */}
         {items.map(({ icon: Icon, label, value }) => (
           <div key={label} className="relative min-w-0 pl-7">

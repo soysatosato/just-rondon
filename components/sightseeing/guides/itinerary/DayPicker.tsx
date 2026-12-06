@@ -44,7 +44,7 @@ export default function DayPicker() {
         <div
           key={p.nights}
           hidden={p.nights !== nights}
-          className="mt-4 rounded-xl border border-border bg-card p-5"
+          className="mt-4 card-box bg-card p-5"
         >
           <p className="text-base font-bold text-foreground">
             {p.headline}

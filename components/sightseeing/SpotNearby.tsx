@@ -74,7 +74,7 @@ export default function SpotNearby({
           {nearby.map((spot) => (
             <li key={spot.slug}>
               <Link href={attractionPagePath(spot.slug)} className="group block">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border">
+                <div className="relative aspect-[4/3] overflow-hidden card-box">
                   <Image
                     src={spot.image}
                     unoptimized={!isResizableImage(spot.image)}
@@ -103,7 +103,7 @@ export default function SpotNearby({
           {areaMeta && (
             <Link
               href={areaGuidePath(areaMeta.slug)}
-              className="group flex items-start gap-3 rounded-2xl border border-border p-4 transition hover:bg-muted"
+              className="group flex items-start gap-3 card-panel p-4 transition hover:bg-muted"
             >
               <MapIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
               <div className="min-w-0">
@@ -120,7 +120,7 @@ export default function SpotNearby({
           {isMarket && (
             <Link
               href="/shopping/markets"
-              className="group flex items-start gap-3 rounded-2xl border border-border p-4 transition hover:bg-muted"
+              className="group flex items-start gap-3 card-panel p-4 transition hover:bg-muted"
             >
               <ShoppingBasket className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden />
               <div className="min-w-0">

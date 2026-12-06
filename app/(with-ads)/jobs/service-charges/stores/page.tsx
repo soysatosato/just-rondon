@@ -130,7 +130,7 @@ export default async function StoresPage() {
           ) : null}
         </section>
 
-        <section className="mt-10 rounded-xl border border-border bg-muted/40 p-5 sm:p-6">
+        <section className="mt-10 card-box bg-muted/40 p-5 sm:p-6">
           <h2 className="heading-box">
             バッジの読み方
           </h2>
@@ -205,7 +205,7 @@ export default async function StoresPage() {
         <section className="mt-12 grid gap-3 sm:grid-cols-2">
           <Link
             href="/jobs/service-charges"
-            className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
+            className="group block card-box p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
             <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               制度を知る
@@ -220,7 +220,7 @@ export default async function StoresPage() {
 
           <Link
             href="/jobs/service-charges/case-story"
-            className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
+            className="group block card-box p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
             <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               実例・裁判記録

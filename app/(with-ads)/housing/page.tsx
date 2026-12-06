@@ -392,7 +392,7 @@ export default function HousingHubPage() {
 
       <GuideFaq items={FAQ_ITEMS} />
 
-      <div className="mt-10 rounded-xl border border-border bg-muted p-6">
+      <div className="mt-10 card-box bg-muted p-6">
         <h2 className="heading-box text-body">
           住まいが決まる前後に必要になること
         </h2>

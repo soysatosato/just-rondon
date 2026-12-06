@@ -14,7 +14,7 @@ export default function SpotGroupLinks({ slug }: { slug: string }) {
   return (
     <nav
       aria-label={group.title}
-      className="rounded-2xl border border-border p-4 sm:p-5"
+      className="card-panel p-4 sm:p-5"
     >
       <p className="text-sm font-semibold">{group.title}</p>
       <ul className="mt-2 space-y-2">

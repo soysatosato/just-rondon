@@ -220,7 +220,7 @@ export default function PlanSpotPicker({
       )}
 
       {results.length === 0 ? (
-        <div className="space-y-3 rounded-xl border border-dashed border-border px-4 py-6 text-center">
+        <div className="space-y-3 card-box border-dashed px-4 py-6 text-center">
           <p className="text-sm text-muted-foreground">
             この条件に当てはまるスポットがありません。
           </p>
@@ -244,7 +244,7 @@ export default function PlanSpotPicker({
             {hasFilter ? `${matched.length}件` : `掲載中の${matched.length}件`}
             のうち{results.length}件を表示しています。
           </p>
-          <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+          <ul className="divide-y divide-border overflow-hidden card-box">
             {results.map((spot) => (
               <PickerRow key={spot.slug} spot={spot} day={addDay} full={full} />
             ))}

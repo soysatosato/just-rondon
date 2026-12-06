@@ -161,7 +161,7 @@ export default function DiagnosisPanel({
             );
 
             const className =
-              "flex gap-3 rounded-xl border border-border p-4 transition hover:border-foreground/30 hover:bg-muted/40";
+              "flex gap-3 card-box p-4 transition hover:border-foreground/30 hover:bg-muted/40";
 
             return (
               <li key={a.title}>
@@ -181,7 +181,7 @@ export default function DiagnosisPanel({
                     </Link>
                   )
                 ) : (
-                  <div className="flex gap-3 rounded-xl border border-border p-4">
+                  <div className="flex gap-3 card-box p-4">
                     {body}
                   </div>
                 )}

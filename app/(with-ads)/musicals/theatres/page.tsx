@@ -69,7 +69,7 @@ export default async function TheatresHubPage() {
               <Link
                 key={theatre.id}
                 href={theatrePath(theatre.slug)}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:border-primary hover:shadow-lg"
+                className="group flex flex-col overflow-hidden card-panel bg-card shadow-sm transition hover:border-primary hover:shadow-lg"
               >
                 {showing ? (
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-900">

@@ -62,7 +62,7 @@ export default function TimeRouteSection({
         <p className="mt-3 text-base leading-relaxed">{guide.answer}</p>
       </div>
 
-      <div className="mb-6 rounded-xl border border-border bg-muted/40 p-4">
+      <div className="mb-6 card-box bg-muted/40 p-4">
         <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-muted-foreground/60">
           {guide.notes.map((note) => (
             <li key={note}>{note}</li>
@@ -139,7 +139,7 @@ function RoutePanel({
         {route.stops.map((stop, i) => (
           <li
             key={`${stop.title}-${stop.where}`}
-            className="flex gap-3 rounded-xl border border-border bg-card p-4"
+            className="flex gap-3 card-box bg-card p-4"
           >
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
               {i + 1}

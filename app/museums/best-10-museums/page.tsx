@@ -81,7 +81,7 @@ export default async function BestTenMuseumsPage() {
 
       <MuseumRankedList museums={museums} />
 
-      <section className="mt-12 rounded-2xl border border-border bg-card p-6 text-center">
+      <section className="mt-12 card-panel bg-card p-6 text-center">
         <h2 className="heading-sub">
           10館では物足りませんか
         </h2>

@@ -170,7 +170,7 @@ export default function ArtworkBrowser({
 
       {/* 展示室が数十室あるので、一覧は畳んでおいて必要な人だけ開く */}
       {rooms.length > 1 && (
-        <details className="rounded-xl border border-border bg-card p-4">
+        <details className="card-box bg-card p-4">
           <summary className="cursor-pointer text-sm font-semibold">
             展示室から探す（{rooms.length}室）
           </summary>
@@ -190,7 +190,7 @@ export default function ArtworkBrowser({
       )}
 
       {visible.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border py-16 text-center">
+        <div className="card-box border-dashed py-16 text-center">
           <p className="text-sm text-muted-foreground">
             条件に合う作品が見つかりませんでした。
           </p>
@@ -227,7 +227,7 @@ function ArtworkGrid({
         <li key={art.id}>
           <Link
             href={`/museums/${slug}/artworks/${art.id}`}
-            className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition hover:border-indigo-400 hover:shadow-lg"
+            className="group flex h-full flex-col overflow-hidden card-box bg-card transition hover:border-indigo-400 hover:shadow-lg"
           >
             <div className="relative aspect-square bg-muted/60">
               {/* 絵画は縦横比がまちまちなので、切り抜かずに収める */}

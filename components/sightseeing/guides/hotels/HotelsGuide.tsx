@@ -158,7 +158,7 @@ export default async function HotelsGuide() {
             {principles.map((p) => (
               <li
                 key={p.n}
-                className="flex gap-4 rounded-xl border border-border p-4 sm:p-5"
+                className="flex gap-4 card-box p-4 sm:p-5"
               >
                 <span
                   aria-hidden
@@ -288,14 +288,14 @@ export default async function HotelsGuide() {
             ))}
           </ul>
 
-          <div className="mt-5 rounded-xl border border-border p-5">
+          <div className="mt-5 card-box p-5">
             <h3 className="heading-box text-foreground">
               {hubPremierInn.title}
             </h3>
             <MarkdownBody>{hubPremierInn.body}</MarkdownBody>
           </div>
 
-          <div className="mt-4 rounded-xl border border-border bg-muted p-4">
+          <div className="mt-4 card-box bg-muted p-4">
             <p className="text-sm font-semibold text-foreground">
               {longStay.title}
             </p>
@@ -362,7 +362,7 @@ export default async function HotelsGuide() {
             {gotchas.map((g) => (
               <li
                 key={g.head}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {g.head}
@@ -424,7 +424,7 @@ export default async function HotelsGuide() {
 
         {/* --------------------------------------------- 5. 予約 */}
         <Section n={5} id="booking">
-          <div className="rounded-xl border border-border p-5">
+          <div className="card-box p-5">
             <h3 className="heading-box text-foreground">
               {booking.timing.title}
             </h3>
@@ -450,7 +450,7 @@ export default async function HotelsGuide() {
             {booking.items.map((i) => (
               <div
                 key={i.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {i.title}
@@ -472,7 +472,7 @@ export default async function HotelsGuide() {
             {avoid.map((a) => (
               <li
                 key={a.head}
-                className="flex gap-3 rounded-xl border border-border p-4"
+                className="flex gap-3 card-box p-4"
               >
                 <span
                   aria-hidden
@@ -520,7 +520,7 @@ export default async function HotelsGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 card-box bg-muted p-4 sm:p-6">
         <h2 className="heading-box text-body">
           関連ページ
         </h2>
@@ -589,7 +589,7 @@ function AreaCard({
   return (
     <div
       id={area.id}
-      className="scroll-mt-20 overflow-hidden rounded-xl border border-border bg-card"
+      className="scroll-mt-20 overflow-hidden card-box bg-card"
     >
       {area.photo && (
         <figure>

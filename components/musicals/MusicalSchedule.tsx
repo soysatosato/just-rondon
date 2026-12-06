@@ -29,7 +29,7 @@ export default function MusicalSchedule({
   return (
     <section
       id="musical-schedule"
-      className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 sm:p-8"
+      className="scroll-mt-24 card-panel bg-card p-6 sm:p-8"
     >
       <h2 className="heading-section text-foreground mb-2">
         直近の公演スケジュール

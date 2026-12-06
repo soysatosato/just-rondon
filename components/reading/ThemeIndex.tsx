@@ -76,7 +76,7 @@ export default function ThemeIndex({
             <li
               key={theme.key}
               id={`theme-${theme.key}`}
-              className="flex scroll-mt-24 flex-col rounded-2xl border border-border bg-white p-4 dark:bg-neutral-900/60 sm:p-5"
+              className="flex scroll-mt-24 flex-col card-panel bg-white p-4 dark:bg-neutral-900/60 sm:p-5"
             >
               <h3 className="flex items-baseline justify-between gap-2 heading-box">
                 <span>{theme.label}</span>

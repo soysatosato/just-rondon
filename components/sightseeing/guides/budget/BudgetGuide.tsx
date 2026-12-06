@@ -97,7 +97,7 @@ export default function BudgetGuide() {
           {tiers.map((t) => (
             <li
               key={t.id}
-              className="rounded-xl border border-border p-4"
+              className="card-box p-4"
             >
               <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
                 {t.label}
@@ -122,7 +122,7 @@ export default function BudgetGuide() {
           {excluded.map((e) => (
             <li
               key={e.what}
-              className="rounded-xl border border-border bg-muted p-4"
+              className="card-box bg-muted p-4"
             >
               <p className="text-sm font-bold text-foreground">
                 {e.what}は含めていません
@@ -154,7 +154,7 @@ export default function BudgetGuide() {
             {costShares.map((c) => (
               <li
                 key={c.id}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <a
@@ -229,7 +229,7 @@ export default function BudgetGuide() {
             {lodging.rows.map((r) => (
               <li
                 key={r.label}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {r.label}
@@ -254,7 +254,7 @@ export default function BudgetGuide() {
           </p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-red-700 dark:text-red-400">
                 高くなる時期
               </p>
@@ -269,7 +269,7 @@ export default function BudgetGuide() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
                 安くなる時期
               </p>
@@ -286,7 +286,7 @@ export default function BudgetGuide() {
             </div>
           </div>
 
-          <div className="mt-4 rounded-xl border border-border p-4">
+          <div className="mt-4 card-box p-4">
             <p className="text-sm font-semibold text-foreground">
               {lodging.zone.title}
             </p>
@@ -309,7 +309,7 @@ export default function BudgetGuide() {
             {food.bands.map((b) => (
               <li
                 key={b.label}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-xs font-bold text-muted-foreground">
                   {b.label}
@@ -331,7 +331,7 @@ export default function BudgetGuide() {
             ))}
           </ul>
 
-          <div className="mt-5 rounded-xl border border-border p-5">
+          <div className="mt-5 card-box p-5">
             <h3 className="heading-box text-foreground">
               {food.mealDeal.title}
             </h3>
@@ -364,7 +364,7 @@ export default function BudgetGuide() {
           </div>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 外食の単価感
               </p>
@@ -384,7 +384,7 @@ export default function BudgetGuide() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 {food.water.title}
               </p>
@@ -450,7 +450,7 @@ export default function BudgetGuide() {
             </p>
           </div>
 
-          <div className="mt-5 rounded-xl border border-border p-4">
+          <div className="mt-5 card-box p-4">
             <p className="text-sm font-semibold text-foreground">
               {transport.noTickets.title}
             </p>
@@ -462,7 +462,7 @@ export default function BudgetGuide() {
             </p>
           </div>
 
-          <div className="mt-4 rounded-xl border border-border p-4">
+          <div className="mt-4 card-box p-4">
             <p className="text-sm font-semibold text-foreground">
               {transport.airport.title}
             </p>
@@ -495,7 +495,7 @@ export default function BudgetGuide() {
             </p>
           </div>
 
-          <div className="mt-4 rounded-xl border border-border p-5">
+          <div className="mt-4 card-box p-5">
             <p className="text-xs font-semibold text-muted-foreground">
               {transport.total.label}
             </p>
@@ -534,7 +534,7 @@ export default function BudgetGuide() {
             </p>
           </div>
 
-          <div className="mt-5 rounded-xl border border-border p-4">
+          <div className="mt-5 card-box p-4">
             <p className="text-sm font-semibold text-foreground">
               有料の主要施設（大人1名）
             </p>
@@ -571,7 +571,7 @@ export default function BudgetGuide() {
             {extras.intro}
           </p>
 
-          <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
+          <ul className="mt-4 divide-y divide-border card-box">
             {extras.rows.map((r) => (
               <li
                 key={r.what}
@@ -588,7 +588,7 @@ export default function BudgetGuide() {
           </ul>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 忘れやすいもの
               </p>
@@ -605,7 +605,7 @@ export default function BudgetGuide() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 {extras.noVat.title}
               </p>
@@ -626,7 +626,7 @@ export default function BudgetGuide() {
           <div className="mt-4">
             <BudgetModels />
           </div>
-          <p className="mt-4 rounded-xl border border-border bg-muted p-4 text-sm leading-relaxed text-body">
+          <p className="mt-4 card-box bg-muted p-4 text-sm leading-relaxed text-body">
             {tierCaveat}
           </p>
           <GuideNotes items={budgetNotes} />
@@ -642,7 +642,7 @@ export default function BudgetGuide() {
             {cuts.map((c, i) => (
               <li
                 key={c.what}
-                className="flex gap-3 rounded-xl border border-border p-4"
+                className="flex gap-3 card-box p-4"
               >
                 <span
                   aria-hidden
@@ -716,7 +716,7 @@ export default function BudgetGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 card-box bg-muted p-4 sm:p-6">
         <h2 className="heading-box text-body">
           関連ページ
         </h2>

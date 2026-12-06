@@ -103,7 +103,7 @@ export default function EtaGuide() {
           読者が検索窓に打ち込んだ内容そのもので、以前は本文を数千字ぶん
           読み進めないと拾えなかった。
         */}
-        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-neutral-200 dark:bg-neutral-700 sm:grid-cols-4">
+        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden card-box bg-neutral-200 dark:bg-neutral-700 sm:grid-cols-4">
           {etaFacts.map((fact) => (
             <div
               key={fact.label}
@@ -193,7 +193,7 @@ export default function EtaGuide() {
           </div>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 ETA が要らない人
               </p>
@@ -211,7 +211,7 @@ export default function EtaGuide() {
               </ul>
             </div>
 
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 {etaVerdict.outOfScope.title}
               </p>
@@ -254,7 +254,7 @@ export default function EtaGuide() {
             {etaTransit.cases.map((c) => (
               <li
                 key={c.situation}
-                className="flex items-start gap-3 rounded-xl border border-border p-3"
+                className="flex items-start gap-3 card-box p-3"
               >
                 <span
                   className={`mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${
@@ -298,7 +298,7 @@ export default function EtaGuide() {
           <p className="text-sm leading-relaxed text-body">
             {etaStepsIntro.body}
           </p>
-          <p className="mt-3 rounded-xl border border-border px-4 py-3 text-sm">
+          <p className="mt-3 card-box px-4 py-3 text-sm">
             アプリ名は
             <strong className="font-semibold"> {etaStepsIntro.appName} </strong>
             、提供元は
@@ -314,7 +314,7 @@ export default function EtaGuide() {
             {etaSteps.map((step, i) => (
               <li
                 key={step.title}
-                className="flex gap-4 rounded-xl border border-border bg-card p-4 sm:p-5"
+                className="flex gap-4 card-box bg-card p-4 sm:p-5"
               >
                 <span
                   aria-hidden
@@ -383,14 +383,14 @@ export default function EtaGuide() {
             ))}
           </ul>
 
-          <div className="mt-5 rounded-xl border border-border p-4">
+          <div className="mt-5 card-box p-4">
             <h3 className="heading-box text-foreground">
               {etaQuestions.criminal.title}
             </h3>
             <MarkdownBody>{etaQuestions.criminal.body}</MarkdownBody>
           </div>
 
-          <div className="mt-4 rounded-xl border border-border p-4">
+          <div className="mt-4 card-box p-4">
             <h3 className="heading-box text-foreground">
               {etaQuestions.address.title}
             </h3>
@@ -496,7 +496,7 @@ export default function EtaGuide() {
             {etaAfter.emails.map((e) => (
               <li
                 key={e.what}
-                className="flex items-baseline gap-3 rounded-xl border border-border px-4 py-3"
+                className="flex items-baseline gap-3 card-box px-4 py-3"
               >
                 <span className="shrink-0 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                   {e.when}
@@ -511,7 +511,7 @@ export default function EtaGuide() {
             {etaAfter.emailNote}
           </p>
 
-          <dl className="mt-6 grid gap-px overflow-hidden rounded-xl border border-border bg-neutral-200 dark:bg-neutral-700 sm:grid-cols-3">
+          <dl className="mt-6 grid gap-px overflow-hidden card-box bg-neutral-200 dark:bg-neutral-700 sm:grid-cols-3">
             {etaAfter.validity.map((v) => (
               <div key={v.label} className="bg-card p-4">
                 <dt className="text-xs font-semibold text-muted-foreground">
@@ -525,7 +525,7 @@ export default function EtaGuide() {
           </dl>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 承認されたら
               </p>
@@ -543,7 +543,7 @@ export default function EtaGuide() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 入国時に持っていくもの
               </p>
@@ -571,7 +571,7 @@ export default function EtaGuide() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="block rounded-xl border border-border p-4 transition hover:border-emerald-400 dark:hover:border-emerald-500"
+                className="block card-box p-4 transition hover:border-emerald-400 dark:hover:border-emerald-500"
               >
                 <span className="block text-sm font-semibold text-foreground">
                   {l.label}
@@ -611,7 +611,7 @@ export default function EtaGuide() {
             {etaRejected.options.map((o, i) => (
               <div
                 key={o.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
                   選択肢 {i + 1}
@@ -721,7 +721,7 @@ export default function EtaGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 card-box bg-muted p-4 sm:p-6">
         <h2 className="heading-box text-body">
           関連ページ
         </h2>

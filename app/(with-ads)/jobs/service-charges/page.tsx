@@ -230,7 +230,7 @@ export default function ServiceChargeGuidePage() {
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <Link
                   href="/jobs/service-charges/stores"
-                  className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
+                  className="group block card-box p-5 transition hover:border-foreground/40 hover:bg-muted/40"
                 >
                   <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
                     実態調査データ
@@ -245,7 +245,7 @@ export default function ServiceChargeGuidePage() {
 
                 <Link
                   href="/jobs/service-charges/case-story"
-                  className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
+                  className="group block card-box p-5 transition hover:border-foreground/40 hover:bg-muted/40"
                 >
                   <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
                     実例・裁判記録
@@ -262,7 +262,7 @@ export default function ServiceChargeGuidePage() {
             </div>
 
             {content.website && (
-              <div className="rounded-xl border border-border bg-muted/30 p-5">
+              <div className="card-box bg-muted/30 p-5">
                 <p className="text-sm font-semibold text-foreground">
                   参考リンク
                 </p>

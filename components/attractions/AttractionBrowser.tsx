@@ -577,14 +577,14 @@ export default function AttractionBrowser({
         <div className="mt-1.5">{summary}</div>
       </div>
 
-      <div className="hidden space-y-4 rounded-xl border border-border bg-card p-4 sm:block">
+      <div className="hidden space-y-4 card-box bg-card p-4 sm:block">
         {renderControls("attraction", { withSearch: true })}
         <div className="border-t border-border pt-3">{summary}</div>
       </div>
 
       <div ref={resultsRef} className="scroll-mt-32">
         {visible.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border py-16 text-center">
+          <div className="card-box border-dashed py-16 text-center">
             <p className="text-sm text-muted-foreground">
               条件に合うスポットが見つかりませんでした。
             </p>
@@ -632,7 +632,7 @@ export default function AttractionBrowser({
                   </div>
                   <Grid items={cards} showCategory={false} />
                   {rest.length > 0 && (
-                    <div className="rounded-xl border border-dashed border-border p-4">
+                    <div className="card-box border-dashed p-4">
                       <p className="text-xs font-semibold text-muted-foreground">
                         {meta.label}のほかの{rest.length}件
                       </p>

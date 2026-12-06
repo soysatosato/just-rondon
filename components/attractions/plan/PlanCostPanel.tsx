@@ -62,7 +62,7 @@ export default function PlanCostPanel({
   return (
     <section
       id="plan-costs"
-      className="scroll-mt-36 overflow-hidden rounded-2xl border border-border bg-card print:break-inside-avoid print:rounded-none"
+      className="scroll-mt-36 overflow-hidden card-panel bg-card print:break-inside-avoid print:rounded-none"
     >
       <header className="flex flex-wrap items-end justify-between gap-3 border-b border-border bg-muted/40 px-4 py-3">
         <div>

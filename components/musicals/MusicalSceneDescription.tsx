@@ -111,7 +111,7 @@ export default function MusicalSceneDescription({
             {characters.map((character) => (
               <li
                 key={character.name}
-                className="rounded-xl border border-border bg-card p-4"
+                className="card-box bg-card p-4"
               >
                 <div className="flex items-baseline gap-2">
                   <span className="font-bold text-foreground">
@@ -247,7 +247,7 @@ function AppealCard({ appeal }: { appeal: MusicalAppeal }) {
       className={
         isTrivia
           ? "rounded-xl border border-dashed border-primary/30 bg-primary/5 p-4 sm:p-5"
-          : "rounded-xl border border-border bg-card p-4 sm:p-5"
+          : "card-box bg-card p-4 sm:p-5"
       }
     >
       <h4 className="flex items-start gap-2 font-bold text-foreground">
@@ -285,7 +285,7 @@ function FoldedStory({
   return (
     <AccordionItem
       value={value}
-      className="rounded-xl border border-border bg-muted/30 px-4 sm:px-5"
+      className="card-box bg-muted/30 px-4 sm:px-5"
     >
       <AccordionTrigger className="hover:no-underline">
         <span className="flex items-center gap-2.5">

@@ -71,7 +71,7 @@ export default function WhyAnswer({
     <section
       id={id}
       aria-labelledby="why-answer-title"
-      className="overflow-hidden rounded-2xl border border-border"
+      className="overflow-hidden card-panel"
     >
       <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <div className="p-5 sm:p-7">

@@ -165,7 +165,7 @@ export default function StepFreeGuide() {
             })}
           </ul>
 
-          <div className="mt-5 rounded-xl border border-border p-4">
+          <div className="mt-5 card-box p-4">
             <p className="text-sm font-semibold text-foreground">
               {principle.why.title}
             </p>
@@ -187,7 +187,7 @@ export default function StepFreeGuide() {
             {howToCheck.map((h) => (
               <li
                 key={h.n}
-                className="flex gap-4 rounded-xl border border-border p-4 sm:p-5"
+                className="flex gap-4 card-box p-4 sm:p-5"
               >
                 <span
                   aria-hidden
@@ -300,7 +300,7 @@ export default function StepFreeGuide() {
             {assistance.steps.map((s, i) => (
               <li
                 key={s}
-                className="flex gap-3 rounded-xl border border-border p-3"
+                className="flex gap-3 card-box p-3"
               >
                 <span
                   aria-hidden
@@ -319,7 +319,7 @@ export default function StepFreeGuide() {
             {[assistance.nationalRail, assistance.bus].map((t) => (
               <div
                 key={t.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {t.title}
@@ -343,7 +343,7 @@ export default function StepFreeGuide() {
           </p>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 何ができるか
               </p>
@@ -361,7 +361,7 @@ export default function StepFreeGuide() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 乗り方
               </p>
@@ -385,7 +385,7 @@ export default function StepFreeGuide() {
             {bus.fares.map((f) => (
               <li
                 key={f.label}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-xs font-semibold text-muted-foreground">
                   {f.label}
@@ -438,7 +438,7 @@ export default function StepFreeGuide() {
             {taxi.others.map((o) => (
               <div
                 key={o.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {o.title}
@@ -500,7 +500,7 @@ export default function StepFreeGuide() {
             {[attractions.callAhead, attractions.theatre].map((t) => (
               <div
                 key={t.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {t.title}
@@ -517,7 +517,7 @@ export default function StepFreeGuide() {
 
         {/* --------------------------------------------- 7. 宿・トイレ */}
         <Section n={7} id="hotels-toilets">
-          <div className="rounded-xl border border-border p-5">
+          <div className="card-box p-5">
             <p className="text-base font-bold text-foreground">
               {hotelsToilets.hotel.title}
             </p>
@@ -543,7 +543,7 @@ export default function StepFreeGuide() {
           </div>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 {hotelsToilets.toilet.title}
               </p>
@@ -561,7 +561,7 @@ export default function StepFreeGuide() {
                 {hotelsToilets.toilet.radar}
               </p>
             </div>
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 {hotelsToilets.changingPlaces.title}
               </p>
@@ -592,7 +592,7 @@ export default function StepFreeGuide() {
             {[discounts.transport, discounts.pavement].map((d) => (
               <div
                 key={d.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {d.title}
@@ -621,7 +621,7 @@ export default function StepFreeGuide() {
             {planning.rules.map((r, i) => (
               <li
                 key={r.head}
-                className="flex gap-3 rounded-xl border border-border p-4"
+                className="flex gap-3 card-box p-4"
               >
                 <span
                   aria-hidden
@@ -641,7 +641,7 @@ export default function StepFreeGuide() {
             ))}
           </ol>
 
-          <div className="mt-5 rounded-xl border border-border p-5">
+          <div className="mt-5 card-box p-5">
             <p className="text-base font-bold text-foreground">
               {planning.model.title}
             </p>
@@ -702,7 +702,7 @@ export default function StepFreeGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 card-box bg-muted p-4 sm:p-6">
         <h2 className="heading-box text-body">
           関連ページ
         </h2>

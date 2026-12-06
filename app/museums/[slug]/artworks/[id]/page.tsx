@@ -267,7 +267,7 @@ export default async function ArtworkDetailPage({
         </figure>
       )}
 
-      <section className="rounded-xl border border-border bg-card p-5">
+      <section className="card-box bg-card p-5">
         <h2 className="mb-2 border-b border-border pb-2 heading-section">
           作品の概要
         </h2>
@@ -287,7 +287,7 @@ export default async function ArtworkDetailPage({
 
 
       {artwork?.highlights && (
-        <section className="rounded-xl border border-border bg-card p-5">
+        <section className="card-box bg-card p-5">
           <h2 className="mb-2 border-b border-border pb-2 heading-sub">
             ここがポイント
           </h2>

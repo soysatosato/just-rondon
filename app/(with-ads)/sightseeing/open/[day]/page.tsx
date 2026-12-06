@@ -245,7 +245,7 @@ export default async function OpenDayPageView({
           {page.notes.map((note) => (
             <li
               key={note.title}
-              className="rounded-xl border border-border p-4"
+              className="card-box p-4"
             >
               <p className="text-sm font-bold">{note.title}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-body">
@@ -265,7 +265,7 @@ export default async function OpenDayPageView({
 
       <section
         aria-labelledby="about-list"
-        className="mt-10 rounded-xl border border-border bg-muted p-5"
+        className="mt-10 card-box bg-muted p-5"
       >
         <h2
           id="about-list"

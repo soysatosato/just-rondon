@@ -67,7 +67,7 @@ export default function EtaGlossary() {
             <p className="text-xs font-bold tracking-wide text-muted-foreground">
               {group.label}
             </p>
-            <ul className="mt-2 divide-y divide-border rounded-xl border border-border">
+            <ul className="mt-2 divide-y divide-border card-box">
               {group.entries.map((entry) => (
                 <li key={entry.en} className="px-3 py-2.5">
                   <p className="font-mono text-sm font-medium text-foreground">

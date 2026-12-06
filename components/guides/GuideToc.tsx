@@ -14,7 +14,7 @@ export default function GuideToc({
   return (
     <nav
       aria-label="目次"
-      className="rounded-xl border border-border bg-muted p-5"
+      className="card-box bg-muted p-5"
     >
       <h2 className="heading-box text-body">
         目次

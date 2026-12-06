@@ -177,6 +177,20 @@
   }
 
   /*
+    枠の2種類。以前は手作りの枠が453か所・20通りあった。地の色(bg-card・
+    bg-muted・状態の色)と余白は使う側で付ける。
+      card-box    カード・注意書き・一覧の枠(角丸12px)
+      card-panel  ページの中の大きな面(角丸16px)
+  */
+  .card-box {
+    @apply rounded-xl border border-border;
+  }
+
+  .card-panel {
+    @apply rounded-2xl border border-border;
+  }
+
+  /*
    * スタンプ帳の台紙。生成りの紙に、薄い方眼の点。
    * スタンプは mix-blend-multiply で押すので、ライトでは紙に染みて見える。
    */

@@ -232,7 +232,7 @@ export default function LoginMethodsSection({
   return (
     <section
       aria-labelledby="login-heading"
-      className="rounded-xl border border-border p-5 sm:p-6"
+      className="card-box p-5 sm:p-6"
     >
       <h2 id="login-heading" className="heading-box">
         ログイン方法

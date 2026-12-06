@@ -104,7 +104,7 @@ export default function TravelTipsGuide() {
           {outdatedFacts.map((f) => (
             <li
               key={f.wrong}
-              className="rounded-xl border border-border p-4"
+              className="card-box p-4"
             >
               <p className="text-xs text-muted-foreground line-through">
                 {f.wrong}
@@ -123,7 +123,7 @@ export default function TravelTipsGuide() {
           入口は節名ではなく質問の形にする。
           このページを開く人は通読しに来ていない。
         */}
-        <div className="mt-8 rounded-xl border border-border bg-muted p-5">
+        <div className="mt-8 card-box bg-muted p-5">
           <p className="text-sm font-semibold text-body">
             探しているのはどれですか
           </p>
@@ -196,7 +196,7 @@ export default function TravelTipsGuide() {
             {beforeYouFly.others.map((o) => (
               <div
                 key={o.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {o.title}
@@ -244,7 +244,7 @@ export default function TravelTipsGuide() {
           </div>
 
           {/* 判定の根拠を、読者が手元の充電器で確かめられる形に。 */}
-          <div className="mt-5 rounded-xl border border-border p-5">
+          <div className="mt-5 card-box p-5">
             <p className="text-sm font-bold text-foreground">
               {power.rule.title}
             </p>
@@ -287,7 +287,7 @@ export default function TravelTipsGuide() {
             </p>
           </div>
 
-          <div className="mt-5 overflow-hidden rounded-xl border border-border">
+          <div className="mt-5 overflow-hidden card-box">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-muted">
@@ -328,7 +328,7 @@ export default function TravelTipsGuide() {
             {weatherRules.map((r) => (
               <div
                 key={r.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {r.title}
@@ -398,7 +398,7 @@ export default function TravelTipsGuide() {
             ))}
           </div>
 
-          <div className="mt-5 rounded-xl border border-border p-4">
+          <div className="mt-5 card-box p-4">
             <p className="text-sm font-semibold text-foreground">
               {connectivity.wifi.title}
             </p>
@@ -439,7 +439,7 @@ export default function TravelTipsGuide() {
             {health.triage.map((t) => (
               <li
                 key={t.when}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-xs font-semibold text-muted-foreground">
                   {t.when}
@@ -456,7 +456,7 @@ export default function TravelTipsGuide() {
             ))}
           </ul>
 
-          <div className="mt-5 rounded-xl border border-border p-4">
+          <div className="mt-5 card-box p-4">
             <p className="text-sm font-semibold text-foreground">
               {health.medication.title}
             </p>
@@ -465,7 +465,7 @@ export default function TravelTipsGuide() {
             </p>
           </div>
 
-          <div className="mt-4 rounded-xl border border-border bg-muted p-4">
+          <div className="mt-4 card-box bg-muted p-4">
             <p className="text-sm font-semibold text-foreground">
               {health.longStay.title}
             </p>
@@ -547,7 +547,7 @@ export default function TravelTipsGuide() {
             {safety.actions.map((a, i) => (
               <li
                 key={a.do}
-                className="flex gap-3 rounded-xl border border-border p-3"
+                className="flex gap-3 card-box p-3"
               >
                 <span
                   aria-hidden
@@ -570,7 +570,7 @@ export default function TravelTipsGuide() {
           </ol>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 スリが多発する場所
               </p>
@@ -585,7 +585,7 @@ export default function TravelTipsGuide() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-xl border border-border p-4">
+            <div className="card-box p-4">
               <p className="text-sm font-semibold text-foreground">
                 {safety.taxi.title}
               </p>
@@ -604,7 +604,7 @@ export default function TravelTipsGuide() {
             {money.points.map((p) => (
               <li
                 key={p.head}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {p.head}
@@ -662,7 +662,7 @@ export default function TravelTipsGuide() {
             {calendar.others.map((o) => (
               <div
                 key={o.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {o.title}
@@ -681,7 +681,7 @@ export default function TravelTipsGuide() {
             {manners.map((m) => (
               <li
                 key={m.head}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {m.head}
@@ -732,7 +732,7 @@ export default function TravelTipsGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 card-box bg-muted p-4 sm:p-6">
         <h2 className="heading-box text-body">
           関連ページ
         </h2>

@@ -183,7 +183,7 @@ export default async function StorePage({ params }: Props) {
                 同じ{store.postcode?.split(" ")[0]}エリア
               </span>
             </h2>
-            <ul className="mt-4 divide-y divide-border overflow-hidden rounded-xl border border-border">
+            <ul className="mt-4 divide-y divide-border overflow-hidden card-box">
               {nearby.map((s) => (
                 <StoreRow key={s.placeId} store={s} />
               ))}
@@ -191,7 +191,7 @@ export default async function StorePage({ params }: Props) {
           </section>
         )}
 
-        <section className="mt-12 rounded-xl border border-border p-5 sm:p-6">
+        <section className="mt-12 card-box p-5 sm:p-6">
           <h2 className="heading-box">
             この数字を読む前に
           </h2>

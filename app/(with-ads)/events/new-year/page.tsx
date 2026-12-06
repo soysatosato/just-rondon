@@ -219,7 +219,7 @@ export default function NewYearPage() {
                 </p>
               )}
             </div>
-            <div className="rounded-2xl border border-border p-5">
+            <div className="card-panel p-5">
               <p className="text-xs font-bold text-muted-foreground">着いた日に届く</p>
               <p className="mt-1 text-lg font-bold">イギリスから出す</p>
               <p className="mt-2 text-sm leading-relaxed text-body">
@@ -249,7 +249,7 @@ export default function NewYearPage() {
           lead="ロンドンの年越しは、テムズ川のロンドン・アイの周りで上がる花火です。有料のチケット制で、チケットが無いと川沿いの観覧エリアには入れません。"
         >
           {nye && nyeEdition && (
-            <div className="rounded-2xl border border-border p-5">
+            <div className="card-panel p-5">
               <p className="text-lg font-bold">
                 <Link href="/events/new-years-eve-fireworks" className="underline-offset-2 hover:underline">
                   {nye.title}
@@ -303,7 +303,7 @@ export default function NewYearPage() {
           lead="元日の昼は、ピカデリーからホワイトホールまでのパレードがあります。沿道で見るのは無料です。英国の祝日なので、休む館や店があります。"
         >
           {parade && paradeEdition && (
-            <div className="rounded-2xl border border-border p-5">
+            <div className="card-panel p-5">
               <p className="text-lg font-bold">
                 <Link href="/events/new-years-day-parade" className="underline-offset-2 hover:underline">
                   {parade.title}
@@ -384,7 +384,7 @@ export default function NewYearPage() {
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(NEW_YEAR_CHECKED)}</p>
           </div>
-          <details className="mt-4 rounded-xl border border-border p-4">
+          <details className="mt-4 card-box p-4">
             <summary className="cursor-pointer text-sm font-semibold">出典の一覧({sources.size}件)</summary>
             <ul className="mt-3 space-y-1.5 text-sm">
               {[...sources.values()].map((source) => (

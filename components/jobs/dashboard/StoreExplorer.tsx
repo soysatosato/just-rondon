@@ -103,7 +103,7 @@ export default function StoreExplorer({
       </div>
 
       {visible.length > 0 ? (
-        <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+        <ul className="divide-y divide-border overflow-hidden card-box">
           {visible.map((s) => (
             <StoreRow key={s.placeId} store={s} />
           ))}
@@ -111,7 +111,7 @@ export default function StoreExplorer({
       ) : query.trim() && !queryHasMatch ? (
         // 店名で探して見つからなかった人は、その店で働いた人かもしれない。
         // 打った店名を持ったままアンケートへ渡し、探し直させない。
-        <div className="rounded-xl border border-dashed border-border p-8 text-center">
+        <div className="card-box border-dashed p-8 text-center">
           <p className="text-sm font-medium text-foreground">
             「{query.trim()}」への回答はまだありません
           </p>
@@ -123,7 +123,7 @@ export default function StoreExplorer({
           </Button>
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-border p-8 text-center">
+        <div className="card-box border-dashed p-8 text-center">
           <p className="text-sm font-medium text-foreground">
             条件に一致する店舗はありません
           </p>

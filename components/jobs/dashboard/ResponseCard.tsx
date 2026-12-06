@@ -91,7 +91,7 @@ export default function ResponseCard({
     record.serviceChargeComment || record.mealComment || record.generalComment;
 
   return (
-    <article className="overflow-hidden rounded-xl border border-border bg-card">
+    <article className="overflow-hidden card-box bg-card">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border bg-muted/30 px-5 py-3">
         {showStoreName ? (
           <Link

@@ -38,7 +38,7 @@ export default function MusicalPracticalFacts({
   return (
     <section
       id="before-you-go"
-      className="scroll-mt-24 rounded-2xl border border-border bg-card p-6 sm:p-8"
+      className="scroll-mt-24 card-panel bg-card p-6 sm:p-8"
     >
       <h2 className="heading-section text-foreground mb-2">
         観に行く前に

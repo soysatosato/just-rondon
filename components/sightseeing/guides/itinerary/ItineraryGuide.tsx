@@ -119,7 +119,7 @@ export default function ItineraryGuide() {
           {itineraryMeta.summary}
         </p>
 
-        <div className="mt-6 rounded-xl border border-border bg-muted p-4">
+        <div className="mt-6 card-box bg-muted p-4">
           <p className="text-sm font-semibold text-body">
             このコースの前提
           </p>
@@ -345,7 +345,7 @@ export default function ItineraryGuide() {
             {otherPlans.map((p) => (
               <div
                 key={p.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {p.title}
@@ -364,7 +364,7 @@ export default function ItineraryGuide() {
             {[tips.time, tips.weekday].map((t) => (
               <div
                 key={t.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {t.title}
@@ -386,7 +386,7 @@ export default function ItineraryGuide() {
             ))}
           </div>
 
-          <div className="mt-4 rounded-xl border border-border p-4">
+          <div className="mt-4 card-box p-4">
             <p className="text-sm font-semibold text-foreground">
               {tips.walking.title}
             </p>
@@ -430,7 +430,7 @@ export default function ItineraryGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 card-box bg-muted p-4 sm:p-6">
         <h2 className="heading-box text-body">
           関連ページ
         </h2>

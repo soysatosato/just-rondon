@@ -92,7 +92,7 @@ export default function EventGuidesPage() {
           <li key={entry.key}>
             <Link
               href={entry.href}
-              className="group block rounded-xl border border-border p-5 transition hover:border-emerald-400"
+              className="group block card-box p-5 transition hover:border-emerald-400"
             >
               <p className="text-xs font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                 {entry.timing}

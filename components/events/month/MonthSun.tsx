@@ -18,7 +18,7 @@ export default function MonthSun({
 }) {
   return (
     <div>
-      <div className="overflow-hidden rounded-xl border border-border">
+      <div className="overflow-hidden card-box">
         <table className="w-full text-sm">
           <thead className="bg-neutral-50 text-xs text-muted-foreground dark:bg-neutral-800/60">
             <tr>

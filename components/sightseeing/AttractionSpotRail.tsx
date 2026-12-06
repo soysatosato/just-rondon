@@ -47,7 +47,7 @@ export default function AttractionSpotRail({
             href={attractionPagePath(spot.slug)}
             className="group block"
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border">
+            <div className="relative aspect-[4/3] overflow-hidden card-box">
               <Image
                 src={spot.image}
                 unoptimized={!isResizableImage(spot.image)}

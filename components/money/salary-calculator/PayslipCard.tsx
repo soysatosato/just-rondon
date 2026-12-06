@@ -106,7 +106,7 @@ export default function PayslipCard({
         </p>
       </div>
 
-      <div className="mt-3 rounded-xl border border-dashed border-border bg-background/60 px-4 py-2">
+      <div className="mt-3 card-box border-dashed bg-background/60 px-4 py-2">
         <p className="pt-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           Payments
         </p>

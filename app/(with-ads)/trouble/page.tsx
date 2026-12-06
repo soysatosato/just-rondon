@@ -369,7 +369,7 @@ export default function TroubleHubPage() {
         })}
       </section>
 
-      <section className="mt-10 rounded-xl border border-border bg-muted p-6">
+      <section className="mt-10 card-box bg-muted p-6">
         <h2 className="heading-box text-body">
           在英国日本国大使館
         </h2>
@@ -405,7 +405,7 @@ export default function TroubleHubPage() {
 
       <GuideFaq items={FAQ_ITEMS} />
 
-      <div className="mt-10 rounded-xl border border-border bg-muted p-6">
+      <div className="mt-10 card-box bg-muted p-6">
         <h2 className="heading-box text-body">
           あわせて読みたい
         </h2>

@@ -390,7 +390,7 @@ export default async function MonthPage({
                 {guide.wear.items.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-xl border border-border p-4"
+                    className="card-box p-4"
                   >
                     <dt className="text-sm font-bold text-foreground">
                       {item.label}
@@ -452,7 +452,7 @@ export default async function MonthPage({
               {guide.tips.map((tip) => (
                 <li
                   key={tip.title}
-                  className="rounded-xl border border-border p-4"
+                  className="card-box p-4"
                 >
                   <p className="text-sm font-bold text-foreground">
                     {tip.title}
@@ -532,7 +532,7 @@ export default async function MonthPage({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="block rounded-xl border border-border px-4 py-3 text-sm font-medium text-foreground transition hover:border-emerald-400"
+                className="block card-box px-4 py-3 text-sm font-medium text-foreground transition hover:border-emerald-400"
               >
                 {link.label}
               </Link>
@@ -543,7 +543,7 @@ export default async function MonthPage({
 
       <MonthNav month={month} />
 
-      <section className="mt-12 rounded-xl border border-border bg-muted p-6">
+      <section className="mt-12 card-box bg-muted p-6">
         <h2 className="heading-box text-body">
           参考・公式情報
         </h2>

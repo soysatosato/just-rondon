@@ -79,7 +79,7 @@ export function SurveyAskCard({
   return (
     <section
       className={cn(
-        "rounded-xl border border-border bg-muted/40 p-5 sm:p-6",
+        "card-box bg-muted/40 p-5 sm:p-6",
         className,
       )}
     >

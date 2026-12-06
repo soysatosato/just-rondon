@@ -223,7 +223,7 @@ export default function SpotKeyFacts({
   return (
     <section
       aria-label="早わかり"
-      className="rounded-2xl border border-border bg-muted/40 p-4 sm:p-5"
+      className="card-panel bg-muted/40 p-4 sm:p-5"
     >
       {/*
         dl の各組は div > dt + dd に限る(間に div を挟むと、読み上げで

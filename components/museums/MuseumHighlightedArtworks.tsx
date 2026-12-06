@@ -54,7 +54,7 @@ export default function HighlightedArtworks({
             >
               <Link
                 href={`/museums/${slug}/artworks/${artwork.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition hover:shadow-lg"
+                className="group flex h-full flex-col overflow-hidden card-box bg-card transition hover:shadow-lg"
               >
                 {/*
                   画像がある作品は写真の上に題名を重ねる。画像の無い作品

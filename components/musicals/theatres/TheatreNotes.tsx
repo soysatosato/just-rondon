@@ -26,7 +26,7 @@ export default function TheatreNotes({
   if (!hasSections) {
     if (!notes) return null;
     return (
-      <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+      <section className="card-panel bg-card p-6 sm:p-8">
         <h2 className="mb-4 heading-section">
           この劇場で知っておきたいこと
         </h2>
@@ -38,21 +38,21 @@ export default function TheatreNotes({
   return (
     <div className="space-y-6">
       {intro && (
-        <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <section className="card-panel bg-card p-6 sm:p-8">
           <SectionHeading icon={Building}>どんな劇場か</SectionHeading>
           <Prose>{intro}</Prose>
         </section>
       )}
 
       {seatingNotes && (
-        <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <section className="card-panel bg-card p-6 sm:p-8">
           <SectionHeading icon={Armchair}>座席の選び方</SectionHeading>
           <Prose>{seatingNotes}</Prose>
         </section>
       )}
 
       {visitNotes && (
-        <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <section className="card-panel bg-card p-6 sm:p-8">
           <SectionHeading icon={Footprints}>当日の動き方</SectionHeading>
           <Prose>{visitNotes}</Prose>
         </section>

@@ -173,7 +173,7 @@ export default function SectionHub({
       ))}
 
       {aside && (
-        <section className="mt-8 rounded-xl border border-border bg-muted/40 p-5">
+        <section className="mt-8 card-box bg-muted/40 p-5">
           <h2 className="heading-box">{aside.heading}</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
             {aside.note}

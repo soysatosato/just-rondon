@@ -160,7 +160,7 @@ export default async function TheatreDetailPage({
                   <Link
                     key={m.slug}
                     href={`/musicals/${m.slug}`}
-                    className="group flex gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:border-primary hover:shadow-lg"
+                    className="group flex gap-4 card-panel bg-card p-4 shadow-sm transition hover:border-primary hover:shadow-lg"
                   >
                     <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-xl">
                       <Image
@@ -245,7 +245,7 @@ export default async function TheatreDetailPage({
           </section>
         )}
 
-        <section className="rounded-2xl border border-border bg-muted/40 p-6">
+        <section className="card-panel bg-muted/40 p-6">
           <p className="text-sm leading-relaxed text-muted-foreground">
             劇場へ向かう前に、
             <Link
@@ -286,7 +286,7 @@ function HeaderFact({
   value: React.ReactNode;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-border bg-card p-3">
+    <div className="flex items-start gap-3 card-box bg-card p-3">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
         <Icon size={16} />
       </span>

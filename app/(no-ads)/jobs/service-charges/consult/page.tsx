@@ -107,7 +107,7 @@ export default function ConsultPage() {
           </div>
         </div>
 
-        <p className="rounded-xl border border-border bg-muted p-4 text-sm leading-7">
+        <p className="card-box bg-muted p-4 text-sm leading-7">
           1週間を目安に、メールで返信します。費用はかかりません。期限が迫っているときは、返信を待たずに
           <a
             href={ACAS_EARLY_CONCILIATION_URL}

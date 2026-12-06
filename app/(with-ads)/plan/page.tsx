@@ -135,7 +135,7 @@ export default async function PlanPage() {
           {CAPABILITIES.map((item) => (
             <li
               key={item.title}
-              className="flex gap-3 rounded-xl border border-border bg-card p-4"
+              className="flex gap-3 card-box bg-card p-4"
             >
               <item.icon
                 className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600 dark:text-indigo-400"
@@ -157,7 +157,7 @@ export default async function PlanPage() {
         移動時間をどう出しているかは書いておかないと、直線距離からの
         概算を乗換案内の代わりに使われる。
       */}
-      <section className="mt-6 max-w-3xl space-y-3 rounded-2xl border border-border bg-muted/30 p-5 text-sm leading-relaxed text-muted-foreground print:hidden">
+      <section className="mt-6 max-w-3xl space-y-3 card-panel bg-muted/30 p-5 text-sm leading-relaxed text-muted-foreground print:hidden">
         <h2 className="heading-box text-foreground">
           この数字の作り方
         </h2>

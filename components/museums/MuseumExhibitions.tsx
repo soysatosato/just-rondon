@@ -49,7 +49,7 @@ export default function MuseumExhibitions({
         {current.map((exhibition) => (
           <div
             key={exhibition.id}
-            className="rounded-xl border border-border bg-card p-5"
+            className="card-box bg-card p-5"
           >
             <div className="flex items-start justify-between gap-3">
               <h3 className="font-bold leading-snug tracking-tight">

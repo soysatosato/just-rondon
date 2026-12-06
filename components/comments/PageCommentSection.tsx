@@ -275,7 +275,7 @@ export default function PageCommentSection({
           {comments.map((c) => (
             <li
               key={c.id}
-              className="rounded-xl border border-border bg-muted p-4"
+              className="card-box bg-muted p-4"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-sm font-semibold text-body">

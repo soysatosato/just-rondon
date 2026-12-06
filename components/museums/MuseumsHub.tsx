@@ -156,7 +156,7 @@ export default function MuseumsHub({
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl border border-border bg-card px-4 py-3"
+              className="card-box bg-card px-4 py-3"
             >
               <dt className="text-xs text-muted-foreground">{stat.label}</dt>
               <dd className="mt-1 text-2xl font-bold tracking-tight">
@@ -279,7 +279,7 @@ export default function MuseumsHub({
           {PRACTICAL_TIPS.map(({ icon: Icon, title, body }) => (
             <div
               key={title}
-              className="rounded-xl border border-border bg-card p-5"
+              className="card-box bg-card p-5"
             >
               <div className="flex items-center gap-2">
                 <Icon className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-500" />
@@ -329,7 +329,7 @@ export default function MuseumsHub({
           ].map((step) => (
             <li
               key={step.time}
-              className="flex flex-col gap-2 rounded-xl border border-border bg-card p-5 sm:flex-row sm:gap-5"
+              className="flex flex-col gap-2 card-box bg-card p-5 sm:flex-row sm:gap-5"
             >
               <div className="flex shrink-0 items-start gap-2 sm:w-24">
                 <CalendarClock className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400 sm:mt-0.5" />
@@ -358,7 +358,7 @@ export default function MuseumsHub({
             展示の「並び方」を見る
           </h2>
         </div>
-        <div className="rounded-xl border border-border bg-card p-6 space-y-4">
+        <div className="card-box bg-card p-6 space-y-4">
           <p className="text-sm leading-relaxed text-muted-foreground">
             多くの人は作品そのものを見るために美術館へ行きます。ただ、
             <span className="font-medium text-foreground">
@@ -406,7 +406,7 @@ export default function MuseumsHub({
         </div>
         {/* 開閉は details/summary。閉じていても答えが DOM にあり、Google が
             本文として読める(理由は components/guides/GuideFaq.tsx)。 */}
-        <div className="rounded-xl border border-border bg-card px-5">
+        <div className="card-box bg-card px-5">
           {museumsFaqItems.map((item, i) => (
             <details
               key={item.question}
@@ -428,7 +428,7 @@ export default function MuseumsHub({
       </section>
 
       {/* 締め */}
-      <section className="rounded-2xl border border-border bg-gradient-to-br from-indigo-50 via-background to-sky-50 p-8 text-center dark:from-indigo-950/30 dark:via-background dark:to-sky-950/20">
+      <section className="card-panel bg-gradient-to-br from-indigo-50 via-background to-sky-50 p-8 text-center dark:from-indigo-950/30 dark:via-background dark:to-sky-950/20">
         <h2 className="heading-section">
           どこから始めますか
         </h2>

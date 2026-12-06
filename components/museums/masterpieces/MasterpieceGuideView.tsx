@@ -18,7 +18,7 @@ import { responsiveImage } from "@/lib/wikimedia-image";
  * 行き方 → 何を見るか → 背景。本文はプレーンテキスト(マークダウンは描かない)。
  */
 
-const sectionClass = "rounded-xl border border-border bg-card p-5";
+const sectionClass = "card-box bg-card p-5";
 const headingClass =
   "mb-3 border-b border-border pb-2 text-lg font-bold tracking-tight md:text-xl";
 const linkClass =

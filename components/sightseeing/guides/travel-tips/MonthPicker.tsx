@@ -52,7 +52,7 @@ export default function MonthPicker() {
       </div>
 
       {current ? (
-        <div className="mt-4 rounded-xl border border-border bg-card p-5">
+        <div className="mt-4 card-box bg-card p-5">
           <div className="flex flex-wrap items-baseline gap-3">
             <p className="text-2xl font-bold text-foreground">
               {current.month}月
@@ -115,7 +115,7 @@ export default function MonthPicker() {
             <li key={m.month}>
               <Link
                 href={eventMonthPath(m.month)}
-                className="block h-full rounded-xl border border-border p-3 transition hover:border-emerald-400"
+                className="block h-full card-box p-3 transition hover:border-emerald-400"
               >
                 <p className="flex items-baseline gap-2">
                   <span className="text-base font-bold text-foreground">

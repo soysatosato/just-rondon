@@ -76,7 +76,7 @@ export default function DestinationChooser({
 
   return (
     <div>
-      <div className="rounded-xl border border-border bg-muted p-5">
+      <div className="card-box bg-muted p-5">
         <p className="text-sm font-semibold text-body">
           どれだけ時間がありますか
         </p>
@@ -164,7 +164,7 @@ export default function DestinationChooser({
       </ul>
 
       {ranked.length === 0 && (
-        <p className="mt-5 rounded-xl border border-border p-5 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-5 card-box p-5 text-sm leading-relaxed text-muted-foreground">
           その組み合わせに当てはまる行き先はありません。条件を減らしてみてください。
         </p>
       )}

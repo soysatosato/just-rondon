@@ -7,7 +7,7 @@ import { formatRange, type ResolvedItem } from "@/lib/christmas";
  */
 export default function FreeList({ items }: { items: ResolvedItem[] }) {
   return (
-    <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+    <ul className="divide-y divide-border card-panel bg-card">
       {items.map((item) => (
         <li key={item.slug} className="flex items-start gap-3 p-4">
           <span

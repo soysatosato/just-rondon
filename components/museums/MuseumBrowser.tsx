@@ -269,7 +269,7 @@ export default function MuseumBrowser({
       </section>
 
       {/* 検索・絞り込み */}
-      <div className="space-y-4 rounded-xl border border-border bg-card p-4">
+      <div className="space-y-4 card-box bg-card p-4">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -382,7 +382,7 @@ export default function MuseumBrowser({
 
       {/* 一覧 */}
       {visible.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border py-16 text-center">
+        <div className="card-box border-dashed py-16 text-center">
           <p className="text-sm text-muted-foreground">
             条件に合う館が見つかりませんでした。
           </p>
@@ -428,7 +428,7 @@ export default function MuseumBrowser({
           絞り込んだ {visible.length} 館を表示しています。
           泊まる場所の近くにどの館があるかを確認できます。
         </p>
-        <div className="h-[420px] overflow-hidden rounded-xl border border-border">
+        <div className="h-[420px] overflow-hidden card-box">
           <MuseumsMapComponent museums={visible} />
         </div>
       </section>

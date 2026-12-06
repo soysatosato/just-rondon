@@ -109,7 +109,7 @@ export default function MasterpieceStatus({
   return (
     <section
       aria-labelledby="masterpiece-status"
-      className="rounded-2xl border border-border bg-muted/40 p-4 sm:p-5"
+      className="card-panel bg-muted/40 p-4 sm:p-5"
     >
       <h2
         id="masterpiece-status"

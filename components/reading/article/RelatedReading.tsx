@@ -44,7 +44,7 @@ export default function RelatedReading({
             <li key={item.key}>
               <Link
                 href={item.href}
-                className="group flex h-full gap-3 rounded-xl border border-border p-3 transition-colors hover:border-neutral-300 hover:bg-muted dark:hover:border-neutral-700"
+                className="group flex h-full gap-3 card-box p-3 transition-colors hover:border-neutral-300 hover:bg-muted dark:hover:border-neutral-700"
               >
                 {item.image ? (
                   <img

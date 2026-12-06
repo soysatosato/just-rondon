@@ -125,7 +125,7 @@ export default function FootballFixturesPage() {
 
       <section
         aria-labelledby="when-confirmed"
-        className="mt-8 rounded-2xl border border-border bg-neutral-50 p-4 dark:bg-neutral-900/60 sm:p-5"
+        className="mt-8 card-panel bg-neutral-50 p-4 dark:bg-neutral-900/60 sm:p-5"
       >
         <h2 id="when-confirmed" className="heading-sub">
           日時はいつ決まるか
@@ -258,7 +258,7 @@ export default function FootballFixturesPage() {
 
       <section
         aria-labelledby="sources"
-        className="mt-10 rounded-xl border border-border bg-muted p-5"
+        className="mt-10 card-box bg-muted p-5"
       >
         <h2 id="sources" className="heading-box text-body">
           このページの日程について

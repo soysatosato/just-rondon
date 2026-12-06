@@ -233,7 +233,7 @@ export default function ChristmasLightsPage() {
 
         <XmasSection n={n("this-year")} id="this-year" title={`${year}年の見どころ`}>
           <ul className="space-y-3">
-            <li className="rounded-xl border border-border p-4 text-sm leading-relaxed">
+            <li className="card-box p-4 text-sm leading-relaxed">
               <p className="font-bold">車の入らないオックスフォード・ストリート</p>
               <p className="mt-1 text-body">
                 10月26日から、オーチャード・ストリート(セルフリッジズの角)からグレート・ポートランド・ストリートまでの約0.9kmが車両通行止めになりました。オックスフォード・サーカスの交差点も含みます。灯りのある冬に、この区間を車道ごと歩けるのは今年が初めてです。
@@ -243,7 +243,7 @@ export default function ChristmasLightsPage() {
                 checkedAt={SEASON_CHECKED}
               />
             </li>
-            <li className="rounded-xl border border-border p-4 text-sm leading-relaxed">
+            <li className="card-box p-4 text-sm leading-relaxed">
               <p className="font-bold">ハリー・ポッターの灯り</p>
               <p className="mt-1 text-body">
                 11月9日に点いたオックスフォード・ストリートの灯りは、おなじみの星空の飾りに、ハリー・ポッターの飾りを重ねたものです。通りから少し入ったハノーヴァー・スクエアには、ハリー・ポッターのツリーが1月5日まで立ちます。スタジオツアーの冬の催し「ホグワーツ・イン・ザ・スノー」と合わせて、
@@ -262,7 +262,7 @@ export default function ChristmasLightsPage() {
                 checkedAt={SEASON_CHECKED}
               />
             </li>
-            <li className="rounded-xl border border-border p-4 text-sm leading-relaxed">
+            <li className="card-box p-4 text-sm leading-relaxed">
               <p className="font-bold">10周年の天使と、車の入らない土曜</p>
               <p className="mt-1 text-body">
                 リージェント・ストリートの天使の灯りは、2016年に始まって今年で10周年です。記念の新しい飾りが加わりましたが、何が新しいかは通りの公式サイトも明かさず、歩いて探してほしいとしています。12月5日(土)は終日、通りが車両通行止めになり、車道まで広がって灯りを見上げられます。
@@ -482,7 +482,7 @@ export default function ChristmasLightsPage() {
             ].map((tip) => (
               <li
                 key={tip.title}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-bold">{tip.title}</p>
                 <p className="mt-1 text-sm leading-relaxed text-body">{tip.body}</p>

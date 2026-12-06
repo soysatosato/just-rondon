@@ -56,7 +56,7 @@ export default function StoreDirectory({
 
   if (groups.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border p-8 text-center">
+      <div className="card-box border-dashed p-8 text-center">
         <p className="text-sm font-medium text-foreground">
           まだ公開できる店舗がありません
         </p>
@@ -76,7 +76,7 @@ export default function StoreDirectory({
               {group.stores.length}店舗
             </p>
           </div>
-          <ul className="mt-3 divide-y divide-border overflow-hidden rounded-xl border border-border">
+          <ul className="mt-3 divide-y divide-border overflow-hidden card-box">
             {group.stores.map((store) => (
               <StoreRow key={store.placeId} store={store} />
             ))}

@@ -121,7 +121,7 @@ export default async function PassesGuide() {
           {conditions.map((c, i) => (
             <li
               key={c.id}
-              className="rounded-xl border border-border p-4"
+              className="card-box p-4"
             >
               <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
                 条件 {i + 1}
@@ -136,7 +136,7 @@ export default async function PassesGuide() {
           ))}
         </ul>
 
-        <div className="mt-4 rounded-xl border border-border bg-muted p-4">
+        <div className="mt-4 card-box bg-muted p-4">
           <p className="text-sm font-bold text-foreground">
             こういう旅程なら買わないでください
           </p>
@@ -248,7 +248,7 @@ export default async function PassesGuide() {
             {breakEven.verdicts.map((v) => (
               <li
                 key={v.days}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-xs font-bold text-muted-foreground">
                   {v.days}日券 {gbp(v.price)}
@@ -299,7 +299,7 @@ export default async function PassesGuide() {
             {covered.intro}
           </p>
 
-          <p className="mt-3 rounded-xl border border-border bg-muted p-4 text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-3 card-box bg-muted p-4 text-xs leading-relaxed text-muted-foreground">
             {covered.caveat}
           </p>
 
@@ -317,7 +317,7 @@ export default async function PassesGuide() {
                     <li key={spot.slug}>
                       <Link
                         href={attractionPagePath(spot.slug)}
-                        className="block rounded-xl border border-border p-3 text-sm transition hover:border-emerald-400 dark:hover:border-emerald-500"
+                        className="block card-box p-3 text-sm transition hover:border-emerald-400 dark:hover:border-emerald-500"
                       >
                         <span className="font-semibold text-foreground">
                           {spot.name}
@@ -360,7 +360,7 @@ export default async function PassesGuide() {
             {notIncluded.rows.map((r) => (
               <li
                 key={r.name}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {r.name}
@@ -427,7 +427,7 @@ export default async function PassesGuide() {
             ))}
           </ul>
 
-          <div className="mt-4 rounded-xl border border-border bg-muted p-4">
+          <div className="mt-4 card-box bg-muted p-4">
             <p className="text-sm font-bold text-foreground">
               {goldenPassNote.name}
             </p>
@@ -443,7 +443,7 @@ export default async function PassesGuide() {
             {traps.map((t) => (
               <li
                 key={t.id}
-                className="rounded-xl border border-border p-4"
+                className="card-box p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {t.title}
@@ -475,7 +475,7 @@ export default async function PassesGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 card-box bg-muted p-4 sm:p-6">
         <h2 className="heading-box text-body">
           関連ページ
         </h2>

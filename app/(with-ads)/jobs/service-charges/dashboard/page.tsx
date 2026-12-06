@@ -162,7 +162,7 @@ export default async function DashboardPage() {
         </section>
 
         {/* 法律の要点 */}
-        <section className="mt-12 rounded-xl border border-border p-5 sm:p-6">
+        <section className="mt-12 card-box p-5 sm:p-6">
           <h2 className="heading-box">
             数字を読む前に知っておくこと
           </h2>
@@ -209,7 +209,7 @@ export default async function DashboardPage() {
         <section className="mt-12 grid gap-3 sm:grid-cols-2">
           <Link
             href="/jobs/service-charges/case-story"
-            className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
+            className="group block card-box p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
             <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               実例・裁判記録
@@ -225,7 +225,7 @@ export default async function DashboardPage() {
 
           <Link
             href="/jobs/service-charges/case-story/check-your-service-charge"
-            className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
+            className="group block card-box p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
             <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               計算する
@@ -240,7 +240,7 @@ export default async function DashboardPage() {
 
           <Link
             href="/jobs/minimum-wage"
-            className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
+            className="group block card-box p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
             <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               給与明細の見方
@@ -255,7 +255,7 @@ export default async function DashboardPage() {
 
           <Link
             href="/jobs/employment-contract"
-            className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
+            className="group block card-box p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
             <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               労働契約の基本

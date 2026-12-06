@@ -99,7 +99,7 @@ export default async function ThanksPageEn({ searchParams }: Props) {
           <Link
             href={storePath(store.slug)}
             hrefLang="ja"
-            className="group mt-6 flex items-center justify-between gap-4 rounded-xl border border-border p-4 transition hover:border-foreground/40 hover:bg-muted/40"
+            className="group mt-6 flex items-center justify-between gap-4 card-box p-4 transition hover:border-foreground/40 hover:bg-muted/40"
           >
             <div className="min-w-0">
               <p className="text-xs text-muted-foreground">
@@ -133,7 +133,7 @@ export default async function ThanksPageEn({ searchParams }: Props) {
             {NEXT_STEPS.map((step, i) => (
               <li
                 key={step.title}
-                className="flex gap-3 rounded-xl border border-border p-5"
+                className="flex gap-3 card-box p-5"
               >
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold tabular-nums text-muted-foreground">
                   {i + 1}
@@ -168,7 +168,7 @@ export default async function ThanksPageEn({ searchParams }: Props) {
         </section>
 
         <section className="mt-10 grid gap-3 sm:grid-cols-2">
-          <div className="flex flex-col rounded-xl border border-border p-5">
+          <div className="flex flex-col card-box p-5">
             <p className="font-semibold text-foreground">
               Worked at other restaurants too?
             </p>
@@ -184,7 +184,7 @@ export default async function ThanksPageEn({ searchParams }: Props) {
             </Button>
           </div>
 
-          <div className="flex flex-col rounded-xl border border-border p-5">
+          <div className="flex flex-col card-box p-5">
             <p className="font-semibold text-foreground">
               Tell a coworker
             </p>

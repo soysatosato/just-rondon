@@ -88,7 +88,7 @@ export default function MusicalFactBar({
   return (
     <section
       aria-label="観る前に知っておきたいこと"
-      className="rounded-2xl border border-border bg-muted/40 p-4 sm:p-5"
+      className="card-panel bg-muted/40 p-4 sm:p-5"
     >
       <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
         {/* 各組は div > dt + dd に限る。アイコンは dt の中で左へ絶対配置。 */}

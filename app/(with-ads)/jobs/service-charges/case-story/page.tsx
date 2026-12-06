@@ -283,7 +283,7 @@ export default function CaseStoryIndexPage() {
       <ConsultAsk className="mt-10" />
 
       {/* 関連 */}
-      <div className="mt-12 rounded-xl border border-border bg-muted p-6 space-y-3">
+      <div className="mt-12 card-box bg-muted p-6 space-y-3">
         <h2 className="heading-box text-body">
           関連ページ
         </h2>

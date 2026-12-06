@@ -68,7 +68,7 @@ export default function VoiceList({
     return (
       <div
         className={cn(
-          "rounded-xl border border-dashed border-border p-8 text-center",
+          "card-box border-dashed p-8 text-center",
           className,
         )}
       >
@@ -90,7 +90,7 @@ export default function VoiceList({
           <li key={record.id}>
             <Link
               href={storePath(storeSlug(record))}
-              className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition hover:border-foreground/30 hover:bg-muted/30"
+              className="group flex h-full flex-col card-box bg-card p-5 transition hover:border-foreground/30 hover:bg-muted/30"
             >
               <div className="flex items-start justify-between gap-3">
                 <p className="min-w-0 truncate font-medium text-foreground">

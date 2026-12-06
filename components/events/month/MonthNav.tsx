@@ -16,7 +16,7 @@ export default function MonthNav({ month }: { month: number }) {
       <div className="grid grid-cols-2 gap-3">
         <Link
           href={eventMonthPath(prev)}
-          className="rounded-xl border border-border p-4 transition hover:border-emerald-400"
+          className="card-box p-4 transition hover:border-emerald-400"
         >
           <span className="text-xs text-muted-foreground">← 前の月</span>
           <span className="mt-0.5 block font-bold text-foreground">
@@ -25,7 +25,7 @@ export default function MonthNav({ month }: { month: number }) {
         </Link>
         <Link
           href={eventMonthPath(next)}
-          className="rounded-xl border border-border p-4 text-right transition hover:border-emerald-400"
+          className="card-box p-4 text-right transition hover:border-emerald-400"
         >
           <span className="text-xs text-muted-foreground">次の月 →</span>
           <span className="mt-0.5 block font-bold text-foreground">

@@ -39,7 +39,7 @@ export function MuseumTrivia({
           {trivia.map((item) => (
             <div
               key={item.id}
-              className="rounded-xl border border-border bg-card p-5"
+              className="card-box bg-card p-5"
             >
               <div className="flex items-start gap-2">
                 <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-500" />

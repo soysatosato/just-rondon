@@ -102,7 +102,7 @@ export default function SeasonCalendar({
   const showToday = today >= axis.start && today <= axis.end;
 
   return (
-    <figure className="rounded-2xl border border-border bg-card">
+    <figure className="card-panel bg-card">
       <div className="overflow-x-auto p-3 sm:p-4">
         <div className="relative min-w-[640px]">
           {/* 月の目盛り */}

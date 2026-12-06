@@ -92,7 +92,7 @@ export default async function KidsMuseumsPage() {
         ].map((tip) => (
           <div
             key={tip.title}
-            className="rounded-xl border border-border bg-card p-4"
+            className="card-box bg-card p-4"
           >
             <h2 className="heading-box">
               {tip.title}
@@ -106,7 +106,7 @@ export default async function KidsMuseumsPage() {
 
       <MuseumRankedList museums={museums} showKidsBadge />
 
-      <section className="mt-12 rounded-2xl border border-border bg-card p-6 text-center">
+      <section className="mt-12 card-panel bg-card p-6 text-center">
         <h2 className="heading-sub">
           大人だけの時間もつくるなら
         </h2>

@@ -34,7 +34,7 @@ export default function ArchiveIndex({
   if (items.length === 0) return null;
 
   return (
-    <details className="group mt-10 rounded-2xl border border-border bg-card">
+    <details className="group mt-10 card-panel bg-card">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
         <span className="flex items-center gap-2 text-sm font-bold text-foreground">
           <span

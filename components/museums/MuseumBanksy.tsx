@@ -92,7 +92,7 @@ export default function MuseumBanksy() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl border border-border bg-card px-4 py-3"
+              className="card-box bg-card px-4 py-3"
             >
               <dt className="text-xs text-muted-foreground">{stat.label}</dt>
               <dd className="mt-1 text-2xl font-bold tracking-tight">
@@ -128,7 +128,7 @@ export default function MuseumBanksy() {
             バンクシーとは
           </h2>
         </div>
-        <div className="space-y-4 rounded-xl border border-border bg-card p-6">
+        <div className="space-y-4 card-box bg-card p-6">
           <p className="text-sm leading-relaxed text-muted-foreground">
             バンクシーは、
             <span className="font-medium text-foreground">
@@ -169,7 +169,7 @@ export default function MuseumBanksy() {
           ].map((trait) => (
             <div
               key={trait.title}
-              className="rounded-xl border border-border bg-card p-5"
+              className="card-box bg-card p-5"
             >
               <h3 className="font-semibold tracking-tight">{trait.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -179,7 +179,7 @@ export default function MuseumBanksy() {
           ))}
         </div>
 
-        <div className="space-y-4 rounded-xl border border-border bg-card p-6">
+        <div className="space-y-4 card-box bg-card p-6">
           <h3 className="font-semibold tracking-tight">
             なぜロンドンで見る価値があるのか
           </h3>
@@ -219,7 +219,7 @@ export default function MuseumBanksy() {
             1日で回りきることは考えないほうがいいです。
           </p>
         </div>
-        <div className="h-[420px] overflow-hidden rounded-xl border border-border">
+        <div className="h-[420px] overflow-hidden card-box">
           <BanksyMap artworks={MAPPABLE_ARTWORKS} />
         </div>
       </section>
@@ -356,7 +356,7 @@ export default function MuseumBanksy() {
           ].map((tip) => (
             <div
               key={tip.title}
-              className="rounded-xl border border-border bg-card p-5"
+              className="card-box bg-card p-5"
             >
               <h3 className="font-semibold tracking-tight">{tip.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -377,7 +377,7 @@ export default function MuseumBanksy() {
             なぜ作品は消えるのか
           </h2>
         </div>
-        <div className="space-y-4 rounded-xl border border-border bg-card p-6">
+        <div className="space-y-4 card-box bg-card p-6">
           <p className="text-sm leading-relaxed text-muted-foreground">
             バンクシーの作品は、描かれた瞬間から
             <span className="font-medium text-foreground">
@@ -415,7 +415,7 @@ export default function MuseumBanksy() {
         </div>
         {/* 開閉は details/summary。閉じていても答えが DOM にあり、Google が
             本文として読める(理由は components/guides/GuideFaq.tsx)。 */}
-        <div className="rounded-xl border border-border bg-card px-5">
+        <div className="card-box bg-card px-5">
           {FAQ_ITEMS.map((item, i) => (
             <details
               key={item.question}
@@ -437,7 +437,7 @@ export default function MuseumBanksy() {
       </section>
 
       {/* 締め */}
-      <section className="rounded-2xl border border-border bg-gradient-to-br from-indigo-50 via-background to-sky-50 p-8 text-center dark:from-indigo-950/30 dark:via-background dark:to-sky-950/20">
+      <section className="card-panel bg-gradient-to-br from-indigo-50 via-background to-sky-50 p-8 text-center dark:from-indigo-950/30 dark:via-background dark:to-sky-950/20">
         <h2 className="heading-section">
           屋内のアートも見るなら
         </h2>

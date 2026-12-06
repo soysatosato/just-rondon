@@ -26,7 +26,7 @@ function BlockView({ block }: { block: Block }) {
           {block.items.map((v) => (
             <li
               key={v.label}
-              className="flex items-start gap-3 rounded-xl border border-border p-3"
+              className="flex items-start gap-3 card-box p-3"
             >
               <span
                 className={`mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${
@@ -91,7 +91,7 @@ function BlockView({ block }: { block: Block }) {
         <div
           className={
             block.title
-              ? "rounded-xl border border-border p-4"
+              ? "card-box p-4"
               : ""
           }
         >
@@ -127,7 +127,7 @@ function BlockView({ block }: { block: Block }) {
 
     case "rows":
       return (
-        <ul className="divide-y divide-border rounded-xl border border-border">
+        <ul className="divide-y divide-border card-box">
           {block.items.map((r) => (
             <li key={r.name} className="px-4 py-3">
               <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -167,7 +167,7 @@ function BlockView({ block }: { block: Block }) {
           {block.items.map((s, i) => (
             <li
               key={s}
-              className="flex gap-3 rounded-xl border border-border p-3"
+              className="flex gap-3 card-box p-3"
             >
               <span
                 aria-hidden

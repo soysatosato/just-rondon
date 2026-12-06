@@ -48,7 +48,7 @@ export default function SpotGallery({
                 <button
                   type="button"
                   aria-label={`写真を拡大: ${photo.alt}`}
-                  className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden card-box focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <Image
                     src={photo.url}

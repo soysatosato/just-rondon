@@ -29,7 +29,7 @@ export default function StoryFigure({
         width={1200}
         height={800}
         sizes="(max-width: 768px) 100vw, 768px"
-        className="h-auto w-full rounded-xl border border-border"
+        className="h-auto w-full card-box"
         loading="lazy"
       />
       {(story.imageCaption || story.imageCredit) && (

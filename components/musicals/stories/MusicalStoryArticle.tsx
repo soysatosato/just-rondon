@@ -168,7 +168,7 @@ export default function MusicalStoryArticle({
             {story.people.map((person) => (
               <li
                 key={person.name}
-                className="rounded-xl border border-border bg-card p-4"
+                className="card-box bg-card p-4"
               >
                 <div className="flex flex-wrap items-baseline gap-x-2">
                   <span className="font-bold text-foreground">
@@ -417,7 +417,7 @@ function StoryToc({ story }: { story: MusicalStory }) {
   return (
     <nav
       aria-label="目次"
-      className="mt-8 rounded-xl border border-border bg-muted p-5"
+      className="mt-8 card-box bg-muted p-5"
     >
       <h2 className="heading-box text-body">
         目次

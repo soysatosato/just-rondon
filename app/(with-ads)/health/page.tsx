@@ -340,7 +340,7 @@ export default function HealthHubPage() {
           ].map((row) => (
             <div
               key={row.label}
-              className="rounded-xl border border-border p-4"
+              className="card-box p-4"
             >
               <dt className="text-xs font-bold text-muted-foreground">
                 {row.label}
@@ -369,7 +369,7 @@ export default function HealthHubPage() {
 
       <GuideFaq items={FAQ_ITEMS} />
 
-      <div className="mt-10 rounded-xl border border-border bg-muted p-6">
+      <div className="mt-10 card-box bg-muted p-6">
         <h2 className="heading-box text-body">
           渡英後の手続きで、あわせて必要になること
         </h2>

@@ -33,7 +33,7 @@ export default function TheatrePerformances({
   if (performances.length === 0) return null;
 
   return (
-    <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+    <section className="card-panel bg-card p-6 sm:p-8">
       <h2 className="mb-2 heading-section">
         この劇場の直近の公演
       </h2>

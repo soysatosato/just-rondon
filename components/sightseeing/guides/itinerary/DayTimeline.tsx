@@ -33,7 +33,7 @@ export default function DayTimeline({ day }: { day: Day }) {
       </ol>
 
       {day.tips && day.tips.length > 0 && (
-        <div className="mt-5 rounded-xl border border-border bg-neutral-50 p-4 dark:bg-neutral-800/60">
+        <div className="mt-5 card-box bg-neutral-50 p-4 dark:bg-neutral-800/60">
           <p className="text-xs font-bold tracking-wide text-muted-foreground">
             実務メモ
           </p>
@@ -76,7 +76,7 @@ function PartBlock({ part }: { part: DayPart }) {
             {part.choice.map((c) => (
               <div
                 key={c.label}
-                className="rounded-xl border border-border p-3"
+                className="card-box p-3"
               >
                 <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
                   {c.label}
@@ -103,7 +103,7 @@ function StopCard({ stop, compact }: { stop: Stop; compact?: boolean }) {
       className={
         compact
           ? ""
-          : "rounded-xl border border-border bg-card p-3"
+          : "card-box bg-card p-3"
       }
     >
       <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">

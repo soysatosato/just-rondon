@@ -77,7 +77,7 @@ export default function BritishEnglishScenesPage() {
 
       <BritishEnglishScenes />
 
-      <section className="mt-10 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6">
+      <section className="mt-10 card-panel bg-muted/40 p-5 sm:p-6">
         <h2 className="heading-box">
           1語ずつ深掘りしたい人へ
         </h2>

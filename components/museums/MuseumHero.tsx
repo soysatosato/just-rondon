@@ -123,7 +123,7 @@ export default function MuseumHero({
       />
 
       {/* 実務情報のバー */}
-      <div className="mt-4 flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-4 flex flex-col gap-3 card-box bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1.5 text-sm">
           <p className="flex items-center gap-2">
             <Clock className="h-4 w-4 shrink-0 text-muted-foreground" />

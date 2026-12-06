@@ -404,7 +404,7 @@ export default async function MuseumDetailsPage({
             {museum.address}
           </p>
         </div>
-        <div className="overflow-hidden rounded-xl border border-border">
+        <div className="overflow-hidden card-box">
           <LazyPropertyMap lat={museum.lat} lng={museum.lng} />
         </div>
       </section>
@@ -456,7 +456,7 @@ export default async function MuseumDetailsPage({
         </div>
       )}
 
-      <section className="mx-4 rounded-2xl border border-border bg-card p-6 text-center">
+      <section className="mx-4 card-panel bg-card p-6 text-center">
         <h2 className="heading-sub">
           ほかの美術館も見る
         </h2>

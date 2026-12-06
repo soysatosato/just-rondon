@@ -67,7 +67,7 @@ export default function MonthGlance({
   ];
 
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-neutral-200 dark:bg-neutral-700 sm:grid-cols-3 lg:grid-cols-5">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden card-box bg-neutral-200 dark:bg-neutral-700 sm:grid-cols-3 lg:grid-cols-5">
       {items.map((item) => (
         <div
           key={item.label}

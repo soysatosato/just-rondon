@@ -36,7 +36,7 @@ export default function MuseumRankedList({
       {museums.map((m, i) => (
         <li
           key={m.id}
-          className="overflow-hidden rounded-2xl border border-border bg-card"
+          className="overflow-hidden card-panel bg-card"
         >
           <div className="grid grid-cols-1 md:grid-cols-[minmax(0,320px)_1fr]">
             <Link

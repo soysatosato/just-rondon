@@ -30,7 +30,7 @@ export default function MonthFixtures({
           ? "日時が未確定の試合は、テレビ放映の都合で同じ週末のうちに動くことがあります(時刻の「仮」は日程表の仮の時刻)。"
           : "どの試合も日時が確定しています。時刻はロンドン時間です。"}
       </p>
-      <ul className="divide-y divide-border rounded-xl border border-border">
+      <ul className="divide-y divide-border card-box">
         {fixtures.map((f) => (
           <li
             key={f.id}

@@ -40,7 +40,7 @@ export default function MuseumHighlightSpots({
         {highlights.map((h, i) => (
           <li
             key={h.id}
-            className="rounded-xl border border-border bg-card p-5"
+            className="card-box bg-card p-5"
           >
             <div className="flex gap-4">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white">

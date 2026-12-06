@@ -69,7 +69,7 @@ export default function SpotAccess({
       </h2>
 
       {(nearestStation || routes.length > 0) && (
-        <ul className="divide-y divide-border rounded-2xl border border-border">
+        <ul className="divide-y divide-border card-panel">
           {nearestStation && (
             <li className="flex gap-3 p-4">
               <Train className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
@@ -151,7 +151,7 @@ export default function SpotAccess({
               Google マップで開く
             </a>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-border">
+          <div className="overflow-hidden card-panel">
             <LazyPropertyMap lat={lat} lng={lng} />
           </div>
         </div>

@@ -166,7 +166,7 @@ export default function EventGuideView({
           {glance.map((item) => (
             <div
               key={item.label}
-              className="rounded-xl border border-border bg-card p-3.5"
+              className="card-box bg-card p-3.5"
             >
               <dt className="text-xs font-semibold text-muted-foreground">
                 {item.label}
@@ -209,7 +209,7 @@ export default function EventGuideView({
             </AddToCalendarLink>
           )}
           {previous && (
-            <details className="mt-4 rounded-xl border border-border p-4">
+            <details className="mt-4 card-box p-4">
               <summary className="cursor-pointer text-sm font-semibold text-body">
                 前回({previous.year}年)の記録
               </summary>
@@ -236,7 +236,7 @@ export default function EventGuideView({
               {guide.places.items.map((place) => (
                 <li
                   key={place.name}
-                  className="rounded-xl border border-border p-4"
+                  className="card-box p-4"
                 >
                   <p className="text-sm font-bold text-foreground">
                     {place.name}
@@ -328,7 +328,7 @@ export default function EventGuideView({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="block rounded-xl border border-border px-4 py-3 text-sm font-medium text-foreground transition hover:border-emerald-400"
+                className="block card-box px-4 py-3 text-sm font-medium text-foreground transition hover:border-emerald-400"
               >
                 {link.label}
               </Link>
@@ -337,7 +337,7 @@ export default function EventGuideView({
         </ul>
       </section>
 
-      <section className="mt-12 rounded-xl border border-border bg-muted p-6">
+      <section className="mt-12 card-box bg-muted p-6">
         <h2 className="heading-box text-body">
           参考・公式情報
         </h2>
@@ -391,7 +391,7 @@ function EditionBlock({ edition }: { edition: GuideEdition }) {
         {edition.dates.map((d) => (
           <li
             key={`${d.label ?? ""}${d.date}`}
-            className="flex gap-3 rounded-xl border border-border p-3.5"
+            className="flex gap-3 card-box p-3.5"
           >
             <CalendarCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
             <div className="min-w-0">
@@ -463,7 +463,7 @@ function ItemList({
       {items.map((item) => (
         <li
           key={item.title}
-          className="rounded-xl border border-border p-4"
+          className="card-box p-4"
         >
           <p className="text-sm font-bold text-foreground">
             {item.title}

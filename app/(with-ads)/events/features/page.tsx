@@ -81,7 +81,7 @@ export default function FeaturesPage() {
                 <li
                   key={feature.slug}
                   className={cn(
-                    "relative overflow-hidden rounded-xl border border-border transition",
+                    "relative overflow-hidden card-box transition",
                     accent.hover,
                   )}
                 >

@@ -132,7 +132,7 @@ export default async function VoicesPage({ searchParams }: Props) {
           {records.length > 0 ? (
             records.map((r) => <ResponseCard key={r.id} record={r} />)
           ) : (
-            <div className="rounded-xl border border-dashed border-border p-8 text-center">
+            <div className="card-box border-dashed p-8 text-center">
               <p className="text-sm font-medium text-foreground">
                 条件に一致する回答はありません
               </p>

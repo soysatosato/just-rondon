@@ -272,7 +272,7 @@ export default function ChristmasShowsPage() {
                 body: "道化役が「Hello boys and girls!」と呼びかけたら、大きな声で返す。",
               },
             ].map((item) => (
-              <div key={item.term} className="rounded-xl border border-border p-3.5">
+              <div key={item.term} className="card-box p-3.5">
                 <dt className="text-sm font-bold">{item.term}</dt>
                 <dd className="mt-1 text-sm leading-relaxed text-body">{item.body}</dd>
               </div>
@@ -310,7 +310,7 @@ export default function ChristmasShowsPage() {
           title="どれを観るか"
           lead="英語の量と、子どもの年齢で選ぶのが早道です。台詞の無いバレエは、英語に自信がなくても筋を追えます。"
         >
-          <div className="overflow-x-auto rounded-2xl border border-border">
+          <div className="overflow-x-auto card-panel">
             <table className="w-full min-w-[44rem] text-left text-sm">
               <thead className="bg-neutral-50 text-xs text-body dark:bg-neutral-800/60">
                 <tr>
@@ -373,7 +373,7 @@ export default function ChristmasShowsPage() {
                 label: "劇場の楽しみ方・マナー",
               },
             ].map((tip) => (
-              <li key={tip.title} className="rounded-xl border border-border p-4">
+              <li key={tip.title} className="card-box p-4">
                 <p className="text-sm font-bold">{tip.title}</p>
                 <p className="mt-1 text-sm leading-relaxed text-body">{tip.body}</p>
                 <Link href={tip.href} className="mt-1.5 inline-block text-sm text-link underline underline-offset-2">

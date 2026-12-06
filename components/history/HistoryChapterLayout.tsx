@@ -181,7 +181,7 @@ export default function HistoryChapterLayout({
             )}
 
             {section.tips && section.tips.length > 0 && (
-              <div className="mt-5 rounded-xl border border-border bg-neutral-50 p-4 dark:bg-neutral-800/60">
+              <div className="mt-5 card-box bg-neutral-50 p-4 dark:bg-neutral-800/60">
                 <p className="text-xs font-bold tracking-wide text-muted-foreground">
                   覚えておくと効くこと
                 </p>

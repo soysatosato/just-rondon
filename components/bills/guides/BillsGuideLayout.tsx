@@ -170,7 +170,7 @@ export default function BillsGuideLayout({
         </ul>
       </section>
 
-      <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
+      <div className="mt-6 card-box bg-muted p-6 space-y-2">
         <h2 className="heading-box text-body">
           関連ページ
         </h2>

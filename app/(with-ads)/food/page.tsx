@@ -322,7 +322,7 @@ export default function FoodHubPage() {
           ].map((row) => (
             <div
               key={row.label}
-              className="rounded-xl border border-border p-4"
+              className="card-box p-4"
             >
               <dt className="text-xs font-bold text-muted-foreground">
                 {row.label}
@@ -363,7 +363,7 @@ export default function FoodHubPage() {
         </p>
       </div>
 
-      <div className="mt-6 rounded-xl border border-border bg-muted p-6">
+      <div className="mt-6 card-box bg-muted p-6">
         <h2 className="heading-box text-body">
           あわせて読みたい
         </h2>

@@ -27,7 +27,7 @@ export default function ReadingToc({
   return (
     <nav
       aria-label="目次"
-      className="rounded-2xl border border-border px-5 py-4 sm:px-6"
+      className="card-panel px-5 py-4 sm:px-6"
     >
       <h2 className="text-xs font-bold tracking-[0.12em] text-muted-foreground">
         目次

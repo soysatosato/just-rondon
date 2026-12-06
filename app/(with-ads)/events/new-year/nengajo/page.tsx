@@ -91,7 +91,7 @@ function Card({
   checkedAt?: string;
 }) {
   return (
-    <li className="rounded-xl border border-border p-4">
+    <li className="card-box p-4">
       <p className="text-sm font-bold text-foreground">{title}</p>
       <div className="mt-1 space-y-1.5 text-sm leading-relaxed text-body">
         {children}
@@ -223,7 +223,7 @@ export default function NengajoPage() {
           title="まず、どちらで出すかを決める"
           lead="決め手は「元日に届けたいかどうか」です。日本郵便が年賀状を元日にそろえて配るのは、日本の郵便局やポストで受け付けたものだけです。"
         >
-          <div className="overflow-x-auto rounded-2xl border border-border">
+          <div className="overflow-x-auto card-panel">
             <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
               <thead className="bg-neutral-50 text-xs text-body dark:bg-neutral-800/60">
                 <tr>
@@ -371,7 +371,7 @@ export default function NengajoPage() {
         >
           {timeline.length > 0 ? (
             <>
-              <ol className="divide-y divide-border rounded-2xl border border-border">
+              <ol className="divide-y divide-border card-panel">
                 {timeline.map((row) => {
                   const past = row.date < today;
                   return (
@@ -438,7 +438,7 @@ export default function NengajoPage() {
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(NEW_YEAR_CHECKED)}</p>
           </div>
-          <details className="mt-4 rounded-xl border border-border p-4">
+          <details className="mt-4 card-box p-4">
             <summary className="cursor-pointer text-sm font-semibold">出典の一覧({sources.size}件)</summary>
             <ul className="mt-3 space-y-1.5 text-sm">
               {[...sources.values()].map((source) => (

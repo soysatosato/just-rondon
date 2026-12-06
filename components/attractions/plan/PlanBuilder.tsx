@@ -745,7 +745,7 @@ export default function PlanBuilder({ spots }: { spots: PlanSpot[] }) {
       )}
 
       {undo && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-muted/40 px-4 py-3 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 card-panel bg-muted/40 px-4 py-3 print:hidden">
           <p className="text-sm font-semibold">{undo.label}</p>
           <div className="flex items-center gap-2">
             <button
@@ -815,7 +815,7 @@ export default function PlanBuilder({ spots }: { spots: PlanSpot[] }) {
             空のときは畳まない。押し下げる日割りがまだ無いうえ、ひな形が
             どれも刺さらなかった人にとっては、ここが唯一の入口になる。
           */}
-          <section className="space-y-3 rounded-2xl border border-border p-4 print:hidden sm:p-5">
+          <section className="space-y-3 card-panel p-4 print:hidden sm:p-5">
             <h2 className="flex items-center gap-2 heading-box">
               <Plus className="h-4 w-4 text-indigo-600" aria-hidden />
               行き先を直接えらぶ
@@ -884,7 +884,7 @@ export default function PlanBuilder({ spots }: { spots: PlanSpot[] }) {
           )}
 
           {shareUrl && (
-            <div className="space-y-2 rounded-2xl border border-border p-4 print:hidden">
+            <div className="space-y-2 card-panel p-4 print:hidden">
               <p className="text-xs text-muted-foreground">
                 このURLを開くと同じプランが復元されます。同行者に送ってください。
                 {signedIn
@@ -947,7 +947,7 @@ export default function PlanBuilder({ spots }: { spots: PlanSpot[] }) {
                 </button>
 
                 {mapOpen && (
-                  <div className="overflow-hidden rounded-2xl border border-border">
+                  <div className="overflow-hidden card-panel">
                     <PlanTripMap
                       days={mapDays}
                       focusDay={focusDay}

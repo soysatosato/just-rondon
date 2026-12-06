@@ -184,7 +184,7 @@ export default function SalaryCalculatorPage() {
 
       <GuideFaq items={SALARY_FAQ} />
 
-      <section className="mt-12 rounded-xl border border-border bg-muted p-6">
+      <section className="mt-12 card-box bg-muted p-6">
         <h2 className="heading-box text-body">
           税率と閾値の出典
         </h2>
