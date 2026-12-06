@@ -122,7 +122,7 @@ export default function InstagramEmbed({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`block rounded-lg border border-dashed border-slate-300 p-4 text-center text-sm text-sky-700 hover:underline dark:border-slate-600 dark:text-sky-300 ${className}`}
+        className={`block rounded-xl border border-dashed border-slate-300 p-4 text-center text-sm text-sky-700 hover:underline dark:border-slate-600 dark:text-sky-300 ${className}`}
       >
         Instagram で写真を見る
       </a>
@@ -132,7 +132,7 @@ export default function InstagramEmbed({
   if (!inView) {
     return (
       <div
-        className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 p-4 dark:border-slate-700 ${className}`}
+        className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-4 dark:border-slate-700 ${className}`}
       >
         <p className="text-sm text-muted-foreground">
           公式アカウントの投稿(写真)

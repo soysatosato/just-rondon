@@ -46,8 +46,8 @@ export default function AttractionColumnLinks({
           <li key={column.id}>
             <Link
               href={`/column/${column.slug}`}
-              className="group flex gap-4 rounded-2xl border border-border p-3
-                transition hover:border-amber-300 hover:shadow-md
+              className="group flex gap-4 card-panel p-3
+                transition hover:border-amber-300 hover:shadow-lg
                 dark:hover:border-amber-800 sm:p-4"
             >
               {column.image && (

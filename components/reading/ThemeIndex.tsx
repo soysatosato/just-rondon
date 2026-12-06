@@ -143,7 +143,7 @@ function ThemeLink({ item }: { item: ThemeIndexItem }) {
     <li>
       <Link
         href={item.href}
-        className="group flex items-start gap-2 py-1 text-[14px] leading-snug"
+        className="group flex items-start gap-2 py-1 text-sm leading-snug"
       >
         <span
           aria-hidden

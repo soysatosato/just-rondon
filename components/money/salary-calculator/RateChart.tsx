@@ -388,7 +388,7 @@ export default function RateChart({
           <div
             aria-hidden
             className={cn(
-              "pointer-events-none absolute z-10 w-48 rounded-lg border bg-popover/95 p-2.5 text-xs shadow-lg backdrop-blur",
+              "pointer-events-none absolute z-10 w-48 rounded-md border bg-popover/95 p-2.5 text-xs shadow-lg backdrop-blur",
             )}
             style={{
               top: MARGIN.top + 10,

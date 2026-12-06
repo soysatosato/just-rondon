@@ -100,9 +100,8 @@ function AttractionBadges({ attraction }: { attraction: TaggedAttraction }) {
         <Link href="/sightseeing/passes">
           <Badge
             variant="secondary"
-            className="flex items-center gap-1 border border-emerald-300
-              bg-emerald-50 text-emerald-800 transition hover:border-emerald-500
-              dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300
+            className="flex items-center gap-1 border border-success-border
+              bg-success-surface text-success-foreground transition hover:border-emerald-500
             "
           >
             <TicketCheck className="h-3 w-3" />
@@ -120,11 +119,9 @@ function CategoryLink({ category }: { category: string }) {
       href={`/sightseeing/all?category=${encodeURIComponent(category)}`}
       className="inline-flex items-center gap-1 rounded-full border
         px-3 py-1 text-xs
-        text-neutral-600 border-neutral-300
+        text-muted-foreground border-neutral-300
         transition
-        hover:bg-neutral-100
-        dark:text-neutral-300 dark:border-neutral-700
-        dark:hover:bg-neutral-800
+        hover:bg-muted dark:border-neutral-700
       "
     >
       <Tag className="h-3 w-3" />
