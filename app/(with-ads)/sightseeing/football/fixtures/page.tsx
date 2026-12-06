@@ -195,7 +195,7 @@ export default function FootballFixturesPage() {
         <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
           {"公式は、年内は6週間前、1月からは5週間前までに知らせる方針です。ただし欧州の大会を勝ち進んだクラブの試合などは、もっと直前に動くことがあります。動いても旅程が崩れない組み方は"}
           <Link href="/sightseeing/football/planning" className={`mx-1 ${linkClass}`}>
-            キックオフ時間と日程の確定
+            キックオフ時間の確定と旅程の組み方
           </Link>
           にまとめています。
         </p>
