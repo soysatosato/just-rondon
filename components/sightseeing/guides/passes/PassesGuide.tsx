@@ -168,7 +168,7 @@ export default async function PassesGuide() {
             {freeSection.free.map((f) => (
               <li
                 key={f}
-                className="rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+                className="rounded-full border border-success-border bg-success-surface px-3 py-1 text-xs font-semibold text-success-foreground"
               >
                 {f}
               </li>

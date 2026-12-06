@@ -293,7 +293,7 @@ export default function VisaHubPage() {
           ))}
         </div>
 
-        <div className="mt-5 rounded-lg border border-blue-200 bg-blue-50/70 p-4 text-sm leading-relaxed dark:border-blue-900/60 dark:bg-blue-950/25">
+        <div className="mt-5 rounded-lg border border-info-border bg-info-surface p-4 text-sm leading-relaxed">
           <p className="font-semibold text-foreground">
             どれにも当てはまらない、迷っている
           </p>
@@ -393,7 +393,7 @@ export default function VisaHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの情報は{RATES_AS_OF}
         時点のもので、法的助言ではありません。英国移民法は頻繁に改正され、個別の事情によって
         適用される規則が変わります。申請にあたっては必ず GOV.UK

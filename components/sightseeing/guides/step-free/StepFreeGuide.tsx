@@ -174,7 +174,7 @@ export default function StepFreeGuide() {
             </p>
           </div>
 
-          <p className="mt-4 rounded-lg border-2 border-red-400 bg-red-50 px-4 py-3 text-sm font-semibold leading-relaxed text-red-800 dark:border-red-800 dark:bg-red-950/30 dark:text-red-300">
+          <p className="mt-4 rounded-lg border-2 border-danger-border bg-danger-surface px-4 py-3 text-sm font-semibold leading-relaxed text-danger-foreground">
             {principle.warning}
           </p>
 

@@ -8,8 +8,8 @@ import {
 const TONE = {
   ok: "border-border bg-muted/40",
   urgent:
-    "border-amber-400/60 bg-amber-50 dark:border-amber-700/60 dark:bg-amber-950/30",
-  past: "border-red-400/60 bg-red-50 dark:border-red-800/60 dark:bg-red-950/30",
+    "border-warning-border bg-warning-surface",
+  past: "border-danger-border bg-danger-surface",
 } as const;
 
 /** 期限の目安。フォーム・送信直後・受付完了画面で同じ見た目で出す。 */

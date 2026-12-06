@@ -33,7 +33,7 @@ export default function ConsultAsk({
       className={cn(
         "rounded-xl border p-5 sm:p-6",
         variant === "emphasis"
-          ? "border-blue-300 bg-blue-50/60 dark:border-blue-800 dark:bg-blue-950/20"
+          ? "border-info-border bg-info-surface"
           : "border-border bg-muted/40",
         className,
       )}

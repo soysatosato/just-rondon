@@ -280,7 +280,7 @@ export default function CaseStoryIndexPageEn() {
               href={chapterPath(c.slug, "en")}
               className="block"
             >
-              <Card className="border-blue-200 dark:border-blue-900/60 bg-blue-50/60 dark:bg-blue-950/20 shadow-sm transition hover:border-blue-400 dark:hover:border-blue-500">
+              <Card className="border-info-border bg-info-surface shadow-sm transition hover:border-blue-400 dark:hover:border-blue-500">
                 <CardContent className="flex gap-4 p-5">
                   <span className="mt-0.5 shrink-0 text-sm font-semibold tabular-nums text-link">
                     {String(chapters.indexOf(c) + 1).padStart(2, "0")}

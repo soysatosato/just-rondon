@@ -667,7 +667,7 @@ export default function BudgetGuide() {
             ))}
           </ol>
 
-          <div className="mt-5 rounded-xl border-2 border-red-400 bg-red-50 p-5 dark:border-red-800 dark:bg-red-950/30">
+          <div className="mt-5 rounded-xl border-2 border-danger-border bg-danger-surface p-5">
             <p className="text-sm font-bold text-red-800 dark:text-red-300">
               逆に、削らないほうがいいもの
             </p>

@@ -325,7 +325,7 @@ export default async function HotelsGuide() {
             部屋タイプの取り違えは予約後に直せない。
             以前は15節中13番目、エリアを決めたあとの位置にあった。
           */}
-          <div className="rounded-xl border-2 border-red-400 bg-red-50 p-5 dark:border-red-800 dark:bg-red-950/30">
+          <div className="rounded-xl border-2 border-danger-border bg-danger-surface p-5">
             <p className="text-xs font-bold tracking-wide text-red-700 dark:text-red-300">
               まずここ
             </p>
@@ -389,7 +389,7 @@ export default async function HotelsGuide() {
             予告なく変わるうえ、壊れてもこちらから気づけない。語彙として
             渡せば Booking.com 以外の予約サイトでも使える。
           */}
-          <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-900 dark:bg-emerald-950/20 sm:p-5">
+          <div className="mt-5 rounded-xl border border-success-border bg-success-surface p-4 sm:p-5">
             <h3 className="text-base font-bold text-foreground">
               予約サイトでチェックする英語
             </h3>

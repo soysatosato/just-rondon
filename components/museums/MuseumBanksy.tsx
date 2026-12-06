@@ -106,9 +106,9 @@ export default function MuseumBanksy() {
         </dl>
 
         {goneCount > 0 && (
-          <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/50 dark:bg-amber-950/30">
+          <div className="flex items-start gap-3 rounded-xl border border-warning-border bg-warning-surface p-4">
             <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-500" />
-            <p className="text-sm leading-relaxed text-amber-900 dark:text-amber-200">
+            <p className="text-sm leading-relaxed text-warning-foreground">
               掲載{BANKSY_ARTWORKS.length}点のうち{goneCount}点は、
               すでに現地から失われています。記録として残していますが、
               その場所へ行っても作品は見られません。

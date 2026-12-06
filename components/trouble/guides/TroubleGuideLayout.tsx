@@ -68,7 +68,7 @@ export default function TroubleGuideLayout({
         101 を併記するのは、終わった盗難を 999 にかけて
         「緊急ではない」と切られる経験が多いため。
       */}
-      <div className="mt-6 rounded-lg border border-red-300 bg-red-50/80 p-4 dark:border-red-900/60 dark:bg-red-950/25">
+      <div className="mt-6 rounded-lg border border-danger-border bg-danger-surface p-4">
         <p className="text-sm font-bold text-red-800 dark:text-red-300">
           いま危険な状況なら
         </p>
@@ -90,7 +90,7 @@ export default function TroubleGuideLayout({
       {article.immediateSteps && article.immediateSteps.length > 0 && (
         <section
           aria-labelledby="immediate-steps"
-          className="mt-6 rounded-lg border-2 border-sky-300 bg-sky-50/70 p-5 dark:border-sky-800 dark:bg-sky-950/25"
+          className="mt-6 rounded-lg border-2 border-info-border bg-info-surface p-5"
         >
           <h2
             id="immediate-steps"
@@ -203,7 +203,7 @@ export default function TroubleGuideLayout({
         免責。手数料と窓口の運用は改定されるため、
         「ここを読んで終わりにしない」ことを明示する。
       */}
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事は手続きの流れを説明する情報提供であり、法的な助言ではありません。
         警察・大使館・保険会社の運用や手数料は改定されることがあります
         （領事手数料は{" "}

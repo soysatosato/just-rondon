@@ -26,20 +26,20 @@ export const ARTICLE_ACCENT: Record<ArticleAccentName, ArticleAccent> = {
     rule: "border-amber-400 dark:border-amber-600",
     marker: "marker:text-amber-500",
     phrase:
-      "bg-amber-50 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100",
+      "bg-amber-50 text-warning-foreground dark:bg-amber-950/40",
     label: "text-amber-700 dark:text-amber-400",
     panel:
-      "border-amber-200 bg-amber-50/60 dark:border-amber-900/50 dark:bg-amber-950/20",
+      "border-warning-border bg-warning-surface",
     hover:
       "hover:border-amber-300 hover:bg-amber-50/60 dark:hover:border-amber-800 dark:hover:bg-amber-950/20",
   },
   "british-english": {
     rule: "border-rose-400 dark:border-rose-600",
     marker: "marker:text-rose-500",
-    phrase: "bg-rose-50 text-rose-950 dark:bg-rose-950/40 dark:text-rose-100",
+    phrase: "bg-rose-50 text-danger-foreground dark:bg-rose-950/40",
     label: "text-rose-700 dark:text-rose-400",
     panel:
-      "border-rose-200 bg-rose-50/60 dark:border-rose-900/50 dark:bg-rose-950/20",
+      "border-danger-border bg-danger-surface",
     hover:
       "hover:border-rose-300 hover:bg-rose-50/60 dark:hover:border-rose-800 dark:hover:bg-rose-950/20",
   },

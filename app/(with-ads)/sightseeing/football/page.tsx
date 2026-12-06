@@ -247,7 +247,7 @@ export default function FootballHubPage() {
         読者が二次流通サイトに流れて入場拒否されるという実害が出ているため。
         この枠だけ読んで離脱しても、最悪の事故だけは防げるようにする。
       */}
-      <div className="mt-8 rounded-lg border border-emerald-300 bg-emerald-50/70 p-5 dark:border-emerald-900/60 dark:bg-emerald-950/25">
+      <div className="mt-8 rounded-lg border border-success-border bg-success-surface p-5">
         <p className="text-sm font-bold text-foreground">
           先に結論：一般販売はありません。そして転売チケットでは入れません
         </p>
@@ -467,7 +467,7 @@ ${LONDON_CLUBS.map(
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの価格・制度は{FOOTBALL_AS_OF}
         時点で各クラブ公式サイト・premierleague.com・GOV.UK
         の情報を確認したものです。チケット価格とメンバーシップの料金は

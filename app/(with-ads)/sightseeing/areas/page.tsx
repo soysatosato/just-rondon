@@ -187,7 +187,7 @@ export default async function AreasHubPage() {
         しかもこれは記事を読む前に日程を決めてしまうと手遅れになる。
         だから各記事に入る前のこの位置で警告する。
       */}
-      <div className="mt-8 rounded-lg border border-emerald-300 bg-emerald-50/70 p-5 dark:border-emerald-900/60 dark:bg-emerald-950/25">
+      <div className="mt-8 rounded-lg border border-success-border bg-success-surface p-5">
         <p className="text-sm font-bold text-foreground">
           先に確認：エリアは「何曜日に行くか」で価値が変わります
         </p>

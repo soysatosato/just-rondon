@@ -35,7 +35,7 @@ const ROLE_STYLES: Record<string, string> = {
   budget:
     "bg-emerald-100 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200",
   seasonal:
-    "bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200",
+    "bg-amber-100 text-warning-foreground dark:bg-amber-950/60",
 };
 
 export default function SouvenirPicks({ picks }: { picks: SouvenirPick[] }) {

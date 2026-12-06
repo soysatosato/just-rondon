@@ -36,7 +36,7 @@ function Cell({ cell }: { cell: HolidayCell }) {
       );
     case "short":
       return (
-        <span className="inline-block rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-semibold leading-snug text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">
+        <span className="inline-block rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-semibold leading-snug text-warning-foreground dark:bg-amber-900/40">
           {cell.text}
         </span>
       );
@@ -89,7 +89,7 @@ export default function HolidayTable({
                     scope="col"
                     className={cn(
                       "px-2 py-2.5 text-center font-semibold tabular-nums",
-                      christmas && "bg-red-50 text-red-900 dark:bg-red-950/40 dark:text-red-200",
+                      christmas && "bg-red-50 text-danger-foreground dark:bg-red-950/40",
                     )}
                   >
                     {Number(date.slice(5, 7))}/{Number(date.slice(8))}

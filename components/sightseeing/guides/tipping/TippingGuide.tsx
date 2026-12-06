@@ -295,7 +295,7 @@ export default function TippingGuide() {
             })}
           </ul>
 
-          <p className="mt-4 rounded-lg border-2 border-red-400 bg-red-50 px-4 py-3 text-sm font-semibold leading-relaxed text-red-800 dark:border-red-800 dark:bg-red-950/30 dark:text-red-300">
+          <p className="mt-4 rounded-lg border-2 border-danger-border bg-danger-surface px-4 py-3 text-sm font-semibold leading-relaxed text-danger-foreground">
             {cashless.jcbWarning}
           </p>
 
@@ -413,7 +413,7 @@ export default function TippingGuide() {
             </ul>
           </div>
 
-          <p className="mt-5 rounded-lg border-2 border-red-400 bg-red-50 px-4 py-3 text-sm font-bold text-red-800 dark:border-red-800 dark:bg-red-950/30 dark:text-red-300">
+          <p className="mt-5 rounded-lg border-2 border-danger-border bg-danger-surface px-4 py-3 text-sm font-bold text-danger-foreground">
             {cash.exchangeRule}
           </p>
 
@@ -479,7 +479,7 @@ export default function TippingGuide() {
 
         {/* --------------------------------------------- 6. 免税 */}
         <Section n={6} id="vat">
-          <div className="rounded-xl border-2 border-red-400 bg-red-50 p-5 dark:border-red-800 dark:bg-red-950/30">
+          <div className="rounded-xl border-2 border-danger-border bg-danger-surface p-5">
             <p className="flex flex-wrap items-baseline gap-3">
               <span className="rounded bg-red-600 px-2.5 py-1 text-sm font-bold text-white">
                 {vat.verdict}

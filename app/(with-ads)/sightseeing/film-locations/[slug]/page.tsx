@@ -134,7 +134,7 @@ export default function FilmWorkPage({ params }: Props) {
       {work.note && (
         <div className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-500/40 dark:bg-amber-500/10">
           <AlertTriangle className="h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400 mt-0.5" />
-          <p className="text-sm leading-relaxed text-amber-900 dark:text-amber-100">
+          <p className="text-sm leading-relaxed text-warning-foreground">
             {work.note}
           </p>
         </div>

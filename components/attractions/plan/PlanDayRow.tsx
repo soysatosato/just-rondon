@@ -206,7 +206,7 @@ export default function PlanDayRow({
               閉まっている日に行くのは旅程が崩れる話で、直すのに
               要る手数も締切も違う。 */}
           {row.closedOn && (
-            <p className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-800 dark:bg-red-950/50 dark:text-red-200">
+            <p className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-danger-foreground dark:bg-red-950/50">
               <DoorClosed className="h-3 w-3 shrink-0" aria-hidden />
               この日は休み（{row.closedOn}休）
             </p>

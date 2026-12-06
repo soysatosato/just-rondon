@@ -22,11 +22,11 @@ import type { StoryLike } from "@/components/sightseeing/stories";
 
 const LEVEL_STYLE: Record<TicketLevel, string> = {
   timed:
-    "bg-amber-100 text-amber-900 ring-amber-300 dark:bg-amber-950/50 dark:text-amber-200 dark:ring-amber-800",
+    "bg-amber-100 text-warning-foreground ring-amber-300 dark:bg-amber-950/50 dark:ring-amber-800",
   advance:
-    "bg-amber-50 text-amber-900 ring-amber-200 dark:bg-amber-950/30 dark:text-amber-200 dark:ring-amber-900",
+    "bg-amber-50 text-warning-foreground ring-amber-200 dark:bg-amber-950/30 dark:ring-amber-900",
   "free-booking":
-    "bg-amber-100 text-amber-900 ring-amber-300 dark:bg-amber-950/50 dark:text-amber-200 dark:ring-amber-800",
+    "bg-amber-100 text-warning-foreground ring-amber-300 dark:bg-amber-950/50 dark:ring-amber-800",
   "walk-in":
     "bg-emerald-50 text-emerald-900 ring-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-200 dark:ring-emerald-900",
   closed:

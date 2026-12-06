@@ -13,13 +13,13 @@ const TONE: Record<
   warn: {
     icon: AlertTriangle,
     label: "注意",
-    ring: "border-amber-300/80 bg-amber-50/70 dark:border-amber-900/70 dark:bg-amber-950/20",
+    ring: "border-warning-border bg-warning-surface",
     iconClass: "text-amber-700 dark:text-amber-400",
   },
   tip: {
     icon: Sparkles,
     label: "得する話",
-    ring: "border-emerald-300/80 bg-emerald-50/60 dark:border-emerald-900/70 dark:bg-emerald-950/20",
+    ring: "border-success-border bg-success-surface",
     iconClass: "text-emerald-700 dark:text-emerald-400",
   },
   info: {

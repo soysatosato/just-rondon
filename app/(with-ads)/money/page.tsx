@@ -184,7 +184,7 @@ export default function MoneyHubPage() {
         この記事群で最も実害を防げるのが、口座 → 住居 → 高街銀行 という
         順序の提示だから。逆順で動くと卵と鶏の循環に入って動けなくなる。
       */}
-      <div className="mt-8 rounded-lg border border-sky-300 bg-sky-50/70 p-5 dark:border-sky-900/60 dark:bg-sky-950/25">
+      <div className="mt-8 rounded-lg border border-info-border bg-info-surface p-5">
         <p className="text-sm font-bold text-foreground">
           順番を間違えなければ、卵と鶏の循環には入りません
         </p>
@@ -230,7 +230,7 @@ export default function MoneyHubPage() {
           読者がここで知りたいのが結局「手元にいくら残り、円でいくらか」だから。
         */}
         <Link href="/money/salary-calculator" className="block">
-          <Card className="h-full border-emerald-300 bg-emerald-50/60 shadow-sm transition hover:border-emerald-500 dark:border-emerald-900/70 dark:bg-emerald-950/20 dark:hover:border-emerald-600">
+          <Card className="h-full border-success-border bg-success-surface shadow-sm transition hover:border-emerald-500 dark:hover:border-emerald-600">
             <CardContent className="flex h-full flex-col p-5">
               <span className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
                 Take-Home Pay Calculator
@@ -428,7 +428,7 @@ ${TRANSFER_SERVICES.map(
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの情報は{MONEY_AS_OF}
         時点のもので、金融商品の推奨や投資助言ではありません。手数料・為替の上乗せ・
         口座開設の条件は各社が予告なく変更します。実際に送金・申込みをする前に、

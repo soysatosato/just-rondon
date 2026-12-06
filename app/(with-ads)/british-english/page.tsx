@@ -127,7 +127,7 @@ export default async function BritishEnglishHubPage() {
           違うので、書庫の手前に横帯で挟む。 */}
       <Link
         href="/british-english/scenes"
-        className="group mb-14 flex flex-col gap-3 rounded-2xl border border-rose-200 bg-rose-50/60 p-5 transition hover:border-rose-300 hover:bg-rose-50 dark:border-rose-900/50 dark:bg-rose-950/20 dark:hover:border-rose-800 dark:hover:bg-rose-950/40 sm:flex-row sm:items-center sm:gap-6 sm:p-6"
+        className="group mb-14 flex flex-col gap-3 rounded-2xl border border-danger-border bg-danger-surface p-5 transition hover:border-danger-border hover:bg-danger-surface sm:flex-row sm:items-center sm:gap-6 sm:p-6"
       >
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-rose-700 dark:text-rose-400">

@@ -67,7 +67,7 @@ export default function SocialGuideLayout({
         実際に危険が伴う文脈に限定して価値を保つ。
       */}
       {article.showSafetyNotice && (
-        <div className="mt-6 rounded-lg border border-red-300 bg-red-50/80 p-4 dark:border-red-900/60 dark:bg-red-950/25">
+        <div className="mt-6 rounded-lg border border-danger-border bg-danger-surface p-4">
           <p className="text-sm font-bold text-red-800 dark:text-red-300">
             身の危険を感じたら
           </p>
@@ -97,7 +97,7 @@ export default function SocialGuideLayout({
       {article.takeaways && article.takeaways.length > 0 && (
         <section
           aria-labelledby="takeaways"
-          className="mt-6 rounded-lg border-2 border-sky-300 bg-sky-50/70 p-5 dark:border-sky-800 dark:bg-sky-950/25"
+          className="mt-6 rounded-lg border-2 border-info-border bg-info-surface p-5"
         >
           <h2
             id="takeaways"
@@ -208,7 +208,7 @@ export default function SocialGuideLayout({
         免責。人付き合いの話に「正解」を持たせないための断り。
         手続きの記事と違い、ここで書けるのは傾向でしかない。
       */}
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事で書いているのは、ロンドンでよく見られる傾向と、
         その背景にある仕組みです。人付き合いの形は人それぞれで、
         ここに書いたとおりに進まないことのほうが普通です。

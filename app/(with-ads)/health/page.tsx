@@ -215,7 +215,7 @@ export default function HealthHubPage() {
         緊急連絡先をハブの最上部に固定で置く。
         体調が悪い人がカードを読み比べる前提に立たない。
       */}
-      <div className="mt-8 rounded-lg border border-red-300 bg-red-50/80 p-5 dark:border-red-900/60 dark:bg-red-950/25">
+      <div className="mt-8 rounded-lg border border-danger-border bg-danger-surface p-5">
         <p className="text-sm font-bold text-red-800 dark:text-red-300">
           いま緊急なら、この番号です
         </p>
@@ -406,7 +406,7 @@ export default function HealthHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの情報は{HEALTH_AS_OF}
         時点のもので、NHS の制度と手続きを説明する情報提供です。医学的な助言・診断では
         ありません。症状の判断は必ず医療者に委ねてください。ここで扱う制度はイングランドの

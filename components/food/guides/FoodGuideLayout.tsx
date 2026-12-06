@@ -164,7 +164,7 @@ export default function FoodGuideLayout({
         免責。値引きの時刻・割引率・Meal Deal の対象商品は店舗ごとに違い、
         価格改定も頻繁なので、住まい編ほど強い文言は要らないが必ず添える。
       */}
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事の価格・割引率・値引きの時刻は{article.dataAsOf}
         時点で確認したものです。Meal Deal
         の価格は年に1〜2回改定され、閉店前の値引きや対象商品は店舗ごとの裁量で運用されているため、

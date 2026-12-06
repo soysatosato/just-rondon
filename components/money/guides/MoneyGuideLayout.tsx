@@ -144,7 +144,7 @@ export default function MoneyGuideLayout({
         免責。手数料と口座条件は事業者が予告なく変えるため、
         「記事の数字ではなく申込画面の数字が正」と明示する。
       */}
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事は情報提供を目的としたもので、金融商品の推奨や投資助言ではありません。
         手数料・為替の上乗せ・口座開設の条件は各社が予告なく変更します。実際に送金・
         申込みをする前に、必ず申込画面に表示される金額とレートをご確認ください。

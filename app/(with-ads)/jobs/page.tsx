@@ -95,7 +95,7 @@ export default function JobsHubPage() {
           ))}
           {/* 最低賃金・年金のガイドを読んだ人が、次に確かめたくなるのが自分の手取り。 */}
           <Link href="/money/salary-calculator" className="block">
-            <Card className="border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/20 shadow-sm transition hover:border-emerald-400 dark:hover:border-emerald-600">
+            <Card className="border-success-border bg-success-surface shadow-sm transition hover:border-emerald-400 dark:hover:border-emerald-600">
               <CardContent className="p-5">
                 <span className="block text-base font-semibold">
                   イギリスの手取り計算機
@@ -128,7 +128,7 @@ export default function JobsHubPage() {
             </Card>
           </Link>
           <Link href="/jobs/service-charges/case-story" className="block">
-            <Card className="border-blue-200 dark:border-blue-900/60 bg-blue-50/60 dark:bg-blue-950/20 shadow-sm transition hover:border-blue-400 dark:hover:border-blue-500">
+            <Card className="border-info-border bg-info-surface shadow-sm transition hover:border-blue-400 dark:hover:border-blue-500">
               <CardContent className="p-5">
                 <span className="block text-base font-semibold">
                   サービスチャージ未払いで審判所に申立てた記録

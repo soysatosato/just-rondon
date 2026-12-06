@@ -143,7 +143,7 @@ export default function BillsGuideLayout({
         免責。料金は四半期・年度ごとに動き、区や物件ごとにも違うので、
         「記事の数字は目安で、請求書と公式ページの数字が正」と明示する。
       */}
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事はイングランドの制度を説明する情報提供で、特定の事業者や料金プランを
         勧めるものではありません。ガス・電気の単価は3か月ごと、Council Tax・水道・
         TV Licence は毎年4月に改定され、Council Tax は区によっても大きく違います。

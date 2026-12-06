@@ -72,7 +72,7 @@ export default function RestaurantCard({
               {restaurant.name}
             </h3>
             {restaurant.bookingRequired && (
-              <Badge className="bg-rose-100 font-normal text-rose-800 hover:bg-rose-100 dark:bg-rose-950/60 dark:text-rose-200">
+              <Badge className="bg-rose-100 font-normal text-danger-foreground hover:bg-rose-100 dark:bg-rose-950/60">
                 要予約
               </Badge>
             )}

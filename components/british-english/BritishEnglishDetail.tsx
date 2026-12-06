@@ -189,7 +189,7 @@ export default function BritishEnglishDetail({
         >
           <Link
             href="/british-english"
-            className="group rounded-xl border border-rose-200 bg-rose-50/50 p-4 transition-colors hover:border-rose-300 dark:border-rose-900/50 dark:bg-rose-950/20 dark:hover:border-rose-800"
+            className="group rounded-xl border border-danger-border bg-danger-surface p-4 transition-colors hover:border-danger-border"
           >
             <p className="text-sm font-bold group-hover:underline">
               イギリス英語の一覧
@@ -200,7 +200,7 @@ export default function BritishEnglishDetail({
           </Link>
           <Link
             href="/british-english/scenes"
-            className="group rounded-xl border border-rose-200 bg-rose-50/50 p-4 transition-colors hover:border-rose-300 dark:border-rose-900/50 dark:bg-rose-950/20 dark:hover:border-rose-800"
+            className="group rounded-xl border border-danger-border bg-danger-surface p-4 transition-colors hover:border-danger-border"
           >
             <p className="text-sm font-bold group-hover:underline">
               場面別フレーズ集

@@ -121,7 +121,7 @@ function FixtureRow({ fixture: f }: { fixture: FixtureView }) {
           className={cn(
             "shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold",
             provisional
-              ? "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200"
+              ? "bg-amber-100 text-warning-foreground dark:bg-amber-900/40"
               : "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200",
           )}
         >
@@ -170,13 +170,13 @@ function FixtureRow({ fixture: f }: { fixture: FixtureView }) {
       </p>
 
       {provisional && f.windowLabel && (
-        <p className="mt-1 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
+        <p className="mt-1 text-xs leading-relaxed text-warning-foreground">
           {f.windowLabel}のどこかに動く可能性があります。
           {f.confirmsIn && `${f.confirmsIn}に確定する予定です。`}
         </p>
       )}
       {f.note && (
-        <p className="mt-1 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
+        <p className="mt-1 text-xs leading-relaxed text-warning-foreground">
           {f.note}
         </p>
       )}
@@ -329,7 +329,7 @@ export default function FixtureFinder({
   return (
     <div className="space-y-8">
       <div className="rounded-2xl border border-emerald-200 bg-card shadow-sm dark:border-emerald-900/60">
-        <div className="border-b border-emerald-100 bg-emerald-50/70 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/30 sm:p-5">
+        <div className="border-b border-success-border bg-success-surface p-4 sm:p-5">
           <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
             <label className="block text-sm font-semibold text-body">
               ロンドンに着く日

@@ -222,7 +222,7 @@ export default function TransportHubPage() {
         「まず Oyster カードを買いましょう」から始まるものが多く、
         読者が空港や駅で券売機の列に並ぶという実害が出ているため。
       */}
-      <div className="mt-8 rounded-lg border border-emerald-300 bg-emerald-50/70 p-5 dark:border-emerald-900/60 dark:bg-emerald-950/25">
+      <div className="mt-8 rounded-lg border border-success-border bg-success-surface p-5">
         <p className="text-sm font-bold text-foreground">
           先に結論：ロンドンで切符は買いません
         </p>
@@ -477,7 +477,7 @@ export default function TransportHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの料金・制度は{TRANSPORT_AS_OF}時点で TfL・GOV.UK
         の公式情報を確認したものです。地下鉄・鉄道の運賃は毎年3月に改定されます。バス・トラムの運賃は
         {jpDate(TRANSPORT_KEY_DATES.busFareRise)}に改定済みです。Congestion Charge

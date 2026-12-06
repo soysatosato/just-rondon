@@ -24,7 +24,7 @@ export default function AdminLinksSection() {
   return (
     <section
       aria-labelledby="admin-links-heading"
-      className="rounded-xl border border-amber-300 bg-amber-50/60 p-5 dark:border-amber-800 dark:bg-amber-950/30 sm:p-6"
+      className="rounded-xl border border-warning-border bg-warning-surface p-5 sm:p-6"
     >
       <h2 id="admin-links-heading" className="text-base font-semibold">
         運営者メニュー

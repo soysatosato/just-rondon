@@ -251,7 +251,7 @@ export default function BillsHubPage() {
         前の住人の使用分を払わされ、Council Tax の登録を忘れると遡って請求される。
         どれも「知っていれば起きない」失敗なので、手順として先に見せる。
       */}
-      <div className="mt-8 rounded-lg border border-sky-300 bg-sky-50/70 p-5 dark:border-sky-900/60 dark:bg-sky-950/25">
+      <div className="mt-8 rounded-lg border border-info-border bg-info-surface p-5">
         <p className="text-sm font-bold text-foreground">
           入居の前後に、この順で片づけます
         </p>
@@ -438,7 +438,7 @@ export default function BillsHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの情報は{BILLS_AS_OF}
         時点のイングランドの制度と料金にもとづく情報提供で、特定の事業者や料金プランを
         勧めるものではありません。ガス・電気の単価は3か月ごと、Council Tax・水道・

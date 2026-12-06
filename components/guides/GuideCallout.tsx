@@ -13,19 +13,19 @@ const TONE_STYLES: Record<
 > = {
   info: {
     wrapper:
-      "border-blue-200 bg-blue-50/70 dark:border-blue-900/60 dark:bg-blue-950/25",
+      "border-info-border bg-info-surface",
     label: "text-link",
     text: "補足",
   },
   warn: {
     wrapper:
-      "border-red-200 bg-red-50/70 dark:border-red-900/60 dark:bg-red-950/25",
+      "border-danger-border bg-danger-surface",
     label: "text-red-700 dark:text-red-300",
     text: "注意",
   },
   tip: {
     wrapper:
-      "border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/25",
+      "border-success-border bg-success-surface",
     label: "text-emerald-700 dark:text-emerald-300",
     text: "ヒント",
   },

@@ -640,11 +640,11 @@ export default function PlanBuilder({ spots }: { spots: PlanSpot[] }) {
   return (
     <div className="space-y-6">
       {conflictRemote && (
-        <div className="space-y-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 print:hidden dark:border-amber-800 dark:bg-amber-950/30">
-          <p className="text-sm font-semibold text-amber-900 dark:text-amber-200">
+        <div className="space-y-3 rounded-2xl border border-warning-border bg-warning-surface p-4 print:hidden">
+          <p className="text-sm font-semibold text-warning-foreground">
             アカウントに、別の端末で保存したプランがあります
           </p>
-          <dl className="grid gap-1 text-xs text-amber-900 dark:text-amber-200 sm:grid-cols-[auto_1fr] sm:gap-x-3">
+          <dl className="grid gap-1 text-xs text-warning-foreground sm:grid-cols-[auto_1fr] sm:gap-x-3">
             <dt className="font-semibold">アカウント</dt>
             <dd>{describePlan(conflictRemote.entries, conflictRemote.startDate)}</dd>
             <dt className="font-semibold">このブラウザ</dt>
@@ -776,8 +776,8 @@ export default function PlanBuilder({ spots }: { spots: PlanSpot[] }) {
         ある行がいつの間にか無くなっている。
       */}
       {goneEntries.length > 0 && (
-        <div className="space-y-2.5 rounded-2xl border border-amber-300 bg-amber-50 p-4 print:hidden dark:border-amber-800 dark:bg-amber-950/30">
-          <p className="text-sm font-semibold text-amber-900 dark:text-amber-200">
+        <div className="space-y-2.5 rounded-2xl border border-warning-border bg-warning-surface p-4 print:hidden">
+          <p className="text-sm font-semibold text-warning-foreground">
             いまは掲載していないスポットが{goneEntries.length}ヶ所あります
           </p>
           <p className="text-xs leading-relaxed text-amber-800 dark:text-amber-300">
@@ -854,8 +854,8 @@ export default function PlanBuilder({ spots }: { spots: PlanSpot[] }) {
             「1日目だけ消すつもりだった」なので、消える量を数で見せてから押させる。
           */}
           {confirmingClear && (
-            <div className="space-y-3 rounded-2xl border border-red-300 bg-red-50 p-4 print:hidden dark:border-red-900 dark:bg-red-950/30">
-              <p className="text-sm font-semibold text-red-900 dark:text-red-200">
+            <div className="space-y-3 rounded-2xl border border-danger-border bg-danger-surface p-4 print:hidden">
+              <p className="text-sm font-semibold text-danger-foreground">
                 {spotCount}ヶ所・{days.length}日分をすべて消します
               </p>
               <p className="text-xs leading-relaxed text-red-800 dark:text-red-300">

@@ -215,7 +215,7 @@ export default function DishView({
       )}
 
       {dish.howTo && (
-        <section className="mt-10 rounded-lg border border-amber-200 bg-amber-50 p-5 dark:border-amber-900/50 dark:bg-amber-950/30">
+        <section className="mt-10 rounded-lg border border-warning-border bg-warning-surface p-5">
           <h2 className="mb-1 text-xl font-semibold">頼み方・食べ方</h2>
           <MarkdownBody className="text-base">{dish.howTo}</MarkdownBody>
         </section>

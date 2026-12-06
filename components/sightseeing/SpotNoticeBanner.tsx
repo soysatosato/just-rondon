@@ -19,19 +19,19 @@ const TONE: Record<
     icon: OctagonAlert,
     label: "休止・休館",
     className:
-      "border-red-300 bg-red-50 text-red-950 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-100",
+      "border-danger-border bg-danger-surface text-danger-foreground",
   },
   closing: {
     icon: CalendarX,
     label: "閉館の予定",
     className:
-      "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100",
+      "border-warning-border bg-warning-surface text-warning-foreground",
   },
   moving: {
     icon: MoveRight,
     label: "移転",
     className:
-      "border-sky-300 bg-sky-50 text-sky-950 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-100",
+      "border-info-border bg-info-surface text-info-foreground",
   },
 };
 

@@ -58,7 +58,7 @@ export default function ChapterList({
                 {c.blurb}
               </p>
 
-              <p className="mt-3 rounded-lg bg-amber-50/70 px-3 py-2.5 text-xs leading-relaxed text-amber-950 dark:bg-amber-950/25 dark:text-amber-100/90">
+              <p className="mt-3 rounded-lg bg-amber-50/70 px-3 py-2.5 text-xs leading-relaxed text-warning-foreground dark:bg-amber-950/25">
                 <span className="mr-1.5 font-bold text-amber-700 dark:text-amber-400">
                   今も残るもの
                 </span>

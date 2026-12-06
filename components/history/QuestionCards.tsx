@@ -50,11 +50,11 @@ export default function QuestionCards({
               </p>
             </div>
 
-            <div className="border-t border-amber-100 bg-amber-50/70 px-4 py-3 dark:border-amber-950/60 dark:bg-amber-950/25 sm:px-5">
+            <div className="border-t border-amber-100 bg-warning-surface px-4 py-3 dark:border-amber-950/60 sm:px-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-400">
                 Answer
               </p>
-              <p className="mt-1 text-[13px] font-medium leading-relaxed text-amber-950 dark:text-amber-100/90">
+              <p className="mt-1 text-[13px] font-medium leading-relaxed text-warning-foreground">
                 {q.answer}
               </p>
             </div>

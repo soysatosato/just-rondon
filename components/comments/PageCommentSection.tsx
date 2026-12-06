@@ -243,13 +243,13 @@ export default function PageCommentSection({
             </div>
 
             {error && (
-              <p className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/25 dark:text-red-300">
+              <p className="rounded-md border border-danger-border bg-danger-surface p-3 text-sm text-danger">
                 {error}
               </p>
             )}
 
             {status === "done" && (
-              <p className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/25 dark:text-emerald-300">
+              <p className="rounded-md border border-success-border bg-success-surface p-3 text-sm text-success">
                 受け付けました。ありがとうございます。運営が確認してから、このページに載ります。
               </p>
             )}

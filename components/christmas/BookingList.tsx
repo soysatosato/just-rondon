@@ -28,7 +28,7 @@ export default function BookingList({ rows }: { rows: BookingRow[] }) {
       {rows.map((row) => (
         <li
           key={row.key}
-          className="relative flex overflow-hidden rounded-xl border border-amber-200 bg-amber-50/70 dark:border-amber-900/60 dark:bg-amber-950/20"
+          className="relative flex overflow-hidden rounded-xl border border-warning-border bg-warning-surface"
         >
           <span aria-hidden="true" className="relative w-6 shrink-0 bg-red-700">
             <span className={styles.tagHole} />

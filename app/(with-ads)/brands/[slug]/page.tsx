@@ -439,7 +439,7 @@ export default async function BrandPage({
           </div>
         ))}
         {brand.tips && (
-          <p className="mt-4 rounded-lg border-l-4 border-amber-400 bg-amber-50 py-2 pl-3 pr-2 text-sm leading-relaxed text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
+          <p className="mt-4 rounded-lg border-l-4 border-amber-400 bg-warning-surface py-2 pl-3 pr-2 text-sm leading-relaxed text-warning-foreground">
             <span className="font-semibold">ひとこと: </span>
             {brand.tips}
           </p>

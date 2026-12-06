@@ -43,7 +43,7 @@ export default function BritishEnglishAZ({
                   key={w.href}
                   href={w.href}
                   lang="en-GB"
-                  className="rounded-full border border-border px-3 py-1 text-sm font-medium transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 dark:hover:border-rose-800 dark:hover:bg-rose-950/30 dark:hover:text-rose-200"
+                  className="rounded-full border border-border px-3 py-1 text-sm font-medium transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-danger-foreground dark:hover:border-rose-800 dark:hover:bg-rose-950/30"
                 >
                   {w.word}
                 </Link>

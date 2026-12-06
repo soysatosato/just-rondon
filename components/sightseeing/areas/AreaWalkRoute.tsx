@@ -24,7 +24,7 @@ export default function AreaWalkRoute({
 }) {
   return (
     <section id="walk-route" className="mb-10 scroll-mt-24">
-      <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-900 dark:bg-emerald-950/30 sm:p-6">
+      <div className="rounded-lg border border-success-border bg-success-surface p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold text-foreground">
             {walk.title}

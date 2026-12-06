@@ -32,13 +32,13 @@ const ROLE_LABELS: Record<string, string> = {
 
 const ROLE_STYLES: Record<string, string> = {
   signature:
-    "bg-rose-100 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200",
+    "bg-rose-100 text-danger-foreground dark:bg-rose-950/60",
   second:
     "bg-slate-200 text-slate-800 dark:bg-slate-700/70 dark:text-slate-200",
   drink:
     "bg-sky-100 text-sky-900 dark:bg-sky-950/60 dark:text-sky-200",
   seasonal:
-    "bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200",
+    "bg-amber-100 text-warning-foreground dark:bg-amber-950/60",
 };
 
 export default function MenuPicks({

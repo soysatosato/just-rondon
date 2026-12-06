@@ -150,7 +150,7 @@ export default function HousingGuideLayout({
         免責。賃貸は契約書に署名した時点で拘束され、敷金・違約金という形で
         すぐ実害が出るため、旅行ガイドの「料金は変わります」より一段強い文言を出す。
       */}
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事は情報提供を目的としたもので、法的助言ではありません。ここで扱う制度は
         イングランドのものです（スコットランド・ウェールズ・北アイルランドは別の法律が適用されます）。
         Renters&apos; Rights Act 2025 は段階的に施行が続いており、記載内容が最新でない可能性があります。

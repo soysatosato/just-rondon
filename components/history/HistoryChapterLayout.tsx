@@ -130,7 +130,7 @@ export default function HistoryChapterLayout({
               key={legacy.question}
               className="overflow-hidden rounded-2xl border border-amber-200 bg-white dark:border-amber-900/60 dark:bg-slate-900/70"
             >
-              <p className="flex items-start gap-3 border-b border-amber-100 bg-amber-50/70 px-4 py-3 text-[15px] font-bold leading-snug dark:border-amber-950/60 dark:bg-amber-950/30 sm:px-5">
+              <p className="flex items-start gap-3 border-b border-amber-100 bg-warning-surface px-4 py-3 text-[15px] font-bold leading-snug dark:border-amber-950/60 sm:px-5">
                 <span
                   aria-hidden
                   className="shrink-0 font-serif text-xl leading-none text-amber-500/60"

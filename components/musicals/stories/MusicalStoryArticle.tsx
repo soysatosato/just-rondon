@@ -236,7 +236,7 @@ export default function MusicalStoryArticle({
       <section id="ending" className="mt-14 scroll-mt-20">
         <Accordion type="single" collapsible>
           <AccordionItem value="ending" className="border-none">
-            <Card className="border-amber-300 bg-amber-50/60 shadow-none dark:border-amber-900/60 dark:bg-amber-950/20">
+            <Card className="border-warning-border bg-warning-surface shadow-none">
               <AccordionTrigger className="px-5 py-4 text-left">
                 <span className="flex items-center gap-2 text-sm font-bold">
                   <EyeOff className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-500" />

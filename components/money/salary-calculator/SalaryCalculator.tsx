@@ -603,7 +603,7 @@ export default function SalaryCalculator() {
                   )}
 
                   {stale && state.yearId === CURRENT_TAX_YEAR_ID && (
-                    <p className="mt-3 rounded-xl border border-amber-300/80 bg-amber-50/80 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/30 dark:text-amber-200">
+                    <p className="mt-3 rounded-xl border border-warning-border bg-warning-surface px-3 py-2 text-xs leading-relaxed text-warning-foreground">
                       {getTaxYear(CURRENT_TAX_YEAR_ID).label}年度は終わっています。新しい年度の税率はまだ反映していません。
                     </p>
                   )}

@@ -156,7 +156,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
 
   return (
     <div className="rounded-2xl border border-emerald-200 bg-card shadow-sm dark:border-emerald-900/60">
-      <div className="border-b border-emerald-100 bg-emerald-50/70 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/30 sm:p-5">
+      <div className="border-b border-success-border bg-success-surface p-4 sm:p-5">
         <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <label className="block text-sm font-semibold text-body">
             着く日
@@ -237,8 +237,8 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
               result.bankHolidays.length > 0 ||
               result.closures.length > 0 ||
               result.longTerm.length > 0) && (
-              <div className="rounded-xl border border-red-200 bg-red-50/70 p-4 dark:border-red-900/60 dark:bg-red-950/20">
-                <h3 className="flex items-center gap-1.5 text-sm font-bold text-red-900 dark:text-red-200">
+              <div className="rounded-xl border border-danger-border bg-danger-surface p-4">
+                <h3 className="flex items-center gap-1.5 text-sm font-bold text-danger-foreground">
                   <TriangleAlert className="h-4 w-4" aria-hidden="true" />
                   この日程で気をつける日
                 </h3>

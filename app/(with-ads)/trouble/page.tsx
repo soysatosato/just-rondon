@@ -216,7 +216,7 @@ export default function TroubleHubPage() {
         101 と 159 を併記するのは、この2つが日本語圏でほとんど知られておらず、
         知らないことによる実害(999 で切られる/詐欺にかけ直す)が大きいため。
       */}
-      <div className="mt-8 rounded-lg border border-red-300 bg-red-50/80 p-5 dark:border-red-900/60 dark:bg-red-950/25">
+      <div className="mt-8 rounded-lg border border-danger-border bg-danger-surface p-5">
         <p className="text-sm font-bold text-red-800 dark:text-red-300">
           いま必要な番号は、この3つです
         </p>
@@ -449,7 +449,7 @@ export default function TroubleHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの情報は{TROUBLE_AS_OF}
         時点のもので、手続きの流れを説明する情報提供です。法的な助言ではありません。
         警察・大使館・保険会社・交通機関の運用や手数料は改定されることがあります

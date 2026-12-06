@@ -268,7 +268,7 @@ export default function TravelTipsGuide() {
             </div>
           </div>
 
-          <div className="mt-5 rounded-xl border-2 border-red-400 bg-red-50 p-5 dark:border-red-800 dark:bg-red-950/30">
+          <div className="mt-5 rounded-xl border-2 border-danger-border bg-danger-surface p-5">
             <p className="text-sm font-bold text-red-800 dark:text-red-300">
               {power.danger.title}
             </p>
@@ -422,7 +422,7 @@ export default function TravelTipsGuide() {
 
         {/* --------------------------------------------- 5. 医療 */}
         <Section n={5} id="health">
-          <div className="rounded-xl border-2 border-red-400 bg-red-50 p-5 dark:border-red-800 dark:bg-red-950/30">
+          <div className="rounded-xl border-2 border-danger-border bg-danger-surface p-5">
             <p className="text-xs font-bold tracking-wide text-red-700 dark:text-red-300">
               もっとも誤解が多い項目
             </p>
@@ -500,7 +500,7 @@ export default function TravelTipsGuide() {
             緊急連絡先は本文に混ぜない。
             要るときに記事を読ませる場所ではないので、独立させて上に出す。
           */}
-          <div className="mt-5 rounded-xl border-2 border-red-400 bg-red-50 p-5 dark:border-red-800 dark:bg-red-950/30">
+          <div className="mt-5 rounded-xl border-2 border-danger-border bg-danger-surface p-5">
             <p className="text-xs font-bold tracking-wide text-red-700 dark:text-red-300">
               緊急連絡先
             </p>
@@ -631,7 +631,7 @@ export default function TravelTipsGuide() {
 
         {/* --------------------------------------------- 8. 休業日 */}
         <Section n={8} id="calendar">
-          <div className="rounded-xl border-2 border-red-400 bg-red-50 p-5 dark:border-red-800 dark:bg-red-950/30">
+          <div className="rounded-xl border-2 border-danger-border bg-danger-surface p-5">
             <p className="text-xs font-bold tracking-wide text-red-700 dark:text-red-300">
               {calendar.christmas.date}
             </p>

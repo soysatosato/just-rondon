@@ -71,7 +71,7 @@ const SCENES: Scene[] = [
       { uk: "Time, please!", meaning: "閉店です。飲み干して出る合図" },
     ],
     wrapClass:
-      "border-amber-200 bg-amber-50/60 dark:border-amber-900/60 dark:bg-amber-950/20",
+      "border-warning-border bg-warning-surface",
     iconWrapClass:
       "bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-400",
     chipClass:
@@ -124,7 +124,7 @@ const SCENES: Scene[] = [
       { uk: "Next in the queue, please!", meaning: "次に並んでる方どうぞ" },
     ],
     wrapClass:
-      "border-emerald-200 bg-emerald-50/60 dark:border-emerald-900/60 dark:bg-emerald-950/20",
+      "border-success-border bg-success-surface",
     iconWrapClass:
       "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400",
     chipClass:
@@ -177,7 +177,7 @@ const SCENES: Scene[] = [
       { uk: "Alight here for…", meaning: "…へはここで降りてください" },
     ],
     wrapClass:
-      "border-sky-200 bg-sky-50/60 dark:border-sky-900/60 dark:bg-sky-950/20",
+      "border-info-border bg-info-surface",
     iconWrapClass:
       "bg-sky-100 text-sky-700 dark:bg-sky-950/50 dark:text-sky-400",
     chipClass: "border-sky-600/30 bg-sky-600/10 text-sky-700 dark:text-sky-300",

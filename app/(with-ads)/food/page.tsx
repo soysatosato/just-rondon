@@ -220,7 +220,7 @@ export default function FoodHubPage() {
         節約の記事は手段が多いほど「結局どれをやればいいのか」で止まるため、
         まず会員カードと水という、費用ゼロで確実に効くものに絞って示す。
       */}
-      <div className="mt-8 rounded-lg border border-sky-300 bg-sky-50/70 p-5 dark:border-sky-900/60 dark:bg-sky-950/25">
+      <div className="mt-8 rounded-lg border border-info-border bg-info-surface p-5">
         <p className="text-sm font-bold text-foreground">
           迷ったら、この2つだけ先にやってください
         </p>
@@ -352,7 +352,7 @@ export default function FoodHubPage() {
         各記事にコメント欄があるので、ハブでは「そこで聞いている」ことだけ伝える。
         ハブ自体にコメント欄は置かない（話題が混ざって読めなくなるため）。
       */}
-      <div className="mt-10 rounded-lg border border-emerald-200 bg-emerald-50/70 p-6 dark:border-emerald-900/60 dark:bg-emerald-950/25">
+      <div className="mt-10 rounded-lg border border-success-border bg-success-surface p-6">
         <h2 className="text-sm font-semibold text-body">
           あなたの工夫を教えてください
         </h2>
@@ -399,7 +399,7 @@ export default function FoodHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの価格・割引率・値引きの時刻は{FOOD_AS_OF}
         時点で確認したものです。Meal Deal の価格は年に1〜2回改定され、
         閉店前の値引きや対象商品は店舗ごとの裁量で運用されているため、

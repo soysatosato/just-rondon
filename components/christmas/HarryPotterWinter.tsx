@@ -47,7 +47,7 @@ function Row({
         {item && <StatusChip status={statusOn(item.edition, today, item.kind)} kind={item.kind} />}
       </div>
       {when && (
-        <p className="mt-0.5 text-xs font-semibold tabular-nums text-amber-900 dark:text-amber-200">{when}</p>
+        <p className="mt-0.5 text-xs font-semibold tabular-nums text-warning-foreground">{when}</p>
       )}
       <div className="mt-1.5 text-sm leading-relaxed text-body">{children}</div>
     </li>

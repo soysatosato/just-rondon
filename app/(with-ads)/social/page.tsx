@@ -332,7 +332,7 @@ export default function SocialHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-body dark:border-amber-900/60 dark:bg-amber-950/25">
+      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本セクションで書いているのは、ロンドンでよく見られる傾向と、
         その背景にある仕組みです。人付き合いの形は人それぞれで、
         ここに書いたとおりに進まないことのほうが普通です。

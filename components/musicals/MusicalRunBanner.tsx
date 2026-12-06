@@ -33,8 +33,8 @@ export default function MusicalRunBanner({ slug }: { slug: string }) {
       : "初日より前の公演はありません。"
     : "千秋楽が発表されています。この日より後の公演はありません。";
   const className = isOpening
-    ? "border-sky-300 bg-sky-50 text-sky-950 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-100"
-    : "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100";
+    ? "border-info-border bg-info-surface text-info-foreground"
+    : "border-warning-border bg-warning-surface text-warning-foreground";
 
   return (
     <aside

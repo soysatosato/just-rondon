@@ -151,7 +151,7 @@ export default function FootballFixturesPage() {
         {next?.overdue && (
           <p
             role="note"
-            className="mt-3 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100"
+            className="mt-3 flex items-start gap-2 rounded-lg border border-warning-border bg-warning-surface p-3 text-sm leading-relaxed text-warning-foreground"
           >
             <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             公式は{formatAnnouncement(next)}に第{next.from}〜{next.to}

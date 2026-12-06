@@ -128,7 +128,7 @@ function LightCard({ item, today }: { item: ResolvedItem; today: string }) {
         </div>
         <StatusChip status={statusOn(edition, today, item.kind)} kind={item.kind} />
       </div>
-      <p className="mt-3 text-base font-semibold tabular-nums text-amber-900 dark:text-amber-200">
+      <p className="mt-3 text-base font-semibold tabular-nums text-warning-foreground">
         {edition ? formatRange(edition) : `未発表(${item.usualTiming})`}
       </p>
       <p className="mt-2 text-sm leading-relaxed text-body">{item.summary}</p>
@@ -300,7 +300,7 @@ export default function ChristmasLightsPage() {
                       {revealedLabel(shopWindow)}
                     </span>
                   </div>
-                  <p className="mt-1 text-base font-semibold text-red-900 dark:text-red-200">{shopWindow.theme}</p>
+                  <p className="mt-1 text-base font-semibold text-danger-foreground">{shopWindow.theme}</p>
                   <p className="mt-2 text-sm leading-relaxed text-body">{shopWindow.body}</p>
                   <p className="mt-3 flex items-center gap-1.5 text-sm text-body">
                     <MapPin className="h-4 w-4 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
