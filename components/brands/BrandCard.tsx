@@ -80,7 +80,7 @@ export default function BrandCard({ brand }: { brand: Brand }) {
             </Badge>
           )}
         </div>
-        <p className="line-clamp-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <p className="line-clamp-2 text-sm leading-relaxed text-body">
           {brand.blurb}
         </p>
       </div>

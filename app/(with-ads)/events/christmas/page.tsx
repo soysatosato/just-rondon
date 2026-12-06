@@ -431,7 +431,7 @@ export default async function ChristmasPage() {
   return (
     <div
       data-page-main
-      className="mx-auto max-w-4xl pb-10 pt-4 text-neutral-900 dark:text-neutral-100 sm:px-4"
+      className="mx-auto max-w-4xl pb-10 pt-4 text-foreground sm:px-4"
     >
       <JsonLd data={breadcrumbListJsonLd({ path: PATH })} />
       <JsonLd data={articleJsonLd} />
@@ -533,7 +533,7 @@ export default async function ChristmasPage() {
               <AddToCalendarLink href="/calendar/christmas.ics" target="christmas">
                 これからの開幕・点灯日をカレンダーに入れる
               </AddToCalendarLink>
-              <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 発表された日付だけを、初日の終日の予定として入れます。前の日に通知が出ます。
               </p>
             </div>
@@ -548,16 +548,16 @@ export default async function ChristmasPage() {
             ).map(([label, rows, key]) => (
               <div
                 key={key}
-                className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-700"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-bold">
                   {label}
-                  <span className="ml-1 text-xs font-normal text-neutral-500 dark:text-neutral-400">
+                  <span className="ml-1 text-xs font-normal text-muted-foreground">
                     ({formatDay(today)}〜{formatDay(week.weekEnd)})
                   </span>
                 </p>
                 {rows.length === 0 ? (
-                  <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">ありません。</p>
+                  <p className="mt-2 text-sm text-muted-foreground">ありません。</p>
                 ) : (
                   <ul className="mt-2 space-y-1.5 text-sm">
                     {rows.map((item) => (
@@ -565,7 +565,7 @@ export default async function ChristmasPage() {
                         <Link href={item.href} className="text-link underline-offset-2 hover:underline">
                           {item.title}
                         </Link>
-                        <span className="shrink-0 text-xs tabular-nums text-neutral-600 dark:text-neutral-400">
+                        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                           {formatDay(key === "start" ? item.edition!.start! : item.edition!.end!)}
                         </span>
                       </li>
@@ -584,7 +584,7 @@ export default async function ChristmasPage() {
           lead="1年でいちばん予定が崩れやすい9日間です。25日は地下鉄もバスも鉄道も止まり、24〜26日は主な美術館・博物館が休みます。見たい館は23日までか27日以降に入れてください。"
         >
           <AdventDays tiles={tiles} />
-          <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
             交通は TfL と National Rail の案内から書いています。
             {tflFestivePublished(year)
               ? `${year}年の運休と工事、時刻は、TfL と National Rail の${year}年の案内からです。郊外の区間の工事は載せていないので、乗る前に TfL Go などで確かめてください。`
@@ -631,14 +631,14 @@ export default async function ChristmasPage() {
           </ul>
 
           <h3 className="mt-6 text-base font-bold">通りの点灯日</h3>
-          <ul className="mt-2 divide-y divide-neutral-200 rounded-xl border border-neutral-200 dark:divide-neutral-700 dark:border-neutral-700">
+          <ul className="mt-2 divide-y divide-border rounded-xl border border-border">
             {lights.map((item) => (
               <li key={item.slug} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
                 <Link href={item.href} className="min-w-0 truncate underline-offset-2 hover:underline">
                   {item.shortTitle}
                 </Link>
                 <span className="flex shrink-0 items-center gap-2">
-                  <span className="text-xs tabular-nums text-neutral-600 dark:text-neutral-400">
+                  <span className="text-xs tabular-nums text-muted-foreground">
                     {item.edition?.start ? formatDay(item.edition.start) : item.usualTiming}
                   </span>
                   <StatusChip status={statusOn(item.edition, today, item.kind)} kind={item.kind} />
@@ -648,7 +648,7 @@ export default async function ChristmasPage() {
           </ul>
 
           {windows.length > 0 && (
-            <p className="mt-4 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-4 text-sm leading-relaxed text-body">
               {windows.map((w) => w.store).join("、")}のショーウィンドウも、通りから無料で見られます。今年の題と中身は
               <Link href="/sightseeing/christmas-lights#windows" className="mx-1 text-link underline underline-offset-2">
                 イルミネーションのページ
@@ -681,7 +681,7 @@ export default async function ChristmasPage() {
             </>
           }
         >
-          <ul className="divide-y divide-neutral-200 rounded-xl border border-neutral-200 dark:divide-neutral-700 dark:border-neutral-700">
+          <ul className="divide-y divide-border rounded-xl border border-border">
             {markets.map((item) => (
               <li key={item.slug} className="px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
@@ -690,7 +690,7 @@ export default async function ChristmasPage() {
                   </Link>
                   <StatusChip status={statusOn(item.edition, today, item.kind)} kind={item.kind} />
                 </div>
-                <p className="mt-0.5 text-xs tabular-nums text-neutral-600 dark:text-neutral-400">
+                <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
                   {item.edition ? formatRange(item.edition) : `未発表(${item.usualTiming})`}・{item.station}
                 </p>
               </li>
@@ -712,7 +712,7 @@ export default async function ChristmasPage() {
             </>
           }
         >
-          <ul className="divide-y divide-neutral-200 rounded-xl border border-neutral-200 dark:divide-neutral-700 dark:border-neutral-700">
+          <ul className="divide-y divide-border rounded-xl border border-border">
             {items
               .filter((item) => item.kind === "show")
               .map((item) => (
@@ -723,7 +723,7 @@ export default async function ChristmasPage() {
                     </Link>
                     <StatusChip status={statusOn(item.edition, today, item.kind)} kind={item.kind} />
                   </div>
-                  <p className="mt-0.5 text-xs tabular-nums text-neutral-600 dark:text-neutral-400">
+                  <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
                     {item.edition ? formatRange(item.edition) : `未発表(${item.usualTiming})`}・{item.station}
                   </p>
                 </li>
@@ -809,7 +809,7 @@ export default async function ChristmasPage() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex h-full flex-col rounded-xl border border-neutral-200 p-4 transition hover:border-red-300 dark:border-neutral-700 dark:hover:border-red-800"
+                  className="flex h-full flex-col rounded-xl border border-border p-4 transition hover:border-red-300 dark:hover:border-red-800"
                 >
                   <span className="text-xs font-semibold text-red-800 dark:text-red-300">{link.label}</span>
                   <span className="mt-1 text-sm font-bold leading-snug">{link.title}</span>
@@ -820,7 +820,7 @@ export default async function ChristmasPage() {
         </XmasSection>
 
         <XmasSection n={n("basis")} id="basis" title="基準と出典">
-          <div className="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <div className="space-y-2 text-sm leading-relaxed text-body">
             <p>
               会期・時間・料金・発売日は、主催者の公式発表によります。予想の日程は入れず、発表の無いものは「未発表」と書いて、例年の時期を添えています。
             </p>
@@ -829,7 +829,7 @@ export default async function ChristmasPage() {
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(SEASON_CHECKED)}</p>
           </div>
-          <details className="mt-4 rounded-xl border border-neutral-200 p-4 dark:border-neutral-700">
+          <details className="mt-4 rounded-xl border border-border p-4">
             <summary className="cursor-pointer text-sm font-semibold">出典の一覧({sources.length}件)</summary>
             <ul className="mt-3 space-y-1.5 text-sm">
               {sources.map((source) => (

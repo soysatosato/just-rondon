@@ -59,7 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function Sources({ sources, checkedAt }: { sources: SeasonSource[]; checkedAt?: string }) {
   return (
-    <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
       出典:{" "}
       {sources.map((source, i) => (
         <span key={source.url}>
@@ -91,9 +91,9 @@ function Card({
   checkedAt?: string;
 }) {
   return (
-    <li className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-700">
-      <p className="text-sm font-bold text-neutral-900 dark:text-neutral-100">{title}</p>
-      <div className="mt-1 space-y-1.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+    <li className="rounded-xl border border-border p-4">
+      <p className="text-sm font-bold text-foreground">{title}</p>
+      <div className="mt-1 space-y-1.5 text-sm leading-relaxed text-body">
         {children}
       </div>
       {sources && sources.length > 0 && <Sources sources={sources} checkedAt={checkedAt} />}
@@ -180,7 +180,7 @@ export default function NengajoPage() {
   return (
     <div
       data-page-main
-      className="mx-auto max-w-4xl pb-10 pt-4 text-neutral-900 dark:text-neutral-100 sm:px-4"
+      className="mx-auto max-w-4xl pb-10 pt-4 text-foreground sm:px-4"
     >
       <JsonLd data={breadcrumbListJsonLd({ path: "/events/new-year", current: TITLE, currentHref: PATH })} />
       <JsonLd data={articleJsonLd} />
@@ -223,16 +223,16 @@ export default function NengajoPage() {
           title="まず、どちらで出すかを決める"
           lead="決め手は「元日に届けたいかどうか」です。日本郵便が年賀状を元日にそろえて配るのは、日本の郵便局やポストで受け付けたものだけです。"
         >
-          <div className="overflow-x-auto rounded-2xl border border-neutral-200 dark:border-neutral-700">
+          <div className="overflow-x-auto rounded-2xl border border-border">
             <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-              <thead className="bg-neutral-50 text-xs text-neutral-700 dark:bg-neutral-800/60 dark:text-neutral-300">
+              <thead className="bg-neutral-50 text-xs text-body dark:bg-neutral-800/60">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold" />
                   <th scope="col" className="px-4 py-3 font-semibold">日本で投函してもらう</th>
                   <th scope="col" className="px-4 py-3 font-semibold">イギリスから出す</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-700">
+              <tbody className="divide-y divide-border">
                 {[
                   ["届く日", "元日(期限までに投函すれば)", "日本に着いた日"],
                   [
@@ -245,7 +245,7 @@ export default function NengajoPage() {
                   ["手書き", "投函代行は印刷のあとそのまま投函されるので、手書きの一言は入らない", "全部手書きで出せる"],
                 ].map(([label, a, b]) => (
                   <tr key={label}>
-                    <th scope="row" className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                    <th scope="row" className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-muted-foreground">
                       {label}
                     </th>
                     <td className="px-4 py-3 leading-relaxed">{a}</td>
@@ -255,7 +255,7 @@ export default function NengajoPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="mt-3 text-sm leading-relaxed text-body">
             日本郵便が出している年賀状の受付開始日と元日に届く期限は、日本国内で差し出す年賀状についての案内です。日本郵便は、日本から海外に出す年賀状について、海外には元日の配達のような扱いがなく、ふつうの郵便物と同じになると案内しています。逆向きのイギリスから日本へ出す年賀状も、国際郵便として届いた日に配達されると考えてください。
           </p>
           <Sources
@@ -326,7 +326,7 @@ export default function NengajoPage() {
               <p>
                 郵便局(Post Office)の窓口で「Japan」と宛先を伝えれば、大きさと重さに合った料金の切手を出してくれます。料金は Royal Mail の料金表で、国際郵便の手紙・はがきの欄を見てください。
               </p>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400">
+              <p className="text-xs text-muted-foreground">
                 当サイトは{formatFullDate(NEW_YEAR_CHECKED)}に Royal Mail の公式の料金表を読めず、金額を確かめられなかったので、ここには書いていません。
               </p>
             </Card>
@@ -355,7 +355,7 @@ export default function NengajoPage() {
               <p>
                 年明けに届けばよいなら、松の内(1月7日まで)に着くように出せば、年賀状として受け取ってもらえます。12月は郵便が混むので、どちらも早めに出してください。
               </p>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400">
+              <p className="text-xs text-muted-foreground">
                 {season}年の日本宛ての日付は、当サイトでは Royal Mail の公式ページを読めず確かめられていないため、書いていません。
               </p>
             </Card>
@@ -371,7 +371,7 @@ export default function NengajoPage() {
         >
           {timeline.length > 0 ? (
             <>
-              <ol className="divide-y divide-neutral-200 rounded-2xl border border-neutral-200 dark:divide-neutral-700 dark:border-neutral-700">
+              <ol className="divide-y divide-border rounded-2xl border border-border">
                 {timeline.map((row) => {
                   const past = row.date < today;
                   return (
@@ -386,7 +386,7 @@ export default function NengajoPage() {
                         <span className="font-semibold">{row.label}</span>
                         {past && <span className="ml-2 text-xs text-neutral-500">(過ぎた)</span>}
                         {"note" in row && row.note && (
-                          <span className="block text-neutral-700 dark:text-neutral-300">{row.note}</span>
+                          <span className="block text-body">{row.note}</span>
                         )}
                       </span>
                     </li>
@@ -396,7 +396,7 @@ export default function NengajoPage() {
               {nenga && <Sources sources={nenga.sources} checkedAt={nenga.checkedAt} />}
             </>
           ) : (
-            <p className="text-sm text-neutral-700 dark:text-neutral-300">
+            <p className="text-sm text-body">
               {newYear}年用の日本郵便の案内は、まだ確かめていません。
             </p>
           )}
@@ -429,7 +429,7 @@ export default function NengajoPage() {
         </FeatureSection>
 
         <FeatureSection theme="new-year" n={n("basis")} id="basis" title="基準と出典">
-          <div className="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <div className="space-y-2 text-sm leading-relaxed text-body">
             <p>
               年賀状の受付開始日、元日に届く期限、三が日の配達、年賀はがきの値段と販売期間は、日本郵便の{newYear}年用の発表によります。投函代行の料金と投函日は、郵便局のプリントサービスの公式の案内によります。宛名の書き方と税関の書類は、英国の Post Office の案内によります。
             </p>
@@ -438,7 +438,7 @@ export default function NengajoPage() {
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(NEW_YEAR_CHECKED)}</p>
           </div>
-          <details className="mt-4 rounded-xl border border-neutral-200 p-4 dark:border-neutral-700">
+          <details className="mt-4 rounded-xl border border-border p-4">
             <summary className="cursor-pointer text-sm font-semibold">出典の一覧({sources.size}件)</summary>
             <ul className="mt-3 space-y-1.5 text-sm">
               {[...sources.values()].map((source) => (

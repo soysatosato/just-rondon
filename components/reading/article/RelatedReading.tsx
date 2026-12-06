@@ -33,7 +33,7 @@ export default function RelatedReading({
     <section aria-labelledby="related-reading">
       <h2
         id="related-reading"
-        className="text-lg font-bold tracking-tight text-neutral-950 dark:text-white sm:text-xl"
+        className="text-lg font-bold tracking-tight text-foreground sm:text-xl"
       >
         関連する読み物
       </h2>
@@ -44,7 +44,7 @@ export default function RelatedReading({
             <li key={item.key}>
               <Link
                 href={item.href}
-                className="group flex h-full gap-3 rounded-xl border border-neutral-200 p-3 transition-colors hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-800 dark:hover:border-neutral-700 dark:hover:bg-neutral-900"
+                className="group flex h-full gap-3 rounded-xl border border-border p-3 transition-colors hover:border-neutral-300 hover:bg-muted dark:hover:border-neutral-700"
               >
                 {item.image ? (
                   <img
@@ -57,7 +57,7 @@ export default function RelatedReading({
                 ) : (
                   <span
                     aria-hidden
-                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-neutral-100 px-1 text-center text-[13px] font-extrabold leading-tight text-rose-700 dark:bg-neutral-800 dark:text-rose-400"
+                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-muted px-1 text-center text-[13px] font-extrabold leading-tight text-rose-700 dark:text-rose-400"
                   >
                     {isEnglish ? (
                       item.engTitle
@@ -72,13 +72,13 @@ export default function RelatedReading({
                   >
                     {RELATED_KIND_LABEL[item.kind]}
                   </span>
-                  <span className="mt-0.5 block line-clamp-3 text-[15px] font-semibold leading-snug text-neutral-900 group-hover:underline dark:text-neutral-100">
+                  <span className="mt-0.5 block line-clamp-3 text-[15px] font-semibold leading-snug text-foreground group-hover:underline">
                     {isEnglish ? (
                       <>
                         <span className="text-rose-700 dark:text-rose-400">
                           {item.engTitle}
                         </span>{" "}
-                        <span className="font-normal text-neutral-700 dark:text-neutral-300">
+                        <span className="font-normal text-body">
                           {stripInlineMarkdown(item.title)}
                         </span>
                       </>

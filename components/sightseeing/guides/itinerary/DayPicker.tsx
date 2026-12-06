@@ -44,9 +44,9 @@ export default function DayPicker() {
         <div
           key={p.nights}
           hidden={p.nights !== nights}
-          className="mt-4 rounded-xl border border-neutral-200 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900"
+          className="mt-4 rounded-xl border border-border bg-card p-5"
         >
-          <p className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+          <p className="text-base font-bold text-foreground">
             {p.headline}
           </p>
 
@@ -63,7 +63,7 @@ export default function DayPicker() {
             ))}
           </ul>
 
-          <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="mt-3 text-sm leading-relaxed text-body">
             {p.body}
           </p>
 
@@ -72,7 +72,7 @@ export default function DayPicker() {
               {oneDayRoute.map((r, i) => (
                 <li
                   key={r}
-                  className="flex items-center gap-1 text-sm text-neutral-700 dark:text-neutral-300"
+                  className="flex items-center gap-1 text-sm text-body"
                 >
                   {i > 0 && (
                     <span aria-hidden className="text-neutral-400">

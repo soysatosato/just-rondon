@@ -122,7 +122,7 @@ function ShowCard({ item, today }: { item: ResolvedItem; today: string }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-lg font-bold leading-snug">{item.title}</h3>
-          <p className="text-xs text-neutral-600 dark:text-neutral-400">{item.engTitle}</p>
+          <p className="text-xs text-muted-foreground">{item.engTitle}</p>
         </div>
         <StatusChip status={statusOn(edition, today, item.kind)} kind={item.kind} />
       </div>
@@ -130,17 +130,17 @@ function ShowCard({ item, today }: { item: ResolvedItem; today: string }) {
         {edition ? formatRange(edition) : `未発表(${item.usualTiming})`}
       </p>
       {edition?.hours && (
-        <p className="mt-0.5 text-sm tabular-nums text-neutral-700 dark:text-neutral-300">{edition.hours}</p>
+        <p className="mt-0.5 text-sm tabular-nums text-body">{edition.hours}</p>
       )}
-      <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{item.summary}</p>
+      <p className="mt-2 text-sm leading-relaxed text-body">{item.summary}</p>
       {edition?.notes && edition.notes.length > 0 && (
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-neutral-700 marker:text-violet-500 dark:text-neutral-300">
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-body marker:text-violet-500">
           {edition.notes.map((note) => (
             <li key={note}>{note}</li>
           ))}
         </ul>
       )}
-      <dl className="mt-3 space-y-1 text-sm text-neutral-700 dark:text-neutral-300">
+      <dl className="mt-3 space-y-1 text-sm text-body">
         <div className="flex items-start gap-1.5">
           <dt className="shrink-0">
             <MapPin className="mt-0.5 h-4 w-4 text-red-700 dark:text-red-400" aria-label="最寄り駅" />
@@ -166,7 +166,7 @@ function ShowCard({ item, today }: { item: ResolvedItem; today: string }) {
         </a>
       )}
       {edition && (
-        <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
           出典:{" "}
           {edition.sources.map((source, i) => (
             <span key={source.url}>
@@ -213,7 +213,7 @@ export default function ChristmasShowsPage() {
   return (
     <div
       data-page-main
-      className="mx-auto max-w-4xl pb-10 pt-4 text-neutral-900 dark:text-neutral-100 sm:px-4"
+      className="mx-auto max-w-4xl pb-10 pt-4 text-foreground sm:px-4"
     >
       <JsonLd
         data={breadcrumbListJsonLd({ path: "/musicals", current: "クリスマスの舞台", currentHref: PATH })}
@@ -244,7 +244,7 @@ export default function ChristmasShowsPage() {
           title="パントは「パントマイム」ではない"
           lead="日本でパントマイムといえば、言葉を使わない無言劇のことです。英国でクリスマスに「パントマイム(パント)」と言えば、まったく別のものを指します。"
         >
-          <div className="space-y-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <div className="space-y-3 text-sm leading-relaxed text-body">
             <p>
               英国のパントは、『シンデレラ』『ジャックと豆の木』のようなおとぎ話を下敷きにした、家族向けの喜劇の舞台です。歌と踊り、ドタバタ、その年の時事ネタが次々に出てきて、客席も黙って観ているのではなく、声を出して芝居に加わります。19世紀のヴィクトリア朝の劇場で、駄洒落と客席との掛け合いが加わって、いまの形になりました。
             </p>
@@ -272,16 +272,16 @@ export default function ChristmasShowsPage() {
                 body: "道化役が「Hello boys and girls!」と呼びかけたら、大きな声で返す。",
               },
             ].map((item) => (
-              <div key={item.term} className="rounded-xl border border-neutral-200 p-3.5 dark:border-neutral-700">
+              <div key={item.term} className="rounded-xl border border-border p-3.5">
                 <dt className="text-sm font-bold">{item.term}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{item.body}</dd>
+                <dd className="mt-1 text-sm leading-relaxed text-body">{item.body}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="mt-3 text-sm leading-relaxed text-body">
             英語の駄洒落や時事ネタは速くて難しいのですが、動きの笑いと歌、お決まりの掛け声だけでも十分に加われます。子どもが笑っている場面で一緒に笑えば、それでいいのがパントです。
           </p>
-          <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
+          <p className="mt-2 text-xs text-muted-foreground">
             出典:{" "}
             <a href={VA_PANTO.url} target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-2">
               {VA_PANTO.label}
@@ -310,9 +310,9 @@ export default function ChristmasShowsPage() {
           title="どれを観るか"
           lead="英語の量と、子どもの年齢で選ぶのが早道です。台詞の無いバレエは、英語に自信がなくても筋を追えます。"
         >
-          <div className="overflow-x-auto rounded-2xl border border-neutral-200 dark:border-neutral-700">
+          <div className="overflow-x-auto rounded-2xl border border-border">
             <table className="w-full min-w-[44rem] text-left text-sm">
-              <thead className="bg-neutral-50 text-xs text-neutral-700 dark:bg-neutral-800/60 dark:text-neutral-300">
+              <thead className="bg-neutral-50 text-xs text-body dark:bg-neutral-800/60">
                 <tr>
                   <th scope="col" className="px-3 py-2.5 font-semibold">舞台</th>
                   <th scope="col" className="px-3 py-2.5 font-semibold">向いている人</th>
@@ -321,7 +321,7 @@ export default function ChristmasShowsPage() {
                   <th scope="col" className="px-3 py-2.5 font-semibold">料金</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-700">
+              <tbody className="divide-y divide-border">
                 {shows
                   .filter((item) => GUIDE[item.slug])
                   .map((item) => {
@@ -373,9 +373,9 @@ export default function ChristmasShowsPage() {
                 label: "劇場の楽しみ方・マナー",
               },
             ].map((tip) => (
-              <li key={tip.title} className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-700">
+              <li key={tip.title} className="rounded-xl border border-border p-4">
                 <p className="text-sm font-bold">{tip.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{tip.body}</p>
+                <p className="mt-1 text-sm leading-relaxed text-body">{tip.body}</p>
                 <Link href={tip.href} className="mt-1.5 inline-block text-sm text-link underline underline-offset-2">
                   {tip.label}
                 </Link>
@@ -385,7 +385,7 @@ export default function ChristmasShowsPage() {
         </XmasSection>
 
         <XmasSection n={n("basis")} id="basis" title="基準と出典">
-          <div className="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <div className="space-y-2 text-sm leading-relaxed text-body">
             <p>
               会期・料金・上演時間・年齢の決まりは、各劇場の公式の案内によります。料金の欄が空いている舞台は、公式の案内に料金の幅が見つからなかったものです。出典は各舞台の欄にあります。
             </p>

@@ -13,9 +13,9 @@ import { cn } from "@/lib/utils";
 
 /** 見出しの見た目。マークダウンの段(## / ### / ####)で決める。 */
 const HEADING_STYLES = [
-  "mt-8 mb-3 text-[1.25em] font-semibold leading-snug text-neutral-900 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-1",
-  "mt-6 mb-2 text-[1.125em] font-semibold leading-snug text-neutral-800 dark:text-neutral-200",
-  "mt-4 mb-1 text-[1em] font-semibold leading-snug text-neutral-700 dark:text-neutral-300",
+  "mt-8 mb-3 text-[1.25em] font-semibold leading-snug text-foreground border-b border-border pb-1",
+  "mt-6 mb-2 text-[1.125em] font-semibold leading-snug text-body",
+  "mt-4 mb-1 text-[1em] font-semibold leading-snug text-body",
 ] as const;
 
 /** 本文の中でいちばん大きい見出しの段(# の数)。見出しが無ければ 2。 */
@@ -68,12 +68,12 @@ const components = {
     <p className="mt-3 mb-1">{children}</p>
   ),
   ul: ({ children }: { children?: React.ReactNode }) => (
-    <ul className="list-disc ml-6 mt-3 space-y-2 marker:text-neutral-600 dark:marker:text-neutral-300">
+    <ul className="list-disc ml-6 mt-3 space-y-2 marker:text-muted-foreground">
       {children}
     </ul>
   ),
   ol: ({ children }: { children?: React.ReactNode }) => (
-    <ol className="list-decimal ml-6 mt-3 space-y-2 marker:text-neutral-600 dark:marker:text-neutral-300">
+    <ol className="list-decimal ml-6 mt-3 space-y-2 marker:text-muted-foreground">
       {children}
     </ol>
   ),
@@ -81,12 +81,12 @@ const components = {
     <li className="pl-1">{children}</li>
   ),
   strong: ({ children }: { children?: React.ReactNode }) => (
-    <strong className="font-semibold text-neutral-900 dark:text-neutral-100">
+    <strong className="font-semibold text-foreground">
       {children}
     </strong>
   ),
   blockquote: ({ children }: { children?: React.ReactNode }) => (
-    <blockquote className="my-4 border-l-4 border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-800/60 py-2 pl-4 pr-3 text-neutral-700 dark:text-neutral-300">
+    <blockquote className="my-4 border-l-4 border-neutral-300 dark:border-neutral-600 bg-neutral-50 dark:bg-neutral-800/60 py-2 pl-4 pr-3 text-body">
       {children}
     </blockquote>
   ),
@@ -106,12 +106,12 @@ const components = {
     );
   },
   code: ({ children }: { children?: React.ReactNode }) => (
-    <code className="rounded bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 text-[0.85em] font-mono">
+    <code className="rounded bg-muted px-1.5 py-0.5 text-[0.85em] font-mono">
       {children}
     </code>
   ),
   hr: () => (
-    <hr className="my-6 border-neutral-200 dark:border-neutral-700" />
+    <hr className="my-6 border-border" />
   ),
   // 表は幅が出やすいので、必ず自分の中で横スクロールさせる。
   // ページ本体が横スクロールしないようにするため。
@@ -136,7 +136,7 @@ const components = {
       (c) => typeof c === "string" && c.trim() === "",
     );
     const cls =
-      "border border-neutral-300 dark:border-neutral-600 bg-neutral-100 dark:bg-neutral-800 px-2 py-1 text-left font-semibold";
+      "border border-neutral-300 dark:border-neutral-600 bg-muted px-2 py-1 text-left font-semibold";
     return empty ? <td className={cls} /> : <th className={cls}>{children}</th>;
   },
   td: ({ children }: { children?: React.ReactNode }) => (

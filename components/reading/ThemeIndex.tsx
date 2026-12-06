@@ -76,7 +76,7 @@ export default function ThemeIndex({
             <li
               key={theme.key}
               id={`theme-${theme.key}`}
-              className="flex scroll-mt-24 flex-col rounded-2xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900/60 sm:p-5"
+              className="flex scroll-mt-24 flex-col rounded-2xl border border-border bg-white p-4 dark:bg-neutral-900/60 sm:p-5"
             >
               <h3 className="flex items-baseline justify-between gap-2 text-[15px] font-bold leading-snug">
                 <span>{theme.label}</span>
@@ -117,12 +117,12 @@ export default function ThemeIndex({
 
               {theme.guides.length > 0 && (
                 <div className="mt-auto pt-4">
-                  <p className="flex flex-wrap gap-x-3 border-t border-neutral-100 pt-1 text-[13px] dark:border-neutral-800">
+                  <p className="flex flex-wrap gap-x-3 border-t border-border pt-1 text-[13px]">
                     {theme.guides.map((g) => (
                       <Link
                         key={g.href}
                         href={g.href}
-                        className="inline-flex min-h-11 items-center font-medium text-neutral-600 underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900 hover:decoration-current dark:text-neutral-300 dark:decoration-neutral-600 dark:hover:text-white"
+                        className="inline-flex min-h-11 items-center font-medium text-muted-foreground underline decoration-neutral-300 underline-offset-4 hover:text-foreground hover:decoration-current dark:decoration-neutral-600"
                       >
                         {g.label} →
                       </Link>

@@ -130,13 +130,13 @@ function Fact({
   sources?: SeasonSource[];
 }) {
   return (
-    <li className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-700">
-      <p className="text-sm font-bold text-neutral-900 dark:text-neutral-100">{title}</p>
-      <div className="mt-1 space-y-1.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+    <li className="rounded-xl border border-border p-4">
+      <p className="text-sm font-bold text-foreground">{title}</p>
+      <div className="mt-1 space-y-1.5 text-sm leading-relaxed text-body">
         {children}
       </div>
       {sources && sources.length > 0 && (
-        <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
+        <p className="mt-2 text-xs text-muted-foreground">
           出典:{" "}
           {sources.map((source, i) => (
             <span key={source.url}>
@@ -242,7 +242,7 @@ export default async function ChristmasDayPage() {
   return (
     <div
       data-page-main
-      className="mx-auto max-w-4xl pb-10 pt-4 text-neutral-900 dark:text-neutral-100 sm:px-4"
+      className="mx-auto max-w-4xl pb-10 pt-4 text-foreground sm:px-4"
     >
       <JsonLd data={breadcrumbListJsonLd({ path: PATH })} />
       <JsonLd data={articleJsonLd} />
@@ -344,7 +344,7 @@ export default async function ChristmasDayPage() {
               </p>
               {airportNotices.length > 0 && (
                 <>
-                  <p className="font-semibold text-neutral-900 dark:text-neutral-100">{year}年は25日のあとも工事で止まります</p>
+                  <p className="font-semibold text-foreground">{year}年は25日のあとも工事で止まります</p>
                   <ul className="list-disc space-y-1 pl-5">
                     {airportNotices.map((notice) => (
                       <li key={`${notice.from}-${notice.text}`}>
@@ -419,16 +419,16 @@ export default async function ChristmasDayPage() {
               const date = day.monthDay.startsWith("01") ? `${year + 1}-${day.monthDay}` : `${year}-${day.monthDay}`;
               const closed = venueClosures.filter((c) => isClosedOn(c, date) && !c.closedFrom).length;
               return (
-                <li key={day.monthDay} className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-700">
+                <li key={day.monthDay} className="rounded-xl border border-border p-4">
                   <p className="text-sm font-bold">
                     {formatDay(date)} {day.name}
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                  <p className="mt-1 text-sm leading-relaxed text-body">
                     {day.headline}。
                     {[...day.transport, ...railNoticesOn(date), ...day.life].map((note) => note.text).join("")}
                   </p>
                   {closed > 0 && (
-                    <p className="mt-1.5 text-xs text-neutral-600 dark:text-neutral-400">
+                    <p className="mt-1.5 text-xs text-muted-foreground">
                       早見表のうち{closed}か所が休み。
                     </p>
                   )}
@@ -485,7 +485,7 @@ export default async function ChristmasDayPage() {
         </XmasSection>
 
         <XmasSection n={n("basis")} id="basis" title="基準と出典">
-          <div className="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <div className="space-y-2 text-sm leading-relaxed text-body">
             <p>
               営業は各館の公式サイトに書かれていることだけを載せています。年末年始の扱いを公式に確かめられなかった館(ケンジントン宮殿、スタジオツアー、ザ・シャードなど)は、表から外しました。年末の営業は12月にかけて出そろうので、出たものから足していきます。
             </p>
@@ -499,7 +499,7 @@ export default async function ChristmasDayPage() {
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(SEASON_CHECKED)}</p>
           </div>
-          <details className="mt-4 rounded-xl border border-neutral-200 p-4 dark:border-neutral-700">
+          <details className="mt-4 rounded-xl border border-border p-4">
             <summary className="cursor-pointer text-sm font-semibold">出典の一覧({sources.size}件)</summary>
             <ul className="mt-3 space-y-1.5 text-sm">
               {[...sources.values()].map((source) => (

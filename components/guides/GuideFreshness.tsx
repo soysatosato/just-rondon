@@ -26,11 +26,11 @@ export default function GuideFreshness({
       <span className="rounded-full bg-emerald-100 px-2.5 py-1 font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
         {dataAsOf}時点の情報
       </span>
-      <span className="text-neutral-500 dark:text-neutral-400">
+      <span className="text-muted-foreground">
         確認{" "}
         <Link
           href={AUTHOR_PATH}
-          className="text-neutral-700 underline decoration-neutral-300 underline-offset-4 hover:decoration-current dark:text-neutral-300 dark:decoration-neutral-600"
+          className="text-body underline decoration-neutral-300 underline-offset-4 hover:decoration-current dark:decoration-neutral-600"
         >
           {AUTHOR_NAME}
         </Link>

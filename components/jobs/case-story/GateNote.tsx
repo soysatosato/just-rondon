@@ -10,7 +10,7 @@ import type { Locale } from "./types";
 export default function GateNote({ locale = "ja" }: { locale?: Locale }) {
   if (!CASE_STORY_GATE_ENABLED) return null;
   return (
-    <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+    <p className="mt-2 text-sm text-muted-foreground">
       {t(locale).gateIndexNote}
     </p>
   );

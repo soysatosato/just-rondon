@@ -171,7 +171,7 @@ export default function ReadingMarkdown({
             </th>
           ),
           td: ({ children }) => (
-            <td className="border-b border-neutral-200 px-3 py-2 align-top dark:border-neutral-700">
+            <td className="border-b border-border px-3 py-2 align-top">
               {children}
             </td>
           ),
@@ -202,7 +202,7 @@ export function ReadingInline({
       components={{
         p: ({ children }) => <>{children}</>,
         strong: ({ children }) => (
-          <strong className="font-bold text-neutral-950 dark:text-white">
+          <strong className="font-bold text-foreground">
             {children}
           </strong>
         ),

@@ -69,7 +69,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function SourceLine({ sources, checkedAt }: { sources: SeasonSource[]; checkedAt: string }) {
   return (
-    <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
       出典:{" "}
       {sources.map((source, i) => (
         <span key={source.url}>
@@ -156,7 +156,7 @@ export default function NewYearPage() {
   return (
     <div
       data-page-main
-      className="mx-auto max-w-4xl pb-10 pt-4 text-neutral-900 dark:text-neutral-100 sm:px-4"
+      className="mx-auto max-w-4xl pb-10 pt-4 text-foreground sm:px-4"
     >
       <JsonLd data={breadcrumbListJsonLd({ path: PATH })} />
       <JsonLd data={articleJsonLd} />
@@ -208,21 +208,21 @@ export default function NewYearPage() {
               <p className="text-xs font-bold text-red-800 dark:text-red-300">元日に届く</p>
               <p className="mt-1 text-lg font-bold">日本で投函してもらう</p>
               {nenga ? (
-                <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <p className="mt-2 text-sm leading-relaxed text-body">
                   {newYear}年用の年賀状は{formatDay(nenga.acceptFrom)}から受け付け、
                   <span className="font-semibold">{formatDay(nenga.postBy)}まで</span>
                   に出せば元日に届きます。ネットの年賀状印刷の投函代行を使うか、日本の家族や友人に頼みます。
                 </p>
               ) : (
-                <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <p className="mt-2 text-sm leading-relaxed text-body">
                   ネットの年賀状印刷の投函代行を使うか、日本の家族や友人に頼みます。
                 </p>
               )}
             </div>
-            <div className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-700">
-              <p className="text-xs font-bold text-neutral-600 dark:text-neutral-400">着いた日に届く</p>
+            <div className="rounded-2xl border border-border p-5">
+              <p className="text-xs font-bold text-muted-foreground">着いた日に届く</p>
               <p className="mt-1 text-lg font-bold">イギリスから出す</p>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="mt-2 text-sm leading-relaxed text-body">
                 Royal Mail の国際郵便(航空便)で出します。年内に着かせたいなら、Royal Mail がクリスマス向けに出している日本宛ての最終投函日を目安にします。
               </p>
             </div>
@@ -249,7 +249,7 @@ export default function NewYearPage() {
           lead="ロンドンの年越しは、テムズ川のロンドン・アイの周りで上がる花火です。有料のチケット制で、チケットが無いと川沿いの観覧エリアには入れません。"
         >
           {nye && nyeEdition && (
-            <div className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-700">
+            <div className="rounded-2xl border border-border p-5">
               <p className="text-lg font-bold">
                 <Link href="/events/new-years-eve-fireworks" className="underline-offset-2 hover:underline">
                   {nye.title}
@@ -258,7 +258,7 @@ export default function NewYearPage() {
               <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
                 {nyeEdition.dates.map((d) => (
                   <div key={d.date}>
-                    <dt className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">日時</dt>
+                    <dt className="text-xs font-semibold text-muted-foreground">日時</dt>
                     <dd className="mt-0.5 tabular-nums">
                       {formatGuideDate(d.date)}
                       {d.time ? `・${d.time}` : ""}
@@ -267,7 +267,7 @@ export default function NewYearPage() {
                 ))}
                 {(nyeEdition.glance ?? []).map((g) => (
                   <div key={g.label}>
-                    <dt className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">{g.label}</dt>
+                    <dt className="text-xs font-semibold text-muted-foreground">{g.label}</dt>
                     <dd className="mt-0.5">
                       {g.value}
                       {g.sub ? `(${g.sub})` : ""}
@@ -284,9 +284,9 @@ export default function NewYearPage() {
             </div>
           )}
           {eveNotices.length > 0 && (
-            <div className="mt-4 rounded-2xl bg-neutral-50 p-5 dark:bg-neutral-900">
+            <div className="mt-4 rounded-2xl bg-muted p-5">
               <p className="text-sm font-bold">交通</p>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-body">
                 {eveNotices.map((notice) => (
                   <li key={notice.text}>{notice.text}</li>
                 ))}
@@ -303,7 +303,7 @@ export default function NewYearPage() {
           lead="元日の昼は、ピカデリーからホワイトホールまでのパレードがあります。沿道で見るのは無料です。英国の祝日なので、休む館や店があります。"
         >
           {parade && paradeEdition && (
-            <div className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-700">
+            <div className="rounded-2xl border border-border p-5">
               <p className="text-lg font-bold">
                 <Link href="/events/new-years-day-parade" className="underline-offset-2 hover:underline">
                   {parade.title}
@@ -312,7 +312,7 @@ export default function NewYearPage() {
               <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
                 {paradeEdition.dates.map((d) => (
                   <div key={d.date}>
-                    <dt className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">日時</dt>
+                    <dt className="text-xs font-semibold text-muted-foreground">日時</dt>
                     <dd className="mt-0.5 tabular-nums">
                       {formatGuideDate(d.date)}
                       {d.time ? `・${d.time}` : ""}
@@ -321,7 +321,7 @@ export default function NewYearPage() {
                 ))}
                 {parade.facts.map((fact) => (
                   <div key={fact.label}>
-                    <dt className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">{fact.label}</dt>
+                    <dt className="text-xs font-semibold text-muted-foreground">{fact.label}</dt>
                     <dd className="mt-0.5">
                       {fact.value}
                       {fact.sub ? `(${fact.sub})` : ""}
@@ -339,9 +339,9 @@ export default function NewYearPage() {
           )}
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {dayNotices.length > 0 && (
-              <div className="rounded-2xl bg-neutral-50 p-5 dark:bg-neutral-900">
+              <div className="rounded-2xl bg-muted p-5">
                 <p className="text-sm font-bold">交通</p>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-body">
                   {dayNotices.map((notice) => (
                     <li key={notice.text}>{notice.text}</li>
                   ))}
@@ -349,9 +349,9 @@ export default function NewYearPage() {
               </div>
             )}
             {closedOnNewYearsDay.length > 0 && (
-              <div className="rounded-2xl bg-neutral-50 p-5 dark:bg-neutral-900">
+              <div className="rounded-2xl bg-muted p-5">
                 <p className="text-sm font-bold">元日に休む所(下の表の中から)</p>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <p className="mt-2 text-sm leading-relaxed text-body">
                   {closedOnNewYearsDay.map((c) => c.name).join("、")}
                 </p>
               </div>
@@ -378,13 +378,13 @@ export default function NewYearPage() {
         </FeatureSection>
 
         <FeatureSection theme="new-year" n={n("basis")} id="basis" title="基準と出典">
-          <div className="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <div className="space-y-2 text-sm leading-relaxed text-body">
             <p>
               年賀状の受付と元日の配達は日本郵便の{newYear}年用の発表、年越し花火とパレードは主催者の発表、交通は TfL と National Rail の案内、営業は各館の公式サイトによります。予想の日程は入れず、確かめた日を各欄に書いています。
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(NEW_YEAR_CHECKED)}</p>
           </div>
-          <details className="mt-4 rounded-xl border border-neutral-200 p-4 dark:border-neutral-700">
+          <details className="mt-4 rounded-xl border border-border p-4">
             <summary className="cursor-pointer text-sm font-semibold">出典の一覧({sources.size}件)</summary>
             <ul className="mt-3 space-y-1.5 text-sm">
               {[...sources.values()].map((source) => (

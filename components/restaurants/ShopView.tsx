@@ -587,9 +587,9 @@ export default function ShopView({
       {/* 11. 出典と確認日 */}
       <section
         id="sources"
-        className="mt-12 scroll-mt-20 rounded-lg border border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-700 dark:bg-neutral-900"
+        className="mt-12 scroll-mt-20 rounded-lg border border-border bg-muted p-5"
       >
-        <h2 className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+        <h2 className="text-sm font-semibold text-body">
           出典と確認日
         </h2>
         {checked && (

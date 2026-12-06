@@ -43,13 +43,13 @@ function Row({
   return (
     <li className="rounded-xl bg-white/80 p-4 ring-1 ring-amber-200/70 dark:bg-neutral-950/60 dark:ring-amber-900/50">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-sm font-bold text-neutral-900 dark:text-neutral-100">{title}</p>
+        <p className="text-sm font-bold text-foreground">{title}</p>
         {item && <StatusChip status={statusOn(item.edition, today, item.kind)} kind={item.kind} />}
       </div>
       {when && (
         <p className="mt-0.5 text-xs font-semibold tabular-nums text-amber-900 dark:text-amber-200">{when}</p>
       )}
-      <div className="mt-1.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{children}</div>
+      <div className="mt-1.5 text-sm leading-relaxed text-body">{children}</div>
     </li>
   );
 }
@@ -81,7 +81,7 @@ export default function HarryPotterWinter({
       )}
     >
       {heading && (
-        <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-neutral-900 dark:text-neutral-100">
+        <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-foreground">
           <WandSparkles className="h-5 w-5 text-amber-700 dark:text-amber-400" aria-hidden="true" />
           ハリー・ポッターの冬({year}年)
         </h2>
@@ -119,7 +119,7 @@ export default function HarryPotterWinter({
         {facts.map((fact) => (
           <Row key={fact.title} title={fact.title} today={today}>
             <p>{fact.body}</p>
-            <p className="mt-1.5 text-xs text-neutral-600 dark:text-neutral-400">
+            <p className="mt-1.5 text-xs text-muted-foreground">
               出典:{" "}
               {fact.sources.map((source, i) => (
                 <span key={source.url}>
@@ -141,7 +141,7 @@ export default function HarryPotterWinter({
         ))}
       </ul>
 
-      <div className="mt-4 rounded-xl border border-amber-200 bg-white/70 p-4 text-sm leading-relaxed text-neutral-800 dark:border-amber-900/50 dark:bg-neutral-950/50 dark:text-neutral-200">
+      <div className="mt-4 rounded-xl border border-amber-200 bg-white/70 p-4 text-sm leading-relaxed text-body dark:border-amber-900/50 dark:bg-neutral-950/50">
         <p className="font-bold">街の中のハリー・ポッターを半日で</p>
         <ol className="mt-2 list-decimal space-y-1 pl-5 marker:font-bold marker:text-amber-700">
           <li>

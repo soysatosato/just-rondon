@@ -263,7 +263,7 @@ export default function DishView({
                         {shop.engName}
                       </span>
                     </p>
-                    <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                    <p className="text-sm leading-relaxed text-body">
                       {shop.blurb}
                     </p>
                     <p className="flex items-center gap-1 text-sm font-semibold text-sky-700 dark:text-sky-300">

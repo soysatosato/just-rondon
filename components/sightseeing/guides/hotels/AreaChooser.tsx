@@ -62,11 +62,11 @@ export default function AreaChooser({
 
   return (
     <div>
-      <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-700 dark:bg-neutral-900">
+      <div className="rounded-xl border border-border bg-muted p-5">
         <div className="space-y-4">
           {QUESTIONS.map((q) => (
             <fieldset key={q.id}>
-              <legend className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+              <legend className="text-sm font-semibold text-body">
                 {q.label}
               </legend>
               <ul className="mt-2 flex flex-wrap gap-2">
@@ -95,9 +95,9 @@ export default function AreaChooser({
         </div>
 
         {selected.length > 0 && (
-          <div className="mt-4 border-t border-neutral-200 pt-3 dark:border-neutral-700">
+          <div className="mt-4 border-t border-border pt-3">
             {ranked.length > 0 ? (
-              <p className="text-sm text-neutral-800 dark:text-neutral-200">
+              <p className="text-sm text-body">
                 合うエリア:
                 {ranked.slice(0, 3).map((c, i) => (
                   <a
@@ -110,7 +110,7 @@ export default function AreaChooser({
                   </a>
                 ))}
                 {ranked.length > 3 && (
-                  <span className="ml-1 text-xs text-neutral-500 dark:text-neutral-400">
+                  <span className="ml-1 text-xs text-muted-foreground">
                     ほか{ranked.length - 3}エリア
                   </span>
                 )}
@@ -119,7 +119,7 @@ export default function AreaChooser({
             <button
               type="button"
               onClick={() => setSelected([])}
-              className="mt-2 text-xs text-neutral-500 underline underline-offset-2 dark:text-neutral-400"
+              className="mt-2 text-xs text-muted-foreground underline underline-offset-2"
             >
               条件をクリア
             </button>
@@ -136,7 +136,7 @@ export default function AreaChooser({
       </ul>
 
       {ranked.length === 0 && (
-        <p className="mt-5 rounded-lg border border-neutral-200 p-5 text-sm text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
+        <p className="mt-5 rounded-lg border border-border p-5 text-sm text-muted-foreground">
           その組み合わせに当てはまるエリアはありません。条件を減らしてみてください。
         </p>
       )}

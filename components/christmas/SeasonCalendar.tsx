@@ -102,13 +102,13 @@ export default function SeasonCalendar({
   const showToday = today >= axis.start && today <= axis.end;
 
   return (
-    <figure className="rounded-2xl border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900">
+    <figure className="rounded-2xl border border-border bg-card">
       <div className="overflow-x-auto p-3 sm:p-4">
         <div className="relative min-w-[640px]">
           {/* 月の目盛り */}
           <div className={LABEL_COL}>
             <div />
-            <div className="relative h-6 text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+            <div className="relative h-6 text-xs font-semibold text-muted-foreground">
               {months.map((m) => (
                 <span
                   key={m.date}
@@ -126,7 +126,7 @@ export default function SeasonCalendar({
             if (rows.length === 0) return null;
             return (
               <div key={kind} className="mt-3">
-                <p className="flex items-center gap-2 text-xs font-bold text-neutral-700 dark:text-neutral-300">
+                <p className="flex items-center gap-2 text-xs font-bold text-body">
                   <span className={cn("h-2.5 w-2.5 rounded-full", BAR[kind])} aria-hidden="true" />
                   {KIND_LABELS[kind]}
                 </p>
@@ -140,11 +140,11 @@ export default function SeasonCalendar({
                       <li key={item.slug} className={cn(LABEL_COL, "items-center")}>
                         <Link
                           href={item.href}
-                          className="truncate text-sm text-neutral-800 underline-offset-2 hover:underline dark:text-neutral-200"
+                          className="truncate text-sm text-body underline-offset-2 hover:underline"
                         >
                           {item.shortTitle}
                         </Link>
-                        <div className="relative h-5 rounded bg-neutral-100 dark:bg-neutral-800">
+                        <div className="relative h-5 rounded bg-muted">
                           <span className="sr-only">{summary}</span>
                           {segs.length === 0 ? (
                             <span className="absolute inset-y-0 left-2 flex items-center text-xs font-medium text-amber-800 dark:text-amber-300">
@@ -210,7 +210,7 @@ export default function SeasonCalendar({
           </div>
         </div>
       </div>
-      <figcaption className="border-t border-neutral-200 px-4 py-3 text-xs leading-relaxed text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
+      <figcaption className="border-t border-border px-4 py-3 text-xs leading-relaxed text-muted-foreground">
         棒は会期、赤い斜線は12月25日の休み、赤い点線は12月25日。先が薄くなっている棒は、終わりの日が発表されていないもの(灯りは例年1月上旬に外されます)。
         {showToday ? "黒い線が今日です。" : ""}
       </figcaption>

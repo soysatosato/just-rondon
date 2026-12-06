@@ -51,12 +51,12 @@ export default function EtaGlossary() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="画面に出ている英語を入力（例: chip）"
           aria-label="英語画面の文言を検索"
-          className="w-full rounded-lg border border-neutral-300 bg-white py-2.5 pl-9 pr-3 text-base sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+          className="w-full rounded-lg border border-neutral-300 bg-card py-2.5 pl-9 pr-3 text-base sm:text-sm text-foreground placeholder:text-neutral-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 dark:border-neutral-700"
         />
       </div>
 
       {query.trim() && (
-        <p className="text-xs text-neutral-500 dark:text-neutral-400">
+        <p className="text-xs text-muted-foreground">
           {hits > 0 ? `${hits}件` : "見つかりませんでした。英語を数文字だけ入れてみてください。"}
         </p>
       )}
@@ -64,16 +64,16 @@ export default function EtaGlossary() {
       <div className="space-y-6">
         {groups.map((group) => (
           <div key={group.id}>
-            <p className="text-xs font-bold tracking-wide text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs font-bold tracking-wide text-muted-foreground">
               {group.label}
             </p>
-            <ul className="mt-2 divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-700">
+            <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
               {group.entries.map((entry) => (
                 <li key={entry.en} className="px-3 py-2.5">
-                  <p className="font-mono text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                  <p className="font-mono text-sm font-medium text-foreground">
                     {entry.en}
                   </p>
-                  <p className="mt-0.5 text-sm text-neutral-600 dark:text-neutral-400">
+                  <p className="mt-0.5 text-sm text-muted-foreground">
                     {entry.ja}
                   </p>
                 </li>

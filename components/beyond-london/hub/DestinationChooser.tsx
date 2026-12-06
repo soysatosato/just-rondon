@@ -76,8 +76,8 @@ export default function DestinationChooser({
 
   return (
     <div>
-      <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-700 dark:bg-neutral-900">
-        <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+      <div className="rounded-xl border border-border bg-muted p-5">
+        <p className="text-sm font-semibold text-body">
           どれだけ時間がありますか
         </p>
         <ul className="mt-3 flex flex-wrap gap-2">
@@ -109,7 +109,7 @@ export default function DestinationChooser({
           })}
         </ul>
 
-        <p className="mt-4 text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+        <p className="mt-4 text-sm font-semibold text-body">
           何を見たいですか（複数選べます）
         </p>
         <ul className="mt-3 flex flex-wrap gap-2">
@@ -135,7 +135,7 @@ export default function DestinationChooser({
         </ul>
 
         {filtered && (
-          <p className="mt-4 flex flex-wrap items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
+          <p className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
             <span>{ranked.length}か所が該当</span>
             <button
               type="button"
@@ -152,7 +152,7 @@ export default function DestinationChooser({
       </div>
 
       {bucket && (
-        <p className="mt-4 rounded-lg border-l-4 border-emerald-500 bg-emerald-50 px-4 py-3 text-sm leading-relaxed text-neutral-700 dark:bg-emerald-950/30 dark:text-neutral-300">
+        <p className="mt-4 rounded-lg border-l-4 border-emerald-500 bg-emerald-50 px-4 py-3 text-sm leading-relaxed text-body dark:bg-emerald-950/30">
           {bucket.note}
         </p>
       )}
@@ -164,7 +164,7 @@ export default function DestinationChooser({
       </ul>
 
       {ranked.length === 0 && (
-        <p className="mt-5 rounded-lg border border-neutral-200 p-5 text-sm leading-relaxed text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
+        <p className="mt-5 rounded-lg border border-border p-5 text-sm leading-relaxed text-muted-foreground">
           その組み合わせに当てはまる行き先はありません。条件を減らしてみてください。
         </p>
       )}

@@ -45,13 +45,13 @@ export default function ArticleLayout({
     .map(({ title, subtitle }) => ({ title, subtitle }));
 
   return (
-    <div data-page-main className="mx-auto max-w-4xl pt-4 pb-10 text-neutral-900 dark:text-neutral-100">
+    <div data-page-main className="mx-auto max-w-4xl pt-4 pb-10 text-foreground">
       {locale === "en" && <HtmlLang lang="en" />}
       <JsonLd data={breadcrumbJsonLd(article, locale)} />
       <JsonLd data={articleJsonLd(article, locale)} />
 
       <div className="mb-6 flex items-center justify-between gap-4">
-        <nav className="text-xs text-neutral-500 dark:text-neutral-400">
+        <nav className="text-xs text-muted-foreground">
           <Link href={SERVICE_CHARGES_PATH} className="hover:underline">
             {strings.breadcrumbServiceCharges}
           </Link>
@@ -72,11 +72,11 @@ export default function ArticleLayout({
         <h1 className="text-2xl font-bold leading-tight md:text-4xl">
           {article.title}
         </h1>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">
+        <p className="text-sm text-muted-foreground">
           {article.engTitle}
         </p>
         {article.summary && (
-          <p className="text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="text-base leading-relaxed text-body">
             {stripInlineMarkdown(article.summary)}
           </p>
         )}
@@ -114,11 +114,11 @@ export default function ArticleLayout({
       <div className="space-y-8">
         {openSections.map((section, i) => (
           <GuideSectionCard key={section.title}>
-            <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+            <h2 className="text-lg font-semibold text-foreground">
               {i + 1}. {section.title}
             </h2>
             {section.subtitle && (
-              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+              <p className="text-sm text-muted-foreground">
                 {section.subtitle}
               </p>
             )}

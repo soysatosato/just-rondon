@@ -60,7 +60,7 @@ export default function Pagination({
       {currentPage > 1 && (
         <Link
           href={createPageUrl(currentPage - 1)}
-          className="px-3 py-1 border rounded border-neutral-300 text-neutral-700 dark:border-neutral-600 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition"
+          className="px-3 py-1 border rounded border-neutral-300 text-body dark:border-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition"
         >
           前へ
         </Link>
@@ -86,7 +86,7 @@ export default function Pagination({
       {currentPage < totalPages && (
         <Link
           href={createPageUrl(currentPage + 1)}
-          className="px-3 py-1 border rounded border-neutral-300 text-neutral-700 dark:border-neutral-600 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition"
+          className="px-3 py-1 border rounded border-neutral-300 text-body dark:border-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition"
         >
           次へ
         </Link>

@@ -46,7 +46,7 @@ export default function BeyondVerdict({
   return (
     <section className="mb-8">
       <ul className="flex flex-wrap gap-1.5">
-        <li className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">
+        <li className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
           {county}
         </li>
         {(meta?.timeFit ?? []).map((t) => (
@@ -58,14 +58,14 @@ export default function BeyondVerdict({
           </li>
         ))}
         {meta?.localTransport && (
-          <li className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">
+          <li className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
             {BEYOND_LOCAL_TRANSPORT_LABELS[meta.localTransport]}
           </li>
         )}
         {(meta?.themes ?? []).map((t) => (
           <li
             key={t}
-            className="rounded-full border border-neutral-200 px-2.5 py-1 text-xs text-neutral-500 dark:border-neutral-700 dark:text-neutral-400"
+            className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground"
           >
             {BEYOND_THEME_LABELS[t]}
           </li>
@@ -82,10 +82,10 @@ export default function BeyondVerdict({
                 : "border-neutral-200 dark:border-neutral-700"
             }`}
           >
-            <dt className="text-xs font-bold text-neutral-500 dark:text-neutral-400">
+            <dt className="text-xs font-bold text-muted-foreground">
               {row.label}
             </dt>
-            <dd className="mt-0.5 text-sm leading-relaxed text-neutral-800 dark:text-neutral-200">
+            <dd className="mt-0.5 text-sm leading-relaxed text-body">
               {row.value}
             </dd>
           </div>

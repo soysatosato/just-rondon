@@ -94,19 +94,19 @@ function SpotItem({
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <Link
           href={attractionPagePath(spot.slug)}
-          className="text-base font-semibold text-neutral-900 underline-offset-2 hover:underline dark:text-neutral-100"
+          className="text-base font-semibold text-foreground underline-offset-2 hover:underline"
         >
           {spot.name}
         </Link>
-        <span className="text-xs text-neutral-500 dark:text-neutral-400">
+        <span className="text-xs text-muted-foreground">
           {categoryLabel(spot.category)}
         </span>
       </div>
       {detail && (
-        <p className="mt-0.5 text-sm text-neutral-700 dark:text-neutral-300">{detail}</p>
+        <p className="mt-0.5 text-sm text-body">{detail}</p>
       )}
       {spot.closedNote && (
-        <p className="mt-0.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
           {spot.closedNote}
         </p>
       )}
@@ -131,11 +131,11 @@ function SpotSection({
         {title}
       </h2>
       {lead && (
-        <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {lead}
         </p>
       )}
-      <ul className="mt-2 divide-y divide-neutral-200 dark:divide-neutral-800">
+      <ul className="mt-2 divide-y divide-border">
         {children}
       </ul>
     </section>
@@ -165,7 +165,7 @@ export default async function OpenDayPageView({
   return (
     <div
       data-page-main
-      className="mx-auto max-w-3xl pt-4 pb-10 text-neutral-900 dark:text-neutral-100 sm:px-4"
+      className="mx-auto max-w-3xl pt-4 pb-10 text-foreground sm:px-4"
     >
       <JsonLd data={sightseeingBreadcrumbJsonLd([{ name: page.name, path }])} />
 
@@ -173,7 +173,7 @@ export default async function OpenDayPageView({
 
       <header className="mt-6 space-y-3">
         <h1 className="text-2xl font-bold leading-tight md:text-4xl">{page.h1}</h1>
-        <p className="text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <p className="text-base leading-relaxed text-body">
           {`${page.short}に休む・見学できない所は${closed.length}か所あります(${namesOf(closed, 3)}など)。${namesOf(staples, 4)}は${page.short}も開いています。休みの曜日を公式サイトで確かめた${spots.length}か所から並べています。`}
         </p>
       </header>
@@ -245,10 +245,10 @@ export default async function OpenDayPageView({
           {page.notes.map((note) => (
             <li
               key={note.title}
-              className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-700"
+              className="rounded-xl border border-border p-4"
             >
               <p className="text-sm font-bold">{note.title}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="mt-1.5 text-sm leading-relaxed text-body">
                 {note.body}
               </p>
               {note.link && (
@@ -265,15 +265,15 @@ export default async function OpenDayPageView({
 
       <section
         aria-labelledby="about-list"
-        className="mt-10 rounded-lg border border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-700 dark:bg-neutral-900"
+        className="mt-10 rounded-lg border border-border bg-muted p-5"
       >
         <h2
           id="about-list"
-          className="text-sm font-semibold text-neutral-700 dark:text-neutral-300"
+          className="text-sm font-semibold text-body"
         >
           この一覧について
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <p className="mt-2 text-sm leading-relaxed text-body">
           {`休みの曜日を各スポットの公式サイトで確かめた${spots.length}か所${span ? `(${span}に確認)` : ""}から作っています。まだ確かめていない${uncheckedCount}か所は載せていません。季節で変わる休みや臨時の休みは各スポットの注記に書いていますが、出かける前には公式サイトでも確かめてください。旅行プランでは、日付を入れると、休みの日に入れた行き先に印が付きます。`}
         </p>
         {page.sources.length > 0 && (

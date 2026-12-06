@@ -50,11 +50,11 @@ export default function ArticleSection({
       >
         {label ?? String(index + 1).padStart(2, "0")}
       </p>
-      <h2 className="mt-1.5 text-[1.35rem] font-bold leading-snug tracking-tight text-neutral-950 dark:text-white sm:text-[1.6rem]">
+      <h2 className="mt-1.5 text-[1.35rem] font-bold leading-snug tracking-tight text-foreground sm:text-[1.6rem]">
         {section.title}
       </h2>
       {section.subtitle && (
-        <p className="mt-2 text-[15px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+        <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
           {section.subtitle}
         </p>
       )}
@@ -64,7 +64,7 @@ export default function ArticleSection({
           ここで断る。 */}
       {section.image && (
         <figure className="mt-5 space-y-2">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-800">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-muted">
             <img
               {...responsiveImage(section.image, IMAGE_SIZES.article)}
               alt={section.imageSummary || section.title}
@@ -77,7 +77,7 @@ export default function ArticleSection({
           {(section.imageSummary || section.imageCredit) && (
             <figcaption className="space-y-0.5">
               {section.imageSummary && (
-                <p className="text-[13px] leading-relaxed text-neutral-500 dark:text-neutral-400">
+                <p className="text-[13px] leading-relaxed text-muted-foreground">
                   {section.imageSummary}
                 </p>
               )}

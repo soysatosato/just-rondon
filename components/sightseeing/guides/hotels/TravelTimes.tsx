@@ -48,11 +48,11 @@ function Chip({ leg }: { leg: TravelLeg }) {
 
   return (
     <li className="rounded-lg bg-neutral-50 px-2.5 py-2 dark:bg-neutral-800/60">
-      <p className="truncate text-xs text-neutral-500 dark:text-neutral-400" title={dest.label}>
+      <p className="truncate text-xs text-muted-foreground" title={dest.label}>
         {dest.label}
       </p>
       <p className="mt-0.5 flex items-baseline gap-1.5">
-        <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+        <span className="text-sm font-bold text-foreground">
           {leg.minutes}分
         </span>
         {leg.walkOnly ? (
@@ -64,7 +64,7 @@ function Chip({ leg }: { leg: TravelLeg }) {
             直通
           </span>
         ) : (
-          <span className="text-xs text-neutral-500 dark:text-neutral-400">
+          <span className="text-xs text-muted-foreground">
             乗換{leg.changes}回
           </span>
         )}
@@ -77,7 +77,7 @@ function Chip({ leg }: { leg: TravelLeg }) {
           </p>
         )}
       {dest.note && (
-        <p className="mt-0.5 text-xs leading-snug text-neutral-500 dark:text-neutral-400">
+        <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
           {dest.note}
         </p>
       )}
@@ -98,8 +98,8 @@ export default function TravelTimes({ areaId }: { areaId: string }) {
   );
 
   return (
-    <div className="mt-4 border-t border-neutral-200 pt-3 dark:border-neutral-700">
-      <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+    <div className="mt-4 border-t border-border pt-3">
+      <p className="text-xs font-semibold text-muted-foreground">
         ここからの所要時間
         {origin && (
           <span className="ml-1 font-normal">（{origin.station} 起点）</span>
@@ -120,7 +120,7 @@ export default function TravelTimes({ areaId }: { areaId: string }) {
       */}
       {airports.length > 0 && (
         <details className="group mt-3">
-          <summary className="cursor-pointer list-none text-xs font-semibold text-neutral-600 dark:text-neutral-300 [&::-webkit-details-marker]:hidden">
+          <summary className="cursor-pointer list-none text-xs font-semibold text-muted-foreground [&::-webkit-details-marker]:hidden">
             <span className="underline underline-offset-2 group-open:no-underline">
               空港への所要時間({airports.length}空港)
             </span>
@@ -142,7 +142,7 @@ export default function TravelTimes({ areaId }: { areaId: string }) {
 /** 数字の出どころ。セクションの末尾に一度だけ出す。 */
 export function TravelTimesNote() {
   return (
-    <p className="mt-3 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
       所要時間は TfL（ロンドン交通局）の経路検索を{data.departure.label}
       で引いた実測値です。時間帯・運行状況で変わるため目安として扱ってください。
       各エリアの代表駅からの値で、宿の位置によって数分前後します。

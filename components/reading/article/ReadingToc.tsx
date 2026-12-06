@@ -27,9 +27,9 @@ export default function ReadingToc({
   return (
     <nav
       aria-label="目次"
-      className="rounded-2xl border border-neutral-200 px-5 py-4 dark:border-neutral-800 sm:px-6"
+      className="rounded-2xl border border-border px-5 py-4 sm:px-6"
     >
-      <h2 className="text-xs font-bold tracking-[0.12em] text-neutral-500 dark:text-neutral-400">
+      <h2 className="text-xs font-bold tracking-[0.12em] text-muted-foreground">
         目次
       </h2>
       <ol className="mt-2 space-y-0.5">
@@ -37,7 +37,7 @@ export default function ReadingToc({
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="group flex gap-3 rounded-lg py-1.5 text-[15px] leading-snug text-neutral-700 transition-colors hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+              className="group flex gap-3 rounded-lg py-1.5 text-[15px] leading-snug text-body transition-colors hover:text-foreground"
             >
               <span
                 aria-hidden

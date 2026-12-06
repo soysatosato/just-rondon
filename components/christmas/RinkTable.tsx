@@ -19,7 +19,7 @@ export default function RinkTable({ rinks }: { rinks: ResolvedItem[] }) {
             <th scope="col" className="px-3 py-2 font-semibold">最寄り駅</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-neutral-200 dark:divide-neutral-700">
+        <tbody className="divide-y divide-border">
           {rinks.map((rink) => (
             <tr key={rink.slug} className="align-top">
               <th scope="row" className="px-3 py-2.5 font-medium">

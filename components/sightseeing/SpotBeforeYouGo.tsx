@@ -30,7 +30,7 @@ const LEVEL_STYLE: Record<TicketLevel, string> = {
   "walk-in":
     "bg-emerald-50 text-emerald-900 ring-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-200 dark:ring-emerald-900",
   closed:
-    "bg-neutral-100 text-neutral-700 ring-neutral-300 dark:bg-neutral-900 dark:text-neutral-300 dark:ring-neutral-700",
+    "bg-neutral-100 text-body ring-neutral-300 dark:bg-neutral-900 dark:ring-neutral-700",
 };
 
 export default function SpotBeforeYouGo({

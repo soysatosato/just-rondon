@@ -82,7 +82,7 @@ export default function RestaurantCard({
             {restaurant.engName}
           </p>
 
-          <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="text-sm leading-relaxed text-body">
             {restaurant.blurb}
           </p>
         </div>

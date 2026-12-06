@@ -81,7 +81,7 @@ export default function BritishEnglishDetail({
             </span>
           )}
           <span
-            className={`block text-xl font-bold leading-snug tracking-tight text-neutral-950 dark:text-white sm:text-[1.65rem] ${
+            className={`block text-xl font-bold leading-snug tracking-tight text-foreground sm:text-[1.65rem] ${
               content.engTitle ? "mt-3" : ""
             }`}
           >
@@ -92,13 +92,13 @@ export default function BritishEnglishDetail({
         {content.summary && (
           <ReadingMarkdown
             accent="british-english"
-            className="mt-4 text-neutral-700 dark:text-neutral-200"
+            className="mt-4 text-body"
           >
             {content.summary}
           </ReadingMarkdown>
         )}
 
-        <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-neutral-500 dark:text-neutral-400">
+        <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
           <span>
             <ArticleDates content={content} />
           </span>
@@ -109,7 +109,7 @@ export default function BritishEnglishDetail({
             文{" "}
             <Link
               href={AUTHOR_PATH}
-              className="text-neutral-700 underline decoration-neutral-300 underline-offset-4 hover:decoration-current dark:text-neutral-300 dark:decoration-neutral-600"
+              className="text-body underline decoration-neutral-300 underline-offset-4 hover:decoration-current dark:decoration-neutral-600"
             >
               {AUTHOR_NAME}
             </Link>
@@ -138,7 +138,7 @@ export default function BritishEnglishDetail({
 
       {content.image && (
         <figure className="mt-8 space-y-1.5">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-800">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-muted">
             <img
               {...responsiveImage(content.image, IMAGE_SIZES.article)}
               alt={content.title}

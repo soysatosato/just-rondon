@@ -97,7 +97,7 @@ export default function FootballFixturesPage() {
   return (
     <div
       data-page-main
-      className="mx-auto max-w-3xl pt-4 pb-10 text-neutral-900 dark:text-neutral-100 sm:px-4"
+      className="mx-auto max-w-3xl pt-4 pb-10 text-foreground sm:px-4"
     >
       <JsonLd
         data={sightseeingBreadcrumbJsonLd([
@@ -112,11 +112,11 @@ export default function FootballFixturesPage() {
         <h1 className="text-2xl font-bold leading-tight md:text-4xl">
           ロンドンのプレミアリーグ日程
         </h1>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">
+        <p className="text-sm text-muted-foreground">
           Premier League fixtures in London, {SEASON}
         </p>
         {fixtures.length > 0 && (
-          <p className="text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="text-base leading-relaxed text-body">
             {`ロンドンでは${formatMatchDay(fixtures[0].date)}から${formatMatchDay(fixtures[fixtures.length - 1].date)}まで、${LONDON_CLUBS.length}クラブのホーム試合が${fixtures.length}試合あります。日時が確定しているのは${monthDay(CONFIRMED_LAST)}の試合までで、それより後の試合は、テレビ放映の都合で同じ週末のうちに動くことがあります。`}
           </p>
         )}
@@ -125,12 +125,12 @@ export default function FootballFixturesPage() {
 
       <section
         aria-labelledby="when-confirmed"
-        className="mt-8 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-700 dark:bg-neutral-900/60 sm:p-5"
+        className="mt-8 rounded-2xl border border-border bg-neutral-50 p-4 dark:bg-neutral-900/60 sm:p-5"
       >
         <h2 id="when-confirmed" className="text-lg font-bold">
           日時はいつ決まるか
         </h2>
-        <ul className="mt-3 space-y-2 text-sm leading-relaxed text-neutral-800 dark:text-neutral-200">
+        <ul className="mt-3 space-y-2 text-sm leading-relaxed text-body">
           <li>
             <span className="font-semibold">確定</span>:
             {monthDay(CONFIRMED_LAST)}までの試合(第{CONFIRMED_THROUGH.matchweek}
@@ -165,7 +165,7 @@ export default function FootballFixturesPage() {
             <h3 className="mt-4 text-sm font-bold">これからの発表予定(公式)</h3>
             <table className="mt-2 w-full text-sm">
               <thead>
-                <tr className="border-b border-neutral-300 text-left text-xs text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">
+                <tr className="border-b border-neutral-300 text-left text-xs text-muted-foreground dark:border-neutral-700">
                   <th scope="col" className="py-1.5 pr-3 font-medium">
                     発表
                   </th>
@@ -174,7 +174,7 @@ export default function FootballFixturesPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <tbody className="divide-y divide-border">
                 {remaining.map((a) => (
                   <tr key={a.from}>
                     <td className="whitespace-nowrap py-1.5 pr-3 align-top">
@@ -182,7 +182,7 @@ export default function FootballFixturesPage() {
                     </td>
                     <td className="py-1.5">
                       {matchDatesOf(a)}
-                      <span className="ml-1 text-xs text-neutral-500 dark:text-neutral-400">
+                      <span className="ml-1 text-xs text-muted-foreground">
                         (第{a.from === a.to ? a.from : `${a.from}〜${a.to}`}節)
                       </span>
                     </td>
@@ -192,7 +192,7 @@ export default function FootballFixturesPage() {
             </table>
           </>
         )}
-        <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
           {"公式は、年内は6週間前、1月からは5週間前までに知らせる方針です。ただし欧州の大会を勝ち進んだクラブの試合などは、もっと直前に動くことがあります。動いても旅程が崩れない組み方は"}
           <Link href="/sightseeing/football/planning" className={`mx-1 ${linkClass}`}>
             キックオフ時間の確定と旅程の組み方
@@ -211,7 +211,7 @@ export default function FootballFixturesPage() {
         <h2 id="how-to-read" className="text-xl font-bold md:text-2xl">
           表の見方
         </h2>
-        <ul className="space-y-3 text-sm leading-relaxed text-neutral-800 dark:text-neutral-200">
+        <ul className="space-y-3 text-sm leading-relaxed text-body">
           <li>
             <span className="font-semibold">時刻</span>
             はロンドン時間です。日本時間は、冬は9時間、英国の夏時間(3月の最終日曜から)の間は8時間進んだ時刻で併記しています。
@@ -247,7 +247,7 @@ export default function FootballFixturesPage() {
         <h2 id="not-listed" className="text-xl font-bold md:text-2xl">
           このページに載せていない試合
         </h2>
-        <p className="text-sm leading-relaxed text-neutral-800 dark:text-neutral-200">
+        <p className="text-sm leading-relaxed text-body">
           {"載せているのはプレミアリーグのホーム試合だけです。FAカップ・EFLカップと欧州の大会(UEFA)のホーム試合は、各クラブの公式サイトで確かめてください。表の「試合なし」の週末は、プレミアリーグの試合が無いという意味で、代表戦の期間やカップ戦の週末などにあたります。女子スーパーリーグや下部リーグなら、もっと安く確実に観られます("}
           <Link href="/sightseeing/football/lower-leagues" className={linkClass}>
             ほかの選択肢
@@ -258,12 +258,12 @@ export default function FootballFixturesPage() {
 
       <section
         aria-labelledby="sources"
-        className="mt-10 rounded-lg border border-neutral-200 bg-neutral-50 p-5 dark:border-neutral-700 dark:bg-neutral-900"
+        className="mt-10 rounded-lg border border-border bg-muted p-5"
       >
-        <h2 id="sources" className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+        <h2 id="sources" className="text-sm font-semibold text-body">
           このページの日程について
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <p className="mt-2 text-sm leading-relaxed text-body">
           {`プレミアリーグの公式発表(下の資料)から、ロンドンの${LONDON_CLUBS.length}クラブのホーム試合を抜き出して載せています。${jpDate(FIXTURES_CHECKED_ON)}に公式の記事と照らし合わせました。公式が日時を発表するたびに、このページも直します。チケットを買う前と出発の前には、クラブの公式サイトでも日時を確かめてください。`}
         </p>
         <ul className="mt-3 space-y-1.5 text-sm">

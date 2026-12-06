@@ -21,7 +21,7 @@ export default function MonthHolidays({
   return (
     <div>
       {!bankHolidaysAvailable ? (
-        <p className="mb-3 text-sm text-neutral-700 dark:text-neutral-300">
+        <p className="mb-3 text-sm text-body">
           祝日の情報をいま取得できません。
           <a
             href={BANK_HOLIDAY_SOURCE.url}
@@ -35,7 +35,7 @@ export default function MonthHolidays({
         </p>
       ) : (
         !hasBankHoliday && (
-          <p className="mb-3 text-sm text-neutral-700 dark:text-neutral-300">
+          <p className="mb-3 text-sm text-body">
             この月にバンク・ホリデー(法定の祝日)はありません。
             {days.length === 0 && "店や交通はふだんどおりです。"}
           </p>
@@ -47,13 +47,13 @@ export default function MonthHolidays({
           {days.map((d) => (
             <li
               key={`${d.date}-${d.englishTitle}`}
-              className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-700"
+              className="rounded-xl border border-border p-4"
             >
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span className="text-sm font-bold tabular-nums text-neutral-900 dark:text-neutral-100">
+                <span className="text-sm font-bold tabular-nums text-foreground">
                   {formatDate(d.date)}
                 </span>
-                <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                <span className="text-sm font-bold text-foreground">
                   {d.title}
                 </span>
                 <span
@@ -70,10 +70,10 @@ export default function MonthHolidays({
                     : "祝日ではない"}
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {d.englishTitle}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="mt-2 text-sm leading-relaxed text-body">
                 {d.note}
               </p>
             </li>
@@ -81,7 +81,7 @@ export default function MonthHolidays({
         </ul>
       )}
 
-      <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
+      <p className="mt-3 text-xs text-muted-foreground">
         祝日はイングランドのもの(gov.uk の公表データ)。スコットランドと北アイルランドは一部が異なります。
       </p>
     </div>

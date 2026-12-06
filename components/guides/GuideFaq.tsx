@@ -32,7 +32,7 @@ export default function GuideFaq({ items }: { items: GuideFaqItem[] }) {
                 className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
               />
             </summary>
-            <div className="px-5 pb-4 text-sm text-neutral-700 dark:text-neutral-300">
+            <div className="px-5 pb-4 text-sm text-body">
               <MarkdownBody>{item.answer}</MarkdownBody>
             </div>
           </details>

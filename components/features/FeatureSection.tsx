@@ -20,7 +20,7 @@ export function SectionMark({ n, theme }: { n: number; theme: FeatureTheme }) {
         "mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ring-2 ring-amber-400",
         red
           ? "bg-gradient-to-br from-red-600 to-red-800 text-white"
-          : "bg-white text-red-800 dark:bg-neutral-950 dark:text-red-300",
+          : "bg-background text-red-800 dark:text-red-300",
       )}
     >
       {n}
@@ -66,12 +66,12 @@ export default function FeatureSection({
 }) {
   return (
     <section id={id} className={cn("mt-16 scroll-mt-24 first-of-type:mt-0", className)}>
-      <h2 className="flex items-start gap-3 text-xl font-bold leading-snug text-neutral-900 dark:text-neutral-100 sm:text-2xl">
+      <h2 className="flex items-start gap-3 text-xl font-bold leading-snug text-foreground sm:text-2xl">
         <SectionMark n={n} theme={theme} />
         <span className="pt-1">{title}</span>
       </h2>
       {lead && (
-        <div className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 sm:pl-12">
+        <div className="mt-3 text-sm leading-relaxed text-body sm:pl-12">
           {lead}
         </div>
       )}

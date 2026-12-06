@@ -26,7 +26,7 @@ function BlockView({ block }: { block: Block }) {
           {block.items.map((v) => (
             <li
               key={v.label}
-              className="flex items-start gap-3 rounded-lg border border-neutral-200 p-3 dark:border-neutral-700"
+              className="flex items-start gap-3 rounded-lg border border-border p-3"
             >
               <span
                 className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-bold ${
@@ -40,11 +40,11 @@ function BlockView({ block }: { block: Block }) {
                 {v.verdict}
               </span>
               <span className="min-w-0">
-                <span className="block text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                <span className="block text-sm font-semibold text-foreground">
                   {v.label}
                 </span>
                 {v.detail && (
-                  <span className="mt-0.5 block text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
                     {v.detail}
                   </span>
                 )}
@@ -70,14 +70,14 @@ function BlockView({ block }: { block: Block }) {
                   : "border-neutral-200 dark:border-neutral-700"
               }`}
             >
-              <p className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+              <p className="text-sm font-bold text-foreground">
                 {c.head}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="mt-1 text-sm leading-relaxed text-body">
                 {c.body}
               </p>
               {c.note && (
-                <p className="mt-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="mt-1.5 text-xs text-muted-foreground">
                   {c.note}
                 </p>
               )}
@@ -91,12 +91,12 @@ function BlockView({ block }: { block: Block }) {
         <div
           className={
             block.title
-              ? "rounded-lg border border-neutral-200 p-4 dark:border-neutral-700"
+              ? "rounded-lg border border-border p-4"
               : ""
           }
         >
           {block.title && (
-            <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+            <p className="text-sm font-semibold text-foreground">
               {block.title}
             </p>
           )}
@@ -104,7 +104,7 @@ function BlockView({ block }: { block: Block }) {
             {block.items.map((i) => (
               <li
                 key={i}
-                className="flex gap-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300"
+                className="flex gap-2 text-sm leading-relaxed text-body"
               >
                 <span
                   aria-hidden
@@ -127,11 +127,11 @@ function BlockView({ block }: { block: Block }) {
 
     case "rows":
       return (
-        <ul className="divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-700">
+        <ul className="divide-y divide-border rounded-lg border border-border">
           {block.items.map((r) => (
             <li key={r.name} className="px-4 py-3">
               <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                <span className="text-sm font-bold text-foreground">
                   {r.name}
                 </span>
                 {r.free && (
@@ -142,14 +142,14 @@ function BlockView({ block }: { block: Block }) {
                 {r.meta?.map((m) => (
                   <span
                     key={m.label}
-                    className="font-mono text-xs text-neutral-500 dark:text-neutral-400"
+                    className="font-mono text-xs text-muted-foreground"
                   >
                     {m.label} {m.value}
                   </span>
                 ))}
               </p>
               {r.note && (
-                <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {r.note}
                 </p>
               )}
@@ -167,7 +167,7 @@ function BlockView({ block }: { block: Block }) {
           {block.items.map((s, i) => (
             <li
               key={s}
-              className="flex gap-3 rounded-lg border border-neutral-200 p-3 dark:border-neutral-700"
+              className="flex gap-3 rounded-lg border border-border p-3"
             >
               <span
                 aria-hidden
@@ -175,7 +175,7 @@ function BlockView({ block }: { block: Block }) {
               >
                 {i + 1}
               </span>
-              <span className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <span className="text-sm leading-relaxed text-body">
                 {s}
               </span>
             </li>

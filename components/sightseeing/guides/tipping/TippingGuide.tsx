@@ -66,7 +66,7 @@ export default function TippingGuide() {
   const relatedGuides = travelGuides.filter((g) => g.slug !== tippingMeta.slug);
 
   return (
-    <div data-page-main className="mx-auto max-w-4xl px-1 pt-4 pb-10 text-neutral-900 dark:text-neutral-100 sm:px-4">
+    <div data-page-main className="mx-auto max-w-4xl px-1 pt-4 pb-10 text-foreground sm:px-4">
       <JsonLd data={travelGuideBreadcrumbJsonLd(tippingMeta)} />
       <JsonLd data={travelGuideArticleJsonLd(tippingMeta)} />
       <JsonLd data={faqPageJsonLd(tippingFaq, pageUrl)} />
@@ -81,7 +81,7 @@ export default function TippingGuide() {
         <h1 className="text-2xl font-bold leading-tight md:text-4xl">
           {tippingMeta.title}
         </h1>
-        <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+        <p className="mt-2 text-sm text-muted-foreground">
           {tippingMeta.engTitle}
         </p>
         <div className="mt-3">
@@ -91,7 +91,7 @@ export default function TippingGuide() {
           />
         </div>
 
-        <p className="mt-6 text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <p className="mt-6 text-base leading-relaxed text-body">
           {tippingLead}
         </p>
 
@@ -102,17 +102,17 @@ export default function TippingGuide() {
               key={h.head}
               className="rounded-xl border-2 border-emerald-500 bg-emerald-50 p-4 dark:bg-emerald-950/30"
             >
-              <p className="text-sm font-bold leading-snug text-neutral-900 dark:text-neutral-100">
+              <p className="text-sm font-bold leading-snug text-foreground">
                 {h.head}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 {h.body}
               </p>
             </li>
           ))}
         </ul>
 
-        <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           {payerScope.body}{" "}
           <Link
             href={payerScope.href}
@@ -130,7 +130,7 @@ export default function TippingGuide() {
       <div className="space-y-12">
         {/* --------------------------------------------- 1. チップ */}
         <Section n={1} id="tipping">
-          <p className="rounded-lg bg-neutral-100 px-4 py-3 text-sm font-semibold leading-relaxed text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100">
+          <p className="rounded-lg bg-muted px-4 py-3 text-sm font-semibold leading-relaxed text-foreground">
             {tippingRule}
           </p>
 
@@ -138,7 +138,7 @@ export default function TippingGuide() {
             {tipCases.map((c) => (
               <li
                 key={c.where}
-                className="flex items-start gap-3 rounded-lg border border-neutral-200 p-3 dark:border-neutral-700"
+                className="flex items-start gap-3 rounded-lg border border-border p-3"
               >
                 <span
                   className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-bold ${
@@ -152,10 +152,10 @@ export default function TippingGuide() {
                   {c.verdict}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                  <span className="block text-sm font-semibold text-foreground">
                     {c.where}
                   </span>
-                  <span className="mt-0.5 block text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
                     {c.detail}
                   </span>
                   {c.href && (
@@ -171,11 +171,11 @@ export default function TippingGuide() {
             ))}
           </ul>
 
-          <div className="mt-5 rounded-lg border border-neutral-200 p-4 dark:border-neutral-700">
-            <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+          <div className="mt-5 rounded-lg border border-border p-4">
+            <p className="text-sm font-semibold text-foreground">
               {tippingVsJapan.title}
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-1 text-sm leading-relaxed text-body">
               {tippingVsJapan.body}
             </p>
           </div>
@@ -185,7 +185,7 @@ export default function TippingGuide() {
 
         {/* --------------------------------------------- 2. 外す */}
         <Section n={2} id="service-charge">
-          <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="text-sm leading-relaxed text-body">
             伝票の service charge は、法的な支払い義務ではありません。
           </p>
 
@@ -197,26 +197,26 @@ export default function TippingGuide() {
             <p className="text-xs font-bold tracking-wide text-emerald-700 dark:text-emerald-300">
               こう言えば外してもらえます
             </p>
-            <p className="mt-2 text-lg font-bold leading-snug text-neutral-900 dark:text-neutral-100 sm:text-xl">
+            <p className="mt-2 text-lg font-bold leading-snug text-foreground sm:text-xl">
               “{removePhrase.en}”
             </p>
-            <p className="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">
+            <p className="mt-1.5 text-sm text-muted-foreground">
               {removePhrase.ja}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-3 text-sm leading-relaxed text-body">
               {removePhrase.note}
             </p>
           </div>
 
-          <div className="mt-5 rounded-lg border border-neutral-200 p-4 dark:border-neutral-700">
-            <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+          <div className="mt-5 rounded-lg border border-border p-4">
+            <p className="text-sm font-semibold text-foreground">
               {removeWhen.title}
             </p>
             <ul className="mt-2 space-y-1.5">
               {removeWhen.items.map((i) => (
                 <li
                   key={i}
-                  className="flex gap-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300"
+                  className="flex gap-2 text-sm leading-relaxed text-body"
                 >
                   <span aria-hidden className="text-neutral-400">
                     ・
@@ -225,7 +225,7 @@ export default function TippingGuide() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-3 text-sm leading-relaxed text-body">
               {removeWhen.reverse}
             </p>
           </div>
@@ -234,12 +234,12 @@ export default function TippingGuide() {
             {[terminalTip, doubleTip].map((t) => (
               <div
                 key={t.title}
-                className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-700"
+                className="rounded-lg border border-border p-4"
               >
-                <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                <p className="text-sm font-semibold text-foreground">
                   {t.title}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <p className="mt-1 text-sm leading-relaxed text-body">
                   {t.body}
                 </p>
               </div>
@@ -253,7 +253,7 @@ export default function TippingGuide() {
 
         {/* --------------------------------------------- 3. カード */}
         <Section n={3} id="cards">
-          <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="text-sm leading-relaxed text-body">
             {cashless.intro}
           </p>
 
@@ -283,10 +283,10 @@ export default function TippingGuide() {
                     {b.verdict}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                    <span className="block text-sm font-bold text-foreground">
                       {b.brand}
                     </span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                    <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
                       {b.detail}
                     </span>
                   </span>
@@ -303,12 +303,12 @@ export default function TippingGuide() {
             {[cashless.contactless, cashless.phone].map((t) => (
               <div
                 key={t.title}
-                className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-700"
+                className="rounded-lg border border-border p-4"
               >
-                <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                <p className="text-sm font-semibold text-foreground">
                   {t.title}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <p className="mt-1 text-sm leading-relaxed text-body">
                   {t.body}
                 </p>
               </div>
@@ -320,10 +320,10 @@ export default function TippingGuide() {
 
         {/* --------------------------------------------- 4. DCC */}
         <Section n={4} id="dcc">
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          <p className="text-sm text-muted-foreground">
             決済端末やATMで、こう聞かれることがあります。
           </p>
-          <p className="mt-2 rounded-lg border border-neutral-300 bg-neutral-50 px-4 py-3 text-base font-semibold text-neutral-900 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100">
+          <p className="mt-2 rounded-lg border border-neutral-300 bg-muted px-4 py-3 text-base font-semibold text-foreground dark:border-neutral-700">
             「{dcc.asked}」
           </p>
 
@@ -331,36 +331,36 @@ export default function TippingGuide() {
             <p className="text-xs font-bold tracking-wide text-emerald-700 dark:text-emerald-300">
               答えは常に同じ
             </p>
-            <p className="mt-1 text-xl font-bold text-neutral-900 dark:text-neutral-100 sm:text-2xl">
+            <p className="mt-1 text-xl font-bold text-foreground sm:text-2xl">
               {dcc.rule}
             </p>
 
             {/* 端末に実際に出る文字列。これを探せば済む。 */}
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg bg-white p-4 dark:bg-neutral-900">
-                <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+              <div className="rounded-lg bg-card p-4">
+                <p className="text-xs font-semibold text-muted-foreground">
                   決済端末で押すもの
                 </p>
                 <ul className="mt-1.5 space-y-1">
                   {dcc.buttons.terminal.map((b) => (
                     <li
                       key={b}
-                      className="font-mono text-sm font-bold text-neutral-900 dark:text-neutral-100"
+                      className="font-mono text-sm font-bold text-foreground"
                     >
                       {b}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-lg bg-white p-4 dark:bg-neutral-900">
-                <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+              <div className="rounded-lg bg-card p-4">
+                <p className="text-xs font-semibold text-muted-foreground">
                   ATM で押すもの
                 </p>
                 <ul className="mt-1.5 space-y-1">
                   {dcc.buttons.atm.map((b) => (
                     <li
                       key={b}
-                      className="font-mono text-sm font-bold text-neutral-900 dark:text-neutral-100"
+                      className="font-mono text-sm font-bold text-foreground"
                     >
                       {b}
                     </li>
@@ -368,16 +368,16 @@ export default function TippingGuide() {
                 </ul>
               </div>
             </div>
-            <p className="mt-3 text-sm text-neutral-700 dark:text-neutral-300">
+            <p className="mt-3 text-sm text-body">
               {dcc.noExplanation}
             </p>
           </div>
 
-          <div className="mt-5 rounded-lg border border-neutral-200 p-4 dark:border-neutral-700">
-            <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+          <div className="mt-5 rounded-lg border border-border p-4">
+            <p className="text-sm font-semibold text-foreground">
               なぜ損なのか
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-1 text-sm leading-relaxed text-body">
               {dcc.why}
             </p>
           </div>
@@ -387,25 +387,25 @@ export default function TippingGuide() {
 
         {/* --------------------------------------------- 5. 現金 */}
         <Section n={5} id="cash">
-          <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="text-sm leading-relaxed text-body">
             {cash.currency}
           </p>
 
-          <div className="mt-4 rounded-xl border border-neutral-200 p-5 dark:border-neutral-700">
-            <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+          <div className="mt-4 rounded-xl border border-border p-5">
+            <p className="text-xs font-semibold text-muted-foreground">
               持っていく現金
             </p>
-            <p className="mt-1 text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+            <p className="mt-1 text-2xl font-bold text-foreground">
               {cash.amount}
             </p>
-            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+            <p className="mt-1 text-sm text-muted-foreground">
               {cash.amountBody}
             </p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {cash.uses.map((u) => (
                 <li
                   key={u}
-                  className="rounded bg-neutral-100 px-2.5 py-1 text-xs text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                  className="rounded bg-muted px-2.5 py-1 text-xs text-body"
                 >
                   {u}
                 </li>
@@ -424,7 +424,7 @@ export default function TippingGuide() {
               return (
                 <li
                   key={e.how}
-                  className="flex items-start gap-3 rounded-lg border border-neutral-200 p-3 dark:border-neutral-700"
+                  className="flex items-start gap-3 rounded-lg border border-border p-3"
                 >
                   <span
                     className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-bold ${
@@ -436,10 +436,10 @@ export default function TippingGuide() {
                     {e.rank}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                    <span className="block text-sm font-semibold text-foreground">
                       {e.how}
                     </span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                    <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
                       {e.detail}
                     </span>
                   </span>
@@ -449,26 +449,26 @@ export default function TippingGuide() {
           </ul>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-700">
-              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+            <div className="rounded-lg border border-border p-4">
+              <p className="text-sm font-semibold text-foreground">
                 {cash.notes_banknotes.title}
               </p>
               <ul className="mt-2 space-y-1.5">
                 {cash.notes_banknotes.items.map((i) => (
                   <li
                     key={i}
-                    className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300"
+                    className="text-sm leading-relaxed text-body"
                   >
                     {i}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-700">
-              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+            <div className="rounded-lg border border-border p-4">
+              <p className="text-sm font-semibold text-foreground">
                 {cash.noRate.title}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="mt-1 text-sm leading-relaxed text-body">
                 {cash.noRate.body}
               </p>
             </div>
@@ -484,58 +484,58 @@ export default function TippingGuide() {
               <span className="rounded bg-red-600 px-2.5 py-1 text-sm font-bold text-white">
                 {vat.verdict}
               </span>
-              <span className="text-sm text-neutral-600 dark:text-neutral-400">
+              <span className="text-sm text-muted-foreground">
                 {vat.when}
               </span>
             </p>
-            <p className="mt-2 text-base font-bold leading-snug text-neutral-900 dark:text-neutral-100 sm:text-lg">
+            <p className="mt-2 text-base font-bold leading-snug text-foreground sm:text-lg">
               {vat.headline}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-2 text-sm leading-relaxed text-body">
               {vat.body}
             </p>
-            <p className="mt-3 rounded-lg bg-white p-3 text-sm font-semibold leading-relaxed text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100">
+            <p className="mt-3 rounded-lg bg-card p-3 text-sm font-semibold leading-relaxed text-foreground">
               {vat.warning}
             </p>
           </div>
 
-          <p className="mt-4 rounded-lg border border-neutral-200 p-4 text-sm leading-relaxed text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">
+          <p className="mt-4 rounded-lg border border-border p-4 text-sm leading-relaxed text-body">
             {vat.eu}
           </p>
         </Section>
 
         {/* --------------------------------------------- 7. 表示価格 */}
         <Section n={7} id="prices">
-          <div className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-700">
-            <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+          <div className="rounded-lg border border-border p-4">
+            <p className="text-sm font-semibold text-foreground">
               {prices.vatIncluded.title}
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-1 text-sm leading-relaxed text-body">
               {prices.vatIncluded.body}
             </p>
           </div>
 
-          <p className="mt-5 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+          <p className="mt-5 text-sm font-semibold text-foreground">
             あとから乗るもの
           </p>
-          <ul className="mt-2 divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-700">
+          <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
             {pricesData.addOns.map((a) => (
               <li key={a.what} className="px-4 py-2.5">
-                <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                <p className="text-sm font-semibold text-foreground">
                   {a.what}
                 </p>
-                <p className="mt-0.5 text-sm text-neutral-600 dark:text-neutral-400">
+                <p className="mt-0.5 text-sm text-muted-foreground">
                   {a.detail}
                 </p>
               </li>
             ))}
           </ul>
 
-          <div className="mt-4 rounded-lg border border-neutral-200 p-4 dark:border-neutral-700">
-            <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+          <div className="mt-4 rounded-lg border border-border p-4">
+            <p className="text-sm font-semibold text-foreground">
               {prices.sunday.title}
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-1 text-sm leading-relaxed text-body">
               {prices.sunday.body}
             </p>
           </div>
@@ -550,7 +550,7 @@ export default function TippingGuide() {
         <div className="mt-4 space-y-3">
           {relatedGuides.map((g) => (
             <Link key={g.slug} href={travelGuidePath(g.slug)} className="block">
-              <Card className="border-neutral-300 bg-white shadow-sm transition hover:border-emerald-400 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:border-emerald-500">
+              <Card className="border-neutral-300 bg-card shadow-sm transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500">
                 <CardContent className="p-5">
                   <span className="block text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                     {g.eyebrow}
@@ -558,7 +558,7 @@ export default function TippingGuide() {
                   <span className="mt-1 block text-base font-semibold">
                     {g.label}
                   </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
                     {g.blurb}
                   </span>
                 </CardContent>
@@ -568,8 +568,8 @@ export default function TippingGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-700 dark:bg-neutral-900 sm:p-6">
-        <h2 className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+      <div className="mt-6 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+        <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">
@@ -605,7 +605,7 @@ function Section({
 
   return (
     <section id={id} className="scroll-mt-20">
-      <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-bold text-neutral-900 dark:text-neutral-100">
+      <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-bold text-foreground">
         <span className="text-base font-bold text-emerald-700 dark:text-emerald-400">
           {n}
         </span>

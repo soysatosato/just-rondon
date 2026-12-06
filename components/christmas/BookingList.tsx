@@ -34,19 +34,19 @@ export default function BookingList({ rows }: { rows: BookingRow[] }) {
             <span className={styles.tagHole} />
           </span>
           <div className="min-w-0 flex-1 p-4">
-            <p className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+            <p className="text-sm font-bold text-foreground">
               <Link href={row.href} className="underline-offset-2 hover:underline">
                 {row.title}
               </Link>
             </p>
-            <p className="mt-0.5 text-xs tabular-nums text-neutral-600 dark:text-neutral-400">
+            <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
               {row.when}
             </p>
             <p className="mt-2 text-sm font-semibold leading-snug text-red-800 dark:text-red-300">
               {row.status}
             </p>
             {row.price && (
-              <p className="mt-1 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="mt-1 text-xs leading-relaxed text-body">
                 {row.price}
               </p>
             )}

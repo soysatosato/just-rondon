@@ -22,7 +22,7 @@ export default function BudgetModels() {
       <div
         role="tablist"
         aria-label="予算帯"
-        className="flex gap-1 rounded-lg bg-neutral-100 p-1 dark:bg-neutral-800"
+        className="flex gap-1 rounded-lg bg-muted p-1"
       >
         {tiers.map((t) => {
           const on = t.id === active;
@@ -49,13 +49,13 @@ export default function BudgetModels() {
         <div
           key={tier.id}
           hidden={tier.id !== active}
-          className="mt-4 rounded-xl border border-neutral-200 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-900"
+          className="mt-4 rounded-xl border border-border bg-card p-5"
         >
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+            <p className="text-2xl font-bold text-foreground">
               {tier.total}
             </p>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400">
+            <p className="text-sm text-muted-foreground">
               1日あたり約 {tier.perDay}
             </p>
           </div>
@@ -63,29 +63,29 @@ export default function BudgetModels() {
             {tier.blurb}
           </p>
 
-          <ul className="mt-4 divide-y divide-neutral-200 dark:divide-neutral-800">
+          <ul className="mt-4 divide-y divide-border">
             {tier.rows.map((r) => (
               <li
                 key={r.item}
                 className="flex items-baseline justify-between gap-4 py-2.5 text-sm"
               >
-                <span className="text-neutral-700 dark:text-neutral-300">{r.item}</span>
-                <span className="shrink-0 font-mono font-semibold text-neutral-900 dark:text-neutral-100">
+                <span className="text-body">{r.item}</span>
+                <span className="shrink-0 font-mono font-semibold text-foreground">
                   {r.amount}
                 </span>
               </li>
             ))}
             <li className="flex items-baseline justify-between gap-4 border-t-2 border-neutral-300 py-3 dark:border-neutral-600">
-              <span className="font-bold text-neutral-900 dark:text-neutral-100">
+              <span className="font-bold text-foreground">
                 合計
               </span>
-              <span className="shrink-0 font-mono text-lg font-bold text-neutral-900 dark:text-neutral-100">
+              <span className="shrink-0 font-mono text-lg font-bold text-foreground">
                 約 {tier.total}
               </span>
             </li>
           </ul>
 
-          <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             {tier.closing}
           </p>
         </div>

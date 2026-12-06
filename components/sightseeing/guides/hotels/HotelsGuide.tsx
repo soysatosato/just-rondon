@@ -107,7 +107,7 @@ export default async function HotelsGuide() {
   const relatedGuides = travelGuides.filter((g) => g.slug !== hotelsMeta.slug);
 
   return (
-    <div data-page-main className="mx-auto max-w-4xl px-1 pt-4 pb-10 text-neutral-900 dark:text-neutral-100 sm:px-4">
+    <div data-page-main className="mx-auto max-w-4xl px-1 pt-4 pb-10 text-foreground sm:px-4">
       <JsonLd data={travelGuideBreadcrumbJsonLd(hotelsMeta)} />
       <JsonLd data={travelGuideArticleJsonLd(hotelsMeta)} />
       <JsonLd data={faqPageJsonLd(hotelsFaq, pageUrl)} />
@@ -122,7 +122,7 @@ export default async function HotelsGuide() {
         <h1 className="text-2xl font-bold leading-tight md:text-4xl">
           {hotelsMeta.title}
         </h1>
-        <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+        <p className="mt-2 text-sm text-muted-foreground">
           {hotelsMeta.engTitle}
         </p>
         <div className="mt-3">
@@ -150,7 +150,7 @@ export default async function HotelsGuide() {
       <div className="space-y-12">
         {/* --------------------------------------------- 1. 3原則 */}
         <Section n={1} id="principles">
-          <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="text-sm leading-relaxed text-body">
             細かいエリア論に入る前に、これだけ守れば大きく外しません。
           </p>
 
@@ -158,7 +158,7 @@ export default async function HotelsGuide() {
             {principles.map((p) => (
               <li
                 key={p.n}
-                className="flex gap-4 rounded-xl border border-neutral-200 p-4 dark:border-neutral-700 sm:p-5"
+                className="flex gap-4 rounded-xl border border-border p-4 sm:p-5"
               >
                 <span
                   aria-hidden
@@ -167,10 +167,10 @@ export default async function HotelsGuide() {
                   {p.n}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+                  <h3 className="text-base font-bold text-foreground">
                     {p.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                  <p className="mt-1 text-sm leading-relaxed text-body">
                     {p.body}
                   </p>
                   {p.link && (
@@ -190,13 +190,13 @@ export default async function HotelsGuide() {
                           key={a.airport}
                           className="rounded-lg bg-neutral-50 p-3 dark:bg-neutral-800/60"
                         >
-                          <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                          <p className="text-sm font-semibold text-foreground">
                             {a.airport}
                           </p>
-                          <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
+                          <p className="mt-0.5 text-xs text-muted-foreground">
                             {a.line}
                           </p>
-                          <p className="mt-1 text-sm text-neutral-700 dark:text-neutral-300">
+                          <p className="mt-1 text-sm text-body">
                             {a.areas}
                           </p>
                         </li>
@@ -235,7 +235,7 @@ export default async function HotelsGuide() {
             map={
               <div className="space-y-2">
                 <LazyMultiPinMap pins={areaPins} color="#047857" />
-                <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                   番号は下のカードの番号と同じです。点は各エリアの代表駅(所要時間を測った駅)の位置です。
                 </p>
               </div>
@@ -244,7 +244,7 @@ export default async function HotelsGuide() {
 
           <TravelTimesNote />
 
-          <p className="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
+          <p className="mt-2 text-xs text-muted-foreground">
             {areaNote}
           </p>
 
@@ -252,10 +252,10 @@ export default async function HotelsGuide() {
             href={areaGuideLink.href}
             className="mt-4 block rounded-lg border border-neutral-300 p-4 transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500"
           >
-            <span className="block text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+            <span className="block text-sm font-semibold text-foreground">
               {areaGuideLink.label}
             </span>
-            <span className="mt-0.5 block text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+            <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
               {areaGuideLink.blurb}
             </span>
           </Link>
@@ -275,31 +275,31 @@ export default async function HotelsGuide() {
                     : "border-neutral-200 dark:border-neutral-700"
                 }`}
               >
-                <p className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                <p className="text-sm font-bold text-foreground">
                   {t.type}
                 </p>
-                <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {t.examples}
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <p className="mt-1.5 text-sm leading-relaxed text-body">
                   {t.who}
                 </p>
               </li>
             ))}
           </ul>
 
-          <div className="mt-5 rounded-xl border border-neutral-200 p-5 dark:border-neutral-700">
-            <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+          <div className="mt-5 rounded-xl border border-border p-5">
+            <h3 className="text-base font-bold text-foreground">
               {hubPremierInn.title}
             </h3>
             <MarkdownBody>{hubPremierInn.body}</MarkdownBody>
           </div>
 
-          <div className="mt-4 rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-700 dark:bg-neutral-900">
-            <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+          <div className="mt-4 rounded-lg border border-border bg-muted p-4">
+            <p className="text-sm font-semibold text-foreground">
               {longStay.title}
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-1 text-sm leading-relaxed text-body">
               {longStay.body}
             </p>
             <ul className="mt-3 space-y-1.5 text-sm">
@@ -329,16 +329,16 @@ export default async function HotelsGuide() {
             <p className="text-xs font-bold tracking-wide text-red-700 dark:text-red-300">
               まずここ
             </p>
-            <p className="mt-1 text-base font-bold text-neutral-900 dark:text-neutral-100">
+            <p className="mt-1 text-base font-bold text-foreground">
               「double」はベッド1台です
             </p>
             <ul className="mt-3 space-y-2">
               {roomTypes.map((r) => (
                 <li
                   key={r.en}
-                  className="rounded-lg bg-white p-3 dark:bg-neutral-900"
+                  className="rounded-lg bg-card p-3"
                 >
-                  <p className="font-mono text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                  <p className="font-mono text-sm font-bold text-foreground">
                     {r.en}
                   </p>
                   <p
@@ -353,7 +353,7 @@ export default async function HotelsGuide() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-3 text-sm leading-relaxed text-body">
               友人同士や親子で「ベッドは別々がいい」という場合、twin は意識して探さないと見つかりません。
             </p>
           </div>
@@ -362,12 +362,12 @@ export default async function HotelsGuide() {
             {gotchas.map((g) => (
               <li
                 key={g.head}
-                className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-700"
+                className="rounded-lg border border-border p-4"
               >
-                <p className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                <p className="text-sm font-bold text-foreground">
                   {g.head}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <p className="mt-1 text-sm leading-relaxed text-body">
                   {g.body}
                 </p>
                 {g.link && (
@@ -390,10 +390,10 @@ export default async function HotelsGuide() {
             渡せば Booking.com 以外の予約サイトでも使える。
           */}
           <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-900 dark:bg-emerald-950/20 sm:p-5">
-            <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+            <h3 className="text-base font-bold text-foreground">
               予約サイトでチェックする英語
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-1 text-sm leading-relaxed text-body">
               上の落とし穴は、検索画面の絞り込みでほぼ回避できます。日本語表示に切り替えても
               設備名は英語のまま出ることが多いので、この語で探してください。
             </p>
@@ -401,17 +401,17 @@ export default async function HotelsGuide() {
               {BOOKING_FILTER_VOCAB.map((f) => (
                 <li
                   key={f.en}
-                  className="rounded-lg bg-white p-3 dark:bg-neutral-900"
+                  className="rounded-lg bg-card p-3"
                 >
                   <p className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="font-mono text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                    <span className="font-mono text-sm font-bold text-foreground">
                       {f.en}
                     </span>
-                    <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                    <span className="text-xs text-muted-foreground">
                       {f.ja}
                     </span>
                   </p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                  <p className="mt-0.5 text-sm leading-relaxed text-body">
                     {f.why}
                   </p>
                 </li>
@@ -424,14 +424,14 @@ export default async function HotelsGuide() {
 
         {/* --------------------------------------------- 5. 予約 */}
         <Section n={5} id="booking">
-          <div className="rounded-xl border border-neutral-200 p-5 dark:border-neutral-700">
-            <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+          <div className="rounded-xl border border-border p-5">
+            <h3 className="text-base font-bold text-foreground">
               {booking.timing.title}
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className="mt-1 text-sm leading-relaxed text-body">
               {booking.timing.body}
             </p>
-            <p className="mt-3 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+            <p className="mt-3 text-sm font-semibold text-foreground">
               高騰するので避けたい時期
             </p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -450,12 +450,12 @@ export default async function HotelsGuide() {
             {booking.items.map((i) => (
               <div
                 key={i.title}
-                className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-700"
+                className="rounded-lg border border-border p-4"
               >
-                <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                <p className="text-sm font-semibold text-foreground">
                   {i.title}
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <p className="mt-1 text-sm leading-relaxed text-body">
                   {i.body}
                 </p>
               </div>
@@ -465,14 +465,14 @@ export default async function HotelsGuide() {
 
         {/* --------------------------------------------- 6. 避ける */}
         <Section n={6} id="avoid">
-          <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="text-sm leading-relaxed text-body">
             実際に後悔しやすいパターンです。
           </p>
           <ul className="mt-4 space-y-2">
             {avoid.map((a) => (
               <li
                 key={a.head}
-                className="flex gap-3 rounded-lg border border-neutral-200 p-4 dark:border-neutral-700"
+                className="flex gap-3 rounded-lg border border-border p-4"
               >
                 <span
                   aria-hidden
@@ -481,10 +481,10 @@ export default async function HotelsGuide() {
                   ✕
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                  <span className="block text-sm font-bold text-foreground">
                     {a.head}
                   </span>
-                  <span className="mt-0.5 block text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                  <span className="mt-0.5 block text-sm leading-relaxed text-body">
                     {a.body}
                   </span>
                 </span>
@@ -502,7 +502,7 @@ export default async function HotelsGuide() {
         <div className="mt-4 space-y-3">
           {relatedGuides.map((g) => (
             <Link key={g.slug} href={travelGuidePath(g.slug)} className="block">
-              <Card className="border-neutral-300 bg-white shadow-sm transition hover:border-emerald-400 dark:border-neutral-700 dark:bg-neutral-900 dark:hover:border-emerald-500">
+              <Card className="border-neutral-300 bg-card shadow-sm transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500">
                 <CardContent className="p-5">
                   <span className="block text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                     {g.eyebrow}
@@ -510,7 +510,7 @@ export default async function HotelsGuide() {
                   <span className="mt-1 block text-base font-semibold">
                     {g.label}
                   </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
                     {g.blurb}
                   </span>
                 </CardContent>
@@ -520,8 +520,8 @@ export default async function HotelsGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-700 dark:bg-neutral-900 sm:p-6">
-        <h2 className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+      <div className="mt-6 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+        <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">
@@ -557,7 +557,7 @@ function Section({
 
   return (
     <section id={id} className="scroll-mt-20">
-      <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-bold text-neutral-900 dark:text-neutral-100">
+      <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-bold text-foreground">
         <span className="text-base font-bold text-emerald-700 dark:text-emerald-400">
           {n}
         </span>
@@ -589,11 +589,11 @@ function AreaCard({
   return (
     <div
       id={area.id}
-      className="scroll-mt-20 overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900"
+      className="scroll-mt-20 overflow-hidden rounded-xl border border-border bg-card"
     >
       {area.photo && (
         <figure>
-          <div className="relative aspect-[16/7] w-full bg-neutral-100 dark:bg-neutral-800">
+          <div className="relative aspect-[16/7] w-full bg-muted">
             <img
               {...responsiveImage(area.photo.url, IMAGE_SIZES.article)}
               alt={area.photo.caption}
@@ -602,7 +602,7 @@ function AreaCard({
               decoding="async"
             />
           </div>
-          <figcaption className="flex flex-wrap gap-x-2 px-4 pt-1.5 text-xs text-neutral-500 dark:text-neutral-400 sm:px-5">
+          <figcaption className="flex flex-wrap gap-x-2 px-4 pt-1.5 text-xs text-muted-foreground sm:px-5">
             <span>{area.photo.caption}</span>
             <ImageCredit
               source="commons"
@@ -614,7 +614,7 @@ function AreaCard({
       )}
       <div className="p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h3 className="flex items-baseline gap-2 text-base font-bold text-neutral-900 dark:text-neutral-100">
+          <h3 className="flex items-baseline gap-2 text-base font-bold text-foreground">
             <span
               aria-hidden
               className="inline-flex h-6 w-6 flex-none items-center justify-center rounded-full bg-emerald-700 text-xs font-semibold text-white"
@@ -623,12 +623,12 @@ function AreaCard({
             </span>
             {area.name}
           </h3>
-          <span className="rounded bg-neutral-100 px-2 py-0.5 text-xs font-semibold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">
+          <span className="rounded bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
             {area.price}
             {area.priceNote && `・${area.priceNote}`}
           </span>
           {area.tier === "other" && (
-            <span className="text-xs text-neutral-500 dark:text-neutral-400">
+            <span className="text-xs text-muted-foreground">
               候補として
             </span>
           )}
@@ -652,30 +652,30 @@ function AreaCard({
 
         <dl className="mt-3 space-y-1.5 text-sm">
           <div className="flex gap-3">
-            <dt className="w-16 shrink-0 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+            <dt className="w-16 shrink-0 text-xs font-semibold text-muted-foreground">
               最寄駅
             </dt>
-            <dd className="text-neutral-700 dark:text-neutral-300">{area.stations}</dd>
+            <dd className="text-body">{area.stations}</dd>
           </div>
           <div className="flex gap-3">
-            <dt className="w-16 shrink-0 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+            <dt className="w-16 shrink-0 text-xs font-semibold text-muted-foreground">
               向く人
             </dt>
-            <dd className="text-neutral-700 dark:text-neutral-300">{area.goodFor}</dd>
+            <dd className="text-body">{area.goodFor}</dd>
           </div>
           <div className="flex gap-3">
-            <dt className="w-16 shrink-0 text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+            <dt className="w-16 shrink-0 text-xs font-semibold text-muted-foreground">
               注意点
             </dt>
-            <dd className="text-neutral-700 dark:text-neutral-300">{area.caution}</dd>
+            <dd className="text-body">{area.caution}</dd>
           </div>
         </dl>
 
         <TravelTimes areaId={area.id} />
 
         {shops.length > 0 && (
-          <div className="mt-3 border-t border-neutral-200 pt-3 dark:border-neutral-700">
-            <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+          <div className="mt-3 border-t border-border pt-3">
+            <p className="text-xs font-semibold text-muted-foreground">
               近くで食べる(代表駅から直線{NEARBY_SHOP_KM}km以内の店のページ)
             </p>
             <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-sm">
@@ -687,7 +687,7 @@ function AreaCard({
                   >
                     {s.name}
                   </Link>
-                  <span className="ml-1 text-xs text-neutral-500 dark:text-neutral-400">
+                  <span className="ml-1 text-xs text-muted-foreground">
                     約{s.km < 1 ? `${Math.max(100, Math.round(s.km * 10) * 100)}m` : `${s.km.toFixed(1)}km`}
                   </span>
                 </li>
@@ -716,7 +716,7 @@ function AreaCard({
       </div>
 
       {area.body && (
-        <details className="group border-t border-neutral-200 dark:border-neutral-700">
+        <details className="group border-t border-border">
           <summary className="flex cursor-pointer list-none items-center gap-1 px-4 py-3 text-sm font-medium text-link sm:px-5 [&::-webkit-details-marker]:hidden">
             <span className="underline underline-offset-2 group-open:no-underline">
               詳しく読む
@@ -728,7 +728,7 @@ function AreaCard({
           <div className="px-4 pb-4 sm:px-5">
             <MarkdownBody>{area.body}</MarkdownBody>
             {area.tips && area.tips.length > 0 && (
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-neutral-700 marker:text-neutral-400 dark:text-neutral-300">
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-body marker:text-neutral-400">
                 {area.tips.map((t) => (
                   <li key={t} className="leading-relaxed">
                     {t}

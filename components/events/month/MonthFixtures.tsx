@@ -25,22 +25,22 @@ export default function MonthFixtures({
 
   return (
     <div>
-      <p className="mb-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+      <p className="mb-3 text-sm leading-relaxed text-body">
         {provisional
           ? "日時が未確定の試合は、テレビ放映の都合で同じ週末のうちに動くことがあります(時刻の「仮」は日程表の仮の時刻)。"
           : "どの試合も日時が確定しています。時刻はロンドン時間です。"}
       </p>
-      <ul className="divide-y divide-neutral-200 rounded-xl border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-700">
+      <ul className="divide-y divide-border rounded-xl border border-border">
         {fixtures.map((f) => (
           <li
             key={f.id}
             className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-4 py-2.5"
           >
-            <span className="text-sm text-neutral-900 dark:text-neutral-100">
+            <span className="text-sm text-foreground">
               <span className="font-semibold tabular-nums">
                 {f.dateLabel} {f.kickoff}
                 {f.status === "provisional" && (
-                  <span className="text-xs font-normal text-neutral-500 dark:text-neutral-400">
+                  <span className="text-xs font-normal text-muted-foreground">
                     (仮)
                   </span>
                 )}
@@ -69,7 +69,7 @@ export default function MonthFixtures({
         >
           旅行の日付で試合を探す
         </Link>
-        <span className="ml-1 text-neutral-600 dark:text-neutral-400">
+        <span className="ml-1 text-muted-foreground">
           (チケットの取りやすさ・日本時間・動きうる日も見られます)
         </span>
       </p>

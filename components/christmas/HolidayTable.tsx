@@ -54,7 +54,7 @@ function Cell({ cell }: { cell: HolidayCell }) {
       );
     case "unknown":
       return (
-        <span className="text-xs text-neutral-500 dark:text-neutral-400" aria-label="記載なし">
+        <span className="text-xs text-muted-foreground" aria-label="記載なし">
           —
         </span>
       );
@@ -71,13 +71,13 @@ export default function HolidayTable({
 }) {
   return (
     <div>
-      <div className="overflow-x-auto rounded-2xl border border-neutral-200 dark:border-neutral-700">
+      <div className="overflow-x-auto rounded-2xl border border-border">
         <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
-          <thead className="bg-neutral-50 text-xs text-neutral-700 dark:bg-neutral-800/60 dark:text-neutral-300">
+          <thead className="bg-neutral-50 text-xs text-body dark:bg-neutral-800/60">
             <tr>
               <th
                 scope="col"
-                className="sticky left-0 z-10 bg-neutral-50 px-3 py-2.5 font-semibold dark:bg-neutral-800"
+                className="sticky left-0 z-10 bg-muted px-3 py-2.5 font-semibold"
               >
                 館・場所
               </th>
@@ -103,12 +103,12 @@ export default function HolidayTable({
             const rows = closures.filter((c) => c.group === group.key);
             if (rows.length === 0) return null;
             return (
-              <tbody key={group.key} className="divide-y divide-neutral-200 dark:divide-neutral-700">
-                <tr className="bg-white dark:bg-neutral-950">
+              <tbody key={group.key} className="divide-y divide-border">
+                <tr className="bg-background">
                   <th
                     scope="colgroup"
                     colSpan={dates.length + 1}
-                    className="sticky left-0 bg-white px-3 pb-1.5 pt-4 text-xs font-bold text-red-800 dark:bg-neutral-950 dark:text-red-300"
+                    className="sticky left-0 bg-background px-3 pb-1.5 pt-4 text-xs font-bold text-red-800 dark:text-red-300"
                   >
                     {group.label}
                   </th>
@@ -120,7 +120,7 @@ export default function HolidayTable({
                     <tr key={closure.id} className="align-top">
                       <th
                         scope="row"
-                        className="sticky left-0 z-10 w-[13rem] max-w-[13rem] bg-white px-3 py-2.5 font-medium dark:bg-neutral-950"
+                        className="sticky left-0 z-10 w-[13rem] max-w-[13rem] bg-background px-3 py-2.5 font-medium"
                       >
                         {href ? (
                           <Link href={href} className="text-link underline-offset-2 hover:underline">
@@ -132,7 +132,7 @@ export default function HolidayTable({
                         {notes.map((note) => (
                           <span
                             key={note}
-                            className="mt-0.5 block text-xs font-normal leading-snug text-neutral-600 dark:text-neutral-400"
+                            className="mt-0.5 block text-xs font-normal leading-snug text-muted-foreground"
                           >
                             {note}
                           </span>
@@ -157,7 +157,7 @@ export default function HolidayTable({
           })}
         </table>
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-neutral-700 dark:text-neutral-300">
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-body">
         <li className="flex items-center gap-1.5">
           <Cell cell={{ kind: "open" }} />公式が「この日以外は毎日開く」と書いている
         </li>
@@ -174,7 +174,7 @@ export default function HolidayTable({
           <Cell cell={{ kind: "unknown" }} />公式の案内に記載なし
         </li>
       </ul>
-      <p className="mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
         {formatDay(dates[0])}〜{formatDay(dates[dates.length - 1])}の分です。出典は館ごとにページの末尾にまとめています。
       </p>
     </div>

@@ -76,7 +76,7 @@ export default function SouvenirCard({ souvenir }: { souvenir: Souvenir }) {
             )}
           </div>
 
-          <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="text-sm leading-relaxed text-body">
             {souvenir.blurb}
           </p>
         </div>

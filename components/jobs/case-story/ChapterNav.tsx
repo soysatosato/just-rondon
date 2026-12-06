@@ -19,12 +19,12 @@ export default function ChapterNav({
         {prev ? (
           <Link
             href={chapterPath(prev.slug, locale)}
-            className="rounded-lg border border-neutral-200 dark:border-neutral-700 p-4 hover:bg-neutral-50 dark:hover:bg-neutral-900"
+            className="rounded-lg border border-border p-4 hover:bg-muted"
           >
-            <span className="text-xs text-neutral-500 dark:text-neutral-400">
+            <span className="text-xs text-muted-foreground">
               {strings.prevChapter}
             </span>
-            <span className="mt-1 block text-sm font-medium text-neutral-900 dark:text-neutral-100">
+            <span className="mt-1 block text-sm font-medium text-foreground">
               {prev.label}
             </span>
           </Link>
@@ -35,12 +35,12 @@ export default function ChapterNav({
         {next && (
           <Link
             href={chapterPath(next.slug, locale)}
-            className="rounded-lg border border-neutral-200 dark:border-neutral-700 p-4 text-right hover:bg-neutral-50 dark:hover:bg-neutral-900 sm:col-start-2"
+            className="rounded-lg border border-border p-4 text-right hover:bg-muted sm:col-start-2"
           >
-            <span className="text-xs text-neutral-500 dark:text-neutral-400">
+            <span className="text-xs text-muted-foreground">
               {strings.nextChapter}
             </span>
-            <span className="mt-1 block text-sm font-medium text-neutral-900 dark:text-neutral-100">
+            <span className="mt-1 block text-sm font-medium text-foreground">
               {next.label}
             </span>
           </Link>

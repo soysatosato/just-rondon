@@ -63,7 +63,7 @@ export default function FeatureSeriesNav({
                   active
                     ? style.active
                     : cn(
-                        "bg-white text-neutral-800 ring-1 ring-neutral-200 dark:bg-neutral-900 dark:text-neutral-200 dark:ring-neutral-700",
+                        "bg-card text-body ring-1 ring-neutral-200 dark:ring-neutral-700",
                         style.idle,
                       ),
                 )}

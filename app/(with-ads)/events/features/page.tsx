@@ -56,7 +56,7 @@ export default function FeaturesPage() {
   return (
     <div
       data-page-main
-      className="mx-auto max-w-3xl pb-8 pt-4 text-neutral-900 dark:text-neutral-100 sm:px-4 sm:pb-10"
+      className="mx-auto max-w-3xl pb-8 pt-4 text-foreground sm:px-4 sm:pb-10"
     >
       <JsonLd data={breadcrumbListJsonLd({ path: "/events/features" })} />
 
@@ -64,14 +64,14 @@ export default function FeaturesPage() {
 
       <header>
         <h1 className="text-2xl font-bold leading-tight md:text-4xl">季節の特集</h1>
-        <p className="mt-4 text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+        <p className="mt-4 text-base leading-relaxed text-body">
           季節ごとに、いくつものページにまたがる情報を1つの特集に束ねています。会期や期限は公式の発表を確かめたものだけを載せ、日付が近づくと「いま何が開いているか」が変わるように作っています。
         </p>
       </header>
 
       {groups.map((group) => (
         <section key={group.key} className="mt-10">
-          <h2 className="text-sm font-bold text-neutral-600 dark:text-neutral-400">{group.heading}</h2>
+          <h2 className="text-sm font-bold text-muted-foreground">{group.heading}</h2>
           <ul className="mt-3 space-y-3">
             {group.features.map((feature) => {
               const accent = THEME_ACCENT[feature.theme];
@@ -81,7 +81,7 @@ export default function FeaturesPage() {
                 <li
                   key={feature.slug}
                   className={cn(
-                    "relative overflow-hidden rounded-xl border border-neutral-200 transition dark:border-neutral-700",
+                    "relative overflow-hidden rounded-xl border border-border transition",
                     accent.hover,
                   )}
                 >
@@ -96,7 +96,7 @@ export default function FeaturesPage() {
                         <ArrowRight className="h-4 w-4 shrink-0 opacity-50 transition-transform group-hover:translate-x-0.5" />
                       </Link>
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                    <p className="mt-2 text-sm leading-relaxed text-body">
                       {feature.summary}
                     </p>
                     {pages.length > 0 && (
@@ -118,7 +118,7 @@ export default function FeaturesPage() {
         </section>
       ))}
 
-      <p className="mt-10 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+      <p className="mt-10 text-sm leading-relaxed text-body">
         1つの行事に行くための実務(チケット・見る場所・交通規制)は
         <Link href="/events/guides" className="mx-1 text-link underline underline-offset-2">
           年中行事ガイド

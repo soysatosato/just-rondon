@@ -103,17 +103,17 @@ function FixtureRow({ fixture: f }: { fixture: FixtureView }) {
   return (
     <li className="py-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <p className="text-sm font-semibold tabular-nums text-neutral-900 dark:text-neutral-100">
+        <p className="text-sm font-semibold tabular-nums text-foreground">
           {f.dateLabel}
           <span className="ml-2">
             {f.kickoff}
             {provisional && (
-              <span className="ml-0.5 text-xs font-normal text-neutral-500 dark:text-neutral-400">
+              <span className="ml-0.5 text-xs font-normal text-muted-foreground">
                 (仮)
               </span>
             )}
           </span>
-          <span className="ml-2 text-xs font-normal text-neutral-500 dark:text-neutral-400">
+          <span className="ml-2 text-xs font-normal text-muted-foreground">
             日本時間 {f.jst}
           </span>
         </p>
@@ -129,9 +129,9 @@ function FixtureRow({ fixture: f }: { fixture: FixtureView }) {
         </span>
       </div>
 
-      <p className="mt-1 text-base font-bold text-neutral-900 dark:text-neutral-100">
+      <p className="mt-1 text-base font-bold text-foreground">
         {f.homeName}
-        <span className="mx-1.5 text-sm font-normal text-neutral-500 dark:text-neutral-400">
+        <span className="mx-1.5 text-sm font-normal text-muted-foreground">
           対
         </span>
         {f.awayName}
@@ -144,13 +144,13 @@ function FixtureRow({ fixture: f }: { fixture: FixtureView }) {
           </Link>
         )}
         {f.derby === "london" && (
-          <span className="ml-2 align-middle text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+          <span className="ml-2 align-middle text-xs font-semibold text-muted-foreground">
             ロンドン・ダービー
           </span>
         )}
       </p>
 
-      <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
         {f.stadium}
         <span aria-hidden="true"> ・ </span>
         チケット:
@@ -187,7 +187,7 @@ function FixtureRow({ fixture: f }: { fixture: FixtureView }) {
 function EmptyWeekendRow({ saturday }: { saturday: string }) {
   const sunday = addDays(saturday, 1);
   return (
-    <li className="py-2.5 text-xs text-neutral-500 dark:text-neutral-400">
+    <li className="py-2.5 text-xs text-muted-foreground">
       {formatDay(saturday)}〜{formatDay(sunday).replace(/^\d+月/, "")}の週末:
       ロンドンでのプレミアリーグの試合なし
     </li>
@@ -222,14 +222,14 @@ function MonthList({
           <section key={month} aria-labelledby={`month-${month}`}>
             <h3
               id={`month-${month}`}
-              className="flex items-baseline gap-2 border-b border-neutral-300 pb-1.5 text-base font-bold text-neutral-900 dark:border-neutral-700 dark:text-neutral-100"
+              className="flex items-baseline gap-2 border-b border-neutral-300 pb-1.5 text-base font-bold text-foreground dark:border-neutral-700"
             >
               {formatMonth(month)}
-              <span className="text-xs font-normal text-neutral-500 dark:text-neutral-400">
+              <span className="text-xs font-normal text-muted-foreground">
                 {count}試合
               </span>
             </h3>
-            <ul className="divide-y divide-neutral-200 dark:divide-neutral-800">
+            <ul className="divide-y divide-border">
               {rows.map((r) =>
                 r.fixture ? (
                   <FixtureRow key={r.key} fixture={r.fixture} />
@@ -257,11 +257,11 @@ function TripGroup({
   if (fixtures.length === 0) return null;
   return (
     <div>
-      <h3 className="flex items-center gap-1.5 text-sm font-bold text-neutral-900 dark:text-neutral-100">
+      <h3 className="flex items-center gap-1.5 text-sm font-bold text-foreground">
         <Icon className="h-4 w-4" aria-hidden="true" />
         {title}({fixtures.length})
       </h3>
-      <ul className="divide-y divide-neutral-200 dark:divide-neutral-800">
+      <ul className="divide-y divide-border">
         {fixtures.map((f) => (
           <FixtureRow key={f.id} fixture={f} />
         ))}
@@ -328,34 +328,34 @@ export default function FixtureFinder({
 
   return (
     <div className="space-y-8">
-      <div className="rounded-2xl border border-emerald-200 bg-white shadow-sm dark:border-emerald-900/60 dark:bg-neutral-900">
+      <div className="rounded-2xl border border-emerald-200 bg-card shadow-sm dark:border-emerald-900/60">
         <div className="border-b border-emerald-100 bg-emerald-50/70 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/30 sm:p-5">
           <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-            <label className="block text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+            <label className="block text-sm font-semibold text-body">
               ロンドンに着く日
               <input
                 type="date"
                 value={from}
                 min={firstDate}
                 onChange={(e) => update({ from: e.target.value, to })}
-                className="mt-1 block h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-base text-neutral-900 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-100"
+                className="mt-1 block h-11 w-full rounded-lg border border-neutral-300 bg-background px-3 text-base text-foreground dark:border-neutral-600"
               />
             </label>
-            <label className="block text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+            <label className="block text-sm font-semibold text-body">
               ロンドンを発つ日
               <input
                 type="date"
                 value={to}
                 min={from || firstDate}
                 onChange={(e) => update({ from, to: e.target.value })}
-                className="mt-1 block h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-base text-neutral-900 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-100"
+                className="mt-1 block h-11 w-full rounded-lg border border-neutral-300 bg-background px-3 text-base text-foreground dark:border-neutral-600"
               />
             </label>
             {range && (
               <button
                 type="button"
                 onClick={() => update({ from: "", to: "" })}
-                className="inline-flex h-11 items-center justify-center gap-1 rounded-lg px-3 text-sm font-medium text-neutral-600 hover:bg-white/70 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                className="inline-flex h-11 items-center justify-center gap-1 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-white/70 dark:hover:bg-neutral-800"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 消す
@@ -363,7 +363,7 @@ export default function FixtureFinder({
             )}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+            <span className="text-xs font-semibold text-muted-foreground">
               月で見る:
             </span>
             {months.map((month) => {
@@ -379,7 +379,7 @@ export default function FixtureFinder({
                     "inline-flex h-9 items-center rounded-full px-3 text-sm font-medium ring-1 transition",
                     active
                       ? "bg-emerald-700 text-white ring-emerald-700"
-                      : "bg-white text-neutral-800 ring-neutral-300 hover:ring-emerald-500 dark:bg-neutral-950 dark:text-neutral-200 dark:ring-neutral-600",
+                      : "bg-background text-body ring-neutral-300 hover:ring-emerald-500 dark:ring-neutral-600",
                   )}
                 >
                   {Number(month.slice(5))}月
@@ -396,19 +396,19 @@ export default function FixtureFinder({
 
         <div className="p-4 sm:p-5" aria-live="polite">
           {!trip || !range ? (
-            <p className="flex items-start gap-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
               <CalendarRange className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               着く日と発つ日を入れると、その日程でロンドンで観られる試合と、日時が動くと日程から外れうる試合を分けて出します。
             </p>
           ) : (
             <div className="space-y-6">
-              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+              <p className="text-sm font-semibold text-foreground">
                 {formatDay(range.from)}〜{formatDay(range.to)}の
                 {daysBetween(range.from, range.to) + 1}日間
               </p>
 
               {trip.sure.length + trip.mayLeave.length + trip.mayEnter.length === 0 && (
-                <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <p className="text-sm leading-relaxed text-body">
                   {trip.afterSeason ? (
                     <>
                       {`シーズンは${formatDay(lastDate)}の最終節で終わり、6〜7月はプレミアリーグの試合がありません。夏なら`}
@@ -439,7 +439,7 @@ export default function FixtureFinder({
               />
 
               {trip.emptyWeekends.length > 0 && (
-                <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                   {trip.emptyWeekends
                     .map((s) => `${formatDay(s)}〜${formatDay(addDays(s, 1)).replace(/^\d+月/, "")}`)
                     .join("、")}
@@ -447,7 +447,7 @@ export default function FixtureFinder({
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center gap-3 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+              <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
                 <button
                   type="button"
                   onClick={copyLink}
@@ -456,7 +456,7 @@ export default function FixtureFinder({
                   <Link2 className="h-4 w-4" aria-hidden="true" />
                   {copied ? "リンクをコピーしました" : "この日程のリンクをコピー"}
                 </button>
-                <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                <p className="text-xs leading-relaxed text-muted-foreground">
                   リンクを同行者に送ると、同じ日程の結果が開きます。
                 </p>
               </div>
@@ -467,7 +467,7 @@ export default function FixtureFinder({
 
       {!range && (
         <div>
-          <h2 className="mb-4 text-xl font-bold text-neutral-900 dark:text-neutral-100 md:text-2xl">
+          <h2 className="mb-4 text-xl font-bold text-foreground md:text-2xl">
             残りの試合({fixtures.length}試合)
           </h2>
           <MonthList fixtures={fixtures} emptyWeekends={emptyWeekends} />

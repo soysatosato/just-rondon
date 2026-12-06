@@ -51,10 +51,10 @@ export default function KeyPoints({
               key={i}
               className="grid gap-x-4 gap-y-0.5 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[6.5em_1fr]"
             >
-              <dt className="text-[13px] font-bold text-neutral-500 dark:text-neutral-400 sm:pt-[0.15em]">
+              <dt className="text-[13px] font-bold text-muted-foreground sm:pt-[0.15em]">
                 {p!.label}
               </dt>
-              <dd className="text-neutral-800 dark:text-neutral-100">
+              <dd className="text-body">
                 <ReadingInline accent={accentName}>{p!.value}</ReadingInline>
               </dd>
             </div>
@@ -63,7 +63,7 @@ export default function KeyPoints({
       ) : (
         <ul
           className={cn(
-            "mt-3 list-disc space-y-2 pl-5 text-[15px] leading-[1.75] text-neutral-800 dark:text-neutral-100",
+            "mt-3 list-disc space-y-2 pl-5 text-[15px] leading-[1.75] text-body",
             accent.marker,
           )}
         >

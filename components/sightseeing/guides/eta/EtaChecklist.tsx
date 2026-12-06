@@ -65,7 +65,7 @@ export default function EtaChecklist() {
             style={{ width: loaded ? `${(done / all.length) * 100}%` : "0%" }}
           />
         </div>
-        <span className="shrink-0 text-xs font-semibold tabular-nums text-neutral-500 dark:text-neutral-400">
+        <span className="shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">
           {loaded ? `${done} / ${all.length}` : `0 / ${all.length}`}
         </span>
       </div>
@@ -79,7 +79,7 @@ export default function EtaChecklist() {
       <div className="space-y-5">
         {etaChecklist.map((group) => (
           <div key={group.id}>
-            <p className="text-xs font-bold tracking-wide text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs font-bold tracking-wide text-muted-foreground">
               {group.label}
             </p>
             <ul className="mt-2 space-y-1">
@@ -124,7 +124,7 @@ export default function EtaChecklist() {
                           {item.label}
                         </span>
                         {item.hint && (
-                          <span className="mt-0.5 block text-xs leading-snug text-neutral-500 dark:text-neutral-400">
+                          <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
                             {item.hint}
                           </span>
                         )}

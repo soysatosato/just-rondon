@@ -64,7 +64,7 @@ function StayRow({ stay, tone }: { stay: ItemStay; tone: "ok" | "partial" | "no"
     <li className="flex items-start justify-between gap-3 py-2">
       <Link
         href={stay.item.href}
-        className="min-w-0 text-sm font-medium text-neutral-900 underline-offset-2 hover:underline dark:text-neutral-100"
+        className="min-w-0 text-sm font-medium text-foreground underline-offset-2 hover:underline"
       >
         {stay.item.title}
       </Link>
@@ -73,7 +73,7 @@ function StayRow({ stay, tone }: { stay: ItemStay; tone: "ok" | "partial" | "no"
           "shrink-0 text-right text-xs font-semibold tabular-nums",
           tone === "ok" && "text-emerald-700 dark:text-emerald-400",
           tone === "partial" && "text-amber-800 dark:text-amber-300",
-          tone === "no" && "text-neutral-500 dark:text-neutral-400",
+          tone === "no" && "text-muted-foreground",
           tone === "tbd" && "text-amber-800 dark:text-amber-300",
         )}
       >
@@ -97,7 +97,7 @@ function Group({
   if (stays.length === 0) return null;
   return (
     <div>
-      <h3 className="flex items-center gap-1.5 text-sm font-bold text-neutral-900 dark:text-neutral-100">
+      <h3 className="flex items-center gap-1.5 text-sm font-bold text-foreground">
         <Icon className="h-4 w-4" aria-hidden="true" />
         {title}({stays.length})
       </h3>
@@ -106,10 +106,10 @@ function Group({
         if (rows.length === 0) return null;
         return (
           <div key={kind} className="mt-2">
-            <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs font-semibold text-muted-foreground">
               {KIND_LABELS[kind]}
             </p>
-            <ul className="divide-y divide-neutral-200 dark:divide-neutral-800">
+            <ul className="divide-y divide-border">
               {rows.map((stay) => (
                 <StayRow key={stay.item.slug} stay={stay} tone={tone} />
               ))}
@@ -155,10 +155,10 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
   }
 
   return (
-    <div className="rounded-2xl border border-emerald-200 bg-white shadow-sm dark:border-emerald-900/60 dark:bg-neutral-900">
+    <div className="rounded-2xl border border-emerald-200 bg-card shadow-sm dark:border-emerald-900/60">
       <div className="border-b border-emerald-100 bg-emerald-50/70 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/30 sm:p-5">
         <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-          <label className="block text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+          <label className="block text-sm font-semibold text-body">
             着く日
             <input
               type="date"
@@ -166,10 +166,10 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
               min={`${payload.year}-10-01`}
               max={`${payload.year + 1}-01-31`}
               onChange={(e) => update({ from: e.target.value, to })}
-              className="mt-1 block h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-base text-neutral-900 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-100"
+              className="mt-1 block h-11 w-full rounded-lg border border-neutral-300 bg-background px-3 text-base text-foreground dark:border-neutral-600"
             />
           </label>
-          <label className="block text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+          <label className="block text-sm font-semibold text-body">
             発つ日
             <input
               type="date"
@@ -177,14 +177,14 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
               min={from || `${payload.year}-10-01`}
               max={`${payload.year + 1}-01-31`}
               onChange={(e) => update({ from, to: e.target.value })}
-              className="mt-1 block h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-base text-neutral-900 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-100"
+              className="mt-1 block h-11 w-full rounded-lg border border-neutral-300 bg-background px-3 text-base text-foreground dark:border-neutral-600"
             />
           </label>
           {range && (
             <button
               type="button"
               onClick={() => update({ from: "", to: "" })}
-              className="inline-flex h-11 items-center justify-center gap-1 rounded-lg px-3 text-sm font-medium text-neutral-600 hover:bg-white/70 dark:text-neutral-300 dark:hover:bg-neutral-800"
+              className="inline-flex h-11 items-center justify-center gap-1 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-white/70 dark:hover:bg-neutral-800"
             >
               <X className="h-4 w-4" aria-hidden="true" />
               消す
@@ -192,7 +192,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
           )}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">よくある日程:</span>
+          <span className="text-xs font-semibold text-muted-foreground">よくある日程:</span>
           {presets(payload.year).map((preset) => {
             const active = range?.from === preset.range.from && range?.to === preset.range.to;
             return (
@@ -205,7 +205,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
                   "inline-flex h-9 items-center rounded-full px-3 text-sm font-medium ring-1 transition",
                   active
                     ? "bg-emerald-700 text-white ring-emerald-700"
-                    : "bg-white text-neutral-800 ring-neutral-300 hover:ring-emerald-500 dark:bg-neutral-950 dark:text-neutral-200 dark:ring-neutral-600",
+                    : "bg-background text-body ring-neutral-300 hover:ring-emerald-500 dark:ring-neutral-600",
                 )}
               >
                 {preset.label}
@@ -222,13 +222,13 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
 
       <div className="p-4 sm:p-5" aria-live="polite">
         {!result ? (
-          <p className="flex items-start gap-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
             <CalendarRange className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             着く日と発つ日を入れると、その日程で開いている灯り・マーケット・リンク・催しと、休む美術館、交通が止まる日が出ます。
           </p>
         ) : (
           <div className="space-y-6">
-            <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+            <p className="text-sm font-semibold text-foreground">
               {formatDay(range!.from)}〜{formatDay(range!.to)}の{daysBetween(range!.from, range!.to) + 1}日間
             </p>
 
@@ -242,7 +242,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
                   <TriangleAlert className="h-4 w-4" aria-hidden="true" />
                   この日程で気をつける日
                 </h3>
-                <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-neutral-800 dark:text-neutral-200">
+                <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-body">
                   {result.specialDays.map(({ date, day }) => (
                     <li key={date}>
                       <span className="font-semibold">{formatDay(date)} {day.name}</span>: {day.headline}
@@ -278,7 +278,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
                     </li>
                   )}
                 </ul>
-                <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
+                <p className="mt-2 text-xs text-muted-foreground">
                   1日ずつの案内は下の「12月24日〜1月1日」の節に、館ごとの営業は
                   <Link href="/events/christmas/christmas-day#hours" className="mx-1 text-link underline underline-offset-2">
                     年末年始の営業の早見表
@@ -293,7 +293,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
             <Group title="この日程では見られない" icon={X} stays={result.noDays} tone="no" />
             <Group title="日程がまだ発表されていない" icon={CalendarRange} stays={result.unannounced} tone="tbd" />
 
-            <div className="flex flex-wrap items-center gap-3 border-t border-neutral-200 pt-4 dark:border-neutral-800">
+            <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
               <button
                 type="button"
                 onClick={copyLink}
@@ -302,7 +302,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
                 <Link2 className="h-4 w-4" aria-hidden="true" />
                 {copied ? "リンクをコピーしました" : "この日程のリンクをコピー"}
               </button>
-              <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 リンクを同行者に送ると、同じ日程の結果が開きます。
               </p>
             </div>

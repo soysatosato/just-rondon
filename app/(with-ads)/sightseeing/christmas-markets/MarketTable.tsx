@@ -28,9 +28,9 @@ export default function MarketTable({
       <h2 id="market-table" className="text-lg font-bold">
         {year}年の会期と比較
       </h2>
-      <div className="mt-3 overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-700">
+      <div className="mt-3 overflow-x-auto rounded-lg border border-border">
         <table className="w-full min-w-[40rem] text-left text-sm">
-          <thead className="bg-neutral-50 text-xs text-neutral-600 dark:bg-neutral-800/60 dark:text-neutral-400">
+          <thead className="bg-neutral-50 text-xs text-muted-foreground dark:bg-neutral-800/60">
             <tr>
               <th scope="col" className="px-3 py-2 font-semibold">
                 マーケット
@@ -49,7 +49,7 @@ export default function MarketTable({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-200 dark:divide-neutral-700">
+          <tbody className="divide-y divide-border">
             {markets.map((m) => (
               <tr key={m.slug} className="align-top">
                 <th scope="row" className="px-3 py-2 font-medium">
@@ -78,7 +78,7 @@ export default function MarketTable({
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
         会期は主催者の公式発表によります({formatFullDate(LAST_CHECKED)}時点)。
         「未発表」は発表がまだ無いもの、12月25日の「—」は公式の案内に記載が無いものです。
         出典は各マーケットの節にあります。

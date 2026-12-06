@@ -19,7 +19,7 @@ export default function ContactPage() {
         <ContactForm />
       </div>
 
-      <p className="mt-8 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
+      <p className="mt-8 text-sm leading-7 text-muted-foreground">
         お送りいただいた情報の扱いは、
         <Link href="/privacy" className="underline underline-offset-2">
           プライバシーポリシー

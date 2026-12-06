@@ -220,7 +220,7 @@ export default async function CreditsPage() {
         lede="当サイトの写真の多くは Wikimedia Commons から、それぞれのライセンスに従って借りています。各ページのメイン写真の作者とライセンスを、掲載ページごとにまとめました。"
       />
 
-      <p className="mt-6 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
+      <p className="mt-6 text-sm leading-7 text-muted-foreground">
         作者名のリンクから Commons のファイルページに移動できます。写真はそれぞれの作者の著作物で、再利用するときは、どのライセンスでも作者名とライセンスの表示が必要です。CC
         BY-SA の写真を加工して公開する場合は、加工したものも同じライセンスで公開してください。歴史や近郊の街などの特集ページの写真は、ここではなく本文中の写真の下に表記しています。
         掲載に問題がある場合は
@@ -230,12 +230,12 @@ export default async function CreditsPage() {
         からご連絡ください。
       </p>
 
-      <div className="mt-12 divide-y divide-neutral-200 dark:divide-neutral-800">
+      <div className="mt-12 divide-y divide-border">
         {groups.map((group) => (
           <section key={group.title} className="py-8 first:pt-0">
             <h2 className="text-lg font-bold tracking-tight md:text-xl">
               {group.title}
-              <span className="ml-2 text-sm font-normal tabular-nums text-neutral-500 dark:text-neutral-400">
+              <span className="ml-2 text-sm font-normal tabular-nums text-muted-foreground">
                 {group.rows.length}件
               </span>
             </h2>
@@ -248,7 +248,7 @@ export default async function CreditsPage() {
                   >
                     {row.name}
                   </Link>
-                  <span className="block text-xs text-neutral-500 dark:text-neutral-400">
+                  <span className="block text-xs text-muted-foreground">
                     {row.link ? (
                       <a
                         href={row.link}

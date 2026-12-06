@@ -56,7 +56,7 @@ export default function MusicalInfo({
               <div className="flex flex-col gap-1">
                 <Badge
                   variant="outline"
-                  className="w-fit border-neutral-500/40 bg-neutral-500/10 text-neutral-700 dark:text-neutral-300"
+                  className="w-fit border-neutral-500/40 bg-neutral-500/10 text-body"
                 >
                   上演終了
                 </Badge>

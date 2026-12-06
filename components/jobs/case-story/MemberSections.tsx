@@ -153,11 +153,11 @@ export default function MemberSections({
       <div id="continue" className="mt-8 scroll-mt-20 space-y-8">
         {state.sections.map((section, i) => (
           <GuideSectionCard key={section.title}>
-            <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+            <h2 className="text-lg font-semibold text-foreground">
               {from + i + 1}. {section.title}
             </h2>
             {section.subtitle && (
-              <p className="text-sm text-neutral-500 dark:text-neutral-400">
+              <p className="text-sm text-muted-foreground">
                 {section.subtitle}
               </p>
             )}
@@ -174,26 +174,26 @@ export default function MemberSections({
   return (
     <section
       id="continue"
-      className="mt-8 scroll-mt-20 rounded-lg border border-neutral-300 bg-neutral-50 p-5 dark:border-neutral-700 dark:bg-neutral-900 sm:p-6"
+      className="mt-8 scroll-mt-20 rounded-lg border border-neutral-300 bg-muted p-5 dark:border-neutral-700 sm:p-6"
     >
       {signedOut && (
         <>
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
             <Lock className="h-4 w-4 shrink-0" aria-hidden />
             {strings.gateHeading}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <p className="mt-2 text-sm leading-relaxed text-body">
             {strings.gateBody}
           </p>
         </>
       )}
       {state.kind === "loading" && (
-        <p className="text-sm text-neutral-600 dark:text-neutral-400" role="status">
+        <p className="text-sm text-muted-foreground" role="status">
           {strings.gateLoading}
         </p>
       )}
       {state.kind === "error" && (
-        <p className="text-sm text-neutral-700 dark:text-neutral-300">
+        <p className="text-sm text-body">
           {strings.gateError}
           <button
             type="button"
@@ -205,17 +205,17 @@ export default function MemberSections({
         </p>
       )}
 
-      <p className="mt-5 text-xs font-medium text-neutral-500 dark:text-neutral-400">
+      <p className="mt-5 text-xs font-medium text-muted-foreground">
         {strings.gateLockedList}
       </p>
       <ol className="mt-2 space-y-2">
         {locked.map((section, i) => (
           <li key={section.title} className="text-sm leading-snug">
-            <span className="font-semibold text-neutral-800 dark:text-neutral-200">
+            <span className="font-semibold text-body">
               {from + i + 1}. {section.title}
             </span>
             {section.subtitle && (
-              <span className="block text-xs text-neutral-500 dark:text-neutral-400">
+              <span className="block text-xs text-muted-foreground">
                 {section.subtitle}
               </span>
             )}

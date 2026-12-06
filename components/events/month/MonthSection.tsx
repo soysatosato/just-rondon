@@ -15,7 +15,7 @@ export default function MonthSection({
 }) {
   return (
     <section id={id} className="mt-12 scroll-mt-20 first-of-type:mt-0">
-      <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-bold text-neutral-900 dark:text-neutral-100">
+      <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-bold text-foreground">
         <span className="text-base font-bold text-emerald-700 dark:text-emerald-400">
           {n}
         </span>

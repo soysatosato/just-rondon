@@ -26,21 +26,21 @@ export default function SiteLinks({
     <section aria-labelledby="site-links">
       <h2
         id="site-links"
-        className="text-lg font-bold tracking-tight text-neutral-950 dark:text-white sm:text-xl"
+        className="text-lg font-bold tracking-tight text-foreground sm:text-xl"
       >
         {heading}
       </h2>
-      <ul className="mt-3 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+      <ul className="mt-3 divide-y divide-border border-y border-border">
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
               className="group flex items-center gap-3 py-3 text-[15px]"
             >
-              <span className="w-[6.5em] shrink-0 text-xs font-bold text-neutral-500 dark:text-neutral-400">
+              <span className="w-[6.5em] shrink-0 text-xs font-bold text-muted-foreground">
                 {READING_LINK_KIND_LABEL[link.kind]}
               </span>
-              <span className="min-w-0 flex-1 font-medium text-neutral-900 group-hover:underline dark:text-neutral-100">
+              <span className="min-w-0 flex-1 font-medium text-foreground group-hover:underline">
                 {link.label}
               </span>
               <span

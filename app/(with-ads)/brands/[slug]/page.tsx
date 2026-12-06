@@ -293,7 +293,7 @@ export default async function BrandPage({
                       </span>
                     )}
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-neutral-700 dark:text-neutral-300">
+                  <p className="mt-1.5 text-xs leading-relaxed text-body">
                     {item.note}
                   </p>
                   {item.priceRange && (

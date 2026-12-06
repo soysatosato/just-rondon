@@ -93,7 +93,7 @@ function duskDates(year: number): string[] {
 
 function SourceLine({ sources, checkedAt }: { sources: SeasonSource[]; checkedAt: string }) {
   return (
-    <p className="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
       出典:{" "}
       {sources.map((source, i) => (
         <span key={source.url}>
@@ -124,22 +124,22 @@ function LightCard({ item, today }: { item: ResolvedItem; today: string }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-lg font-bold leading-snug">{item.title}</h3>
-          <p className="text-xs text-neutral-600 dark:text-neutral-400">{item.engTitle}</p>
+          <p className="text-xs text-muted-foreground">{item.engTitle}</p>
         </div>
         <StatusChip status={statusOn(edition, today, item.kind)} kind={item.kind} />
       </div>
       <p className="mt-3 text-base font-semibold tabular-nums text-amber-900 dark:text-amber-200">
         {edition ? formatRange(edition) : `未発表(${item.usualTiming})`}
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{item.summary}</p>
+      <p className="mt-2 text-sm leading-relaxed text-body">{item.summary}</p>
       {edition?.notes && edition.notes.length > 0 && (
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-neutral-700 marker:text-amber-500 dark:text-neutral-300">
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-body marker:text-amber-500">
           {edition.notes.map((note) => (
             <li key={note}>{note}</li>
           ))}
         </ul>
       )}
-      <p className="mt-3 flex items-center gap-1.5 text-sm text-neutral-700 dark:text-neutral-300">
+      <p className="mt-3 flex items-center gap-1.5 text-sm text-body">
         <MapPin className="h-4 w-4 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
         {item.station}
       </p>
@@ -195,7 +195,7 @@ export default function ChristmasLightsPage() {
   return (
     <div
       data-page-main
-      className="mx-auto max-w-4xl pb-10 pt-4 text-neutral-900 dark:text-neutral-100 sm:px-4"
+      className="mx-auto max-w-4xl pb-10 pt-4 text-foreground sm:px-4"
     >
       <JsonLd data={breadcrumbListJsonLd({ path: PATH })} />
       <JsonLd data={articleJsonLd} />
@@ -233,9 +233,9 @@ export default function ChristmasLightsPage() {
 
         <XmasSection n={n("this-year")} id="this-year" title={`${year}年の見どころ`}>
           <ul className="space-y-3">
-            <li className="rounded-xl border border-neutral-200 p-4 text-sm leading-relaxed dark:border-neutral-700">
+            <li className="rounded-xl border border-border p-4 text-sm leading-relaxed">
               <p className="font-bold">車の入らないオックスフォード・ストリート</p>
-              <p className="mt-1 text-neutral-700 dark:text-neutral-300">
+              <p className="mt-1 text-body">
                 10月26日から、オーチャード・ストリート(セルフリッジズの角)からグレート・ポートランド・ストリートまでの約0.9kmが車両通行止めになりました。オックスフォード・サーカスの交差点も含みます。灯りのある冬に、この区間を車道ごと歩けるのは今年が初めてです。
               </p>
               <SourceLine
@@ -243,9 +243,9 @@ export default function ChristmasLightsPage() {
                 checkedAt={SEASON_CHECKED}
               />
             </li>
-            <li className="rounded-xl border border-neutral-200 p-4 text-sm leading-relaxed dark:border-neutral-700">
+            <li className="rounded-xl border border-border p-4 text-sm leading-relaxed">
               <p className="font-bold">ハリー・ポッターの灯り</p>
-              <p className="mt-1 text-neutral-700 dark:text-neutral-300">
+              <p className="mt-1 text-body">
                 11月9日に点いたオックスフォード・ストリートの灯りは、おなじみの星空の飾りに、ハリー・ポッターの飾りを重ねたものです。通りから少し入ったハノーヴァー・スクエアには、ハリー・ポッターのツリーが1月5日まで立ちます。スタジオツアーの冬の催し「ホグワーツ・イン・ザ・スノー」と合わせて、
                 <Link href="/sightseeing/harry-potter" className="mx-1 text-link underline underline-offset-2">
                   ハリー・ポッターのロンドン
@@ -262,9 +262,9 @@ export default function ChristmasLightsPage() {
                 checkedAt={SEASON_CHECKED}
               />
             </li>
-            <li className="rounded-xl border border-neutral-200 p-4 text-sm leading-relaxed dark:border-neutral-700">
+            <li className="rounded-xl border border-border p-4 text-sm leading-relaxed">
               <p className="font-bold">10周年の天使と、車の入らない土曜</p>
-              <p className="mt-1 text-neutral-700 dark:text-neutral-300">
+              <p className="mt-1 text-body">
                 リージェント・ストリートの天使の灯りは、2016年に始まって今年で10周年です。記念の新しい飾りが加わりましたが、何が新しいかは通りの公式サイトも明かさず、歩いて探してほしいとしています。12月5日(土)は終日、通りが車両通行止めになり、車道まで広がって灯りを見上げられます。
               </p>
               <SourceLine
@@ -296,13 +296,13 @@ export default function ChristmasLightsPage() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="text-lg font-bold leading-snug">{shopWindow.store}</h3>
-                    <span className="shrink-0 pt-1 text-xs tabular-nums text-neutral-600 dark:text-neutral-400">
+                    <span className="shrink-0 pt-1 text-xs tabular-nums text-muted-foreground">
                       {revealedLabel(shopWindow)}
                     </span>
                   </div>
                   <p className="mt-1 text-base font-semibold text-red-900 dark:text-red-200">{shopWindow.theme}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{shopWindow.body}</p>
-                  <p className="mt-3 flex items-center gap-1.5 text-sm text-neutral-700 dark:text-neutral-300">
+                  <p className="mt-2 text-sm leading-relaxed text-body">{shopWindow.body}</p>
+                  <p className="mt-3 flex items-center gap-1.5 text-sm text-body">
                     <MapPin className="h-4 w-4 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
                     {shopWindow.station}
                   </p>
@@ -344,7 +344,7 @@ export default function ChristmasLightsPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             ロンドン中心部(トラファルガー広場)の計算値で、誤差は1〜2分。「暗くなる」は太陽が地平線の6°下に沈む時刻です。
           </p>
         </XmasSection>
@@ -371,7 +371,7 @@ export default function ChristmasLightsPage() {
               title={route.title}
               lead={route.lead}
             >
-              <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+              <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-body">
                 <span className="inline-flex items-center gap-1.5">
                   <RouteIcon className="h-4 w-4 text-red-700 dark:text-red-400" aria-hidden="true" />
                   約{km}km
@@ -381,10 +381,10 @@ export default function ChristmasLightsPage() {
                   歩くだけなら{minutes}分ほど
                 </span>
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 距離は立ち寄り先どうしの直線距離の合計で、実際の道のりは角を曲がるぶん少し長くなります。時間は時速4kmで歩いた目安で、見物の時間は入っていません。
               </p>
-              <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm leading-relaxed text-neutral-800 dark:bg-amber-950/20 dark:text-neutral-200">
+              <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm leading-relaxed text-body dark:bg-amber-950/20">
                 {route.when}
               </p>
 
@@ -419,9 +419,9 @@ export default function ChristmasLightsPage() {
                             />
                           )}
                         </p>
-                        <p className="mt-0.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{stop.note}</p>
+                        <p className="mt-0.5 text-sm leading-relaxed text-body">{stop.note}</p>
                         {item?.edition?.start && (
-                          <p className="mt-0.5 text-xs tabular-nums text-neutral-600 dark:text-neutral-400">
+                          <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
                             {item.shortTitle}: {formatRange(item.edition)}
                           </p>
                         )}
@@ -482,10 +482,10 @@ export default function ChristmasLightsPage() {
             ].map((tip) => (
               <li
                 key={tip.title}
-                className="rounded-xl border border-neutral-200 p-4 dark:border-neutral-700"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-bold">{tip.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{tip.body}</p>
+                <p className="mt-1 text-sm leading-relaxed text-body">{tip.body}</p>
                 {tip.href && (
                   <Link href={tip.href} className="mt-1.5 inline-block text-sm text-link underline underline-offset-2">
                     {tip.linkLabel}
@@ -497,7 +497,7 @@ export default function ChristmasLightsPage() {
         </XmasSection>
 
         <XmasSection n={n("basis")} id="basis" title="基準と出典">
-          <div className="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <div className="space-y-2 text-sm leading-relaxed text-body">
             <p>
               点灯日は各通りの公式発表によります。発表の無いものは「未発表」と書いています。出典は各通りの欄にあります。デパートのショーウィンドウは、各店の発表を伝えた報道によります。
             </p>
