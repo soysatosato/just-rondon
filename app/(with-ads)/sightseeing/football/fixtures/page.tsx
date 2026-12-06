@@ -121,13 +121,41 @@ export default function FootballFixturesPage() {
           </p>
         )}
         <GuideFreshness dataAsOf={jpDate(FIXTURES_CHECKED_ON)} />
+        <p className="text-sm">
+          <a href="#when-confirmed" className={linkClass}>
+            日時がいつ決まるか(表の下)
+          </a>
+        </p>
       </header>
+
+      {/*
+        表を説明より先に。「プレミアリーグ 日程」で来た読者が探しているのは
+        試合の一覧で、以前は「日時はいつ決まるか」の枠が1画面目を占め、
+        表は2.5画面目だった(2026-12 の UX 監査)。確定と未確定の違いは
+        リードの1文で言い、詳しい決まり方は表の下に置く。発表が遅れて
+        いる知らせだけは、表を見る前に読ませたいので表の上に残す。
+      */}
+      {next?.overdue && (
+        <p
+          role="note"
+          className="mt-6 flex items-start gap-2 rounded-xl border border-warning-border bg-warning-surface p-3 text-sm leading-relaxed text-warning-foreground"
+        >
+          <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          公式は{formatAnnouncement(next)}に第{next.from}〜{next.to}
+          節の日時を発表する予定でしたが、このページにはまだ反映できていません。
+          {matchDatesOf(next)}の試合は、クラブの公式サイトでも日時を確かめてください。
+        </p>
+      )}
+
+      <section aria-label="試合を探す" className="mt-6">
+        <FixtureFinder fixtures={fixtures} emptyWeekends={emptyWeekends} />
+      </section>
 
       <section
         aria-labelledby="when-confirmed"
-        className="mt-8 card-panel bg-neutral-50 p-4 dark:bg-neutral-900/60 sm:p-5"
+        className="mt-10 card-panel bg-neutral-50 p-4 dark:bg-neutral-900/60 sm:p-5"
       >
-        <h2 id="when-confirmed" className="heading-sub">
+        <h2 id="when-confirmed" className="scroll-mt-24 heading-sub">
           日時はいつ決まるか
         </h2>
         <ul className="mt-3 space-y-2 text-sm leading-relaxed text-body">
@@ -147,18 +175,6 @@ export default function FootballFixturesPage() {
             開始で、開幕前から決まっています。
           </li>
         </ul>
-
-        {next?.overdue && (
-          <p
-            role="note"
-            className="mt-3 flex items-start gap-2 rounded-xl border border-warning-border bg-warning-surface p-3 text-sm leading-relaxed text-warning-foreground"
-          >
-            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            公式は{formatAnnouncement(next)}に第{next.from}〜{next.to}
-            節の日時を発表する予定でしたが、このページにはまだ反映できていません。
-            {matchDatesOf(next)}の試合は、クラブの公式サイトでも日時を確かめてください。
-          </p>
-        )}
 
         {remaining.length > 0 && (
           <>
@@ -201,9 +217,6 @@ export default function FootballFixturesPage() {
         </p>
       </section>
 
-      <section aria-label="試合を探す" className="mt-8">
-        <FixtureFinder fixtures={fixtures} emptyWeekends={emptyWeekends} />
-      </section>
 
       <AdSenseUnit slot={AD_SLOTS.inArticle} className="my-10" />
 

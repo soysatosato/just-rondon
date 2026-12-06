@@ -105,6 +105,21 @@ export default function MuseumBanksy() {
           ))}
         </dl>
 
+        {/*
+          地図を探しに来た読者(「バンクシー ロンドン 地図」)のための近道。
+          地図は解説の後ろ、スマホで4画面目にあり、飛ぶ手段がなかった
+          (2026-12 の UX 監査)。
+        */}
+        <p className="text-sm">
+          <a
+            href="#map"
+            className="inline-flex items-center gap-1 font-semibold text-link underline underline-offset-2 hover:opacity-80"
+          >
+            <MapPin className="h-4 w-4" aria-hidden />
+            地図で見る({MAPPABLE_ARTWORKS.length}点)
+          </a>
+        </p>
+
         {goneCount > 0 && (
           <div className="flex items-start gap-3 rounded-xl border border-warning-border bg-warning-surface p-4">
             <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-500" />
@@ -205,7 +220,7 @@ export default function MuseumBanksy() {
       </section>
 
       {/* 地図 */}
-      <section className="space-y-5">
+      <section id="map" className="scroll-mt-24 space-y-5">
         <div>
           <span className="inline-block rounded-full bg-sky-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Map
