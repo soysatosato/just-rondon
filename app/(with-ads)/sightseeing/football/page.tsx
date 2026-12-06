@@ -286,7 +286,7 @@ export default function FootballHubPage() {
           転売が違法である理由と、合法な入手経路との見分け方は
           <Link
             href="/sightseeing/football/resale-warning"
-            className="text-link underline underline-offset-2 dark:text-blue-400"
+            className="text-link underline underline-offset-2"
           >
             買ってはいけないチケット
           </Link>
@@ -435,7 +435,7 @@ ${LONDON_CLUBS.map(
           <li>
             <Link
               href="/sightseeing/stadium-tours"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドンのスタジアムツアー一覧
             </Link>
@@ -443,7 +443,7 @@ ${LONDON_CLUBS.map(
           <li>
             <Link
               href="/sightseeing/transport/fares"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドンの運賃と支払い方法｜切符は買いません
             </Link>
@@ -451,7 +451,7 @@ ${LONDON_CLUBS.map(
           <li>
             <Link
               href="/sightseeing/hotels"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               宿泊エリア別ホテル選び｜どのゾーンに泊まるべきか
             </Link>
@@ -459,7 +459,7 @@ ${LONDON_CLUBS.map(
           <li>
             <Link
               href="/sightseeing/itinerary"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドン モデルコース（1〜5日）
             </Link>

@@ -192,7 +192,7 @@ export default function RestaurantGuideLayout({
           <li>
             <Link
               href={RESTAURANT_BASE}
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドンのレストラン トップ
             </Link>
@@ -201,7 +201,7 @@ export default function RestaurantGuideLayout({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-link hover:opacity-80 dark:text-blue-400"
+                className="text-link hover:opacity-80"
               >
                 {link.label}
               </Link>

@@ -213,7 +213,7 @@ export default function AreaGuideLayout({
           <li>
             <Link
               href={AREAS_BASE}
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドンのエリアガイド トップ
             </Link>
@@ -222,7 +222,7 @@ export default function AreaGuideLayout({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-link hover:opacity-80 dark:text-blue-400"
+                className="text-link hover:opacity-80"
               >
                 {link.label}
               </Link>

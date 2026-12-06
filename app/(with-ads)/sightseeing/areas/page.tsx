@@ -318,7 +318,7 @@ export default async function AreasHubPage() {
           <li>
             <Link
               href="/sightseeing/hotels"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               宿泊エリア別ホテル選び｜どのゾーンに泊まるべきか
             </Link>
@@ -326,7 +326,7 @@ export default async function AreasHubPage() {
           <li>
             <Link
               href="/sightseeing/itinerary"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドン モデルコース（1〜5日）
             </Link>
@@ -334,7 +334,7 @@ export default async function AreasHubPage() {
           <li>
             <Link
               href="/sightseeing/transport/fares"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               運賃と支払い方法のすべて
             </Link>
@@ -342,7 +342,7 @@ export default async function AreasHubPage() {
           <li>
             <Link
               href="/sightseeing/all"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               観光スポット一覧
             </Link>

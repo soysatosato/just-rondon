@@ -256,7 +256,7 @@ export default function TransportHubPage() {
           仕組みの詳細は
           <Link
             href="/sightseeing/transport/fares"
-            className="text-link underline underline-offset-2 dark:text-blue-400"
+            className="text-link underline underline-offset-2"
           >
             運賃と支払い方法のすべて
           </Link>
@@ -437,7 +437,7 @@ export default function TransportHubPage() {
           <li>
             <Link
               href="/sightseeing/hotels"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               宿泊エリア別ホテル選び｜どのゾーンに泊まるべきか
             </Link>
@@ -445,7 +445,7 @@ export default function TransportHubPage() {
           <li>
             <Link
               href="/sightseeing/itinerary"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドン モデルコース（1〜5日）
             </Link>
@@ -453,7 +453,7 @@ export default function TransportHubPage() {
           <li>
             <Link
               href="/plan"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               旅行プラン作成｜旅程から交通費とロンドンパスの損得を出す
             </Link>
@@ -461,7 +461,7 @@ export default function TransportHubPage() {
           <li>
             <Link
               href="/housing/where-to-live"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               エリアの選び方と、家賃と交通費の総額
             </Link>
@@ -469,7 +469,7 @@ export default function TransportHubPage() {
           <li>
             <Link
               href="/sightseeing/travel-tips"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドン旅行の実用情報｜両替・カード・治安・eSIM
             </Link>

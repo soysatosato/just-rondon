@@ -83,7 +83,7 @@ export const metadata = buildPageMetadata({
   ],
 });
 
-const linkClass = "text-link underline underline-offset-2 dark:text-blue-400";
+const linkClass = "text-link underline underline-offset-2";
 
 export default function FootballFixturesPage() {
   const today = londonDate(new Date());

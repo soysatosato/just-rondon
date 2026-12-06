@@ -169,7 +169,7 @@ export default function AttractionFactBar({
                       {i > 0 && "・"}
                       <Link
                         href={link.href}
-                        className="text-link underline underline-offset-2 hover:opacity-80 dark:text-blue-400"
+                        className="text-link underline underline-offset-2 hover:opacity-80"
                       >
                         {link.label}
                       </Link>
@@ -195,7 +195,7 @@ export default function AttractionFactBar({
               href={website}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-link underline underline-offset-2 hover:opacity-80 dark:text-blue-400"
+              className="font-medium text-link underline underline-offset-2 hover:opacity-80"
             >
               公式サイト
             </a>{" "}

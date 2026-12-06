@@ -300,7 +300,7 @@ export default function SocialHubPage() {
           <li>
             <Link
               href="/housing"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               住まい探しガイド｜フラットシェアと契約の基礎
             </Link>
@@ -308,7 +308,7 @@ export default function SocialHubPage() {
           <li>
             <Link
               href="/jobs"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               働き方ガイド｜職場の人間関係と労働条件
             </Link>
@@ -316,7 +316,7 @@ export default function SocialHubPage() {
           <li>
             <Link
               href="/trouble/stalking-harassment"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               つきまとい・ストーカー被害に遭ったら
             </Link>
@@ -324,7 +324,7 @@ export default function SocialHubPage() {
           <li>
             <Link
               href="/british-english"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               イギリス英語｜会話で出てくる言い回し
             </Link>

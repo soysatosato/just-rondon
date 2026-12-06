@@ -29,7 +29,7 @@ export default function SpotGroupLinks({ slug }: { slug: string }) {
               ) : (
                 <Link
                   href={attractionPagePath(member.slug)}
-                  className="font-medium text-link underline underline-offset-2 hover:opacity-80 dark:text-blue-400"
+                  className="font-medium text-link underline underline-offset-2 hover:opacity-80"
                 >
                   {member.name}
                 </Link>

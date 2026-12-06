@@ -321,14 +321,14 @@ export default function HistoryChapterLayout({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-link hover:opacity-80 dark:text-blue-400"
+                  className="text-link hover:opacity-80"
                 >
                   地図で見る ↗
                 </a>
                 {place.internalLink && (
                   <Link
                     href={place.internalLink.href}
-                    className="text-link hover:opacity-80 dark:text-blue-400"
+                    className="text-link hover:opacity-80"
                   >
                     {place.internalLink.label} →
                   </Link>
@@ -370,7 +370,7 @@ export default function HistoryChapterLayout({
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-link hover:opacity-80 dark:text-blue-400"
+                  className="text-link hover:opacity-80"
                 >
                   {link.label} →
                 </Link>

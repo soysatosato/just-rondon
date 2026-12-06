@@ -226,7 +226,7 @@ export default async function GuideLayout({
           <li>
             <Link
               href={MUSICALS_BASE}
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドンのミュージカル トップ
             </Link>
@@ -235,7 +235,7 @@ export default async function GuideLayout({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-link hover:opacity-80 dark:text-blue-400"
+                className="text-link hover:opacity-80"
               >
                 {link.label}
               </Link>

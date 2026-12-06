@@ -97,7 +97,7 @@ export default function MasterpieceStatus({
       href={guide.officialUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 font-medium text-link underline underline-offset-2 hover:opacity-80 dark:text-blue-400"
+      className="inline-flex items-center gap-1 font-medium text-link underline underline-offset-2 hover:opacity-80"
     >
       公式の作品ページ
       <ExternalLink className="h-3.5 w-3.5" aria-hidden />

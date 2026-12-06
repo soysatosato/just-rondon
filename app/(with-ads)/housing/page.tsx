@@ -263,7 +263,7 @@ export default function HousingHubPage() {
           日本語で流通している家探し情報の大半は、まだ改正前を前提にしています。
           <Link
             href="/housing/tenancy-types"
-            className="text-link underline underline-offset-2 dark:text-blue-400"
+            className="text-link underline underline-offset-2"
           >
             契約形態の地図
           </Link>
@@ -405,7 +405,7 @@ export default function HousingHubPage() {
           <li>
             <Link
               href="/visa/after-arrival"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               渡英後の手続きガイド｜share code・NINo・GP登録・銀行口座
             </Link>
@@ -413,7 +413,7 @@ export default function HousingHubPage() {
           <li>
             <Link
               href="/visa"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               英国ビザガイド｜自分に必要なビザを見つける
             </Link>
@@ -421,7 +421,7 @@ export default function HousingHubPage() {
           <li>
             <Link
               href="/jobs"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドンで働く人のための労働問題ガイド
             </Link>

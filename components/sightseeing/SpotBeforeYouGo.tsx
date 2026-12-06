@@ -81,7 +81,7 @@ export default function SpotBeforeYouGo({
               href={tickets.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-link underline underline-offset-4 hover:opacity-80 dark:text-blue-400"
+              className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-link underline underline-offset-4 hover:opacity-80"
             >
               公式サイトの料金・チケットのページ
               <ExternalLink className="h-3.5 w-3.5" aria-hidden />

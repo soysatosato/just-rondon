@@ -80,7 +80,7 @@ export async function generateMetadata({
   });
 }
 
-const linkClass = "text-link underline underline-offset-2 dark:text-blue-400";
+const linkClass = "text-link underline underline-offset-2";
 
 function SpotItem({
   spot,

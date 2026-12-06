@@ -300,7 +300,7 @@ export default function VisaHubPage() {
           <p className="mt-1 text-neutral-700 dark:text-neutral-300">
             <Link
               href="/visa/uk-visa-guide"
-              className="text-link underline underline-offset-2 dark:text-blue-400"
+              className="text-link underline underline-offset-2"
             >
               英国ビザ全ルート比較
             </Link>
@@ -377,7 +377,7 @@ export default function VisaHubPage() {
           <li>
             <Link
               href="/jobs"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドンで働く人のための労働問題ガイド
             </Link>
@@ -385,7 +385,7 @@ export default function VisaHubPage() {
           <li>
             <Link
               href="/jobs/visa-and-work"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ビザと就労の接点｜働ける範囲とSkilled Workerへの切り替え
             </Link>

@@ -210,7 +210,7 @@ export default function MoneyHubPage() {
           「ちゃんとした銀行を先に作ろう」と考えると、高街銀行の住所証明で詰まります。
           <Link
             href="/money/opening-an-account"
-            className="text-link underline underline-offset-2 dark:text-blue-400"
+            className="text-link underline underline-offset-2"
           >
             口座開設の手順
           </Link>
@@ -388,7 +388,7 @@ ${TRANSFER_SERVICES.map(
           <li>
             <Link
               href="/health"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               医療・NHS ガイド｜GP 登録から救急・薬・歯科まで
             </Link>
@@ -396,7 +396,7 @@ ${TRANSFER_SERVICES.map(
           <li>
             <Link
               href="/housing"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               住まい探しガイド｜物件探しから契約・退去まで
             </Link>
@@ -404,7 +404,7 @@ ${TRANSFER_SERVICES.map(
           <li>
             <Link
               href="/jobs"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               ロンドンで働く人のための労働問題ガイド
             </Link>
@@ -412,7 +412,7 @@ ${TRANSFER_SERVICES.map(
           <li>
             <Link
               href="/bills"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               光熱費・生活の契約ガイド｜Council Tax からネット回線まで
             </Link>
@@ -420,7 +420,7 @@ ${TRANSFER_SERVICES.map(
           <li>
             <Link
               href="/food"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               食費を抑えるコツ｜Meal Deal から買う店の選び方まで
             </Link>

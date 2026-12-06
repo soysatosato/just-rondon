@@ -65,7 +65,7 @@ export default function MonthFixtures({
       <p className="mt-3 text-sm">
         <Link
           href={href}
-          className="font-medium text-link underline underline-offset-2 dark:text-blue-400"
+          className="font-medium text-link underline underline-offset-2"
         >
           旅行の日付で試合を探す
         </Link>

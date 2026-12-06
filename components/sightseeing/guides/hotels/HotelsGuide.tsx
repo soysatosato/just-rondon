@@ -176,7 +176,7 @@ export default async function HotelsGuide() {
                   {p.link && (
                     <Link
                       href={p.link.href}
-                      className="mt-1 inline-block text-sm text-link underline underline-offset-2 dark:text-blue-400"
+                      className="mt-1 inline-block text-sm text-link underline underline-offset-2"
                     >
                       {p.link.label}
                     </Link>
@@ -307,7 +307,7 @@ export default async function HotelsGuide() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-link underline underline-offset-2 dark:text-blue-400"
+                    className="text-link underline underline-offset-2"
                   >
                     {l.label}
                   </Link>
@@ -373,7 +373,7 @@ export default async function HotelsGuide() {
                 {g.link && (
                   <Link
                     href={g.link.href}
-                    className="mt-1.5 inline-block text-sm text-link underline underline-offset-2 dark:text-blue-400"
+                    className="mt-1.5 inline-block text-sm text-link underline underline-offset-2"
                   >
                     {g.link.label}
                   </Link>
@@ -529,7 +529,7 @@ export default async function HotelsGuide() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-link hover:opacity-80 dark:text-blue-400"
+                className="text-link hover:opacity-80"
               >
                 {link.label}
               </Link>
@@ -683,7 +683,7 @@ function AreaCard({
                 <li key={s.slug}>
                   <Link
                     href={shopPath(s.slug)}
-                    className="text-link underline underline-offset-2 dark:text-blue-400"
+                    className="text-link underline underline-offset-2"
                   >
                     {s.name}
                   </Link>

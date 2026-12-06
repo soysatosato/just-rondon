@@ -22,7 +22,7 @@ const sectionClass = "rounded-xl border border-border bg-card p-5";
 const headingClass =
   "mb-3 border-b border-border pb-2 text-lg font-bold tracking-tight md:text-xl";
 const linkClass =
-  "font-medium text-link underline underline-offset-2 hover:opacity-80 dark:text-blue-400";
+  "font-medium text-link underline underline-offset-2 hover:opacity-80";
 
 /** 写真の枠の幅(max-w-3xl の本文の列いっぱい、縦長の絵は高さで抑える)。 */
 const PHOTO_SIZES = "(min-width: 800px) 640px, 100vw";

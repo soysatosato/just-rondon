@@ -382,7 +382,7 @@ export default function HealthHubPage() {
           <li>
             <Link
               href="/money"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               お金・銀行ガイド｜口座開設と日本からの送金
             </Link>
@@ -390,7 +390,7 @@ export default function HealthHubPage() {
           <li>
             <Link
               href="/housing"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               住まい探しガイド｜物件探しから契約・退去まで
             </Link>
@@ -398,7 +398,7 @@ export default function HealthHubPage() {
           <li>
             <Link
               href="/visa"
-              className="text-link hover:opacity-80 dark:text-blue-400"
+              className="text-link hover:opacity-80"
             >
               英国ビザガイド｜自分に必要なビザを見つける
             </Link>
