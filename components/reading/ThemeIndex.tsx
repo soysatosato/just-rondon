@@ -88,21 +88,26 @@ export default function ThemeIndex({
                 {theme.blurb}
               </p>
 
-              <ul className="mt-3 space-y-2">
+              {/*
+                項目の間の余白は各リンクの py-1 で取る(space-y だと間が押せない
+                すき間になる)。たたみの「ほか◯本」と下のガイドへのリンクは
+                押せる高さを 44px にしている。
+              */}
+              <ul className="mt-2">
                 {shown.map((item) => (
                   <ThemeLink key={item.href} item={item} />
                 ))}
               </ul>
 
               {rest.length > 0 && (
-                <details className="group mt-2">
-                  <summary className="cursor-pointer list-none text-[13px] font-semibold text-link hover:underline [&::-webkit-details-marker]:hidden">
+                <details className="group">
+                  <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-[13px] font-semibold text-link hover:underline [&::-webkit-details-marker]:hidden">
                     <span className="group-open:hidden">
                       ほか{rest.length}本を見る
                     </span>
                     <span className="hidden group-open:inline">閉じる</span>
                   </summary>
-                  <ul className="mt-2 space-y-2">
+                  <ul>
                     {rest.map((item) => (
                       <ThemeLink key={item.href} item={item} />
                     ))}
@@ -112,12 +117,12 @@ export default function ThemeIndex({
 
               {theme.guides.length > 0 && (
                 <div className="mt-auto pt-4">
-                  <p className="flex flex-wrap gap-x-3 gap-y-1 border-t border-neutral-100 pt-3 text-[13px] dark:border-neutral-800">
+                  <p className="flex flex-wrap gap-x-3 border-t border-neutral-100 pt-1 text-[13px] dark:border-neutral-800">
                     {theme.guides.map((g) => (
                       <Link
                         key={g.href}
                         href={g.href}
-                        className="font-medium text-neutral-600 underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900 hover:decoration-current dark:text-neutral-300 dark:decoration-neutral-600 dark:hover:text-white"
+                        className="inline-flex min-h-11 items-center font-medium text-neutral-600 underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900 hover:decoration-current dark:text-neutral-300 dark:decoration-neutral-600 dark:hover:text-white"
                       >
                         {g.label} →
                       </Link>
@@ -138,7 +143,7 @@ function ThemeLink({ item }: { item: ThemeIndexItem }) {
     <li>
       <Link
         href={item.href}
-        className="group flex items-start gap-2 text-[14px] leading-snug"
+        className="group flex items-start gap-2 py-1 text-[14px] leading-snug"
       >
         <span
           aria-hidden

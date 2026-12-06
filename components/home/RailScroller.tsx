@@ -61,7 +61,9 @@ export default function RailScroller({
     });
   };
 
-  // 縦位置は PC のカード写真(212×265px)の中央。
+  // 縦位置は PC のカード写真(212×265px)の中央。横は、xl 未満ではページの
+  // 左右の余白が16pxしかないので、外へ出すのを12pxにとどめる(20pxだと
+  // 768〜1024px で画面の端から4px出て切れていた)。
   const buttonClass =
     "absolute top-[8.25rem] z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/95 text-foreground shadow-md transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:flex";
 
@@ -84,7 +86,7 @@ export default function RailScroller({
           type="button"
           onClick={() => page(-1)}
           aria-label={`${label}を前へ`}
-          className={`${buttonClass} -left-5`}
+          className={`${buttonClass} -left-3 xl:-left-5`}
         >
           <ChevronLeft className="h-5 w-5" aria-hidden />
         </button>
@@ -94,7 +96,7 @@ export default function RailScroller({
           type="button"
           onClick={() => page(1)}
           aria-label={`${label}を次へ`}
-          className={`${buttonClass} -right-5`}
+          className={`${buttonClass} -right-3 xl:-right-5`}
         >
           <ChevronRight className="h-5 w-5" aria-hidden />
         </button>

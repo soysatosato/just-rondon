@@ -34,21 +34,21 @@ export default function MainFooter() {
 
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 text-xs sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-x-4 gap-y-1">
-          <Link href="/contact" className="inline-block py-1">
+          <Link href="/contact" className="inline-flex min-h-11 items-center lg:min-h-0 lg:py-1">
             お問い合わせ
           </Link>
-          <Link href="/about" className="inline-block py-1">
+          <Link href="/about" className="inline-flex min-h-11 items-center lg:min-h-0 lg:py-1">
             サイト概要
           </Link>
-          <Link href="/terms" className="inline-block py-1">
+          <Link href="/terms" className="inline-flex min-h-11 items-center lg:min-h-0 lg:py-1">
             利用規約
           </Link>
-          <Link href="/privacy" className="inline-block py-1">
+          <Link href="/privacy" className="inline-flex min-h-11 items-center lg:min-h-0 lg:py-1">
             プライバシーポリシー
           </Link>
           {/* 英国・EEA・スイスの読者にだけ出る */}
           <ConsentSettingsLink />
-          <Link href="/credits" className="inline-block py-1">
+          <Link href="/credits" className="inline-flex min-h-11 items-center lg:min-h-0 lg:py-1">
             画像クレジット
           </Link>
         </div>
@@ -83,11 +83,11 @@ function FooterSiteIndex() {
           </p>
           <Link
             href={section.href}
-            className="mt-1 inline-block py-0.5 text-sm font-bold text-foreground hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-bold text-foreground hover:underline lg:mt-1 lg:min-h-0 lg:py-0.5"
           >
             {section.label}
           </Link>
-          <ul className="mt-1.5 space-y-0.5">
+          <ul className="lg:mt-1.5 lg:space-y-0.5">
             {featuredLinks(
               section,
               Math.min(
@@ -98,7 +98,7 @@ function FooterSiteIndex() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-block py-1 text-[13px] leading-snug hover:text-foreground hover:underline"
+                  className="inline-flex min-h-11 items-center text-[13px] leading-snug hover:text-foreground hover:underline lg:min-h-0 lg:py-1"
                 >
                   {shortLabel(link.label)}
                 </Link>
@@ -116,13 +116,15 @@ function FooterSiteIndex() {
           />
           Use
         </p>
-        <p className="mt-1 py-0.5 text-sm font-bold text-foreground">使う</p>
-        <ul className="mt-1.5 space-y-0.5">
+        <p className="flex min-h-11 items-center text-sm font-bold text-foreground lg:mt-1 lg:block lg:min-h-0 lg:py-0.5">
+          使う
+        </p>
+        <ul className="lg:mt-1.5 lg:space-y-0.5">
           {LINK_SECTIONS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="inline-block py-1 text-[13px] leading-snug hover:text-foreground hover:underline"
+                className="inline-flex min-h-11 items-center text-[13px] leading-snug hover:text-foreground hover:underline lg:min-h-0 lg:py-1"
               >
                 {link.label}
               </Link>

@@ -64,6 +64,7 @@ export default function ConsentSettingsLink() {
   return (
     <button
       type="button"
+      className="inline-flex min-h-11 items-center lg:min-h-0 lg:py-1"
       onClick={() =>
         (window as ConsentWindow).googlefc?.showRevocationMessage?.()
       }

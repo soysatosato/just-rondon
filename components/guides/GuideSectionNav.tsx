@@ -91,7 +91,9 @@ export default function GuideSectionNav({
                 href={`#${section.id}`}
                 data-id={section.id}
                 aria-current={active ? "true" : undefined}
-                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                // 見た目の高さ(28px)は変えず、押せる範囲だけ上下の余白(py-2)まで
+                // 広げて 44px にする。
+                className={`relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition after:absolute after:inset-x-0 after:-inset-y-2 ${
                   active
                     ? "bg-emerald-700 text-white"
                     : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
