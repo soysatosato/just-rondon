@@ -18,6 +18,7 @@ import MusicalSchedule from "@/components/musicals/MusicalSchedule";
 import MusicalSceneDescription from "@/components/musicals/MusicalSceneDescription";
 import { parseAppeals, parseCharacters } from "@/components/musicals/story";
 import {
+  getMusicalStory,
   hasMusicalStory,
   musicalStoryPath,
 } from "@/components/musicals/stories/stories";
@@ -42,7 +43,7 @@ import StampButton from "@/components/stamps/StampButton";
 import JsonLd from "@/components/seo/JsonLd";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { AD_SLOTS } from "@/lib/adsense";
-import { Theater } from "lucide-react";
+import { ArrowRight, Theater } from "lucide-react";
 import { theaterEventJsonLd } from "@/components/musicals/jsonld";
 import { breadcrumbListJsonLd } from "@/components/navigation/tree";
 
@@ -184,6 +185,7 @@ export default async function musicalDetailsPage({
   if (!musical) notFound();
 
   const performances = await fetchMusicalPerformances(musical.id);
+  const story = getMusicalStory(musical.slug);
 
   return (
     <div>
@@ -221,19 +223,36 @@ export default async function musicalDetailsPage({
           冒頭の要約。どこで・何時間・何歳から・英語・直近の公演を1行ずつ。
           説明と全日程は下の節に置いたままにする(MusicalFactBar.tsx 参照)。
         */}
-        <MusicalFactBar
-          theatreName={musical.theatre?.name ?? musical.theatreName}
-          nearestStation={musical.theatre?.nearestStation ?? null}
-          facts={{
-            runtimeMinutes: musical.runtimeMinutes,
-            intervalMinutes: musical.intervalMinutes,
-            minAgeGuidance: musical.minAgeGuidance,
-            englishForm: musical.englishForm,
-            englishNote: musical.englishNote,
-          }}
-          nextPerformance={performances[0] ?? null}
-          hasSchedule={performances.length > 0}
-        />
+        <div className="space-y-3">
+          <MusicalFactBar
+            theatreName={musical.theatre?.name ?? musical.theatreName}
+            nearestStation={musical.theatre?.nearestStation ?? null}
+            facts={{
+              runtimeMinutes: musical.runtimeMinutes,
+              intervalMinutes: musical.intervalMinutes,
+              minAgeGuidance: musical.minAgeGuidance,
+              englishForm: musical.englishForm,
+              englishNote: musical.englishNote,
+            }}
+            nextPerformance={performances[0] ?? null}
+            hasSchedule={performances.length > 0}
+          />
+          {/*
+            あらすじ専用ページへの近道。下の MusicalSceneDescription にも
+            入口はあるが、見どころの後ろで画面のかなり下になる。「◯◯ あらすじ」で
+            このページに着いた人を最初の画面で送る(stories.ts の
+            musicalStoryIndex を参照)。リンクの文言にも「あらすじ」を入れる。
+          */}
+          {story && (
+            <Link
+              href={musicalStoryPath(story.slug)}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            >
+              {story.searchName}のあらすじ(結末まで)
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
+        </div>
 
         {/*
           観た作品を記録する。あらすじより前に置いているのは、観た人にとって

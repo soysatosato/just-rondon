@@ -9,6 +9,8 @@ import {
   fetchMusicalsForBrowse,
 } from "@/utils/actions/musicals";
 import { collectionPageJsonLd } from "@/components/musicals/jsonld";
+import { musicalStoryIndex } from "@/components/musicals/stories/stories";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
@@ -55,6 +57,44 @@ export default async function HomePage() {
         <Suspense fallback={<LoadingCards />}>
           <MusicalHomePage musicals={musicals} ranking={ranking} />
         </Suspense>
+      </section>
+
+      {/*
+        あらすじページ(/musicals/<slug>/story)への入口。
+        ハブからは作品ページにしかつながっておらず、「◯◯ あらすじ」の検索を
+        作品ページが受けていた(stories.ts の musicalStoryIndex を参照)。
+        絞り込みの影響を受けないよう、クライアント側の一覧とは分けて置く。
+      */}
+      <section
+        aria-labelledby="musical-stories"
+        className="mx-auto max-w-7xl px-4 pb-16"
+      >
+        <h2
+          id="musical-stories"
+          className="text-xl font-bold sm:text-2xl"
+        >
+          結末まで読むあらすじ
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          第一幕・第二幕の順に、登場人物と時代背景、結末まで書いた解説です。
+        </p>
+        <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {musicalStoryIndex.map((story) => (
+            <li key={story.slug}>
+              <Link
+                href={story.path}
+                className="flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-md"
+              >
+                <span className="text-base font-semibold">
+                  {story.name}のあらすじ
+                </span>
+                <span className="mt-1 text-sm text-muted-foreground">
+                  {story.oneLine}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

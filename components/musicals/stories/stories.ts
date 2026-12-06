@@ -35,6 +35,22 @@ if (BY_SLUG.size !== STORIES.length) {
 /** 登録済みの slug。generateStaticParams と sitemap の突き合わせに使う。 */
 export const musicalStorySlugs = STORIES.map((story) => story.slug);
 
+/**
+ * あらすじページの一覧。/musicals のハブ、作品ページ、各あらすじページの
+ * 「ほかの作品のあらすじ」が使う。
+ *
+ * 2026-12-06 の SEO 監査で足した。「レミゼラブル あらすじ」系の約1,500表示を
+ * 作品ページが受けていて、story ページへのリンクは作品ページの折りたたみの
+ * 手前に1本あるだけだった。ハブと story 同士からもつないで、
+ * 「あらすじ」の語を持つページはこちらだと Google に伝える。
+ */
+export const musicalStoryIndex = STORIES.map((story) => ({
+  slug: story.slug,
+  name: story.searchName,
+  oneLine: story.oneLine,
+  path: musicalStoryPath(story.slug),
+}));
+
 /** 原稿を引く。無ければ undefined(呼び出し側で notFound)。 */
 export function getMusicalStory(slug: string): MusicalStory | undefined {
   return BY_SLUG.get(slug);

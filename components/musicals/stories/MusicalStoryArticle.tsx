@@ -20,6 +20,7 @@ import GuideFaq from "@/components/guides/GuideFaq";
 import MarkdownBody from "@/components/jobs/MarkdownBody";
 import { theatrePath } from "@/components/musicals/theatres/theatres";
 import type { MusicalStory } from "./types";
+import { musicalStoryIndex } from "./stories";
 
 /** ページ上部に出す、DB 由来の観劇の事実。原稿側には持たせない。 */
 export type MusicalStoryFacts = {
@@ -64,6 +65,7 @@ export default function MusicalStoryArticle({
   facts: MusicalStoryFacts;
 }) {
   const runtime = formatRuntime(facts.runtimeMinutes);
+  const otherStories = musicalStoryIndex.filter((s) => s.slug !== story.slug);
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
@@ -322,6 +324,28 @@ export default function MusicalStoryArticle({
             はじめての劇場ガイド
           </Link>
         </div>
+        {otherStories.length > 0 && (
+          <nav aria-labelledby="other-stories" className="pt-4">
+            <h2
+              id="other-stories"
+              className="text-sm font-bold text-foreground"
+            >
+              ほかの作品のあらすじ
+            </h2>
+            <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {otherStories.map((other) => (
+                <li key={other.slug}>
+                  <Link
+                    href={other.path}
+                    className="block h-full rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-muted"
+                  >
+                    {other.name}のあらすじ
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </footer>
     </article>
   );
