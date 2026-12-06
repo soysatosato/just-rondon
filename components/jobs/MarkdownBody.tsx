@@ -150,6 +150,9 @@ const components = {
  * 本文の大きさ。
  *
  *   body:    記事の地の文・節の本文・FAQ の回答。16px・行送り1.8。
+ *            幅は max-w-measure(1行45字)、色は text-body。置かれる枠の
+ *            幅や色によらず、地の文の見た目をどのページでも同じにする
+ *            (以前は 720〜864px、色は neutral-700〜950 の4通り)。
  *            以前は全部 14px で、詳細ページの文字の7〜9割がこの大きさだった
  *            (検索流入の7割はスマホ)。デジタル庁デザインシステムの
  *            「本文は16px以上、14pxは基本使わない」に合わせた。
@@ -159,7 +162,7 @@ const components = {
  * className は後から当たる(cn で上書きできる)。
  */
 const SIZE = {
-  body: "text-base leading-[1.8]",
+  body: "max-w-measure text-base leading-[1.8] text-body",
   compact: "text-sm leading-relaxed",
 } as const;
 

@@ -70,6 +70,41 @@ const config: Config = {
         },
         /* 本文中のリンクの色。text-blue-600 を直書きしていた箇所の置き換え。 */
         link: "hsl(var(--link))",
+        /*
+          長い段落の文字色。見出しと強調は foreground、補足は
+          muted-foreground、地の文はこれ。以前は neutral-700〜950 の直書きが
+          5通りあった(2026-12 の UI 監査)。
+        */
+        body: "hsl(var(--body))",
+        /*
+          状態の色。注意書きの枠(地・枠線・文字)と、印や記号の色(DEFAULT)。
+          区分ごとの色(観光は緑など)には使わない。
+            bg-warning-surface border-warning-border text-warning-foreground
+        */
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          surface: "hsl(var(--warning-surface))",
+          border: "hsl(var(--warning-border))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        danger: {
+          DEFAULT: "hsl(var(--danger))",
+          surface: "hsl(var(--danger-surface))",
+          border: "hsl(var(--danger-border))",
+          foreground: "hsl(var(--danger-foreground))",
+        },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          surface: "hsl(var(--success-surface))",
+          border: "hsl(var(--success-border))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        info: {
+          DEFAULT: "hsl(var(--info))",
+          surface: "hsl(var(--info-surface))",
+          border: "hsl(var(--info-border))",
+          foreground: "hsl(var(--info-foreground))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -80,6 +115,20 @@ const config: Config = {
           "4": "hsl(var(--chart-4))",
           "5": "hsl(var(--chart-5))",
         },
+      },
+      /*
+        本文の最大幅。16px で1行45字、17px で約42字。記事・ガイド・美術館・
+        作品ページの地の文をこの幅にそろえる(以前は 720〜950px)。
+      */
+      maxWidth: {
+        measure: "45rem",
+      },
+      /*
+        英字の小見出し(EYEBROW)の型。大文字・字間0.2em・11px。以前は
+        9〜12px と字間 0.1〜0.3em の組み合わせが175通り直書きされていた。
+      */
+      fontSize: {
+        eyebrow: ["11px", { lineHeight: "1rem", letterSpacing: "0.2em" }],
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -23,6 +23,25 @@
     --muted-foreground: 0 0% 40%;
     --accent: 0 0% 96.1%;
     --accent-foreground: 0 0% 9%;
+    /* 地の文。#262626(neutral-800)。 */
+    --body: 0 0% 14.9%;
+    /* 状態の色。地は -50、枠は -200、文字は -900、印は -700 に合わせた。 */
+    --warning: 26 90.5% 37.1%;
+    --warning-surface: 48 100% 96.1%;
+    --warning-border: 48 96.6% 76.7%;
+    --warning-foreground: 21.7 77.8% 26.5%;
+    --danger: 0 73.7% 41.8%;
+    --danger-surface: 0 85.7% 97.3%;
+    --danger-border: 0 96.3% 89.4%;
+    --danger-foreground: 0 62.8% 30.6%;
+    --success: 163.1 94.4% 24.3%;
+    --success-surface: 151.8 81% 95.9%;
+    --success-border: 152.4 76% 80.4%;
+    --success-foreground: 164.2 85.7% 16.5%;
+    --info: 200.6 96.3% 32.2%;
+    --info-surface: 204 100% 97.1%;
+    --info-border: 200.6 94.4% 86.1%;
+    --info-foreground: 202 80.3% 23.9%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 89.8%;
@@ -53,6 +72,25 @@
     --muted-foreground: 0 0% 63.9%;
     --accent: 0 0% 14.9%;
     --accent-foreground: 0 0% 98%;
+    /* #e5e5e5(neutral-200)。 */
+    --body: 0 0% 89.8%;
+    /* 地は -950 の30%、枠は -900 の60% を背景に重ねた色。文字は -100/-200、印は -400。 */
+    --warning: 43.3 96.4% 56.3%;
+    --warning-surface: 21 56% 7%;
+    --warning-border: 22 71% 17%;
+    --warning-foreground: 48 96.5% 88.8%;
+    --danger: 0 90.6% 70.8%;
+    --danger-surface: 0 47% 7%;
+    --danger-border: 0 58% 20%;
+    --danger-foreground: 0 96.3% 89.4%;
+    --success: 158.1 64.4% 51.6%;
+    --success-surface: 165 43% 5.5%;
+    --success-border: 163 73% 11.6%;
+    --success-foreground: 149.3 80.4% 90%;
+    --info: 198.4 93.2% 59.6%;
+    --info-surface: 204 53% 7.5%;
+    --info-border: 202 73% 15.9%;
+    --info-foreground: 204 93.8% 93.7%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 14.9%;

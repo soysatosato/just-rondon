@@ -79,13 +79,15 @@ export default function MusicalSceneDescription({
       {storyHook && (
         // 惹きの層。ここだけは幅を詰めて、地の文として読ませる。
         // 箇条書きより行長が長くなるので、本文サイズも一段上げている。
-        <div className="border-l-2 border-primary/40 pl-5 sm:pl-6">
+        // sm:text-lg は行送りも 28px(1.56)に戻すので、行送りは sm: でも
+        // 指定し直す。幅は地の文の max-w-measure にそろえる。
+        <div className="max-w-measure border-l-2 border-primary/40 pl-5 sm:pl-6">
           <Markdown
             remarkPlugins={[remarkGfm]}
             components={{
               p: ({ ...props }) => (
                 <p
-                  className="text-base sm:text-lg leading-loose text-foreground [&+p]:mt-4"
+                  className="text-base leading-[1.8] text-body sm:text-lg sm:leading-[1.8] [&+p]:mt-4"
                   {...props}
                 />
               ),
@@ -181,7 +183,7 @@ export default function MusicalSceneDescription({
               h3: ({ ...props }) => <SceneHeading {...props} />,
               p: ({ ...props }) => (
                 <p
-                  className="text-sm sm:text-base leading-relaxed text-muted-foreground"
+                  className="max-w-measure text-sm leading-relaxed text-body sm:text-base sm:leading-[1.8]"
                   {...props}
                 />
               ),
@@ -190,7 +192,7 @@ export default function MusicalSceneDescription({
               ),
               li: ({ ...props }) => (
                 <li
-                  className="ml-5 list-disc text-sm sm:text-base leading-relaxed text-foreground marker:text-primary/50"
+                  className="ml-5 max-w-measure list-disc text-sm leading-relaxed text-body marker:text-primary/50 sm:text-base sm:leading-[1.8]"
                   {...props}
                 />
               ),
@@ -215,13 +217,13 @@ export default function MusicalSceneDescription({
               components={{
                 p: ({ ...props }) => (
                   <p
-                    className="text-sm sm:text-base leading-relaxed text-foreground [&+p]:mt-3"
+                    className="max-w-measure text-sm leading-relaxed text-body sm:text-base sm:leading-[1.8] [&+p]:mt-3"
                     {...props}
                   />
                 ),
                 li: ({ ...props }) => (
                   <li
-                    className="ml-5 list-disc text-sm sm:text-base leading-relaxed text-foreground marker:text-primary/50"
+                    className="ml-5 max-w-measure list-disc text-sm leading-relaxed text-body marker:text-primary/50 sm:text-base sm:leading-[1.8]"
                     {...props}
                   />
                 ),
@@ -259,7 +261,7 @@ function AppealCard({ appeal }: { appeal: MusicalAppeal }) {
           {appeal.title}
         </span>
       </h4>
-      <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted-foreground">
+      <p className="mt-2 text-sm leading-relaxed text-body sm:text-base sm:leading-relaxed">
         {appeal.body}
       </p>
     </div>

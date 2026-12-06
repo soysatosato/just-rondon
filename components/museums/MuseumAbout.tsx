@@ -20,12 +20,14 @@ export default function MuseumAbout({
         </h2>
       </div>
 
-      <div className="space-y-4">
+      {/*
+        館の紹介はページの地の文なので、下の物語(MarkdownBody)と同じ
+        16px・行送り1.8・本文色・1行45字にそろえる。以前は 14px の補足色で、
+        幅も 864px あった。
+      */}
+      <div className="max-w-measure space-y-4 text-base leading-[1.8] text-body [&_a]:text-link [&_a]:underline [&_strong]:font-semibold [&_strong]:text-foreground">
         {paragraphs.map((text, i) => (
-          <div
-            key={i}
-            className="text-sm leading-relaxed text-muted-foreground [&_a]:text-indigo-600 [&_a]:underline dark:[&_a]:text-indigo-400 [&_strong]:font-semibold [&_strong]:text-foreground"
-          >
+          <div key={i}>
             <Markdown>{text}</Markdown>
           </div>
         ))}
