@@ -11,6 +11,7 @@ import PlanSync from "@/components/attractions/plan/PlanSync";
 import SiteJsonLd from "@/components/seo/SiteJsonLd";
 import SearchDialog from "@/components/search/SearchDialog";
 import ConsentDefaults from "@/components/consent/ConsentDefaults";
+import BrokenImageGuard from "@/components/shared/BrokenImageGuard";
 
 export const metadata = defaultMetadata;
 
@@ -83,6 +84,8 @@ export default function RootLayout({
             <PlanFloatingBar />
             {/* ログインしていれば、どのページで変えたプランもアカウントへ送る。 */}
             <PlanSync />
+            {/* 読み込めなかった画像の「壊れた画像」の印と代替文字を消す。 */}
+            <BrokenImageGuard />
           </Providers>
 
           {/*
