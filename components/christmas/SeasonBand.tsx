@@ -3,6 +3,7 @@ import { TreePine } from "lucide-react";
 import { londonDate } from "@/lib/publish-schedule";
 import { SEASON_CHECKED, formatFullDate, seasonBandFor, seasonYear } from "@/lib/christmas";
 import { cn } from "@/lib/utils";
+import { attractionPagePath } from "@/lib/museum-attraction-pairs";
 
 /**
  * 観光スポットと美術館のページに出す「この場所のクリスマス」の帯。
@@ -26,6 +27,9 @@ export default function SeasonBand({
   const year = seasonYear(today);
   const band = seasonBandFor({ spot, museum }, today, year);
   if (!band) return null;
+  // 催しそのもののページ(ウィンター・ワンダーランドなど)では、項目の行き先が
+  // いま開いているページになる。自分へのリンクは張らず、文字だけにする。
+  const selfPath = spot ? attractionPagePath(spot) : museum ? `/museums/${museum}` : null;
 
   return (
     <aside
@@ -46,9 +50,13 @@ export default function SeasonBand({
             <span className="mr-1.5 inline-block rounded-md bg-card px-1.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200 dark:text-emerald-300 dark:ring-emerald-900">
               {entry.relation === "here" ? "ここで" : entry.relation === "nearby" ? "すぐ近くで" : "関連"}
             </span>
-            <Link href={entry.href} className="font-semibold underline-offset-2 hover:underline">
-              {entry.title}
-            </Link>
+            {entry.href === selfPath ? (
+              <span className="font-semibold">{entry.title}</span>
+            ) : (
+              <Link href={entry.href} className="font-semibold underline-offset-2 hover:underline">
+                {entry.title}
+              </Link>
+            )}
             <span className="tabular-nums">: {entry.when}</span>
             {entry.note && (
               <span className="block text-xs text-muted-foreground">{entry.note}</span>
@@ -81,12 +89,21 @@ export default function SeasonBand({
       </ul>
 
       <p className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <Link
-          href="/events/christmas"
-          className="text-sm font-semibold text-link underline underline-offset-2"
-        >
-          ロンドンのクリスマス特集へ
-        </Link>
+        <span className="flex flex-wrap gap-x-4 gap-y-1">
+          <Link
+            href="/events/christmas"
+            className="text-sm font-semibold text-link underline underline-offset-2"
+          >
+            ロンドンのクリスマス特集へ
+          </Link>
+          {/* 25日は交通も美術館も止まる。予定を立てる人が次に知りたいこと。 */}
+          <Link
+            href="/events/christmas/christmas-day"
+            className="text-sm font-semibold text-link underline underline-offset-2"
+          >
+            12月25日と年末年始
+          </Link>
+        </span>
         <span className="text-xs text-muted-foreground">
           {formatFullDate(SEASON_CHECKED)}時点の公式発表
         </span>

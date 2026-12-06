@@ -386,7 +386,12 @@ export const christmasMarkets: ChristmasMarket[] = [
     tip: "",
     website: "https://hydeparkwinterwonderland.com/",
     hubKind: "event",
-    places: [{ spot: "kensington-gardens", relation: "nearby" }],
+    // 自分のページ(here)も入れる。スポットのページの「この場所のクリスマス」の帯で
+    // 会期・25日の休み・特集への道を出すため(帯は自分へのリンクを文字だけにする)。
+    places: [
+      { spot: "hyde-park-winter-wonderland", relation: "here" },
+      { spot: "kensington-gardens", relation: "nearby" },
+    ],
     editions: [
       {
         year: 2026,

@@ -17,6 +17,8 @@ import { attractionPagePath } from "@/lib/museum-attraction-pairs";
  * (記載なし)。書かれていない日を開館と言い切らないため。
  *
  * スマホでは表だけを横にスクロールさせ、館の名前の列は左に留める。
+ * 名前の列はスマホで細くする。13rem のままだと 390px の画面で 25日の列が
+ * 右端で切れ、この表でいちばん見たい列が横に送らないと読めなかった。
  */
 
 function hrefFor(closure: VenueClosure): string | null {
@@ -72,7 +74,7 @@ export default function HolidayTable({
   return (
     <div>
       <div className="overflow-x-auto card-panel">
-        <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+        <table className="w-full min-w-[33rem] border-collapse text-left text-sm sm:min-w-[40rem]">
           <thead className="bg-neutral-50 text-xs text-body dark:bg-neutral-800/60">
             <tr>
               <th
@@ -120,7 +122,7 @@ export default function HolidayTable({
                     <tr key={closure.id} className="align-top">
                       <th
                         scope="row"
-                        className="sticky left-0 z-10 w-[13rem] max-w-[13rem] bg-background px-3 py-2.5 font-medium"
+                        className="sticky left-0 z-10 w-[8.5rem] max-w-[8.5rem] bg-background px-3 py-2.5 font-medium sm:w-[13rem] sm:max-w-[13rem]"
                       >
                         {href ? (
                           <Link href={href} className="text-link underline-offset-2 hover:underline">

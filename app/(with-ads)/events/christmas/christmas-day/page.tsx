@@ -176,6 +176,7 @@ export default async function ChristmasDayPage() {
   const museumsClosed = venueClosures.filter(
     (c) => c.group === "museum" && isClosedOn(c, christmas),
   ).length;
+  const closedOnChristmas = venueClosures.filter((c) => isClosedOn(c, christmas)).length;
 
   const sections = [
     { id: "hours", navLabel: "年末年始の営業" },
@@ -271,6 +272,60 @@ export default async function ChristmasDayPage() {
       </ChristmasHero>
 
       <ChristmasSeriesNav current="days" className="mt-4" />
+
+      {/*
+        25日の答えの抜き出し。「25日にできること」は空港の欄の後ろで、スマホでは
+        9画面目だった(2026-12 の UX 監査)。「25日に開いている所」で来た読者に、
+        ほぼ閉まること・それでもできること・動き方を1画面で渡し、詳しい欄へ送る。
+        中身は下の欄と同じ事実だけで、ここで新しいことは言わない。
+      */}
+      <section aria-labelledby="christmas-day-answer" className="mt-6 card-panel p-4 sm:p-5">
+        <h2 id="christmas-day-answer" className="text-base font-bold text-foreground">
+          25日に開いている所・できること
+        </h2>
+        <dl className="mt-3 space-y-3 text-sm leading-relaxed text-body">
+          <div>
+            <dt className="font-semibold text-foreground">開いている所</dt>
+            <dd className="mt-0.5">
+              美術館・名所・店はほぼ休みです(早見表の{venueClosures.length}か所のうち{closedOnChristmas}か所が休み)。大型店は法律で開けません。セント・ポール大聖堂とウェストミンスター寺院は、見学ではなく礼拝のために開きます。{" "}
+              <a href="#hours" className="text-link underline underline-offset-2">
+                営業の早見表
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">できること</dt>
+            <dd className="mt-0.5">
+              <ul className="space-y-0.5">
+                <li>
+                  <span className="font-semibold tabular-nums">9:00</span> ハイド・パークのサーペンタイン池で寒中水泳を見る(岸から無料)
+                </li>
+                <li>
+                  <span className="font-semibold tabular-nums">11:00</span> セント・ポール大聖堂の礼拝(無料・予約なし)
+                </li>
+                <li>
+                  <span className="font-semibold tabular-nums">15:00</span> 国王のクリスマス・メッセージ
+                </li>
+                <li>
+                  <span className="font-semibold">夕方</span> 灯りの街を歩く(日の入り{dusk.sunset}ごろ)
+                </li>
+              </ul>
+              <a href="#things" className="mt-1 inline-block text-link underline underline-offset-2">
+                25日にできることを詳しく
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-foreground">動き方</dt>
+            <dd className="mt-0.5">
+              地下鉄・バス・鉄道は止まります。歩くか、タクシー(£4の割増)か、貸自転車です。{" "}
+              <a href="#transport" className="text-link underline underline-offset-2">
+                25日の動き方
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
 
       <div className="mt-10">
         <GuideSectionNav sections={sections} />

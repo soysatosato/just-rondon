@@ -100,12 +100,24 @@ export default function SeasonFeatureBand({ today }: { today: string }) {
               ? `いま点灯している通りの灯りは${pulse.lights}か所中${pulse.lit}か所、今日開いているマーケットや催しは${pulse.openToday}か所。`
               : "通りの点灯日、マーケットの会期、12月25日に開いている所をまとめています。"}
           </p>
-          <Link
-            href="/events/christmas"
-            className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-slate-900 transition hover:bg-amber-50"
-          >
-            特集を見る →
-          </Link>
+          {/*
+            「12月25日に開いている所」はこの時期いちばん多い問いだが、ハブから
+            子ページへ2タップかかっていた(2026-12 の UX 監査)。帯から直接送る。
+          */}
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link
+              href="/events/christmas"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-slate-900 transition hover:bg-amber-50"
+            >
+              特集を見る →
+            </Link>
+            <Link
+              href="/events/christmas/christmas-day"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline decoration-white/50 underline-offset-4 transition hover:decoration-white"
+            >
+              12月25日に開いている所
+            </Link>
+          </div>
         </div>
 
         {upcoming.length > 0 && (
