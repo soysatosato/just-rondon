@@ -71,7 +71,7 @@ export default function BluePlaquesHubPage() {
 
           return (
             <Link key={area.slug} href={plaqueAreaPath(area.slug)} className="block">
-              <Card className="w-full min-w-0 h-full overflow-hidden border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+              <Card className="w-full min-w-0 h-full overflow-hidden border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70 shadow-sm hover:shadow-lg transition-shadow cursor-pointer">
                 {coverPlaque?.image && (
                   <div className="relative aspect-[16/9] w-full">
                     <img

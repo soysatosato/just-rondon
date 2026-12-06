@@ -72,7 +72,7 @@ export default function FilmLocationsHubPage() {
 
           return (
           <Link key={work.slug} href={filmWorkPath(work.slug)} className="block">
-            <Card className="w-full min-w-0 h-full overflow-hidden border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+            <Card className="w-full min-w-0 h-full overflow-hidden border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/70 shadow-sm hover:shadow-lg transition-shadow cursor-pointer">
               {coverSpot?.image && (
                 <div className="relative aspect-[16/9] w-full">
                   <img
@@ -128,7 +128,7 @@ export default function FilmLocationsHubPage() {
 
         {/* ハリー・ポッターは先に単独の特集があるので、ここからは送るだけにする。 */}
         <Link href="/sightseeing/harry-potter" className="block">
-          <Card className="w-full min-w-0 h-full border-dashed border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-900/40 shadow-none hover:shadow-md transition-shadow cursor-pointer">
+          <Card className="w-full min-w-0 h-full border-dashed border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-900/40 shadow-none hover:shadow-lg transition-shadow cursor-pointer">
             <CardHeader className="space-y-2 px-4 py-3">
               <p className="text-xs font-medium tracking-wide text-purple-600 dark:text-purple-300">
                 Film Series · 2001–2011

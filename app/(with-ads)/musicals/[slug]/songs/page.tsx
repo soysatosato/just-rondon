@@ -103,7 +103,7 @@ export default async function SongsPage({
           {musical.name} ({musical.engName}) で歌われる曲を上演順に並べました。
           どの場面で何が歌われるかを、観劇前に把握しておけます。
         </p>
-        <ul className="divide-y divide-border rounded-2xl shadow-md overflow-hidden">
+        <ul className="divide-y divide-border rounded-2xl shadow-sm overflow-hidden">
           {songs.map((song: any) => (
             <li key={song.id}>
               <Link

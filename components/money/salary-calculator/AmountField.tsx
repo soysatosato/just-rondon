@@ -135,7 +135,7 @@ export default function AmountField({
         <SliderPrimitive.Thumb
           aria-label="額面を調整"
           aria-valuetext={formatGbp(pay ?? 0, { pence: per === "hour" })}
-          className="block h-5 w-5 rounded-full border-2 border-foreground bg-background shadow transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-foreground/15 active:scale-110"
+          className="block h-5 w-5 rounded-full border-2 border-foreground bg-background shadow-sm transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-foreground/15 active:scale-110"
         />
       </SliderPrimitive.Root>
       <div className="mt-1 flex justify-between text-[10.5px] tabular-nums text-muted-foreground">

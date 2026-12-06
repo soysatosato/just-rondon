@@ -245,7 +245,7 @@ function FeatureItemBlock({
       <article id={item.slug} className="scroll-mt-24">
         <Link
           href={href}
-          className="group flex flex-col overflow-hidden rounded-xl border border-border transition hover:shadow-md sm:flex-row"
+          className="group flex flex-col overflow-hidden rounded-xl border border-border transition hover:shadow-lg sm:flex-row"
         >
           {image && (
             <div className="relative aspect-[16/9] w-full shrink-0 bg-muted sm:aspect-auto sm:w-56">

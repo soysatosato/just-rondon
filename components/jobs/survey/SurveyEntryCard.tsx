@@ -119,7 +119,7 @@ export default function SurveyEntryCard({
     <div
       id={id}
       className={cn(
-        "rounded-2xl bg-neutral-950 p-5 text-neutral-50 shadow-xl shadow-black/10 ring-1 ring-black/5 sm:p-6 dark:bg-neutral-900 dark:shadow-none dark:ring-white/10",
+        "rounded-2xl bg-neutral-950 p-5 text-neutral-50 shadow-lg shadow-black/10 ring-1 ring-black/5 sm:p-6 dark:bg-neutral-900 dark:shadow-none dark:ring-white/10",
         className,
       )}
     >
@@ -233,7 +233,7 @@ export default function SurveyEntryCard({
             </div>
 
             {showList && (
-              <div className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-2xl">
+              <div className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-lg">
                 {results.length > 0 ? (
                   <ul
                     id={listId}

@@ -74,7 +74,7 @@ function DestinationCard({ d }: { d: BeyondMeta }) {
   return (
     <Link
       href={beyondPath(d.slug)}
-      className="group block rounded-xl border border-neutral-300 bg-card shadow-sm transition hover:border-teal-400 hover:shadow-md dark:border-neutral-700 dark:hover:border-teal-500"
+      className="group block rounded-xl border border-neutral-300 bg-card shadow-sm transition hover:border-teal-400 hover:shadow-lg dark:border-neutral-700 dark:hover:border-teal-500"
     >
       <div className="p-5">
         <div className="flex flex-wrap items-start justify-between gap-2">

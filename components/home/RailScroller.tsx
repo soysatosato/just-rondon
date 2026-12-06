@@ -65,7 +65,7 @@ export default function RailScroller({
   // 左右の余白が16pxしかないので、外へ出すのを12pxにとどめる(20pxだと
   // 768〜1024px で画面の端から4px出て切れていた)。
   const buttonClass =
-    "absolute top-[8.25rem] z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/95 text-foreground shadow-md transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:flex";
+    "absolute top-[8.25rem] z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/95 text-foreground shadow-lg transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:flex";
 
   return (
     <div className="relative mt-5">

@@ -175,7 +175,7 @@ export default function StoreSearch({
       />
 
       {open && results.length > 0 && (
-        <ul className="absolute z-20 mt-1 w-full rounded-md border bg-popover shadow-md max-h-64 overflow-auto">
+        <ul className="absolute z-20 mt-1 w-full rounded-md border bg-popover shadow-lg max-h-64 overflow-auto">
           {results.map((r) => (
             <li key={r.id}>
               <button

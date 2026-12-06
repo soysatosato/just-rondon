@@ -35,7 +35,7 @@ export default async function GuideAttractionCards({
             href={attractionPagePath(spot.slug)}
             className="group block"
           >
-            <div className="overflow-hidden rounded-xl shadow transition hover:shadow-md">
+            <div className="overflow-hidden rounded-xl shadow-sm transition hover:shadow-lg">
               <img
                 {...responsiveImage(spot.image, "(min-width: 768px) 200px, 50vw")}
                 alt={`${spot.name}｜ロンドン観光スポット`}

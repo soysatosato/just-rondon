@@ -66,11 +66,11 @@ export default function MusicalHero({
 
         <div className="absolute left-4 right-4 top-4 flex items-start justify-between gap-2">
           {!isOnShow ? (
-            <Badge className="bg-neutral-800 text-white border-transparent shadow">
+            <Badge className="bg-neutral-800 text-white border-transparent shadow-sm">
               上演終了
             </Badge>
           ) : mustSee ? (
-            <Badge className="bg-rose-600 text-white border-transparent shadow">
+            <Badge className="bg-rose-600 text-white border-transparent shadow-sm">
               Must See
             </Badge>
           ) : (
@@ -124,7 +124,7 @@ export default function MusicalHero({
         </div>
       </div>
 
-      <Card className="relative z-10 -mt-8 sm:-mt-10 mx-auto max-w-3xl rounded-2xl border-border/60 shadow-xl">
+      <Card className="relative z-10 -mt-8 sm:-mt-10 mx-auto max-w-3xl rounded-2xl border-border/60 shadow-lg">
         <CardContent className="space-y-3 p-4 sm:p-5">
           {highlights.length > 0 && (
             <div className="flex flex-wrap gap-2">

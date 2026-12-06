@@ -41,7 +41,7 @@ export default function EventDetailCard({
   ].filter((f): f is { icon: typeof CalendarDays; label: string } => f !== null);
 
   return (
-    <Card className="rounded-2xl transition-shadow hover:shadow-md dark:bg-neutral-900 dark:border-neutral-700">
+    <Card className="rounded-2xl transition-shadow hover:shadow-lg dark:bg-neutral-900 dark:border-neutral-700">
       <CardContent className="flex gap-4 p-5">
         <span
           className={cn(

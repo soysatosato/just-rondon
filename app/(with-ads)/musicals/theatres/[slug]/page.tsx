@@ -160,7 +160,7 @@ export default async function TheatreDetailPage({
                   <Link
                     key={m.slug}
                     href={`/musicals/${m.slug}`}
-                    className="group flex gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:border-primary hover:shadow-md"
+                    className="group flex gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:border-primary hover:shadow-lg"
                   >
                     <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-xl">
                       <Image

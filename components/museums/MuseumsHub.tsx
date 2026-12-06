@@ -183,7 +183,7 @@ export default function MuseumsHub({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {THEME_LINKS.map(({ href, icon: Icon, title, description, eyebrow }) => (
             <Link key={href} href={href} className="group block">
-              <Card className="h-full border border-border transition hover:border-indigo-400 hover:shadow-md">
+              <Card className="h-full border border-border transition hover:border-indigo-400 hover:shadow-lg">
                 <CardContent className="flex gap-4 p-5">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
                     <Icon className="h-5 w-5" />

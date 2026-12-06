@@ -79,7 +79,7 @@ function MusicalPosterCard({ musical }: { musical: BrowseMusical }) {
   return (
     <Link
       href={`/musicals/${musical.slug}`}
-      className="group block h-full overflow-hidden rounded-2xl border border-border bg-card shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+      className="group block h-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
     >
       {/*
         地は濃い色にしておく。画像が欠けた・まだ読み込めていないときに、
@@ -100,19 +100,19 @@ function MusicalPosterCard({ musical }: { musical: BrowseMusical }) {
         <div className="absolute left-2 top-2 right-2 flex items-start justify-between gap-1">
           {/* 初日・千秋楽は Must See より先に出す。観に行けるかどうかを決める情報なので。 */}
           {!musical.isOnShow ? (
-            <Badge className="bg-neutral-800 text-white border-transparent shadow">
+            <Badge className="bg-neutral-800 text-white border-transparent shadow-sm">
               上演終了
             </Badge>
           ) : musical.opens ? (
-            <Badge className="bg-sky-700 text-white border-transparent shadow">
+            <Badge className="bg-sky-700 text-white border-transparent shadow-sm">
               {formatRunDateShort(musical.opens)}開幕
             </Badge>
           ) : musical.closes ? (
-            <Badge className="bg-amber-500 text-black border-transparent shadow">
+            <Badge className="bg-amber-500 text-black border-transparent shadow-sm">
               {formatRunDateShort(musical.closes)}で終演
             </Badge>
           ) : musical.mustSee ? (
-            <Badge className="bg-rose-600 text-white border-transparent shadow">
+            <Badge className="bg-rose-600 text-white border-transparent shadow-sm">
               Must See
             </Badge>
           ) : (
@@ -274,7 +274,7 @@ export default function MusicalHomePage({
 
       {/* ===== フローティング検索バー(ヒーローに重ねる) ===== */}
       <div className="relative z-20 mx-auto -mt-14 max-w-4xl px-4 sm:-mt-16">
-        <Card className="rounded-2xl border-border/60 shadow-xl">
+        <Card className="rounded-2xl border-border/60 shadow-lg">
           <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -335,7 +335,7 @@ export default function MusicalHomePage({
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Link
             href="/musicals/west-end-tickets"
-            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-md"
+            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
           >
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Ticket className="h-6 w-6" />
@@ -352,7 +352,7 @@ export default function MusicalHomePage({
           </Link>
           <Link
             href="/musicals/west-end-etiquette"
-            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-md"
+            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
           >
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Theater className="h-6 w-6" />
@@ -369,7 +369,7 @@ export default function MusicalHomePage({
           </Link>
           <Link
             href="/musicals/theatres"
-            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-md"
+            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-lg"
           >
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
               <MapPin className="h-6 w-6" />

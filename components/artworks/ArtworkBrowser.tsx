@@ -227,7 +227,7 @@ function ArtworkGrid({
         <li key={art.id}>
           <Link
             href={`/museums/${slug}/artworks/${art.id}`}
-            className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition hover:border-indigo-400 hover:shadow-md"
+            className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition hover:border-indigo-400 hover:shadow-lg"
           >
             <div className="relative aspect-square bg-muted/60">
               {/* 絵画は縦横比がまちまちなので、切り抜かずに収める */}
@@ -248,7 +248,7 @@ function ArtworkGrid({
                 </span>
               )}
               {art.mustSee && (
-                <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white shadow">
+                <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white shadow-sm">
                   <Flame className="h-3 w-3" />
                   必見
                 </span>

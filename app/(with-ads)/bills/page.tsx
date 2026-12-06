@@ -152,7 +152,7 @@ function ScenarioCard({
 
   return (
     <Link href={billsGuidePath(slug)} className="block">
-      <article className="flex h-full flex-col rounded-xl border border-neutral-300 bg-card p-5 shadow-sm transition hover:border-sky-400 hover:shadow-md dark:border-neutral-700 dark:hover:border-sky-500">
+      <article className="flex h-full flex-col rounded-xl border border-neutral-300 bg-card p-5 shadow-sm transition hover:border-sky-400 hover:shadow-lg dark:border-neutral-700 dark:hover:border-sky-500">
         <p className="text-xs font-semibold text-muted-foreground">
           {BILLS_CATEGORY_LABELS[meta.category]}
         </p>

@@ -35,7 +35,7 @@ export default function EventMonthCard({
 
   return (
     <Link href={href} className="group block h-full">
-      <Card className="h-full overflow-hidden rounded-2xl border-border shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900 dark:border-neutral-700">
+      <Card className="h-full overflow-hidden rounded-2xl border-border shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:bg-neutral-900 dark:border-neutral-700">
         <CardContent className="flex h-full flex-col gap-4 p-5">
           <div className="flex items-center justify-between">
             <span

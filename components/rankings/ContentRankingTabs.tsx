@@ -92,7 +92,7 @@ const THEMES: Record<
     bar: "bg-violet-500",
     dot: "bg-violet-500",
     trigger:
-      "data-[state=active]:bg-gradient-to-r data-[state=active]:from-violet-600 data-[state=active]:to-fuchsia-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-violet-500/30 focus-visible:ring-violet-400",
+      "data-[state=active]:bg-gradient-to-r data-[state=active]:from-violet-600 data-[state=active]:to-fuchsia-700 data-[state=active]:text-white data-[state=active]:shadow-sm data-[state=active]:shadow-violet-500/30 focus-visible:ring-violet-400",
     ring: "hover:border-violet-300 dark:hover:border-violet-800",
     text: "text-violet-700 dark:text-violet-400",
     chip: "bg-violet-100 text-violet-800 dark:bg-violet-950/60 dark:text-violet-300",
@@ -103,7 +103,7 @@ const THEMES: Record<
     bar: "bg-amber-500",
     dot: "bg-amber-500",
     trigger:
-      "data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-700 data-[state=active]:to-orange-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-amber-500/30 focus-visible:ring-amber-400",
+      "data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-700 data-[state=active]:to-orange-700 data-[state=active]:text-white data-[state=active]:shadow-sm data-[state=active]:shadow-amber-500/30 focus-visible:ring-amber-400",
     ring: "hover:border-amber-300 dark:hover:border-amber-800",
     text: "text-amber-700 dark:text-amber-400",
     chip: "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
@@ -114,7 +114,7 @@ const THEMES: Record<
     bar: "bg-rose-500",
     dot: "bg-rose-500",
     trigger:
-      "data-[state=active]:bg-gradient-to-r data-[state=active]:from-rose-600 data-[state=active]:to-red-600 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-rose-500/30 focus-visible:ring-rose-400",
+      "data-[state=active]:bg-gradient-to-r data-[state=active]:from-rose-600 data-[state=active]:to-red-600 data-[state=active]:text-white data-[state=active]:shadow-sm data-[state=active]:shadow-rose-500/30 focus-visible:ring-rose-400",
     ring: "hover:border-rose-300 dark:hover:border-rose-800",
     text: "text-rose-700 dark:text-rose-400",
     chip: "bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300",
@@ -125,7 +125,7 @@ const THEMES: Record<
     bar: "bg-indigo-500",
     dot: "bg-indigo-500",
     trigger:
-      "data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/30 focus-visible:ring-indigo-400",
+      "data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-700 data-[state=active]:text-white data-[state=active]:shadow-sm data-[state=active]:shadow-indigo-500/30 focus-visible:ring-indigo-400",
     ring: "hover:border-indigo-300 dark:hover:border-indigo-800",
     text: "text-indigo-700 dark:text-indigo-400",
     chip: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300",
@@ -136,7 +136,7 @@ const THEMES: Record<
     bar: "bg-indigo-500",
     dot: "bg-indigo-500",
     trigger:
-      "data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-700 data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-indigo-500/30 focus-visible:ring-indigo-400",
+      "data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-600 data-[state=active]:to-cyan-700 data-[state=active]:text-white data-[state=active]:shadow-sm data-[state=active]:shadow-indigo-500/30 focus-visible:ring-indigo-400",
     ring: "hover:border-indigo-300 dark:hover:border-indigo-800",
     text: "text-indigo-700 dark:text-indigo-400",
     chip: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300",
@@ -319,7 +319,7 @@ function RankedPanel({
       >
         <article
           className={clsx(
-            "relative flex h-full min-h-[15rem] flex-col justify-end overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900/70",
+            "relative flex h-full min-h-[15rem] flex-col justify-end overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/70",
             leadTheme.ring,
           )}
         >

@@ -336,7 +336,7 @@ export default async function Page() {
               <Link
                 key={area.slug}
                 href={areaGuidePath(area.slug)}
-                className="group flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                   {summary?.image && (
@@ -409,7 +409,7 @@ export default async function Page() {
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           {THEMES.map((theme) => (
             <Link key={theme.href} href={theme.href} className="group block">
-              <div className="flex h-full gap-3.5 rounded-xl border bg-card p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+              <div className="flex h-full gap-3.5 rounded-xl border bg-card p-4 transition hover:-translate-y-0.5 hover:shadow-lg">
                 <span
                   className={`w-1 shrink-0 rounded-full ${theme.stripe}`}
                   aria-hidden

@@ -89,7 +89,7 @@ export default function PlanStarter({ spots }: { spots: PlanSpot[] }) {
             <button
               type="button"
               onClick={() => load(template)}
-              className="group flex h-full w-full flex-col gap-3 rounded-2xl border border-border bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md"
+              className="group flex h-full w-full flex-col gap-3 rounded-2xl border border-border bg-card p-4 text-left transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-lg"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
