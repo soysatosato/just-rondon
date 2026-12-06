@@ -73,11 +73,7 @@ export default function PhotoTile({
         className={`absolute inset-x-0 bottom-0 ${isLg ? "p-4 sm:p-5" : "p-2.5 sm:p-3"}`}
       >
         {item.engName && (
-          <p
-            className={`truncate font-semibold uppercase tracking-[0.18em] text-white/85 ${
-              isLg ? "text-[10px]" : "text-[9px]"
-            }`}
-          >
+          <p className="truncate text-eyebrow font-semibold uppercase text-white/85">
             {item.engName}
           </p>
         )}

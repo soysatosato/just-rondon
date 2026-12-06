@@ -146,7 +146,7 @@ export default function TippingGuide() {
                       ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
                       : c.verdict === "加算済み"
                         ? "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300"
-                        : "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
+                        : "bg-muted text-muted-foreground"
                   }`}
                 >
                   {c.verdict}
@@ -266,8 +266,8 @@ export default function TippingGuide() {
                   key={b.brand}
                   className={`flex items-start gap-3 rounded-xl border-2 p-4 ${
                     bad
-                      ? "border-red-400 bg-red-50 dark:border-red-800 dark:bg-red-950/30"
-                      : "border-neutral-200 dark:border-neutral-700"
+                      ? "border-danger-border bg-danger-surface"
+                      : "border-border"
                   }`}
                 >
                   <span

@@ -277,8 +277,8 @@ export default function PlanDay({
                 key={warning.kind}
                 className={`flex items-start gap-2 px-4 py-3 text-xs leading-relaxed ${
                   isClosed
-                    ? "bg-red-50 text-red-900 dark:bg-red-950/30 dark:text-red-200"
-                    : "bg-amber-50 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200"
+                    ? "bg-red-50 text-danger-foreground dark:bg-red-950/30"
+                    : "bg-amber-50 text-warning-foreground dark:bg-amber-950/30"
                 }`}
               >
                 <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />

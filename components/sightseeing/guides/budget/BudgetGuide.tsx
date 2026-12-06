@@ -415,15 +415,15 @@ export default function BudgetGuide() {
                   key={c.zone}
                   className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl px-4 py-3 ${
                     c.main
-                      ? "bg-white dark:bg-neutral-900"
+                      ? "bg-card"
                       : "bg-white/60 dark:bg-neutral-900/50"
                   }`}
                 >
                   <span
                     className={`text-sm ${
                       c.main
-                        ? "font-bold text-neutral-900 dark:text-neutral-100"
-                        : "text-neutral-600 dark:text-neutral-400"
+                        ? "font-bold text-foreground"
+                        : "text-muted-foreground"
                     }`}
                   >
                     {c.zone}
@@ -436,7 +436,7 @@ export default function BudgetGuide() {
                       className={`ml-3 font-bold ${
                         c.main
                           ? "text-emerald-700 dark:text-emerald-400"
-                          : "text-neutral-700 dark:text-neutral-300"
+                          : "text-body"
                       }`}
                     >
                       週 {c.weekly}

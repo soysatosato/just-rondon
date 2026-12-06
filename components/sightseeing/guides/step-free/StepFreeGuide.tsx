@@ -135,10 +135,10 @@ export default function StepFreeGuide() {
                   key={m.name}
                   className={`flex items-start gap-3 rounded-xl border-2 p-3 ${
                     bad
-                      ? "border-red-400 bg-red-50 dark:border-red-800 dark:bg-red-950/30"
+                      ? "border-danger-border bg-danger-surface"
                       : ok
-                        ? "border-emerald-400 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-950/25"
-                        : "border-neutral-200 dark:border-neutral-700"
+                        ? "border-success-border bg-success-surface"
+                        : "border-border"
                   }`}
                 >
                   <span
@@ -147,7 +147,7 @@ export default function StepFreeGuide() {
                         ? "bg-red-600 text-white"
                         : ok
                           ? "bg-emerald-700 text-white"
-                          : "bg-neutral-200 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-300"
+                          : "bg-neutral-200 text-body dark:bg-neutral-700"
                     }`}
                   >
                     {m.verdict}
@@ -245,7 +245,7 @@ export default function StepFreeGuide() {
                             className={`flex h-9 w-9 items-center justify-center rounded-full text-lg font-bold ${
                               s.filled
                                 ? "bg-blue-600 text-white"
-                                : "border-2 border-neutral-500 text-neutral-600 dark:text-neutral-300"
+                                : "border-2 border-neutral-500 text-muted-foreground"
                             }`}
                           >
                             ♿

@@ -60,7 +60,7 @@ export default function MonthHolidays({
                   className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                     d.kind === "bank"
                       ? "bg-red-600/10 text-red-700 dark:text-red-400"
-                      : "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
+                      : "bg-muted text-muted-foreground"
                   }`}
                 >
                   {d.kind === "bank"

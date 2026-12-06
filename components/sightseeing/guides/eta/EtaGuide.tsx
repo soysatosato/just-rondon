@@ -260,7 +260,7 @@ export default function EtaGuide() {
                   className={`mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${
                     c.needed
                       ? "bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-300"
-                      : "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
+                      : "bg-muted text-muted-foreground"
                   }`}
                 >
                   {c.needed ? "必要" : "当面は不要"}

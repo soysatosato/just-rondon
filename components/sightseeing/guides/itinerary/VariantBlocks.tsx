@@ -34,7 +34,7 @@ function BlockView({ block }: { block: Block }) {
                     ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
                     : v.tone === "bad"
                       ? "bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-300"
-                      : "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
+                      : "bg-muted text-muted-foreground"
                 }`}
               >
                 {v.verdict}
@@ -67,7 +67,7 @@ function BlockView({ block }: { block: Block }) {
               className={`rounded-xl border p-4 ${
                 c.best
                   ? "border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30"
-                  : "border-neutral-200 dark:border-neutral-700"
+                  : "border-border"
               }`}
             >
               <p className="text-sm font-bold text-foreground">

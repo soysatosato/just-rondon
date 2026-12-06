@@ -211,8 +211,8 @@ export default async function PassesGuide() {
                   key={r.name}
                   className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl border p-3 ${
                     cleared
-                      ? "border-emerald-400 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-950/30"
-                      : "border-neutral-200 dark:border-neutral-700"
+                      ? "border-success-border bg-success-surface"
+                      : "border-border"
                   }`}
                 >
                   <span className="w-5 shrink-0 font-mono text-xs text-muted-foreground">
@@ -386,7 +386,7 @@ export default async function PassesGuide() {
                 className={`rounded-xl border p-5 ${
                   p.recommended
                     ? "border-emerald-400 dark:border-emerald-700"
-                    : "border-neutral-200 dark:border-neutral-700"
+                    : "border-border"
                 }`}
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

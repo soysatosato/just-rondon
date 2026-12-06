@@ -92,13 +92,13 @@ export default function DestinationChooser({
                   className={`rounded-md px-4 py-2 text-left text-sm font-semibold transition ${
                     on
                       ? "bg-emerald-700 text-white"
-                      : "border border-neutral-300 bg-white text-neutral-700 hover:border-emerald-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                      : "border border-neutral-300 bg-white text-body hover:border-emerald-400 dark:border-neutral-700 dark:bg-neutral-800"
                   }`}
                 >
                   {b.label}
                   <span
                     className={`ml-2 text-xs font-normal ${
-                      on ? "text-emerald-100" : "text-neutral-500 dark:text-neutral-400"
+                      on ? "text-emerald-100" : "text-muted-foreground"
                     }`}
                   >
                     {b.hours}
@@ -124,7 +124,7 @@ export default function DestinationChooser({
                   className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
                     on
                       ? "bg-emerald-700 text-white"
-                      : "border border-neutral-300 bg-white text-neutral-700 hover:border-emerald-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                      : "border border-neutral-300 bg-white text-body hover:border-emerald-400 dark:border-neutral-700 dark:bg-neutral-800"
                   }`}
                 >
                   {BEYOND_THEME_LABELS[t]}

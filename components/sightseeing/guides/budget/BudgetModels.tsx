@@ -35,8 +35,8 @@ export default function BudgetModels() {
               onClick={() => setActive(t.id)}
               className={`flex-1 rounded-md px-3 py-2 text-sm font-semibold transition ${
                 on
-                  ? "bg-white text-neutral-900 shadow-sm dark:bg-neutral-950 dark:text-neutral-100"
-                  : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400"
+                  ? "bg-background text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-neutral-900"
               }`}
             >
               {t.label}

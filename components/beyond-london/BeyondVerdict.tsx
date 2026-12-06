@@ -79,7 +79,7 @@ export default function BeyondVerdict({
             className={`rounded-md border-l-4 py-2 pl-4 ${
               row.accent
                 ? "border-amber-500 bg-amber-50/60 dark:bg-amber-950/20"
-                : "border-neutral-200 dark:border-neutral-700"
+                : "border-border"
             }`}
           >
             <dt className="text-xs font-bold text-muted-foreground">

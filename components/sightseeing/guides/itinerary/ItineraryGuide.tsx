@@ -210,7 +210,7 @@ export default function ItineraryGuide() {
                   className={`flex items-start gap-3 rounded-xl border p-3 ${
                     b.highlight
                       ? "border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30"
-                      : "border-neutral-200 dark:border-neutral-700"
+                      : "border-border"
                   }`}
                 >
                   <span
@@ -218,7 +218,7 @@ export default function ItineraryGuide() {
                       must
                         ? "bg-red-600 text-white"
                         : none
-                          ? "bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400"
+                          ? "bg-muted text-muted-foreground"
                           : "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
                     }`}
                   >
@@ -266,7 +266,7 @@ export default function ItineraryGuide() {
                 className={`rounded-xl border-2 p-4 sm:p-5 ${
                   o.best
                     ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30"
-                    : "border-neutral-200 dark:border-neutral-700"
+                    : "border-border"
                 }`}
               >
                 {o.best && (

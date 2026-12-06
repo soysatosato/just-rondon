@@ -219,7 +219,7 @@ export default function TravelTipsGuide() {
                   key={v.item}
                   className={`rounded-xl border-2 p-5 ${
                     required
-                      ? "border-red-400 bg-red-50 dark:border-red-800 dark:bg-red-950/30"
+                      ? "border-danger-border bg-danger-surface"
                       : "border-neutral-300 dark:border-neutral-700"
                   }`}
                 >
@@ -230,7 +230,7 @@ export default function TravelTipsGuide() {
                     className={`mt-1 text-2xl font-bold ${
                       required
                         ? "text-red-600 dark:text-red-400"
-                        : "text-neutral-900 dark:text-neutral-100"
+                        : "text-foreground"
                     }`}
                   >
                     {v.verdict}
@@ -358,7 +358,7 @@ export default function TravelTipsGuide() {
                 className={`rounded-xl border-2 p-4 ${
                   o.best
                     ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30"
-                    : "border-neutral-200 dark:border-neutral-700"
+                    : "border-border"
                 }`}
               >
                 {o.best && (
@@ -515,7 +515,7 @@ export default function TravelTipsGuide() {
                     className={`block text-2xl font-bold ${
                       e.urgent
                         ? "text-red-600 dark:text-red-400"
-                        : "text-neutral-900 dark:text-neutral-100"
+                        : "text-foreground"
                     }`}
                   >
                     {e.number}

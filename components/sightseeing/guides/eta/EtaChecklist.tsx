@@ -118,7 +118,7 @@ export default function EtaChecklist() {
                           className={`block text-sm leading-snug transition ${
                             on
                               ? "text-neutral-400 line-through dark:text-neutral-500"
-                              : "font-medium text-neutral-900 dark:text-neutral-100"
+                              : "font-medium text-foreground"
                           }`}
                         >
                           {item.label}

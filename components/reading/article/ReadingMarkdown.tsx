@@ -56,8 +56,8 @@ export default function ReadingMarkdown({
     const Tag = `h${level}` as "h3" | "h4" | "h5" | "h6";
     const style =
       depth - top <= 0
-        ? "mt-10 mb-3 text-[1.12em] font-bold leading-snug text-neutral-900 dark:text-neutral-50"
-        : "mt-8 mb-2 text-[1em] font-bold leading-snug text-neutral-900 dark:text-neutral-100";
+        ? "mt-10 mb-3 text-[1.12em] font-bold leading-snug text-foreground"
+        : "mt-8 mb-2 text-[1em] font-bold leading-snug text-foreground";
     function ReadingHeading({ children }: { children?: React.ReactNode }) {
       return <Tag className={style}>{children}</Tag>;
     }
@@ -68,9 +68,9 @@ export default function ReadingMarkdown({
     <div
       className={cn(
         size === "body"
-          ? "text-base leading-[1.9] sm:text-[17px]"
-          : "text-[15px] leading-[1.8]",
-        "text-neutral-800 [overflow-wrap:anywhere] dark:text-neutral-200",
+          ? "text-base leading-[1.9] sm:text-lg sm:leading-[1.9]"
+          : "text-base leading-[1.8]",
+        "text-body [overflow-wrap:anywhere]",
         className,
       )}
     >
@@ -87,7 +87,7 @@ export default function ReadingMarkdown({
             <p className="my-[1em] first:mt-0 last:mb-0">{children}</p>
           ),
           strong: ({ children }) => (
-            <strong className="font-bold text-neutral-950 dark:text-white">
+            <strong className="font-bold text-foreground">
               {children}
             </strong>
           ),
@@ -117,7 +117,7 @@ export default function ReadingMarkdown({
           blockquote: ({ children }) => (
             <blockquote
               className={cn(
-                "my-7 border-l-[3px] py-0.5 pl-4 text-neutral-700 dark:text-neutral-300 sm:pl-5",
+                "my-7 border-l-[3px] py-0.5 pl-4 text-body sm:pl-5",
                 accent.rule,
               )}
             >

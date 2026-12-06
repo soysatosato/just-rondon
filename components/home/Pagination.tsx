@@ -75,7 +75,7 @@ export default function Pagination({
             ${
               page === currentPage
                 ? "bg-blue-600 text-white border-blue-600"
-                : "border-neutral-300 text-neutral-700 dark:border-neutral-600 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700"
+                : "border-neutral-300 text-body dark:border-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-700"
             }`}
         >
           {page}

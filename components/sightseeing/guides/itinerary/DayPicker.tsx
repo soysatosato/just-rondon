@@ -31,7 +31,7 @@ export default function DayPicker() {
               className={`rounded-md px-4 py-2 text-sm font-semibold transition ${
                 on
                   ? "bg-emerald-700 text-white"
-                  : "border border-neutral-300 text-neutral-700 hover:border-emerald-400 dark:border-neutral-700 dark:text-neutral-300"
+                  : "border border-neutral-300 text-body hover:border-emerald-400 dark:border-neutral-700"
               }`}
             >
               {p.label}

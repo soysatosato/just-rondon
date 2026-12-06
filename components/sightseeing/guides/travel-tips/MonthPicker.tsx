@@ -42,7 +42,7 @@ export default function MonthPicker() {
               className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
                 active
                   ? "bg-emerald-700 text-white"
-                  : "border border-neutral-300 text-neutral-700 hover:border-emerald-400 dark:border-neutral-700 dark:text-neutral-300"
+                  : "border border-neutral-300 text-body hover:border-emerald-400 dark:border-neutral-700"
               }`}
             >
               {m.month}月

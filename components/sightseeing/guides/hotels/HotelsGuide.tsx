@@ -271,8 +271,8 @@ export default async function HotelsGuide() {
                 key={t.type}
                 className={`rounded-xl border p-4 ${
                   t.recommended
-                    ? "border-emerald-400 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-950/30"
-                    : "border-neutral-200 dark:border-neutral-700"
+                    ? "border-success-border bg-success-surface"
+                    : "border-border"
                 }`}
               >
                 <p className="text-sm font-bold text-foreground">
@@ -345,7 +345,7 @@ export default async function HotelsGuide() {
                     className={`mt-0.5 text-sm ${
                       r.warn
                         ? "font-semibold text-red-700 dark:text-red-300"
-                        : "text-neutral-700 dark:text-neutral-300"
+                        : "text-body"
                     }`}
                   >
                     {r.ja}
