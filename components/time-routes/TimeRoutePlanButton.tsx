@@ -40,7 +40,8 @@ export default function TimeRoutePlanButton({
   const selected = day > 0 && current === minutes;
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    // data-plan-inline: AddToPlanButton と同じく、画面下のバーを引っ込める印。
+    <div data-plan-inline="" className="flex flex-wrap items-center gap-3">
       <button
         type="button"
         onClick={() => {

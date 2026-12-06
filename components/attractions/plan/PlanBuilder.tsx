@@ -487,10 +487,27 @@ export default function PlanBuilder({ spots }: { spots: PlanSpot[] }) {
     [shareOpen, entries, startDate, startMinutes],
   );
 
+  /*
+   * 共有。端末の共有シート(navigator.share)があればそれを開き、LINE や
+   * メールへそのまま渡せるようにする。以前はクリップボードへのコピーだけで、
+   * コピーしたあとにアプリを切り替えて貼る手間が残っていた(2026-12 の
+   * UX 監査)。共有シートを閉じただけ(AbortError)ならコピーはしない。
+   * シートが無い、または開けなかったときは今までどおりコピーする。
+   * どちらでも URL は下の欄に出すので、手で写すこともできる。
+   */
   const handleShare = async () => {
     const url = buildShareUrl(entries, startDate, startMinutes);
     setShareOpen(true);
     trackPlan("share");
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: "ロンドンの旅行プラン", url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        // 権限や形式で開けなかった。下のコピーに回す。
+      }
+    }
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);

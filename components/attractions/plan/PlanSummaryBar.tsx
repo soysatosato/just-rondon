@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Link2, Plus, Printer, Trash2 } from "lucide-react";
+import { Check, Plus, Printer, Share2, Trash2 } from "lucide-react";
 
 import {
   DAY_BUDGET_MINUTES,
@@ -89,13 +89,23 @@ export default function PlanSummaryBar({
             <Plus className="h-3.5 w-3.5" aria-hidden />
             スポットを追加
           </button>
-          <IconAction label={shareCopied ? "コピーしました" : "共有リンクを作る"} onClick={onShare}>
+          {/*
+            共有は文字つき。以前は文字のない鎖のアイコンで、同じ大きさの
+            ゴミ箱と並んでいて見分けにくかった(2026-12 の UX 監査)。
+            同行者に送るのはこの道具の主な使い道の1つなので、隠さない。
+          */}
+          <button
+            type="button"
+            onClick={onShare}
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs font-bold text-foreground transition hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400"
+          >
             {shareCopied ? (
               <Check className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden />
             ) : (
-              <Link2 className="h-4 w-4" aria-hidden />
+              <Share2 className="h-4 w-4" aria-hidden />
             )}
-          </IconAction>
+            {shareCopied ? "コピーしました" : "共有"}
+          </button>
           <IconAction label="印刷する" onClick={onPrint} className="hidden sm:inline-flex">
             <Printer className="h-4 w-4" aria-hidden />
           </IconAction>

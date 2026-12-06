@@ -72,6 +72,9 @@ export default function AddToPlanButton({
 
   return (
     <div
+      // 画面下の「旅行プランを見る」(PlanFloatingBar)は、これが画面に
+      // 入っている間は引っ込む。ここに「プランを見る」があるので。
+      data-plan-inline={variant === "detail" ? "" : undefined}
       className={cn(
         variant === "detail" && "flex flex-wrap items-center gap-3",
         className,
