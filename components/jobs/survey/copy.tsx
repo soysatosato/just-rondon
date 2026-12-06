@@ -94,6 +94,7 @@ export type SurveyCopy = {
     placeholder: string;
     selected: string;
     notListed: string;
+    notFound: string;
     manualName: string;
     manualAddress: string;
     manualNote: string;
@@ -270,6 +271,7 @@ const JA: SurveyCopy = {
     placeholder: "店舗名を検索",
     selected: "選択中: ",
     notListed: "リストにない場合はこちら",
+    notFound: "リストに見つかりません。",
     manualName: "店舗名（必須）",
     manualAddress: "住所（任意）",
     manualNote:
@@ -478,6 +480,7 @@ const EN: SurveyCopy = {
     placeholder: "Search for the restaurant",
     selected: "Selected: ",
     notListed: "Not on the list? Enter it yourself",
+    notFound: "No match on the list.",
     manualName: "Restaurant name (required)",
     manualAddress: "Address (optional)",
     manualNote:

@@ -9,6 +9,8 @@ export type StoreSearchCopy = {
   placeholder: string;
   selected: string;
   notListed: string;
+  /** 候補が0件だったときの一言。後ろに notListed のボタンが続く。 */
+  notFound: string;
   manualName: string;
   manualAddress: string;
   manualNote: string;
@@ -19,6 +21,7 @@ const DEFAULT_COPY: StoreSearchCopy = {
   placeholder: "店舗名を検索",
   selected: "選択中: ",
   notListed: "リストにない場合はこちら",
+  notFound: "リストに見つかりません。",
   manualName: "店舗名（必須）",
   manualAddress: "住所（任意）",
   manualNote:
@@ -58,10 +61,19 @@ export default function StoreSearch({
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   // 選んだあとは検索しない。選んだ店名で検索し直して候補が開き直すのを防ぐ。
-  const { results } = useStoreSearch(
+  const { results, searchedFor } = useStoreSearch(
     query,
     !manualMode && selectedLabel === null,
   );
+  /*
+    候補が0件のとき。以前は何も出ず、「次へ」が灰色のまま止まって見えた
+    (2026-12 の UX 監査)。手入力へ進む道を、入力欄のすぐ下で言う。
+  */
+  const noMatch =
+    selectedLabel === null &&
+    searchedFor !== null &&
+    searchedFor === query.trim() &&
+    results.length === 0;
 
   useEffect(() => {
     if (results.length > 0 && selectedLabel === null) setOpen(true);
@@ -198,13 +210,26 @@ export default function StoreSearch({
           {selectedLabel}</p>
       )}
 
-      <button
-        type="button"
-        onClick={toggleManual}
-        className="text-xs text-muted-foreground underline"
-      >
-        {copy.notListed}
-      </button>
+      {noMatch ? (
+        <p role="status" className="text-sm text-foreground">
+          {copy.notFound}{" "}
+          <button
+            type="button"
+            onClick={toggleManual}
+            className="font-medium text-link underline underline-offset-2"
+          >
+            {copy.notListed}
+          </button>
+        </p>
+      ) : (
+        <button
+          type="button"
+          onClick={toggleManual}
+          className="text-xs text-muted-foreground underline"
+        >
+          {copy.notListed}
+        </button>
+      )}
     </div>
   );
 }

@@ -326,6 +326,10 @@ export const NAV_SECTIONS: NavSection[] = [
             href: "/jobs/service-charges/stores",
             label: "店舗別サービスチャージ",
           },
+          {
+            href: "/jobs/service-charges/case-story/check-your-service-charge",
+            label: "未払い額を計算する",
+          },
         ],
       },
       {

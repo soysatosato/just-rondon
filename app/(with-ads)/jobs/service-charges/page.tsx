@@ -155,10 +155,26 @@ export default function ServiceChargeGuidePage() {
           {content.lastReviewed}時点の情報
         </p>
 
-        {/* 読み始める前に、答えられる側の人に気づいてもらう。 */}
-        <SurveyAskLine>
-          ロンドンの飲食店で働いたことがありますか。次に働く人のために、
+        {/*
+          読み始める前に、答えられる側の人に気づいてもらう。
+
+          入口のここだけは、頼みごとより判定を先に言う。「次に働く人のために」
+          では自分の職場を確かめに来た人に用が伝わらず、判定が出ることは
+          このページの最後(スマホで約20画面目)まで書いていなかった
+          (2026-12 の UX 監査)。判定は送る前に見られる(SURVEY_PROMISES の preview)。
+        */}
+        <SurveyAskLine label="判定する（匿名・3分）">
+          ロンドンの飲食店で働いていますか。3問で、あなたの職場が法律どおりかを判定します（送る前に見られます）。
         </SurveyAskLine>
+        <p className="text-sm text-muted-foreground">
+          未払いがありそうなら{" "}
+          <Link
+            href="/jobs/service-charges/case-story/check-your-service-charge"
+            className="font-medium text-foreground underline underline-offset-2 hover:opacity-80"
+          >
+            自分の未払い額を計算する
+          </Link>
+        </p>
       </header>
 
       <div className="mt-10 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
@@ -240,6 +256,21 @@ export default function ServiceChargeGuidePage() {
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                     ロンドンの飲食店で働いた人からの匿名回答を、店舗ごとに公開。分配方法・受取額・現場の声まで読めます。
+                  </p>
+                </Link>
+
+                <Link
+                  href="/jobs/service-charges/case-story/check-your-service-charge"
+                  className="group block card-box p-5 transition hover:border-foreground/40 hover:bg-muted/40"
+                >
+                  <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
+                    計算の手順
+                  </p>
+                  <p className="mt-1.5 font-semibold text-foreground">
+                    自分の未払い額を計算する
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    審判所で認容された計算方法を手順にしました。要るのは売上記録・シフト表・給与明細の3つです。
                   </p>
                 </Link>
 

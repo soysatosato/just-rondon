@@ -16,11 +16,20 @@ import { searchStores, type StoreSearchResult } from "@/utils/actions/jobs";
 export function useStoreSearch(query: string, enabled = true) {
   const [results, setResults] = useState<StoreSearchResult[]>([]);
   const [loading, setLoading] = useState(false);
+  /**
+   * results がどの語(前後の空白を落としたもの)の結果か。0件の表示は
+   * これが今の入力と同じときだけ出す。打っている途中の、まだ問い合わせて
+   * いない語で「見つかりません」を出さないため。
+   */
+  const [searchedFor, setSearchedFor] = useState<string | null>(null);
 
   useEffect(() => {
     const q = query.trim();
     if (!enabled || q.length < 2) {
-      if (q.length < 2) setResults([]);
+      if (q.length < 2) {
+        setResults([]);
+        setSearchedFor(null);
+      }
       setLoading(false);
       return;
     }
@@ -30,9 +39,15 @@ export function useStoreSearch(query: string, enabled = true) {
     const id = setTimeout(async () => {
       try {
         const found = await searchStores(q);
-        if (!cancelled) setResults(found);
+        if (!cancelled) {
+          setResults(found);
+          setSearchedFor(q);
+        }
       } catch {
-        if (!cancelled) setResults([]);
+        if (!cancelled) {
+          setResults([]);
+          setSearchedFor(null);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -44,5 +59,5 @@ export function useStoreSearch(query: string, enabled = true) {
     };
   }, [query, enabled]);
 
-  return { results, loading };
+  return { results, loading, searchedFor };
 }
