@@ -79,11 +79,30 @@ export const revalidate = 60 * 60;
 const PATH = "/events/christmas";
 const TITLE = "ロンドンのクリスマス";
 
+/**
+ * 題から「マーケット」を外す日(ロンドンの日付)。
+ *
+ * 2026-12-06 の SEO 監査で決めた。「ロンドン クリスマスマーケット 2026」で
+ * この特集と /sightseeing/christmas-markets が同じ6.8位に出て、表示を
+ * 分け合っていた。マーケットの検索はマーケットのページに任せ、この特集は
+ * 点灯日・25日の交通と休館・過ごし方を名乗る。
+ *
+ * シーズンの最中に題を変えると順位が揺れるので、年明けに切り替える。
+ * 判定は 2027年11月の28日で、「ロンドン クリスマスマーケット」を含む語の
+ * 表示の80%以上がマーケットのページ、平均5位以内なら成功。
+ * この日を過ぎたら、古い題の分岐ごと消してよい。
+ */
+const TITLE_WITHOUT_MARKETS_FROM = "2027-01-04";
+
 export async function generateMetadata(): Promise<Metadata> {
-  const year = seasonYear(londonDate(new Date()));
+  const today = londonDate(new Date());
+  const year = seasonYear(today);
+  const withoutMarkets = today >= TITLE_WITHOUT_MARKETS_FROM;
   return buildPageMetadata({
     path: PATH,
-    title: `ロンドンのクリスマス${year}｜イルミネーション点灯日・マーケット・12月25日の過ごし方`,
+    title: withoutMarkets
+      ? `ロンドンのクリスマス${year}｜イルミネーション点灯日・25日の交通と休館・過ごし方`
+      : `ロンドンのクリスマス${year}｜イルミネーション点灯日・マーケット・12月25日の過ごし方`,
     description:
       "ロンドンのクリスマスを日付で引ける特集。灯りの点灯日、マーケットとリンクの会期、予約が要る催し、12月24日〜1月1日の交通と休館を、公式発表を確かめてまとめました。滞在日を入れると、開いている所が分かります。",
     keywords: [
@@ -92,7 +111,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "ロンドン イルミネーション",
       "ロンドン 12月25日",
       "ロンドン 年末年始",
-      "ロンドン クリスマスマーケット いつまで",
+      ...(withoutMarkets ? [] : ["ロンドン クリスマスマーケット いつまで"]),
       "ロンドン スケートリンク",
     ],
     images: [hubOgImage("christmas")],
