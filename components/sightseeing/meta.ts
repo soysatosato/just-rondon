@@ -1,5 +1,5 @@
 import { fitTitle, truncateDescription, TITLE_MAX_LENGTH } from "@/lib/seo";
-import { timeRouteForAttraction } from "@/lib/time-routes";
+import { timeRouteForAttraction, timeRouteLabels } from "@/lib/time-routes";
 import { spotKindProfile, type SpotKind } from "@/lib/sightseeing/spot-kind";
 
 /**
@@ -144,9 +144,51 @@ const META_OVERRIDES: Record<string, { title: string; description: string }> = {
   },
 };
 
+/**
+ * 時間別の回り方を題で約束するスポット(Attraction の slug)。
+ *
+ * 2026-12-06 の SEO 監査で変えた。これらは「◯◯ 所要時間」で6〜10位に
+ * 出ていながら、90日(9/5〜12/3)で約410表示・9クリック(2.2%)だった。
+ * 以前の題「大英博物館とは？所要時間2時間・見どころ・行き方」は答えの
+ * 数字を題に書いてしまい、検索結果だけで用が済む。ページには持ち時間ごとの
+ * 順路(lib/time-routes)があるので、数字ではなくそれを題で示す。
+ *
+ * 判定は 2027-01-04 の時点の28日で、同じ検索語群のクリック率が5%以上
+ * (平均順位が今と±1位のとき)。平均順位が2位以上落ちたら、この一覧から
+ * 外して元の題(durationSuffixes)に戻す。
+ * 時間別の回り方を持つほかの4か所は、所要時間の検索が少ないので入れていない。
+ */
+const TIME_ROUTE_TITLE_SLUGS = new Set([
+  "british-museum-london",
+  "national-gallery-london",
+  "natural-history-museum",
+  "tate-modern",
+  "science-museum",
+  "tower-of-london",
+]);
+
+function timeRouteTitle(attraction: AttractionMetaInput): string | null {
+  if (!attraction.slug || !TIME_ROUTE_TITLE_SLUGS.has(attraction.slug)) {
+    return null;
+  }
+  const guide = timeRouteForAttraction(attraction.slug);
+  if (!guide) return null;
+  const labels = timeRouteLabels(guide);
+  const title = fitTitle(attraction.name, [
+    `の所要時間と回り方｜${labels}の順路`,
+    `の所要時間と回り方｜${labels}`,
+    "の所要時間と回り方",
+  ]);
+  // 1つも収まらなければ名前だけが返る。その場合は通常の題に任せる。
+  return title === attraction.name ? null : title;
+}
+
 export function attractionTitle(attraction: AttractionMetaInput): string {
   const override = attraction.slug && META_OVERRIDES[attraction.slug];
   if (override) return override.title;
+
+  const withRoutes = timeRouteTitle(attraction);
+  if (withRoutes) return withRoutes;
 
   if (attraction.slug && attraction.category !== undefined) {
     const { kind } = spotKindProfile({
