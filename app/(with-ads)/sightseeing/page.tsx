@@ -198,7 +198,7 @@ export default async function Page() {
         終わらせません」のような自己紹介をやめ、ページに何があるかだけを書く。
       */}
       <header className="mt-6 max-w-3xl space-y-4">
-        <h1 className="text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+        <h1 className="heading-page">
           ロンドン観光ガイド
         </h1>
         <p className="leading-relaxed text-body">
@@ -251,7 +251,7 @@ export default async function Page() {
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-red-500" />
             Spots
           </p>
-          <h2 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+          <h2 className="mt-2 heading-section">
             名所を探す
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -320,7 +320,7 @@ export default async function Page() {
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-red-500" />
             Neighbourhoods
           </p>
-          <h2 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+          <h2 className="mt-2 heading-section">
             エリアで歩く
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -397,7 +397,7 @@ export default async function Page() {
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-red-500" />
             Themes
           </p>
-          <h2 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+          <h2 className="mt-2 heading-section">
             テーマで巡る
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -446,7 +446,7 @@ export default async function Page() {
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-sky-500" />
             Travel Essentials
           </p>
-          <h2 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+          <h2 className="mt-2 heading-section">
             旅の準備
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -522,7 +522,7 @@ export default async function Page() {
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-red-500" />
             FAQ
           </p>
-          <h2 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+          <h2 className="mt-2 heading-section">
             よくある質問
           </h2>
         </div>

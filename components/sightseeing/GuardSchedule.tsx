@@ -152,7 +152,7 @@ export default function GuardSchedule({
       >
         <h2
           id="guard-schedule"
-          className="flex items-center gap-2 text-lg font-semibold tracking-tight"
+          className="flex items-center gap-2 heading-sub"
         >
           <CalendarCheck className="h-5 w-5 text-muted-foreground" aria-hidden />
           実施日の確認
@@ -176,7 +176,7 @@ export default function GuardSchedule({
     >
       <h2
         id="guard-schedule"
-        className="flex items-center gap-2 text-lg font-semibold tracking-tight"
+        className="flex items-center gap-2 heading-sub"
       >
         <CalendarCheck className="h-5 w-5 text-muted-foreground" aria-hidden />
         今日から7日間の実施予定

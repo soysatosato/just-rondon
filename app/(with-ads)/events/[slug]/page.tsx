@@ -314,7 +314,7 @@ export default async function MonthPage({
             <Icon className="h-5 w-5" />
           </span>
           <div>
-            <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+            <h1 className="heading-page">
               {title}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -520,7 +520,7 @@ export default async function MonthPage({
       </div>
 
       <section className="mt-12">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           あわせて読む
         </h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -544,7 +544,7 @@ export default async function MonthPage({
       <MonthNav month={month} />
 
       <section className="mt-12 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           参考・公式情報
         </h2>
         <ul className="mt-3 space-y-2 text-sm">

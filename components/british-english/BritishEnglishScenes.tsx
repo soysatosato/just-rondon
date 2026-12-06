@@ -206,7 +206,7 @@ export default function BritishEnglishScenes() {
                 <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
                   {scene.label}
                 </p>
-                <h2 className="text-lg font-bold leading-snug sm:text-xl">
+                <h2 className="heading-sub">
                   {scene.title}
                 </h2>
               </div>
@@ -238,7 +238,7 @@ export default function BritishEnglishScenes() {
             </ul>
 
             <div className="mt-6">
-              <h3 className="text-sm font-bold">
+              <h3 className="heading-box">
                 こう言われたら
               </h3>
               <ul className="mt-3 space-y-1.5">

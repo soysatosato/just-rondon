@@ -84,7 +84,7 @@ export default function NotFoundPage() {
           404
         </h1>
 
-        <h2 className="mb-5 text-2xl font-semibold text-slate-300 sm:text-3xl">
+        <h2 className="mb-5 heading-section text-slate-300">
           ページが見つかりません
         </h2>
 

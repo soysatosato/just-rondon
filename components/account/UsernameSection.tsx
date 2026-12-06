@@ -65,7 +65,7 @@ export default function UsernameSection({
       aria-labelledby="username-heading"
       className="rounded-xl border border-border p-5 sm:p-6"
     >
-      <h2 id="username-heading" className="text-base font-semibold">
+      <h2 id="username-heading" className="heading-box">
         ユーザーネーム
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

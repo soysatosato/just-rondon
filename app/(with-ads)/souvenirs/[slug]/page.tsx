@@ -116,7 +116,7 @@ export default async function SouvenirPage({
       <Breadcrumbs path="/souvenirs" current={souvenir.name} />
 
       <header className="mt-6 space-y-3">
-        <h1 className="text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+        <h1 className="heading-page">
           {souvenir.name}
           {souvenir.engName && (
             <span className="ml-2 text-base font-normal italic text-muted-foreground">
@@ -215,7 +215,7 @@ export default async function SouvenirPage({
       */}
       {(souvenir.picks.length > 0 || souvenir.recommendation) && (
         <section className="mt-10">
-          <h2 className="mb-2 flex items-center gap-2 text-xl font-semibold">
+          <h2 className="mb-2 flex items-center gap-2 heading-section">
             <ShoppingBasket className="h-5 w-5 flex-none text-muted-foreground" />
             どれを買うか
           </h2>
@@ -243,7 +243,7 @@ export default async function SouvenirPage({
       */}
       {souvenir.givingNote && (
         <section className="mt-10">
-          <h2 className="mb-2 flex items-center gap-2 text-xl font-semibold">
+          <h2 className="mb-2 flex items-center gap-2 heading-section">
             <Gift className="h-5 w-5 flex-none text-muted-foreground" />
             誰に渡すと喜ばれるか
           </h2>
@@ -257,7 +257,7 @@ export default async function SouvenirPage({
 
       {souvenir.carryingNote && (
         <section className="mt-10">
-          <h2 className="mb-2 flex items-center gap-2 text-xl font-semibold">
+          <h2 className="mb-2 flex items-center gap-2 heading-section">
             <Luggage className="h-5 w-5 flex-none text-muted-foreground" />
             持ち帰るときの注意
           </h2>
@@ -274,7 +274,7 @@ export default async function SouvenirPage({
       */}
       {souvenir.instagramUrl && (
         <section className="mt-10 space-y-3">
-          <h2 className="text-xl font-semibold">公式アカウントより</h2>
+          <h2 className="heading-section">公式アカウントより</h2>
           <InstagramEmbed url={souvenir.instagramUrl} />
         </section>
       )}
@@ -283,7 +283,7 @@ export default async function SouvenirPage({
 
       {categoryLabel && categoryDescription && (
         <section className="mt-12 space-y-2 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-          <h2 className="text-lg font-semibold">
+          <h2 className="heading-sub">
             {categoryLabel}をお土産にするなら
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -304,7 +304,7 @@ export default async function SouvenirPage({
 
       {related.length > 0 && (
         <section className="mt-12 space-y-3 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-          <h2 className="text-lg font-semibold">ほかのお土産</h2>
+          <h2 className="heading-sub">ほかのお土産</h2>
           <ul className="grid gap-2 text-sm sm:grid-cols-2">
             {related.map((s) => (
               <li key={s.id}>

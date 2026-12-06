@@ -139,7 +139,7 @@ export default function TflStatusWidget() {
     <Card className="border-border">
       <CardContent className="p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-base font-bold text-foreground">
+          <h2 className="heading-box text-foreground">
             現在の運行状況
           </h2>
           <LiveBadge fetchedAt={data.fetchedAt} />

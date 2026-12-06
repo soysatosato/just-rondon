@@ -60,7 +60,7 @@ export default function RailTabs({
 
   return (
     <div>
-      <h3 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h3>
+      <h3 className="heading-section">{title}</h3>
 
       <div
         role="tablist"

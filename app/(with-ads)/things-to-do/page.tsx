@@ -271,7 +271,7 @@ export default async function ThingsToDoPage() {
           <p className="text-eyebrow font-bold uppercase text-muted-foreground">
             By Theme
           </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight">
+          <h2 className="mt-2 heading-section">
             テーマで街を巡る
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">

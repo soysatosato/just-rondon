@@ -72,7 +72,7 @@ export default function PlanStarter({ spots }: { spots: PlanSpot[] }) {
   return (
     <div className="space-y-5">
       <div className="space-y-1.5">
-        <h2 className="text-lg font-bold tracking-tight">
+        <h2 className="heading-sub">
           ひな形から始める
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">

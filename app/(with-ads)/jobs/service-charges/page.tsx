@@ -34,7 +34,7 @@ export const metadata = buildPageMetadata({
 
 const markdownComponents = {
   h2: ({ children }: { children?: React.ReactNode }) => (
-    <h3 className="mt-10 mb-3 scroll-mt-24 text-lg font-bold tracking-tight text-foreground first:mt-0 md:text-xl">
+    <h3 className="mt-10 mb-3 scroll-mt-24 heading-sub text-foreground first:mt-0">
       {children}
     </h3>
   ),

@@ -59,7 +59,7 @@ export default function ViewRanking({
           />
           Most Viewed
         </p>
-        <h2 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+        <h2 className="mt-2 heading-section">
           {title}
         </h2>
         {description && (

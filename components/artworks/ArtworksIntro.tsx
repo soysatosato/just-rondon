@@ -20,7 +20,7 @@ export default function ArtworksIntro({
       <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
         Collection
       </span>
-      <h1 className="text-xl font-extrabold leading-tight tracking-tight md:text-3xl">
+      <h1 className="heading-page">
         {museumName} の有名作品・主要作品のガイド・徹底解説
       </h1>
       <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">

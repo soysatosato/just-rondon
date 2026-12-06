@@ -101,7 +101,7 @@ export default function ShoppingHubPage() {
       <Breadcrumbs path="/shopping" />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+        <h1 className="heading-page">
           ロンドンの買い物
         </h1>
         <p className="leading-relaxed text-body">
@@ -129,7 +129,7 @@ export default function ShoppingHubPage() {
           return (
             <section key={category} className="space-y-5">
               <div className="space-y-2 border-b border-slate-200 pb-3 dark:border-slate-700">
-                <h2 className="text-xl font-semibold sm:text-2xl">
+                <h2 className="heading-section">
                   {SHOPPING_CATEGORY_LABELS[category]}
                 </h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -149,7 +149,7 @@ export default function ShoppingHubPage() {
         {/* 何を買うか。実体は別セクションにあるので、入口だけ置く。 */}
         <section className="space-y-5">
           <div className="space-y-2 border-b border-slate-200 pb-3 dark:border-slate-700">
-            <h2 className="text-xl font-semibold sm:text-2xl">何を買うか</h2>
+            <h2 className="heading-section">何を買うか</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
               品目とブランドは別のページにまとめています。
             </p>
@@ -179,7 +179,7 @@ export default function ShoppingHubPage() {
       <AdSenseUnit slot={AD_SLOTS.articleBottom} className="mt-10" />
 
       <section className="mt-12 space-y-3 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-        <h2 className="text-lg font-semibold">あわせて読みたい</h2>
+        <h2 className="heading-sub">あわせて読みたい</h2>
         <ul className="space-y-2 text-sm">
           <li>
             <Link

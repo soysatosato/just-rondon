@@ -70,7 +70,7 @@ export default async function InstagramLinksPage() {
       <p className="text-xs font-bold tracking-widest text-muted-foreground">
         JUST RONDON on Instagram
       </p>
-      <h1 className="mt-1 text-2xl font-semibold">Instagramで紹介した記事</h1>
+      <h1 className="mt-1 heading-page">Instagramで紹介した記事</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         投稿の続きは、ここから記事の全文で読めます。新しい投稿が上です。
       </p>

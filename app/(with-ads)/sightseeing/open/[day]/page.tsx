@@ -127,7 +127,7 @@ function SpotSection({
 }) {
   return (
     <section aria-labelledby={id} className="mt-10">
-      <h2 id={id} className="text-xl font-bold md:text-2xl">
+      <h2 id={id} className="heading-section">
         {title}
       </h2>
       {lead && (
@@ -172,7 +172,7 @@ export default async function OpenDayPageView({
       <Breadcrumbs path="/sightseeing" current={page.name} />
 
       <header className="mt-6 space-y-3">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">{page.h1}</h1>
+        <h1 className="heading-page">{page.h1}</h1>
         <p className="text-base leading-relaxed text-body">
           {`${page.short}に休む・見学できない所は${closed.length}か所あります(${namesOf(closed, 3)}など)。${namesOf(staples, 4)}は${page.short}も開いています。休みの曜日を公式サイトで確かめた${spots.length}か所から並べています。`}
         </p>
@@ -238,7 +238,7 @@ export default async function OpenDayPageView({
       </p>
 
       <section aria-labelledby="notes" className="mt-10">
-        <h2 id="notes" className="text-xl font-bold md:text-2xl">
+        <h2 id="notes" className="heading-section">
           {page.short}に気をつけること
         </h2>
         <ul className="mt-3 space-y-3">
@@ -269,7 +269,7 @@ export default async function OpenDayPageView({
       >
         <h2
           id="about-list"
-          className="text-sm font-semibold text-body"
+          className="heading-box text-body"
         >
           この一覧について
         </h2>

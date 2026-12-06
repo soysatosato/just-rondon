@@ -133,7 +133,7 @@ function MusicalPosterCard({ musical }: { musical: BrowseMusical }) {
           <div className="mb-1.5 sm:hidden">
             <RecommendStars level={musical.recommendLevel} />
           </div>
-          <h3 className="line-clamp-2 text-base font-bold leading-snug drop-shadow sm:text-lg">
+          <h3 className="line-clamp-2 heading-box drop-shadow">
             {musical.name}
           </h3>
           <p className="mt-0.5 line-clamp-1 text-xs text-white/85">{musical.engName}</p>
@@ -418,7 +418,7 @@ export default function MusicalHomePage({
           <section>
             <div className="mb-5 flex items-end justify-between">
               <div>
-                <h2 className="flex items-center gap-2 text-xl font-bold sm:text-2xl">
+                <h2 className="flex items-center gap-2 heading-section">
                   <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
                   必見・Must See ミュージカル
                 </h2>
@@ -449,7 +449,7 @@ export default function MusicalHomePage({
         <section>
           <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="flex items-center gap-2 text-xl font-bold sm:text-2xl">
+              <h2 className="flex items-center gap-2 heading-section">
                 <BookOpen className="h-5 w-5 text-primary" />
                 全ミュージカル一覧
               </h2>

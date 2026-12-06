@@ -29,7 +29,7 @@ export function MuseumTrivia({
         <span className="inline-block rounded-full bg-amber-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Trivia
         </span>
-        <h2 className="mt-3 text-2xl font-bold tracking-tight">
+        <h2 className="mt-3 heading-section">
           知っていると見え方が変わる話
         </h2>
       </div>

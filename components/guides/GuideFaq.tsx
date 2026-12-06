@@ -17,7 +17,7 @@ import type { GuideFaqItem } from "./types";
 export default function GuideFaq({ items }: { items: GuideFaqItem[] }) {
   return (
     <section className="mt-12 space-y-4">
-      <h2 className="text-lg font-semibold">よくある質問</h2>
+      <h2 className="heading-sub">よくある質問</h2>
 
       <div className="space-y-3">
         {items.map((item) => (

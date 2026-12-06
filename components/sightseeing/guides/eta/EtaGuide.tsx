@@ -85,7 +85,7 @@ export default function EtaGuide() {
 
       {/* ------------------------------------------------ ヒーロー */}
       <header className="mt-6">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {etaMeta.title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -323,7 +323,7 @@ export default function EtaGuide() {
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-bold leading-snug text-foreground">
+                  <h3 className="heading-box text-foreground">
                     {step.title}
                   </h3>
                   <p className="mt-1 font-mono text-xs text-muted-foreground">
@@ -384,14 +384,14 @@ export default function EtaGuide() {
           </ul>
 
           <div className="mt-5 rounded-xl border border-border p-4">
-            <h3 className="text-sm font-semibold text-foreground">
+            <h3 className="heading-box text-foreground">
               {etaQuestions.criminal.title}
             </h3>
             <MarkdownBody>{etaQuestions.criminal.body}</MarkdownBody>
           </div>
 
           <div className="mt-4 rounded-xl border border-border p-4">
-            <h3 className="text-sm font-semibold text-foreground">
+            <h3 className="heading-box text-foreground">
               {etaQuestions.address.title}
             </h3>
             <p className="mt-1 text-sm text-body">
@@ -699,7 +699,7 @@ export default function EtaGuide() {
       <GuideSources sources={etaSources} dataAsOf={etaMeta.dataAsOf} />
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">ほかの旅行ガイド</h2>
+        <h2 className="heading-sub">ほかの旅行ガイド</h2>
         <div className="mt-4 space-y-3">
           {relatedGuides.map((g) => (
             <Link key={g.slug} href={travelGuidePath(g.slug)} className="block">
@@ -722,7 +722,7 @@ export default function EtaGuide() {
       </section>
 
       <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">
@@ -758,7 +758,7 @@ function Section({
 
   return (
     <section id={id} className="scroll-mt-20">
-      <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-bold text-foreground">
+      <h2 className="mb-4 flex items-baseline gap-2.5 heading-section text-foreground">
         <span className="text-base font-bold text-emerald-700 dark:text-emerald-400">
           {n}
         </span>

@@ -69,7 +69,7 @@ export default function ArticleLayout({
             {strings.chapterLabel(position)}
           </p>
         )}
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {article.title}
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -114,7 +114,7 @@ export default function ArticleLayout({
       <div className="space-y-8">
         {openSections.map((section, i) => (
           <GuideSectionCard key={section.title}>
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="heading-sub text-foreground">
               {i + 1}. {section.title}
             </h2>
             {section.subtitle && (

@@ -68,7 +68,7 @@ export default function RestaurantCard({
           />
 
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-bold leading-snug">
+            <h3 className="heading-sub">
               {restaurant.name}
             </h3>
             {restaurant.bookingRequired && (

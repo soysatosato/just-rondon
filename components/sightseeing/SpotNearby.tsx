@@ -58,7 +58,7 @@ export default function SpotNearby({
   return (
     <section id={id} className="scroll-mt-24 space-y-6">
       <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+        <h2 className="heading-section">
           {name}の周辺で一緒に回れるスポット
         </h2>
         {nearby.length > 0 && (
@@ -138,7 +138,7 @@ export default function SpotNearby({
 
       {related.length > 0 && (
         <div className="space-y-2">
-          <h3 className="text-base font-semibold tracking-tight">
+          <h3 className="heading-box">
             ほかの{categoryLabel(category)}のスポット
           </h3>
           <ul className="flex flex-wrap gap-2">

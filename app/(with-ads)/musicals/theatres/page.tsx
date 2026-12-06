@@ -50,7 +50,7 @@ export default async function TheatresHubPage() {
             <Theater className="h-3.5 w-3.5" />
             劇場ガイド
           </span>
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+          <h1 className="mt-4 heading-page">
             ウエストエンドの劇場
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -93,7 +93,7 @@ export default async function TheatresHubPage() {
                 )}
 
                 <div className="flex flex-1 flex-col p-4">
-                  <h2 className="text-base font-bold leading-snug">
+                  <h2 className="heading-box">
                     {theatre.name}
                   </h2>
                   <p className="mt-0.5 text-xs text-muted-foreground">

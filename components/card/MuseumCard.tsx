@@ -15,7 +15,7 @@ export default function MuseumCard({ museum }: props) {
           <ImageCarousel images={image} name={name} />
         </div>
         <div className="flex justify-between items-center">
-          <h3 className="text-sm font-semibold mt-1">
+          <h3 className="heading-box mt-1">
             {name.substring(0, 30)}
           </h3>
         </div>

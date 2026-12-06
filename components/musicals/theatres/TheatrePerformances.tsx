@@ -34,7 +34,7 @@ export default function TheatrePerformances({
 
   return (
     <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-      <h2 className="mb-2 text-xl font-semibold sm:text-2xl">
+      <h2 className="mb-2 heading-section">
         この劇場の直近の公演
       </h2>
       <p className="mb-6 text-sm text-muted-foreground">

@@ -25,7 +25,7 @@ export default function BeyondStayAndNight({ data }: { data: StayAndNight }) {
 
   return (
     <section className="mb-8 rounded-xl border border-neutral-300 bg-card p-5 shadow-sm dark:border-neutral-700">
-      <h2 className="text-base font-bold">宿と夜</h2>
+      <h2 className="heading-box">宿と夜</h2>
 
       <dl className="mt-4 grid gap-4 sm:grid-cols-2">
         {rows.map((row) => (

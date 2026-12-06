@@ -93,7 +93,7 @@ export default async function TweetsPage() {
 
   return (
     <div className="container mx-auto max-w-2xl px-4 py-10">
-      <h1 className="mb-1 text-2xl font-bold">ツイート下書き</h1>
+      <h1 className="mb-1 heading-page">ツイート下書き</h1>
       <p className="mb-6 text-sm text-muted-foreground">
         未投稿 {drafts.length} 件。コピーしてXに投稿したら「投稿済みにする」を押してください。
       </p>
@@ -107,7 +107,7 @@ export default async function TweetsPage() {
       </div>
       {waiting.length > 0 && (
         <section className="mt-10">
-          <h2 className="mb-1 border-b pb-2 text-lg font-semibold">
+          <h2 className="mb-1 border-b pb-2 heading-sub">
             記事の公開待ち({waiting.length})
           </h2>
           <p className="mb-4 text-sm text-muted-foreground">

@@ -174,7 +174,7 @@ export default function SalaryCalculatorPage() {
               className="scroll-mt-6 border-neutral-300 bg-card shadow-sm dark:border-neutral-700"
             >
               <CardContent className="space-y-2 p-6">
-                <h2 className="text-lg font-semibold md:text-xl">{section.title}</h2>
+                <h2 className="heading-sub">{section.title}</h2>
                 <MarkdownBody>{section.body}</MarkdownBody>
               </CardContent>
             </Card>
@@ -185,7 +185,7 @@ export default function SalaryCalculatorPage() {
       <GuideFaq items={SALARY_FAQ} />
 
       <section className="mt-12 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           税率と閾値の出典
         </h2>
         <ul className="mt-3 space-y-2 text-sm">
@@ -215,7 +215,7 @@ export default function SalaryCalculatorPage() {
       </p>
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">手取りとあわせて読むガイド</h2>
+        <h2 className="heading-sub">手取りとあわせて読むガイド</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {RELATED.map((item) => (
             <Link key={item.href} href={item.href} className="block">

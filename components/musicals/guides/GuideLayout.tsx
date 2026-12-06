@@ -54,7 +54,7 @@ export default async function GuideLayout({
       />
 
       <header className="space-y-3">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {article.title}
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -75,7 +75,7 @@ export default async function GuideLayout({
 
       {article.atAGlance && article.atAGlance.length > 0 && (
         <section className="mb-8 overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700">
-          <h2 className="border-b border-neutral-300 bg-muted px-4 py-2 text-sm font-semibold dark:border-neutral-700">
+          <h2 className="border-b border-neutral-300 bg-muted px-4 py-2 heading-box dark:border-neutral-700">
             要点
           </h2>
           <dl className="divide-y divide-border">
@@ -109,7 +109,7 @@ export default async function GuideLayout({
       <div className="mt-8 space-y-8">
         {article.sections.map((section, i) => (
           <GuideSectionCard key={section.id} id={section.id}>
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="heading-sub text-foreground">
               {i + 1}. {section.title}
             </h2>
             {section.subtitle && (
@@ -151,7 +151,7 @@ export default async function GuideLayout({
         今の関心と関係ない記事が混ざる。
       */}
       <section className="mt-12 space-y-6">
-        <h2 className="text-lg font-semibold">ほかの観劇ガイド</h2>
+        <h2 className="heading-sub">ほかの観劇ガイド</h2>
         {MUSICAL_GUIDE_CATEGORY_ORDER.map((category) => {
           const others = guidesByCategory(category).filter(
             (g) => g.slug !== article.slug,
@@ -160,7 +160,7 @@ export default async function GuideLayout({
 
           return (
             <div key={category} className="space-y-3">
-              <h3 className="text-sm font-semibold text-muted-foreground">
+              <h3 className="heading-box text-muted-foreground">
                 {MUSICAL_GUIDE_CATEGORY_LABELS[category]}
               </h3>
               {others.map((g) => (
@@ -187,7 +187,7 @@ export default async function GuideLayout({
 
       {topMusicals.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-lg font-semibold">人気ミュージカルをチェック</h2>
+          <h2 className="heading-sub">人気ミュージカルをチェック</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             観劇前にあらすじや曲を予習しておくと、当日の理解がぐっと深まります。
           </p>
@@ -219,7 +219,7 @@ export default async function GuideLayout({
       )}
 
       <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">

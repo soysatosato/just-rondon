@@ -27,7 +27,7 @@ export default function TheatreNotes({
     if (!notes) return null;
     return (
       <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-        <h2 className="mb-4 text-xl font-semibold sm:text-2xl">
+        <h2 className="mb-4 heading-section">
           この劇場で知っておきたいこと
         </h2>
         <Prose>{notes}</Prose>
@@ -69,7 +69,7 @@ function SectionHeading({
   children: React.ReactNode;
 }) {
   return (
-    <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold sm:text-2xl">
+    <h2 className="mb-4 flex items-center gap-2 heading-section">
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
         <Icon size={16} />
       </span>

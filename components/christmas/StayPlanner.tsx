@@ -97,7 +97,7 @@ function Group({
   if (stays.length === 0) return null;
   return (
     <div>
-      <h3 className="flex items-center gap-1.5 text-sm font-bold text-foreground">
+      <h3 className="flex items-center gap-1.5 heading-box text-foreground">
         <Icon className="h-4 w-4" aria-hidden="true" />
         {title}({stays.length})
       </h3>
@@ -238,7 +238,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
               result.closures.length > 0 ||
               result.longTerm.length > 0) && (
               <div className="rounded-xl border border-danger-border bg-danger-surface p-4">
-                <h3 className="flex items-center gap-1.5 text-sm font-bold text-danger-foreground">
+                <h3 className="flex items-center gap-1.5 heading-box text-danger-foreground">
                   <TriangleAlert className="h-4 w-4" aria-hidden="true" />
                   この日程で気をつける日
                 </h3>

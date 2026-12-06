@@ -127,7 +127,7 @@ function RoutePanel({
   return (
     <div className="space-y-4">
       <div>
-        <h3 className="text-lg font-semibold tracking-tight">
+        <h3 className="heading-sub">
           {route.label}で回るなら
         </h3>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

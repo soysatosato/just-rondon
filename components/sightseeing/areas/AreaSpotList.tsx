@@ -25,7 +25,7 @@ export default function AreaSpotList({
 
   return (
     <section id="spots" className="mt-12 scroll-mt-24">
-      <h2 className="text-lg font-semibold">
+      <h2 className="heading-sub">
         {areaLabel}のスポット一覧
         <span className="ml-2 text-sm font-normal text-muted-foreground">
           {spots.length}件
@@ -57,7 +57,7 @@ export default function AreaSpotList({
                     必見
                   </span>
                 )}
-                <h3 className="text-sm font-semibold leading-snug text-foreground">
+                <h3 className="heading-box text-foreground">
                   {spot.name}
                 </h3>
               </div>

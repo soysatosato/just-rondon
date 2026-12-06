@@ -69,7 +69,7 @@ export default function MuseumVisitFlow({
         <span className="inline-block rounded-full bg-sky-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Route
         </span>
-        <h2 className="mt-3 text-2xl font-bold tracking-tight">
+        <h2 className="mt-3 heading-section">
           着いてからの歩き方
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -96,7 +96,7 @@ export default function MuseumVisitFlow({
                   {style.label}
                 </span>
               </div>
-              <h3 className="mt-1 text-base font-semibold tracking-tight">
+              <h3 className="mt-1 heading-box">
                 {step.title}
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

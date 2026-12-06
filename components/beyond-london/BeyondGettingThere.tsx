@@ -99,7 +99,7 @@ export default function BeyondGettingThere({
       </div>
 
       <div className="rounded-xl border border-neutral-300 bg-card p-5 shadow-sm dark:border-neutral-700">
-        <h2 className="text-base font-bold">行き方</h2>
+        <h2 className="heading-box">行き方</h2>
 
         {/* 駅 → 所要 → 運賃。読者が順に決めることの順に並べる。 */}
         <div className="mt-4 space-y-4">
@@ -169,7 +169,7 @@ export default function BeyondGettingThere({
       </div>
 
       <div className="rounded-xl border border-neutral-300 bg-card p-5 shadow-sm dark:border-neutral-700">
-        <h2 className="text-base font-bold">着いてから</h2>
+        <h2 className="heading-box">着いてから</h2>
 
         <div
           className={`mt-3 text-sm leading-relaxed text-body ${TIGHT}`}

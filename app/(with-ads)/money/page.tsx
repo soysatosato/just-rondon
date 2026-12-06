@@ -165,7 +165,7 @@ export default function MoneyHubPage() {
       <Breadcrumbs path="/money" />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           イギリスの銀行口座と送金ガイド
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -253,7 +253,7 @@ export default function MoneyHubPage() {
 
       <section aria-labelledby="find-your-stage" className="space-y-5">
         <div className="space-y-2">
-          <h2 id="find-your-stage" className="text-xl font-bold md:text-2xl">
+          <h2 id="find-your-stage" className="heading-section">
             自分の状況を選んでください
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -288,7 +288,7 @@ export default function MoneyHubPage() {
       <AdSenseUnit slot={AD_SLOTS.listing} className="my-10" />
 
       <section aria-labelledby="at-a-glance" className="space-y-4">
-        <h2 id="at-a-glance" className="text-xl font-bold md:text-2xl">
+        <h2 id="at-a-glance" className="heading-section">
           銀行と送金の早見表
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
@@ -326,7 +326,7 @@ ${TRANSFER_SERVICES.map(
 
       <section aria-labelledby="all-guides" className="space-y-8">
         <div className="space-y-2">
-          <h2 id="all-guides" className="text-xl font-bold md:text-2xl">
+          <h2 id="all-guides" className="heading-section">
             お金・銀行ガイド一覧
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -342,7 +342,7 @@ ${TRANSFER_SERVICES.map(
 
           return (
             <div key={category} className="space-y-3">
-              <h3 className="text-base font-semibold text-body">
+              <h3 className="heading-box text-body">
                 {MONEY_CATEGORY_LABELS[category]}
               </h3>
               <div className="space-y-3">
@@ -376,7 +376,7 @@ ${TRANSFER_SERVICES.map(
       <GuideFaq items={FAQ_ITEMS} />
 
       <div className="mt-10 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           渡英直後に、あわせて片づけること
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

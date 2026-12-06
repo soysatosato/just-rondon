@@ -49,7 +49,7 @@ export default function BluePlaquesHubPage() {
         <p className="text-sm font-medium tracking-wide text-sky-700 dark:text-sky-300 mb-2">
           Blue Plaque Tour in London
         </p>
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-snug mb-4">
+        <h1 className="heading-page mb-4">
           ロンドン ブループラーク巡りガイド
         </h1>
         <div className="space-y-3 text-muted-foreground leading-relaxed">
@@ -127,7 +127,7 @@ export default function BluePlaquesHubPage() {
       </section>
 
       <section className="mt-12 space-y-4">
-        <h2 className="text-xl font-semibold flex items-center gap-2">
+        <h2 className="heading-section flex items-center gap-2">
           <Landmark className="h-5 w-5 text-sky-500" />
           プラークを巡る前に
         </h2>

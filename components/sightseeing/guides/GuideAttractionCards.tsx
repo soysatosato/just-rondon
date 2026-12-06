@@ -23,7 +23,7 @@ export default async function GuideAttractionCards({
 
   return (
     <section className="mt-12">
-      <h2 className="text-lg font-semibold">{heading}</h2>
+      <h2 className="heading-sub">{heading}</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         料金・所要時間・行き方は、それぞれの詳細ページにまとめています。
       </p>

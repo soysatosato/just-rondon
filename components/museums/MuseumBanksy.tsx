@@ -124,7 +124,7 @@ export default function MuseumBanksy() {
           <span className="inline-block rounded-full bg-rose-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Who Is Banksy
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
+          <h2 className="mt-3 heading-section">
             バンクシーとは
           </h2>
         </div>
@@ -210,7 +210,7 @@ export default function MuseumBanksy() {
           <span className="inline-block rounded-full bg-sky-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Map
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
+          <h2 className="mt-3 heading-section">
             地図で見る
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
@@ -235,7 +235,7 @@ export default function MuseumBanksy() {
               <span className="inline-block rounded-full bg-emerald-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
                 {area.name}
               </span>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight">
+              <h2 className="mt-3 heading-section">
                 {area.name}の{items.length}点
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
@@ -281,7 +281,7 @@ export default function MuseumBanksy() {
                       </div>
 
                       <div>
-                        <h3 className="text-lg font-bold tracking-tight">
+                        <h3 className="heading-sub">
                           {art.engName}
                         </h3>
                         <p className="text-sm text-muted-foreground">
@@ -331,7 +331,7 @@ export default function MuseumBanksy() {
           <span className="inline-block rounded-full bg-amber-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Before You Go
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
+          <h2 className="mt-3 heading-section">
             見に行く前に知っておくこと
           </h2>
         </div>
@@ -373,7 +373,7 @@ export default function MuseumBanksy() {
           <span className="inline-block rounded-full bg-violet-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Why They Disappear
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
+          <h2 className="mt-3 heading-section">
             なぜ作品は消えるのか
           </h2>
         </div>
@@ -411,7 +411,7 @@ export default function MuseumBanksy() {
           <span className="inline-block rounded-full bg-slate-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             FAQ
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">よくある質問</h2>
+          <h2 className="mt-3 heading-section">よくある質問</h2>
         </div>
         {/* 開閉は details/summary。閉じていても答えが DOM にあり、Google が
             本文として読める(理由は components/guides/GuideFaq.tsx)。 */}
@@ -438,7 +438,7 @@ export default function MuseumBanksy() {
 
       {/* 締め */}
       <section className="rounded-2xl border border-border bg-gradient-to-br from-indigo-50 via-background to-sky-50 p-8 text-center dark:from-indigo-950/30 dark:via-background dark:to-sky-950/20">
-        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+        <h2 className="heading-section">
           屋内のアートも見るなら
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">

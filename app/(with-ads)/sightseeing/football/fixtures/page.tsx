@@ -109,7 +109,7 @@ export default function FootballFixturesPage() {
       <Breadcrumbs path={FOOTBALL_BASE} current="試合日程" />
 
       <header className="mt-6 space-y-3">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           ロンドンのプレミアリーグ日程
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -127,7 +127,7 @@ export default function FootballFixturesPage() {
         aria-labelledby="when-confirmed"
         className="mt-8 rounded-2xl border border-border bg-neutral-50 p-4 dark:bg-neutral-900/60 sm:p-5"
       >
-        <h2 id="when-confirmed" className="text-lg font-bold">
+        <h2 id="when-confirmed" className="heading-sub">
           日時はいつ決まるか
         </h2>
         <ul className="mt-3 space-y-2 text-sm leading-relaxed text-body">
@@ -162,7 +162,7 @@ export default function FootballFixturesPage() {
 
         {remaining.length > 0 && (
           <>
-            <h3 className="mt-4 text-sm font-bold">これからの発表予定(公式)</h3>
+            <h3 className="mt-4 heading-box">これからの発表予定(公式)</h3>
             <table className="mt-2 w-full text-sm">
               <thead>
                 <tr className="border-b border-neutral-300 text-left text-xs text-muted-foreground dark:border-neutral-700">
@@ -208,7 +208,7 @@ export default function FootballFixturesPage() {
       <AdSenseUnit slot={AD_SLOTS.inArticle} className="my-10" />
 
       <section aria-labelledby="how-to-read" className="mt-10 space-y-3">
-        <h2 id="how-to-read" className="text-xl font-bold md:text-2xl">
+        <h2 id="how-to-read" className="heading-section">
           表の見方
         </h2>
         <ul className="space-y-3 text-sm leading-relaxed text-body">
@@ -244,7 +244,7 @@ export default function FootballFixturesPage() {
       </section>
 
       <section aria-labelledby="not-listed" className="mt-10 space-y-3">
-        <h2 id="not-listed" className="text-xl font-bold md:text-2xl">
+        <h2 id="not-listed" className="heading-section">
           このページに載せていない試合
         </h2>
         <p className="text-sm leading-relaxed text-body">
@@ -260,7 +260,7 @@ export default function FootballFixturesPage() {
         aria-labelledby="sources"
         className="mt-10 rounded-xl border border-border bg-muted p-5"
       >
-        <h2 id="sources" className="text-sm font-semibold text-body">
+        <h2 id="sources" className="heading-box text-body">
           このページの日程について
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-body">

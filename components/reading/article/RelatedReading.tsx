@@ -33,7 +33,7 @@ export default function RelatedReading({
     <section aria-labelledby="related-reading">
       <h2
         id="related-reading"
-        className="text-lg font-bold tracking-tight text-foreground sm:text-xl"
+        className="heading-sub text-foreground"
       >
         関連する読み物
       </h2>

@@ -112,7 +112,7 @@ export default async function PlanPage() {
           <CalendarRange className="h-3 w-3" aria-hidden />
           Trip Planner
         </span>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="mt-4 heading-page">
           ロンドンの旅行プランを作る
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground print:hidden">
@@ -128,7 +128,7 @@ export default async function PlanPage() {
       <PlanBuilder spots={spots} />
 
       <section className="mt-12 max-w-3xl print:hidden">
-        <h2 className="text-base font-bold tracking-tight">
+        <h2 className="heading-box">
           この道具でできること
         </h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -158,7 +158,7 @@ export default async function PlanPage() {
         概算を乗換案内の代わりに使われる。
       */}
       <section className="mt-6 max-w-3xl space-y-3 rounded-2xl border border-border bg-muted/30 p-5 text-sm leading-relaxed text-muted-foreground print:hidden">
-        <h2 className="text-base font-bold tracking-tight text-foreground">
+        <h2 className="heading-box text-foreground">
           この数字の作り方
         </h2>
         <p>

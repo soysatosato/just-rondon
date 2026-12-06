@@ -61,7 +61,7 @@ export default function SouvenirCard({ souvenir }: { souvenir: Souvenir }) {
           />
 
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <h3 className="text-lg font-bold leading-snug">
+            <h3 className="heading-sub">
               <Link
                 href={souvenirPath(souvenir.slug)}
                 className="hover:text-sky-700 hover:underline dark:hover:text-sky-300"

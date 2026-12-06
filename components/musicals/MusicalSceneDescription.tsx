@@ -66,7 +66,7 @@ export default function MusicalSceneDescription({
   return (
     <section className="space-y-8">
       <div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground leading-snug">
+        <h2 className="heading-section text-foreground">
           {storyHref ? `${name} の見どころ` : `${name} のあらすじと見どころ`}
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -103,7 +103,7 @@ export default function MusicalSceneDescription({
 
       {characters.length > 0 && (
         <div>
-          <h3 className="flex items-center gap-2 text-lg font-bold text-foreground">
+          <h3 className="flex items-center gap-2 heading-sub text-foreground">
             <Users className="h-4 w-4 text-primary" />
             主な登場人物
           </h3>
@@ -130,7 +130,7 @@ export default function MusicalSceneDescription({
 
       {appeals.length > 0 && (
         <div>
-          <h3 className="flex items-center gap-2 text-lg font-bold text-foreground">
+          <h3 className="flex items-center gap-2 heading-sub text-foreground">
             <Sparkles className="h-4 w-4 text-primary" />
             この作品の見どころ
           </h3>

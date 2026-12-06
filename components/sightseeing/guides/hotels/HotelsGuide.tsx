@@ -119,7 +119,7 @@ export default async function HotelsGuide() {
       />
 
       <header className="mt-6">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {hotelsMeta.title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -167,7 +167,7 @@ export default async function HotelsGuide() {
                   {p.n}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-bold text-foreground">
+                  <h3 className="heading-box text-foreground">
                     {p.title}
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed text-body">
@@ -289,7 +289,7 @@ export default async function HotelsGuide() {
           </ul>
 
           <div className="mt-5 rounded-xl border border-border p-5">
-            <h3 className="text-base font-bold text-foreground">
+            <h3 className="heading-box text-foreground">
               {hubPremierInn.title}
             </h3>
             <MarkdownBody>{hubPremierInn.body}</MarkdownBody>
@@ -390,7 +390,7 @@ export default async function HotelsGuide() {
             渡せば Booking.com 以外の予約サイトでも使える。
           */}
           <div className="mt-5 rounded-xl border border-success-border bg-success-surface p-4 sm:p-5">
-            <h3 className="text-base font-bold text-foreground">
+            <h3 className="heading-box text-foreground">
               予約サイトでチェックする英語
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-body">
@@ -425,7 +425,7 @@ export default async function HotelsGuide() {
         {/* --------------------------------------------- 5. 予約 */}
         <Section n={5} id="booking">
           <div className="rounded-xl border border-border p-5">
-            <h3 className="text-base font-bold text-foreground">
+            <h3 className="heading-box text-foreground">
               {booking.timing.title}
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-body">
@@ -498,7 +498,7 @@ export default async function HotelsGuide() {
       <GuideSources sources={hotelsSources} dataAsOf={hotelsMeta.dataAsOf} />
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">ほかの旅行ガイド</h2>
+        <h2 className="heading-sub">ほかの旅行ガイド</h2>
         <div className="mt-4 space-y-3">
           {relatedGuides.map((g) => (
             <Link key={g.slug} href={travelGuidePath(g.slug)} className="block">
@@ -521,7 +521,7 @@ export default async function HotelsGuide() {
       </section>
 
       <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">
@@ -557,7 +557,7 @@ function Section({
 
   return (
     <section id={id} className="scroll-mt-20">
-      <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-bold text-foreground">
+      <h2 className="mb-4 flex items-baseline gap-2.5 heading-section text-foreground">
         <span className="text-base font-bold text-emerald-700 dark:text-emerald-400">
           {n}
         </span>
@@ -614,7 +614,7 @@ function AreaCard({
       )}
       <div className="p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h3 className="flex items-baseline gap-2 text-base font-bold text-foreground">
+          <h3 className="flex items-baseline gap-2 heading-box text-foreground">
             <span
               aria-hidden
               className="inline-flex h-6 w-6 flex-none items-center justify-center rounded-full bg-emerald-700 text-xs font-semibold text-white"

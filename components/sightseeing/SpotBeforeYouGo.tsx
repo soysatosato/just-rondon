@@ -52,7 +52,7 @@ export default function SpotBeforeYouGo({
 
   return (
     <section id={id} className="scroll-mt-24 space-y-6">
-      <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+      <h2 className="heading-section">
         行く前に知っておきたいこと
       </h2>
 
@@ -62,7 +62,7 @@ export default function SpotBeforeYouGo({
           className="scroll-mt-24 rounded-2xl border border-border p-4 sm:p-5"
         >
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-semibold tracking-tight">
+            <h3 className="heading-box">
               チケットと予約
             </h3>
             <span
@@ -92,7 +92,7 @@ export default function SpotBeforeYouGo({
 
       {onSite.length > 0 && (
         <div className="space-y-2">
-          <h3 className="text-base font-semibold tracking-tight">
+          <h3 className="heading-box">
             当日に知っておくこと
           </h3>
           <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed marker:text-muted-foreground/60">
@@ -106,7 +106,7 @@ export default function SpotBeforeYouGo({
       {stories.map((story) => (
         <div key={story.id} className="space-y-2">
           {story.heading?.trim() && (
-            <h3 className="text-base font-semibold tracking-tight">
+            <h3 className="heading-box">
               {story.heading.trim()}
             </h3>
           )}

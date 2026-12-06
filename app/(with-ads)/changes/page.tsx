@@ -55,7 +55,7 @@ export default async function ChangesHubPage() {
         <p className="border-b border-foreground/20 py-2 font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           What Changed in London
         </p>
-        <h1 className="pt-6 text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl dark:text-white">
+        <h1 className="pt-6 heading-page dark:text-white">
           今月変わったロンドン
         </h1>
         <p className="mt-5 max-w-[42rem] text-sm leading-[2] text-muted-foreground dark:text-neutral-400">
@@ -97,7 +97,7 @@ export default async function ChangesHubPage() {
             <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
               Coming Up
             </p>
-            <h2 className="mt-1.5 text-lg font-bold tracking-tight sm:text-xl dark:text-white">
+            <h2 className="mt-1.5 heading-sub dark:text-white">
               これから変わること
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground dark:text-neutral-400">

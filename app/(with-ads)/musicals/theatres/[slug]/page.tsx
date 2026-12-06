@@ -91,7 +91,7 @@ export default async function TheatreDetailPage({
             <Theater className="h-3.5 w-3.5" />
             ウエストエンドの劇場
           </span>
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+          <h1 className="mt-4 heading-page">
             {theatre.name}
           </h1>
           <p className="mt-1 text-base text-muted-foreground">
@@ -147,7 +147,7 @@ export default async function TheatreDetailPage({
 
         {onShow.length > 0 && (
           <section className="space-y-4">
-            <h2 className="text-xl font-semibold sm:text-2xl">
+            <h2 className="heading-section">
               この劇場で上演中の作品
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -213,7 +213,7 @@ export default async function TheatreDetailPage({
         />
 
         <section className="space-y-2">
-          <h2 className="text-xl font-semibold sm:text-2xl">場所</h2>
+          <h2 className="heading-section">場所</h2>
           <Card className="rounded-2xl border-border shadow-sm">
             <CardContent className="p-4">
               <LazyPropertyMap lat={theatre.lat} lng={theatre.lng} />
@@ -223,7 +223,7 @@ export default async function TheatreDetailPage({
 
         {pastShows.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold sm:text-2xl">
+            <h2 className="heading-section">
               この劇場で扱っている作品
             </h2>
             <p className="text-sm text-muted-foreground">

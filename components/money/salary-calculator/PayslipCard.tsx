@@ -100,7 +100,7 @@ export default function PayslipCard({
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="text-base font-bold tracking-tight">{VIEW_TITLE[view]}</h3>
+        <h3 className="heading-box">{VIEW_TITLE[view]}</h3>
         <p className="font-mono text-xs text-muted-foreground">
           Tax code {result.taxCodeUsed} · NI letter {overStatePensionAge ? "C" : "A"}
         </p>

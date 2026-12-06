@@ -73,7 +73,7 @@ export default function MusicalStoryArticle({
         <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Story
         </span>
-        <h1 className="text-3xl font-extrabold leading-snug tracking-tight sm:text-4xl">
+        <h1 className="heading-page">
           {facts.name} のあらすじ
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -144,7 +144,7 @@ export default function MusicalStoryArticle({
                 key={item.title}
                 className="border-border p-5 shadow-none"
               >
-                <h3 className="text-sm font-bold text-foreground">
+                <h3 className="heading-box text-foreground">
                   {item.title}
                 </h3>
                 <MarkdownBody className="text-muted-foreground">
@@ -194,7 +194,7 @@ export default function MusicalStoryArticle({
             <p className="text-eyebrow font-semibold uppercase text-primary">
               {act.period}
             </p>
-            <h2 className="mt-1 text-2xl font-extrabold text-foreground sm:text-3xl">
+            <h2 className="mt-1 heading-section text-foreground">
               {act.label}のあらすじ
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -205,7 +205,7 @@ export default function MusicalStoryArticle({
           <div className="mt-6 space-y-8">
             {act.scenes.map((scene) => (
               <div key={scene.title}>
-                <h3 className="text-lg font-bold text-foreground">
+                <h3 className="heading-sub text-foreground">
                   {scene.title}
                 </h3>
                 <MarkdownBody className="text-base leading-loose">
@@ -264,7 +264,7 @@ export default function MusicalStoryArticle({
                 key={item.title}
                 className="border-l-2 border-destructive/40 pl-4 sm:pl-5"
               >
-                <h3 className="text-sm font-bold text-foreground">
+                <h3 className="heading-box text-foreground">
                   {item.title}
                 </h3>
                 <MarkdownBody className="text-muted-foreground">
@@ -328,7 +328,7 @@ export default function MusicalStoryArticle({
           <nav aria-labelledby="other-stories" className="pt-4">
             <h2
               id="other-stories"
-              className="text-sm font-bold text-foreground"
+              className="heading-box text-foreground"
             >
               ほかの作品のあらすじ
             </h2>
@@ -379,7 +379,7 @@ function SectionHeading({
   children: React.ReactNode;
 }) {
   return (
-    <h2 className="flex items-center gap-2 text-xl font-extrabold text-foreground sm:text-2xl">
+    <h2 className="flex items-center gap-2 heading-section text-foreground">
       <span className="text-primary">{icon}</span>
       {children}
     </h2>
@@ -419,7 +419,7 @@ function StoryToc({ story }: { story: MusicalStory }) {
       aria-label="目次"
       className="mt-8 rounded-xl border border-border bg-muted p-5"
     >
-      <h2 className="text-sm font-semibold text-body">
+      <h2 className="heading-box text-body">
         目次
       </h2>
       <ul className="mt-3 list-none space-y-2 border-l border-neutral-300 pl-4 dark:border-neutral-700">

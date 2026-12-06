@@ -173,7 +173,7 @@ export default function PageCommentSection({
     return (
       <section className="mt-12 flex flex-col gap-3 rounded-xl border border-dashed border-neutral-300 p-4 dark:border-neutral-700 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="min-w-0">
-          <h2 className="text-base font-semibold">{heading}</h2>
+          <h2 className="heading-box">{heading}</h2>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             {prompt}
           </p>
@@ -192,7 +192,7 @@ export default function PageCommentSection({
 
   return (
     <section className="mt-12">
-      <h2 className="text-lg font-semibold">{heading}</h2>
+      <h2 className="heading-sub">{heading}</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         {prompt}
       </p>

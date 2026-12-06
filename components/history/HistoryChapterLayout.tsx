@@ -95,7 +95,7 @@ export default function HistoryChapterLayout({
             </span>
           </div>
 
-          <h1 className="mt-4 text-2xl font-black leading-tight tracking-tight sm:text-4xl">
+          <h1 className="mt-4 heading-page">
             {chapter.title}
           </h1>
           <p className="mt-2 text-eyebrow font-bold uppercase text-white/40">
@@ -120,7 +120,7 @@ export default function HistoryChapterLayout({
           <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
           Still here today
         </p>
-        <h2 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
+        <h2 className="mt-2 heading-sub">
           今のロンドンに残っているもの
         </h2>
 
@@ -160,7 +160,7 @@ export default function HistoryChapterLayout({
       <div className="mt-8 space-y-8">
         {chapter.sections.map((section, i) => (
           <GuideSectionCard key={section.id} id={section.id}>
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="heading-sub text-foreground">
               {i + 1}. {section.title}
             </h2>
             {section.subtitle && (
@@ -212,7 +212,7 @@ export default function HistoryChapterLayout({
           <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
           Timeline
         </p>
-        <h2 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
+        <h2 className="mt-2 heading-sub">
           この章の年表
         </h2>
         <p className="mt-1.5 font-serif text-xs tabular-nums text-muted-foreground">
@@ -252,7 +252,7 @@ export default function HistoryChapterLayout({
           <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
           Where to stand
         </p>
-        <h2 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
+        <h2 className="mt-2 heading-sub">
           この章に立てる場所
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -272,7 +272,7 @@ export default function HistoryChapterLayout({
                     {i + 1}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-base font-bold leading-snug tracking-tight">
+                    <h3 className="heading-box">
                       {place.name}
                     </h3>
                     <p className="mt-0.5 text-eyebrow uppercase text-muted-foreground">
@@ -341,7 +341,7 @@ export default function HistoryChapterLayout({
 
       {chapter.japanLink && (
         <section className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900/60 sm:p-6">
-          <h2 className="text-sm font-bold text-slate-700 dark:text-slate-300">
+          <h2 className="heading-box text-slate-700 dark:text-slate-300">
             同じころ、日本では
           </h2>
           <div className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
@@ -362,7 +362,7 @@ export default function HistoryChapterLayout({
 
       {chapter.relatedLinks && chapter.relatedLinks.length > 0 && (
         <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/60 sm:p-6">
-          <h2 className="text-sm font-bold text-slate-700 dark:text-slate-300">
+          <h2 className="heading-box text-slate-700 dark:text-slate-300">
             関連ページ
           </h2>
           <ul className="mt-2 space-y-2 text-sm">

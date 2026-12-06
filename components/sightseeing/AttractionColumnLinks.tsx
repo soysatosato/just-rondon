@@ -33,7 +33,7 @@ export default function AttractionColumnLinks({
   return (
     <section className="space-y-4">
       <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+        <h2 className="heading-section">
           {attractionName}が出てくるコラム
         </h2>
         <p className="text-sm text-muted-foreground">

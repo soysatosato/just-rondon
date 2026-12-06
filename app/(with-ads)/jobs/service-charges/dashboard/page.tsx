@@ -100,7 +100,7 @@ export default async function DashboardPage() {
         {/* 店舗一覧 */}
         <section className="mt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 className="text-xl font-bold tracking-tight">店舗別の回答</h2>
+            <h2 className="heading-section">店舗別の回答</h2>
             <Link
               href="/jobs/service-charges/stores"
               className="shrink-0 text-sm text-muted-foreground underline underline-offset-4 transition hover:text-foreground"
@@ -122,7 +122,7 @@ export default async function DashboardPage() {
         {/* 現場の声 */}
         <section className="mt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 className="text-xl font-bold tracking-tight">現場の声</h2>
+            <h2 className="heading-section">現場の声</h2>
             <Link
               href="/jobs/service-charges/dashboard/voices"
               className="shrink-0 text-sm text-muted-foreground underline underline-offset-4 transition hover:text-foreground"
@@ -163,7 +163,7 @@ export default async function DashboardPage() {
 
         {/* 法律の要点 */}
         <section className="mt-12 rounded-xl border border-border p-5 sm:p-6">
-          <h2 className="text-base font-bold tracking-tight">
+          <h2 className="heading-box">
             数字を読む前に知っておくこと
           </h2>
           <dl className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
@@ -271,7 +271,7 @@ export default async function DashboardPage() {
 
         {/* 但し書き */}
         <section id={END_ID} className="mt-12 border-t border-border pt-6">
-          <h2 className="text-sm font-semibold text-foreground">
+          <h2 className="heading-box text-foreground">
             このデータの限界
           </h2>
           <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-muted-foreground">

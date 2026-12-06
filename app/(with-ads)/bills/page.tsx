@@ -228,7 +228,7 @@ export default function BillsHubPage() {
       <Breadcrumbs path={BILLS_BASE} />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           イギリスの光熱費と生活の契約ガイド
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -337,7 +337,7 @@ export default function BillsHubPage() {
       </div>
 
       <section aria-labelledby="cost-overview" className="mt-10">
-        <h2 id="cost-overview" className="text-xl font-bold md:text-2xl">
+        <h2 id="cost-overview" className="heading-section">
           家賃のほかに、年いくら出ていくか
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -378,7 +378,7 @@ export default function BillsHubPage() {
       <AdSenseUnit slot={AD_SLOTS.listing} className="my-10" />
 
       <section aria-labelledby="find-your-stage" className="mt-10">
-        <h2 id="find-your-stage" className="text-xl font-bold md:text-2xl">
+        <h2 id="find-your-stage" className="heading-section">
           自分の状況を選んでください
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -395,7 +395,7 @@ export default function BillsHubPage() {
       <GuideFaq items={FAQ_ITEMS} />
 
       <div className="mt-10 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           住み始める前後に、あわせて必要になること
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

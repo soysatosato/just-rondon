@@ -129,7 +129,7 @@ export default function EventGuideView({
         <p className="text-xs font-semibold tracking-wide text-emerald-700 dark:text-emerald-400">
           年中行事ガイド
         </p>
-        <h1 className="mt-1 text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="mt-1 heading-page">
           {guide.title}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -320,7 +320,7 @@ export default function EventGuideView({
       </div>
 
       <section className="mt-12">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           あわせて読む
         </h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -338,7 +338,7 @@ export default function EventGuideView({
       </section>
 
       <section className="mt-12 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           参考・公式情報
         </h2>
         <ul className="mt-3 space-y-2 text-sm">

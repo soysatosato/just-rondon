@@ -230,7 +230,7 @@ export default function ContentRankingTabs({
               </>
             )}
           </p>
-          <h2 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
+          <h2 className="mt-2 heading-section">
             {title}
           </h2>
         </div>
@@ -383,7 +383,7 @@ function RankedPanel({
                 {lead.eyebrow}
               </p>
             )}
-            <h3 className="text-lg font-bold leading-snug tracking-tight text-white sm:text-xl">
+            <h3 className="heading-sub text-white">
               {lead.title}
             </h3>
             {lead.summary && (
@@ -534,7 +534,7 @@ function LatestPanel({
                       {item.eyebrow}
                     </p>
                   )}
-                  <h3 className="line-clamp-2 text-sm font-bold leading-snug tracking-tight">
+                  <h3 className="line-clamp-2 heading-box">
                     {item.title}
                   </h3>
                   {item.summary && (

@@ -277,7 +277,7 @@ export default function HistoryHubPage() {
           </p>
           <h2
             id="questions"
-            className="mt-2 text-xl font-bold tracking-tight sm:text-2xl"
+            className="mt-2 heading-section"
           >
             気になる疑問から読む
           </h2>
@@ -300,7 +300,7 @@ export default function HistoryHubPage() {
           <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
             <h2
               id="all-chapters"
-              className="text-xl font-bold tracking-tight sm:text-2xl"
+              className="heading-section"
             >
               全{historyChapters.length}章
             </h2>
@@ -327,7 +327,7 @@ export default function HistoryHubPage() {
                   <p className="font-serif text-xs font-semibold tabular-nums text-amber-700 dark:text-amber-500">
                     {eraRange(era)}・{eraChapterRange(era)}
                   </p>
-                  <h3 className="mt-0.5 text-lg font-bold tracking-tight">
+                  <h3 className="mt-0.5 heading-sub">
                     {HISTORY_ERA_LABELS[era]}
                   </h3>
                   <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
@@ -354,7 +354,7 @@ export default function HistoryHubPage() {
           </p>
           <h2
             id="visit"
-            className="mt-2 text-xl font-bold tracking-tight sm:text-2xl"
+            className="mt-2 heading-section"
           >
             歴史を実際に見に行くなら
           </h2>

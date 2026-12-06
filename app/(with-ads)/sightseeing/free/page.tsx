@@ -81,7 +81,7 @@ export default async function FreeAttractionsPage() {
           {meta.eyebrow}
         </p>
       )}
-      <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+      <h1 className="mt-2 heading-page">
         ロンドンの無料観光スポット{total}選
       </h1>
 
@@ -129,7 +129,7 @@ export default async function FreeAttractionsPage() {
             id={group.category}
             className="scroll-mt-20"
           >
-            <h2 className="text-xl font-semibold tracking-tight">
+            <h2 className="heading-section">
               {categoryLabel(group.category)}
             </h2>
 
@@ -174,7 +174,7 @@ export default async function FreeAttractionsPage() {
       </div>
 
       <section className="mt-14 rounded-xl border border-border p-5">
-        <h2 className="text-lg font-semibold">あわせて読みたい</h2>
+        <h2 className="heading-sub">あわせて読みたい</h2>
         <ul className="mt-3 space-y-2 text-sm">
           <li>
             <Link

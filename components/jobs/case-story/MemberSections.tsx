@@ -153,7 +153,7 @@ export default function MemberSections({
       <div id="continue" className="mt-8 scroll-mt-20 space-y-8">
         {state.sections.map((section, i) => (
           <GuideSectionCard key={section.title}>
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="heading-sub text-foreground">
               {from + i + 1}. {section.title}
             </h2>
             {section.subtitle && (
@@ -178,7 +178,7 @@ export default function MemberSections({
     >
       {signedOut && (
         <>
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+          <h2 className="flex items-center gap-2 heading-sub text-foreground">
             <Lock className="h-4 w-4 shrink-0" aria-hidden />
             {strings.gateHeading}
           </h2>

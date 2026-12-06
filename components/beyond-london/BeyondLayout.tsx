@@ -83,7 +83,7 @@ export default function BeyondLayout({ article }: { article: BeyondArticle }) {
       />
 
       <header className="mt-6">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {article.title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -118,7 +118,7 @@ export default function BeyondLayout({ article }: { article: BeyondArticle }) {
       {/* レール実務記事の要点表。こちらは行き方の表と重複しない。 */}
       {article.kind === "railHowTo" && article.atAGlance && (
         <section className="mt-8 mb-8 overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700">
-          <h2 className="border-b border-neutral-300 bg-muted px-4 py-2 text-sm font-semibold dark:border-neutral-700">
+          <h2 className="border-b border-neutral-300 bg-muted px-4 py-2 heading-box dark:border-neutral-700">
             要点
           </h2>
           <dl className="divide-y divide-border">
@@ -180,7 +180,7 @@ export default function BeyondLayout({ article }: { article: BeyondArticle }) {
       <div className="space-y-8">
         {article.sections.map((section, i) => (
           <GuideSectionCard key={section.id} id={section.id}>
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="heading-sub text-foreground">
               {i + 1}. {section.title}
             </h2>
             {section.subtitle && (
@@ -214,7 +214,7 @@ export default function BeyondLayout({ article }: { article: BeyondArticle }) {
         駅・所要・運賃だけを1行で出し、比較はハブでさせる。
       */}
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">ほかの行き先</h2>
+        <h2 className="heading-sub">ほかの行き先</h2>
         <div className="mt-4 space-y-5">
           {BEYOND_CATEGORY_ORDER.map((category) => {
             const items = beyondByCategory(category).filter(
@@ -266,7 +266,7 @@ export default function BeyondLayout({ article }: { article: BeyondArticle }) {
       </section>
 
       <div className="mt-8 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">

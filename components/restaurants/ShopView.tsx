@@ -237,7 +237,7 @@ export default function ShopView({
         <p className="text-xs font-semibold text-muted-foreground">
           {[shop.cuisine, shop.area].filter(Boolean).join("・")}
         </p>
-        <h1 className="text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+        <h1 className="heading-page">
           {shop.name}
           <span className="ml-2 text-base font-normal italic text-muted-foreground">
             {shop.engName}
@@ -353,14 +353,14 @@ export default function ShopView({
 
       {/* 5. 何を頼むか */}
       <section id="order" className="mt-8 scroll-mt-20">
-        <h2 className="mb-3 text-xl font-semibold">何を頼むか</h2>
+        <h2 className="mb-3 heading-section">何を頼むか</h2>
         <MenuPicks picks={shop.menuPicks} variant="page" />
       </section>
 
       {/* 6. 予算の例。公式価格を足し、サービス料を上乗せした計算を見せる。 */}
       {examples.length > 0 && (
         <section id="budget" className="mt-10 scroll-mt-20">
-          <h2 className="mb-3 text-xl font-semibold">予算の例</h2>
+          <h2 className="mb-3 heading-section">予算の例</h2>
           <ul className="space-y-3">
             {examples.map((e) => (
               <li
@@ -424,7 +424,7 @@ export default function ShopView({
 
       {/* 7. 入り方 */}
       <section id="how-to-get-in" className="mt-10 scroll-mt-20">
-        <h2 className="mb-2 text-xl font-semibold">入り方</h2>
+        <h2 className="mb-2 heading-section">入り方</h2>
         {shop.bookingNote && (
           <MarkdownBody className="text-base">{shop.bookingNote}</MarkdownBody>
         )}
@@ -465,7 +465,7 @@ export default function ShopView({
       {/* 8. どんな店か */}
       {shop.body && (
         <section id="about" className="mt-10 scroll-mt-20">
-          <h2 className="mb-2 text-xl font-semibold">どんな店か</h2>
+          <h2 className="mb-2 heading-section">どんな店か</h2>
           <MarkdownBody className="text-base">{shop.body}</MarkdownBody>
           {photos.length > 2 && (
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -502,7 +502,7 @@ export default function ShopView({
 
       {/* 9. 場所。店舗が複数ある店は一覧と地図を同じ番号で対応させる。 */}
       <section id="location" className="mt-10 scroll-mt-20 space-y-4">
-        <h2 className="text-xl font-semibold">
+        <h2 className="heading-section">
           {shop.branches.length > 1
             ? `店舗(ロンドンに${shop.branches.length}店)`
             : "場所"}
@@ -589,7 +589,7 @@ export default function ShopView({
         id="sources"
         className="mt-12 scroll-mt-20 rounded-xl border border-border bg-muted p-5"
       >
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           出典と確認日
         </h2>
         {checked && (
@@ -618,7 +618,7 @@ export default function ShopView({
       {/* 12. 次に読む */}
       {(relatedShops.length > 0 || shop.dish) && (
         <section className="mt-10 space-y-3">
-          <h2 className="text-lg font-semibold">
+          <h2 className="heading-sub">
             {shop.dish ? `ほかの${shop.dish.name}の店` : "ほかの店"}
           </h2>
           <ul className="grid gap-2 sm:grid-cols-2">

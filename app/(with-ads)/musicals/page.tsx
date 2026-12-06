@@ -71,7 +71,7 @@ export default async function HomePage() {
       >
         <h2
           id="musical-stories"
-          className="text-xl font-bold sm:text-2xl"
+          className="heading-section"
         >
           結末まで読むあらすじ
         </h2>

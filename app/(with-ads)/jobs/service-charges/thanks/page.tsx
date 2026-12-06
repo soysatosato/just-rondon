@@ -89,7 +89,7 @@ export default async function ThanksPage({ searchParams }: Props) {
       <div className="mx-auto max-w-2xl px-4 py-10 md:py-16">
         <div className="flex items-center gap-3">
           <CheckCircle2 className="h-8 w-8 shrink-0 text-emerald-700 dark:text-emerald-500" />
-          <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
+          <h1 className="heading-page">
             ご協力ありがとうございました
           </h1>
         </div>
@@ -121,7 +121,7 @@ export default async function ThanksPage({ searchParams }: Props) {
         )}
 
         <section className="mt-10">
-          <h2 className="text-lg font-bold tracking-tight">
+          <h2 className="heading-sub">
             自分の職場に疑問があるなら、この順番で
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">

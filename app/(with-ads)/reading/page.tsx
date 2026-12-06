@@ -319,7 +319,7 @@ export default async function ReadingHubPage() {
          ------------------------------------------------------------------ */}
       <section>
         <div className="mb-5 border-b border-foreground/20 pb-2">
-          <h2 className="text-lg font-bold tracking-tight sm:text-xl">
+          <h2 className="heading-sub">
             4つの読み物
           </h2>
         </div>
@@ -350,7 +350,7 @@ export default async function ReadingHubPage() {
                     >
                       {cat.eyebrow}
                     </p>
-                    <h3 className="mt-1 text-lg font-bold tracking-tight">
+                    <h3 className="mt-1 heading-sub">
                       {cat.label}
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
@@ -409,7 +409,7 @@ export default async function ReadingHubPage() {
                 >
                   {HISTORY_STYLE.eyebrow}
                 </p>
-                <h3 className="mt-1 text-lg font-bold tracking-tight">
+                <h3 className="mt-1 heading-sub">
                   イギリスの歴史 全10章
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">

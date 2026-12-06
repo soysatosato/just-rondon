@@ -85,7 +85,7 @@ export default async function SurveyPageEn({ searchParams }: Props) {
             <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               Short version · about 1 minute
             </p>
-            <h1 className="text-2xl font-bold leading-tight tracking-tight md:text-3xl">
+            <h1 className="heading-page">
               Tell us about the other places you&apos;ve worked
             </h1>
             <p className="text-sm leading-relaxed text-muted-foreground">
@@ -108,7 +108,7 @@ export default async function SurveyPageEn({ searchParams }: Props) {
             <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               Anonymous survey · about 3 minutes
             </p>
-            <h1 className="text-2xl font-bold leading-tight tracking-tight md:text-3xl">
+            <h1 className="heading-page">
               Have you worked at a Japanese restaurant in London?
             </h1>
             <p className="text-sm leading-relaxed text-muted-foreground">

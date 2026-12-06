@@ -110,7 +110,7 @@ export default function PlaqueAreaPage({ params }: Props) {
         <p className="text-sm font-medium tracking-wide text-sky-700 dark:text-sky-300 mb-2">
           {area.eyebrow}
         </p>
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-snug mb-4">
+        <h1 className="heading-page mb-4">
           {area.title}のブループラーク巡り
         </h1>
         <p className="text-sm text-muted-foreground mb-4">
@@ -141,7 +141,7 @@ export default function PlaqueAreaPage({ params }: Props) {
       )}
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-body">
+        <h2 className="heading-sub text-body">
           掲載プラーク
         </h2>
         <ul className="list-none space-y-3 border-l border-neutral-300 dark:border-neutral-700 pl-3">
@@ -174,7 +174,7 @@ export default function PlaqueAreaPage({ params }: Props) {
             <p className="text-xs font-medium tracking-wide text-sky-700 dark:text-sky-300 mb-1">
               {plaque.title} · {plaque.years}
             </p>
-            <h2 className="text-xl sm:text-2xl font-semibold">
+            <h2 className="heading-section">
               {idx + 1}. {plaque.name}
             </h2>
             <p className="text-sm text-muted-foreground italic mt-1">
@@ -266,7 +266,7 @@ export default function PlaqueAreaPage({ params }: Props) {
       ))}
 
       <section className="border-t border-slate-200 dark:border-slate-700 pt-8 space-y-4">
-        <h2 className="text-xl font-semibold">ほかのエリアのブループラーク</h2>
+        <h2 className="heading-section">ほかのエリアのブループラーク</h2>
         <ul className="space-y-2 text-sm">
           {plaqueAreas
             .filter((a) => a.slug !== area.slug)

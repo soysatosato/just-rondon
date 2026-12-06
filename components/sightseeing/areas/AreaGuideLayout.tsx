@@ -58,7 +58,7 @@ export default function AreaGuideLayout({
       />
 
       <header className="mt-6 space-y-3">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {article.title}
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -81,7 +81,7 @@ export default function AreaGuideLayout({
       */}
       {article.atAGlance && article.atAGlance.length > 0 && (
         <section className="mb-8 overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700">
-          <h2 className="border-b border-neutral-300 bg-muted px-4 py-2 text-sm font-semibold dark:border-neutral-700">
+          <h2 className="border-b border-neutral-300 bg-muted px-4 py-2 heading-box dark:border-neutral-700">
             要点
           </h2>
           <dl className="divide-y divide-border">
@@ -124,7 +124,7 @@ export default function AreaGuideLayout({
       <div className="mt-8 space-y-8">
         {article.sections.map((section, i) => (
           <GuideSectionCard key={section.id} id={section.id}>
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="heading-sub text-foreground">
               {i + 1}. {section.title}
             </h2>
             {section.subtitle && (
@@ -171,7 +171,7 @@ export default function AreaGuideLayout({
         フラットに6枚並べると滞在日数に対する判断がつかなくなる。
       */}
       <section className="mt-12 space-y-6">
-        <h2 className="text-lg font-semibold">ほかのエリア</h2>
+        <h2 className="heading-sub">ほかのエリア</h2>
         {AREA_CATEGORY_ORDER.map((category) => {
           const areas = areaGuidesByCategory(category).filter(
             (a) => a.slug !== article.slug,
@@ -180,7 +180,7 @@ export default function AreaGuideLayout({
 
           return (
             <div key={category} className="space-y-3">
-              <h3 className="text-sm font-semibold text-muted-foreground">
+              <h3 className="heading-box text-muted-foreground">
                 {AREA_CATEGORY_LABELS[category]}
               </h3>
               {areas.map((a) => (
@@ -206,7 +206,7 @@ export default function AreaGuideLayout({
       </section>
 
       <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">

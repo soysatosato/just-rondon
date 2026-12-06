@@ -80,7 +80,7 @@ export default function WhyAnswer({
           </p>
           <h2
             id="why-answer-title"
-            className="mt-2 text-xl font-bold leading-snug tracking-tight sm:text-2xl"
+            className="mt-2 heading-section"
           >
             この調査は、働いた人の回答だけでできています
           </h2>

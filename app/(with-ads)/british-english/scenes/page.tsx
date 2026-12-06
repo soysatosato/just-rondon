@@ -49,7 +49,7 @@ export default function BritishEnglishScenesPage() {
           <span className="inline-block rounded-full bg-red-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Phrasebook
           </span>
-          <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+          <h1 className="mt-4 heading-page">
             場面別フレーズ集
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -78,7 +78,7 @@ export default function BritishEnglishScenesPage() {
       <BritishEnglishScenes />
 
       <section className="mt-10 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6">
-        <h2 className="text-base font-bold sm:text-lg">
+        <h2 className="heading-box">
           1語ずつ深掘りしたい人へ
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

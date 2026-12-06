@@ -88,7 +88,7 @@ export default function MuseumHero({
               {museum.engName}
             </p>
           )}
-          <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-white drop-shadow-sm md:text-4xl">
+          <h1 className="mt-1.5 heading-page text-white drop-shadow-sm">
             {museum.name}
           </h1>
           <div className="mt-3 flex flex-wrap gap-2">

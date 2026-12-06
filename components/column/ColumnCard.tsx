@@ -68,7 +68,7 @@ export default function ColumnCard({
           ))}
         </div>
 
-        <h3 className="line-clamp-3 text-base font-bold leading-snug tracking-tight transition-colors group-hover:text-amber-700 dark:group-hover:text-amber-400">
+        <h3 className="line-clamp-3 heading-box transition-colors group-hover:text-amber-700 dark:group-hover:text-amber-400">
           {item.title}
         </h3>
 

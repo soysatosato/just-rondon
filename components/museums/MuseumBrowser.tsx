@@ -244,7 +244,7 @@ export default function MuseumBrowser({
       {/* はじめての1館。10館を再掲するとページが重くなるので、名前だけの導線にする。 */}
       <section className="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 dark:border-indigo-900 dark:bg-indigo-950/30">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 className="text-sm font-bold tracking-tight">
+          <h2 className="heading-box">
             はじめてのロンドンなら、まずこの{essentials.length}館
           </h2>
           <Link
@@ -402,7 +402,7 @@ export default function MuseumBrowser({
                 <p className="text-eyebrow font-semibold uppercase text-indigo-600 dark:text-indigo-400">
                   {meta.eyebrow}
                 </p>
-                <h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+                <h2 className="mt-1 heading-section">
                   {meta.label}
                   <span className="ml-2 text-sm font-medium text-muted-foreground">
                     {items.length}館
@@ -423,7 +423,7 @@ export default function MuseumBrowser({
 
       {/* 地図 */}
       <section className="space-y-3 pt-4">
-        <h2 className="text-lg font-bold tracking-tight">地図で探す</h2>
+        <h2 className="heading-sub">地図で探す</h2>
         <p className="text-sm text-muted-foreground">
           絞り込んだ {visible.length} 館を表示しています。
           泊まる場所の近くにどの館があるかを確認できます。

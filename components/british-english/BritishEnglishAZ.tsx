@@ -27,7 +27,7 @@ export default function BritishEnglishAZ({
   return (
     <section aria-labelledby="be-az" className="mb-14">
       <div className="mb-4 border-b border-foreground/20 pb-2">
-        <h2 id="be-az" className="text-lg font-bold tracking-tight sm:text-xl">
+        <h2 id="be-az" className="heading-sub">
           A〜Zで引く(全{words.length}語)
         </h2>
       </div>

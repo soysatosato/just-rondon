@@ -63,7 +63,7 @@ export default function FeaturesPage() {
       <Breadcrumbs path="/events/features" className="mb-6" />
 
       <header>
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">季節の特集</h1>
+        <h1 className="heading-page">季節の特集</h1>
         <p className="mt-4 text-base leading-relaxed text-body">
           季節ごとに、いくつものページにまたがる情報を1つの特集に束ねています。会期や期限は公式の発表を確かめたものだけを載せ、日付が近づくと「いま何が開いているか」が変わるように作っています。
         </p>
@@ -71,7 +71,7 @@ export default function FeaturesPage() {
 
       {groups.map((group) => (
         <section key={group.key} className="mt-10">
-          <h2 className="text-sm font-bold text-muted-foreground">{group.heading}</h2>
+          <h2 className="heading-box text-muted-foreground">{group.heading}</h2>
           <ul className="mt-3 space-y-3">
             {group.features.map((feature) => {
               const accent = THEME_ACCENT[feature.theme];
@@ -90,7 +90,7 @@ export default function FeaturesPage() {
                     <p className={cn("text-xs font-semibold tracking-[0.15em]", accent.eyebrow)}>
                       {feature.eyebrow}・{feature.usualPeriod}
                     </p>
-                    <h3 className="mt-1 text-lg font-bold">
+                    <h3 className="mt-1 heading-sub">
                       <Link href={hub} className="group inline-flex items-center gap-2 hover:underline">
                         {feature.title}
                         <ArrowRight className="h-4 w-4 shrink-0 opacity-50 transition-transform group-hover:translate-x-0.5" />

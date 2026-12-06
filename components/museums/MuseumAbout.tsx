@@ -15,7 +15,7 @@ export default function MuseumAbout({
         <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           About
         </span>
-        <h2 className="mt-3 text-2xl font-bold tracking-tight">
+        <h2 className="mt-3 heading-section">
           どんなところか
         </h2>
       </div>

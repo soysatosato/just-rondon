@@ -14,7 +14,7 @@ export default function SignInPage() {
   return (
     <section className="mx-auto flex max-w-md flex-col items-center gap-8 py-10">
       <div className="text-center">
-        <h1 className="text-2xl font-semibold">ログイン</h1>
+        <h1 className="heading-page">ログイン</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           行った観光スポット・美術館・観たミュージカルにスタンプを押して、
           自分のスタンプ帳に残せます。作った旅行プランもアカウントに保存され、

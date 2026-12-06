@@ -26,7 +26,7 @@ export default function AdminLinksSection() {
       aria-labelledby="admin-links-heading"
       className="rounded-xl border border-warning-border bg-warning-surface p-5 sm:p-6"
     >
-      <h2 id="admin-links-heading" className="text-base font-semibold">
+      <h2 id="admin-links-heading" className="heading-box">
         運営者メニュー
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

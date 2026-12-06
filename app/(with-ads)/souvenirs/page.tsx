@@ -133,7 +133,7 @@ export default async function SouvenirsPage() {
       <Breadcrumbs path="/souvenirs" />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+        <h1 className="heading-page">
           ロンドンのお土産
         </h1>
         <p className="leading-relaxed text-body">
@@ -152,7 +152,7 @@ export default async function SouvenirsPage() {
 
       {/* 相手別の指針。カテゴリで探す前に、まずここで当たりをつけてもらう。 */}
       <section className="mt-10 space-y-4">
-        <h2 className="text-xl font-semibold">渡す相手から選ぶ</h2>
+        <h2 className="heading-section">渡す相手から選ぶ</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           {PICKING_GUIDE.map((g) => (
             <Card
@@ -160,7 +160,7 @@ export default async function SouvenirsPage() {
               className="border-slate-200 dark:border-slate-800"
             >
               <CardContent className="space-y-3 p-4">
-                <h3 className="text-sm font-bold">{g.target}</h3>
+                <h3 className="heading-box">{g.target}</h3>
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   {g.advice}
                 </p>
@@ -211,7 +211,7 @@ export default async function SouvenirsPage() {
             className="scroll-mt-16 space-y-5"
           >
             <div className="space-y-2 border-b border-slate-200 pb-3 dark:border-slate-700">
-              <h2 className="text-xl font-semibold sm:text-2xl">{g.label}</h2>
+              <h2 className="heading-section">{g.label}</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {g.description}
               </p>
@@ -231,7 +231,7 @@ export default async function SouvenirsPage() {
       <AdSenseUnit slot={AD_SLOTS.articleBottom} className="mt-10" />
 
       <section className="mt-12 space-y-3 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-        <h2 className="text-lg font-semibold">あわせて読みたい</h2>
+        <h2 className="heading-sub">あわせて読みたい</h2>
         <ul className="space-y-2 text-sm">
           <li>
             <Link

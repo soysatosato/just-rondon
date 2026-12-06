@@ -84,7 +84,7 @@ export default function BritishEnglishCard({ item }: { item: Content }) {
           </p>
         )}
 
-        <h3 className="mt-1.5 text-sm font-bold leading-snug text-foreground">
+        <h3 className="mt-1.5 heading-box text-foreground">
           {item.title}
         </h3>
 

@@ -92,7 +92,7 @@ export default function SeasonFeatureBand({ today }: { today: string }) {
       <div className="relative grid gap-6 px-5 pb-7 pt-14 sm:px-8 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-end lg:gap-10">
         <div className="min-w-0">
           <p className="text-xs font-bold text-amber-300">特集</p>
-          <h2 className="mt-1.5 text-2xl font-bold leading-tight sm:text-3xl">
+          <h2 className="mt-1.5 heading-section">
             ロンドンのクリスマス {year}
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-white/85">

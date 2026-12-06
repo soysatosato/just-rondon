@@ -168,7 +168,7 @@ function SeriesCard({ series }: { series: ColumnSeries }) {
           <span className="inline-block rounded-full bg-amber-700 px-2 py-0.5 text-xs font-bold text-white">
             全 {series.entries.length} 回
           </span>
-          <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-white">
+          <h3 className="mt-1.5 line-clamp-2 heading-box text-white">
             {series.name}
           </h3>
         </div>

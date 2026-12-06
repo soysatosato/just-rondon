@@ -121,7 +121,7 @@ function ShowCard({ item, today }: { item: ResolvedItem; today: string }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-lg font-bold leading-snug">{item.title}</h3>
+          <h3 className="heading-sub">{item.title}</h3>
           <p className="text-xs text-muted-foreground">{item.engTitle}</p>
         </div>
         <StatusChip status={statusOn(edition, today, item.kind)} kind={item.kind} />
@@ -252,7 +252,7 @@ export default function ChristmasShowsPage() {
               主人公の母親役のデイムは、伝統的に男性が派手なドレスで演じます。若い主人公の男の子役(プリンシパル・ボーイ)を女性が演じる習わしは19世紀の半ばに始まり、19世紀の終わりには決まりになりました。
             </p>
           </div>
-          <h3 className="mt-6 text-base font-bold">客席で使う掛け声</h3>
+          <h3 className="mt-6 heading-box">客席で使う掛け声</h3>
           <dl className="mt-2 grid gap-2 sm:grid-cols-2">
             {[
               {

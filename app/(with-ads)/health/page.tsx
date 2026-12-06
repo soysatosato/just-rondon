@@ -197,7 +197,7 @@ export default function HealthHubPage() {
       <Breadcrumbs path="/health" />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           ロンドンの医療・NHS ガイド
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -237,7 +237,7 @@ export default function HealthHubPage() {
       </div>
 
       <section aria-labelledby="find-your-stage" className="mt-10">
-        <h2 id="find-your-stage" className="text-xl font-bold md:text-2xl">
+        <h2 id="find-your-stage" className="heading-section">
           自分の状況を選んでください
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -264,7 +264,7 @@ export default function HealthHubPage() {
         持っていなかった。あれは表ではなく箇条書き。
       */}
       <section aria-labelledby="cost-overview" className="mt-10">
-        <h2 id="cost-overview" className="text-xl font-bold md:text-2xl">
+        <h2 id="cost-overview" className="heading-section">
           何が無料で、何にいくらかかるか
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -298,7 +298,7 @@ export default function HealthHubPage() {
           </ul>
         </div>
 
-        <h3 className="mt-6 text-sm font-bold text-body">
+        <h3 className="mt-6 heading-box text-body">
           自己負担があるもの
         </h3>
         <dl className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -370,7 +370,7 @@ export default function HealthHubPage() {
       <GuideFaq items={FAQ_ITEMS} />
 
       <div className="mt-10 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           渡英後の手続きで、あわせて必要になること
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

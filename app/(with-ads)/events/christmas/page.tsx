@@ -630,7 +630,7 @@ export default async function ChristmasPage() {
             ))}
           </ul>
 
-          <h3 className="mt-6 text-base font-bold">通りの点灯日</h3>
+          <h3 className="mt-6 heading-box">通りの点灯日</h3>
           <ul className="mt-2 divide-y divide-border rounded-xl border border-border">
             {lights.map((item) => (
               <li key={item.slug} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">

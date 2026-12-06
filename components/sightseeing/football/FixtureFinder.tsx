@@ -257,7 +257,7 @@ function TripGroup({
   if (fixtures.length === 0) return null;
   return (
     <div>
-      <h3 className="flex items-center gap-1.5 text-sm font-bold text-foreground">
+      <h3 className="flex items-center gap-1.5 heading-box text-foreground">
         <Icon className="h-4 w-4" aria-hidden="true" />
         {title}({fixtures.length})
       </h3>
@@ -467,7 +467,7 @@ export default function FixtureFinder({
 
       {!range && (
         <div>
-          <h2 className="mb-4 text-xl font-bold text-foreground md:text-2xl">
+          <h2 className="mb-4 heading-section text-foreground">
             残りの試合({fixtures.length}試合)
           </h2>
           <MonthList fixtures={fixtures} emptyWeekends={emptyWeekends} />

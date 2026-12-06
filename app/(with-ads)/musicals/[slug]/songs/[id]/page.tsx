@@ -93,7 +93,7 @@ export default async function SongDetailsPage({
             の歌詞と和訳、背景解説を掲載しています。
             観劇前にチェックすると、歌詞の意味やシーンの深みまで楽しめます。
           </p>
-          <h1 className="text-xl sm:text-3xl font-extrabold mb-2 text-indigo-700 dark:text-indigo-300 leading-snug">
+          <h1 className="heading-page mb-2 text-indigo-700 dark:text-indigo-300">
             {song.name}
           </h1>
           <p className="text-base sm:text-xl  mb-1">

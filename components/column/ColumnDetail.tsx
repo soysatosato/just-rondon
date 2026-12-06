@@ -264,7 +264,7 @@ export default function ColumnDetail({
         {/* 連載の全話リスト。どの回からでも他の回に飛べるようにする */}
         {hasSeries && (
           <section className="rounded-2xl border border-warning-border bg-warning-surface p-5">
-            <h2 className="mb-4 text-base font-bold tracking-tight sm:text-lg">
+            <h2 className="mb-4 heading-box">
               連載「{content.seriesName}」全 {series.length} 回
             </h2>
             <ol className="space-y-2">

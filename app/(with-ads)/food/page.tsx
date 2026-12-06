@@ -200,7 +200,7 @@ export default function FoodHubPage() {
       <Breadcrumbs path="/food" />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           ロンドンで食費を抑えるコツ
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -248,7 +248,7 @@ export default function FoodHubPage() {
       </div>
 
       <section aria-labelledby="find-your-stage" className="mt-10">
-        <h2 id="find-your-stage" className="text-xl font-bold md:text-2xl">
+        <h2 id="find-your-stage" className="heading-section">
           自分の状況を選んでください
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -276,7 +276,7 @@ export default function FoodHubPage() {
         一本化して両方から呼ぶ。
       */}
       <section aria-labelledby="price-overview" className="mt-10">
-        <h2 id="price-overview" className="text-xl font-bold md:text-2xl">
+        <h2 id="price-overview" className="heading-section">
           価格の基準線
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -285,12 +285,12 @@ export default function FoodHubPage() {
           ため、最終的な金額は店頭で確認してください。
         </p>
 
-        <h3 className="mt-6 text-sm font-bold text-body">
+        <h3 className="mt-6 heading-box text-body">
           Meal Deal ——チェーン別、実際に払う額の安い順
         </h3>
         <MealDealPrices asOf={FOOD_AS_OF} />
 
-        <h3 className="mt-8 text-sm font-bold text-body">
+        <h3 className="mt-8 heading-box text-body">
           そのほかの目安
         </h3>
         <dl className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -353,7 +353,7 @@ export default function FoodHubPage() {
         ハブ自体にコメント欄は置かない（話題が混ざって読めなくなるため）。
       */}
       <div className="mt-10 rounded-xl border border-success-border bg-success-surface p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           あなたの工夫を教えてください
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-body">
@@ -364,7 +364,7 @@ export default function FoodHubPage() {
       </div>
 
       <div className="mt-6 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           あわせて読みたい
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

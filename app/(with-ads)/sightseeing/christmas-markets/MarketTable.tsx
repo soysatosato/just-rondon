@@ -25,7 +25,7 @@ export default function MarketTable({
 }) {
   return (
     <section aria-labelledby="market-table" className="mt-8">
-      <h2 id="market-table" className="text-lg font-bold">
+      <h2 id="market-table" className="heading-sub">
         {year}年の会期と比較
       </h2>
       <div className="mt-3 overflow-x-auto rounded-md border border-border">

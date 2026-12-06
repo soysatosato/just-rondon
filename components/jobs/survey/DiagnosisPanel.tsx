@@ -100,7 +100,7 @@ export default function DiagnosisPanel({
 
       {diagnosis.findings.length > 0 && (
         <section>
-          <h3 className="text-sm font-semibold text-foreground">
+          <h3 className="heading-box text-foreground">
             {copy.findings}
           </h3>
           <ul className="mt-3 space-y-4">
@@ -131,7 +131,7 @@ export default function DiagnosisPanel({
       )}
 
       <section>
-        <h3 className="text-sm font-semibold text-foreground">
+        <h3 className="heading-box text-foreground">
           {copy.nextSteps}
         </h3>
         <ol className="mt-3 space-y-3">

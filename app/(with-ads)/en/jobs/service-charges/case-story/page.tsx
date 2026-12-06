@@ -142,7 +142,7 @@ export default function CaseStoryIndexPageEn() {
       </div>
 
       <header className="space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {TITLE}
         </h1>
         <p className="text-base leading-relaxed text-body">
@@ -172,7 +172,7 @@ export default function CaseStoryIndexPageEn() {
 
       {/* 結論を先に */}
       <section className="rounded-xl border border-neutral-300 dark:border-neutral-700 bg-muted p-6">
-        <h2 className="text-lg font-semibold">The outcome, up front</h2>
+        <h2 className="heading-sub">The outcome, up front</h2>
         <dl className="mt-4 grid gap-4 sm:grid-cols-3">
           <div>
             <dt className="text-xs text-muted-foreground">
@@ -219,7 +219,7 @@ export default function CaseStoryIndexPageEn() {
 
       {/* 経過 */}
       <section className="mt-10">
-        <h2 className="text-lg font-semibold">How it unfolded</h2>
+        <h2 className="heading-sub">How it unfolded</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Written to convey the order of events and the gaps between them.
         </p>
@@ -227,7 +227,7 @@ export default function CaseStoryIndexPageEn() {
           {timeline.map((t) => (
             <li key={t.phase} className="relative">
               <span className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full bg-blue-600 dark:bg-blue-400" />
-              <h3 className="text-sm font-semibold">{t.phase}</h3>
+              <h3 className="heading-box">{t.phase}</h3>
               <p className="mt-1 text-sm leading-relaxed text-body">
                 {t.text}
               </p>
@@ -238,7 +238,7 @@ export default function CaseStoryIndexPageEn() {
 
       {/* 経過の章 */}
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">The record</h2>
+        <h2 className="heading-sub">The record</h2>
         <GateNote locale="en" />
         <div className="mt-4 space-y-3">
           {storyChapters.map((c) => (
@@ -269,7 +269,7 @@ export default function CaseStoryIndexPageEn() {
 
       {/* 実用の章 */}
       <section className="mt-10">
-        <h2 className="text-lg font-semibold">Use it on your own case</h2>
+        <h2 className="heading-sub">Use it on your own case</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           You can start here without reading the account first.
         </p>
@@ -302,7 +302,7 @@ export default function CaseStoryIndexPageEn() {
 
       {/* 関連 */}
       <div className="mt-12 rounded-xl border border-border bg-muted p-6 space-y-3">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           Related pages
         </h2>
         <p className="text-xs text-muted-foreground">

@@ -32,7 +32,7 @@ export default function AttractionSpotRail({
   return (
     <section className="space-y-4">
       <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+        <h2 className="heading-section">
           {heading}
         </h2>
         {description && (

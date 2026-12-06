@@ -156,7 +156,7 @@ export default async function BrandPage({
       )}
 
       <header className="mt-5 space-y-3">
-        <h1 className="text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+        <h1 className="heading-page">
           {brand.name}
           <span className="ml-2 text-base font-normal italic text-muted-foreground">
             {brand.engName}
@@ -262,7 +262,7 @@ export default async function BrandPage({
       {brand.items.length > 0 && (
         <section id="what-to-buy" className="mt-10 scroll-mt-20 space-y-4">
           <div className="space-y-1">
-            <h2 className="text-xl font-semibold sm:text-2xl">何を買えばいいか</h2>
+            <h2 className="heading-section">何を買えばいいか</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
               長く定番として残っているものを選びました。価格は{BRAND_PRICES_RECORDED}に調べた目安で、変わります。
             </p>
@@ -286,7 +286,7 @@ export default async function BrandPage({
                 )}
                 <div className="min-w-0 flex-1 p-3.5">
                   <div className="flex flex-wrap items-baseline gap-x-2">
-                    <h3 className="text-sm font-bold">{item.name}</h3>
+                    <h3 className="heading-box">{item.name}</h3>
                     {item.engName && (
                       <span className="text-xs italic text-muted-foreground">
                         {item.engName}
@@ -328,7 +328,7 @@ export default async function BrandPage({
       {brand.stores.length > 0 && (
         <section id="where-to-buy" className="mt-10 scroll-mt-20 space-y-4">
           <div className="space-y-1">
-            <h2 className="text-xl font-semibold sm:text-2xl">どこで買うか</h2>
+            <h2 className="heading-section">どこで買うか</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
               営業時間は変わりやすいので載せていません。行く前に公式サイトで確認してください。
             </p>
@@ -369,7 +369,7 @@ export default async function BrandPage({
                       >
                         {kind.label}
                       </Badge>
-                      <h3 className="text-sm font-bold">{store.name}</h3>
+                      <h3 className="heading-box">{store.name}</h3>
                     </div>
                     {store.address && (
                       <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
@@ -403,7 +403,7 @@ export default async function BrandPage({
 
       {/* 3. 特徴 ── 長文はここから。年号から入らない。 */}
       <section className="mt-10">
-        <h2 className="mb-1 text-xl font-semibold">{brand.name}の特徴</h2>
+        <h2 className="mb-1 heading-section">{brand.name}の特徴</h2>
         {sectionBlocks("appeal").map(({ block, images }, i) => (
           <div key={i}>
             <MarkdownBody className="text-base">{block}</MarkdownBody>
@@ -416,7 +416,7 @@ export default async function BrandPage({
 
       {/* 4. 歴史 */}
       <section className="mt-10">
-        <h2 className="mb-1 text-xl font-semibold">{brand.name}の歴史</h2>
+        <h2 className="mb-1 heading-section">{brand.name}の歴史</h2>
         {sectionBlocks("story").map(({ block, images }, i) => (
           <div key={i}>
             <MarkdownBody className="text-base">{block}</MarkdownBody>
@@ -429,7 +429,7 @@ export default async function BrandPage({
 
       {/* 5. 買い方の実務 */}
       <section className="mt-10">
-        <h2 className="mb-1 text-xl font-semibold">ロンドンでの買い方</h2>
+        <h2 className="mb-1 heading-section">ロンドンでの買い方</h2>
         {sectionBlocks("buying").map(({ block, images }, i) => (
           <div key={i}>
             <MarkdownBody className="text-base">{block}</MarkdownBody>
@@ -449,7 +449,7 @@ export default async function BrandPage({
       {/* 公式アカウントの投稿。押してから読み込む。 */}
       {brand.instagramUrl && (
         <section className="mt-10 space-y-3">
-          <h2 className="text-xl font-semibold">公式アカウントより</h2>
+          <h2 className="heading-section">公式アカウントより</h2>
           <InstagramEmbed url={brand.instagramUrl} />
         </section>
       )}

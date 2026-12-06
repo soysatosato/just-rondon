@@ -222,7 +222,7 @@ export default function BeyondHub() {
       <Breadcrumbs path="/beyond-london" />
 
       <header className="mt-6">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           Beyond London
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -241,7 +241,7 @@ export default function BeyondHub() {
         知らずに出発すると日帰り1回で数十ポンド損をする。
       */}
       <section className="mt-8 space-y-3">
-        <h2 className="text-lg font-semibold">出発する前に、この2つだけ</h2>
+        <h2 className="heading-sub">出発する前に、この2つだけ</h2>
         {prerequisites.map((p) => (
           <div
             key={p.id}
@@ -268,7 +268,7 @@ export default function BeyondHub() {
       <AdSenseUnit slot={AD_SLOTS.inArticle} className="my-10" />
 
       <section className="mt-10">
-        <h2 className="text-lg font-semibold">行き先を絞り込む</h2>
+        <h2 className="heading-sub">行き先を絞り込む</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           各記事の最初に、どの駅から乗り、何分かかり、いくらかかるか、着いてから歩けるかを表にしています。この一覧はその要約です。
         </p>
@@ -283,7 +283,7 @@ export default function BeyondHub() {
       <GuideFaq items={hubFaq} />
 
       <div className="mt-10 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">

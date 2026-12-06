@@ -234,7 +234,7 @@ export default function LoginMethodsSection({
       aria-labelledby="login-heading"
       className="rounded-xl border border-border p-5 sm:p-6"
     >
-      <h2 id="login-heading" className="text-base font-semibold">
+      <h2 id="login-heading" className="heading-box">
         ログイン方法
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -244,7 +244,7 @@ export default function LoginMethodsSection({
       </p>
 
       <div className="mt-5">
-        <h3 className="text-sm font-medium text-muted-foreground">
+        <h3 className="heading-box text-muted-foreground">
           メールアドレス
         </h3>
 
@@ -428,7 +428,7 @@ export default function LoginMethodsSection({
         <ul className="mt-5 space-y-4 border-t border-border pt-5">
           {methods.accounts.map((account, index) => (
             <li key={`${account.provider}-${index}`}>
-              <h3 className="text-sm font-medium text-muted-foreground">
+              <h3 className="heading-box text-muted-foreground">
                 {providerLabel(account.provider)}
               </h3>
               <p className="mt-1 [overflow-wrap:anywhere]">

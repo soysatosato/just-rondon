@@ -83,7 +83,7 @@ export default function VariantLayout({
       />
 
       <header className="mt-6">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {meta.title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -111,7 +111,7 @@ export default function VariantLayout({
       <div className="space-y-12">
         {sections.map((s, i) => (
           <section key={s.id} id={s.id} className="scroll-mt-20">
-            <h2 className="mb-1 flex items-baseline gap-2.5 text-xl font-bold text-foreground">
+            <h2 className="mb-1 flex items-baseline gap-2.5 heading-section text-foreground">
               <span className="text-base font-bold text-emerald-700 dark:text-emerald-400">
                 {i + 1}
               </span>
@@ -137,7 +137,7 @@ export default function VariantLayout({
       <GuideSources sources={sources} dataAsOf={meta.dataAsOf} />
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">ほかの分岐版</h2>
+        <h2 className="heading-sub">ほかの分岐版</h2>
         <div className="mt-4 space-y-3">
           {siblings.map((v) => (
             <Link
@@ -160,7 +160,7 @@ export default function VariantLayout({
       </section>
 
       <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">

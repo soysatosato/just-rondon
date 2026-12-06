@@ -63,7 +63,7 @@ export default function JobsHubPage() {
       <Breadcrumbs path="/jobs" className="mb-6" />
 
       <header className="space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {TITLE}
         </h1>
         <p className="text-base leading-relaxed text-body">
@@ -74,7 +74,7 @@ export default function JobsHubPage() {
       <Separator className="my-6" />
 
       <section>
-        <h2 className="text-lg font-semibold">働き方の基本ガイド</h2>
+        <h2 className="heading-sub">働き方の基本ガイド</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           最低賃金・契約・ビザ・ハラスメント対応など、働き始める前後に知っておきたいテーマ別ガイドです。
         </p>
@@ -110,7 +110,7 @@ export default function JobsHubPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">サービスチャージ・チップ</h2>
+        <h2 className="heading-sub">サービスチャージ・チップ</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           レストラン・ホテル業界で特にトラブルになりやすいテーマを、制度解説と実体験の両面でまとめています。
         </p>

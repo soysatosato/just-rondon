@@ -233,7 +233,7 @@ export default async function CreditsPage() {
       <div className="mt-12 divide-y divide-border">
         {groups.map((group) => (
           <section key={group.title} className="py-8 first:pt-0">
-            <h2 className="text-lg font-bold tracking-tight md:text-xl">
+            <h2 className="heading-sub">
               {group.title}
               <span className="ml-2 text-sm font-normal tabular-nums text-muted-foreground">
                 {group.rows.length}件

@@ -192,7 +192,7 @@ export default async function RestaurantsPage() {
         <p className="text-eyebrow font-semibold uppercase text-sky-700 dark:text-sky-400">
           Eat &amp; Drink
         </p>
-        <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+        <h1 className="mt-2 heading-page">
           ロンドンのレストラン
         </h1>
         <p className="mt-4 leading-relaxed text-body">
@@ -266,7 +266,7 @@ export default async function RestaurantsPage() {
                   key={shelf.id}
                   className="rounded-xl border border-slate-200 p-4 dark:border-slate-700"
                 >
-                  <h3 className="text-sm font-bold">{shelf.heading}</h3>
+                  <h3 className="heading-box">{shelf.heading}</h3>
                   <ul className="mt-2 space-y-1.5 text-sm">
                     {shelf.rows.map(({ shop, cheapest }) => (
                       <li key={shop.id} className="flex justify-between gap-3">
@@ -343,7 +343,7 @@ export default async function RestaurantsPage() {
         「イギリス料理を読みに来たのに中華がある」と映るため。
       */}
       <section className="mt-14 max-w-3xl border-t pt-8">
-        <h2 className="text-xl font-bold tracking-tight">
+        <h2 className="heading-section">
           なぜ「料理から」入るのか
         </h2>
         <p className="mt-4 leading-relaxed text-body">
@@ -367,7 +367,7 @@ export default async function RestaurantsPage() {
       <AdSenseUnit slot={AD_SLOTS.articleBottom} className="mt-10" />
 
       <section className="mt-12 max-w-3xl space-y-3 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-        <h2 className="text-lg font-semibold">あわせて読みたい</h2>
+        <h2 className="heading-sub">あわせて読みたい</h2>
         <ul className="space-y-2 text-sm">
           <li>
             <Link

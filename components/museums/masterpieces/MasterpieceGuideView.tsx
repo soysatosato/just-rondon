@@ -47,7 +47,7 @@ export default function MasterpieceGuideView({
         {engTitle && (
           <p className="text-sm italic text-muted-foreground">{engTitle}</p>
         )}
-        <h1 className="mt-1 font-serif text-2xl font-bold md:text-3xl">
+        <h1 className="mt-1 font-serif heading-page">
           {guide.name}
         </h1>
         <p className="mt-1.5 text-sm text-muted-foreground">

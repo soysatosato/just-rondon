@@ -116,7 +116,7 @@ export default function MusicalFinder({
     <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-xl font-bold sm:text-2xl">
+          <h2 className="flex items-center gap-2 heading-section">
             <Filter className="h-5 w-5 text-primary" />
             条件から作品を探す
           </h2>

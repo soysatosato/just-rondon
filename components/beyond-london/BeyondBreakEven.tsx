@@ -16,7 +16,7 @@ export default function BeyondBreakEven({ data }: { data: BreakEven }) {
       <Card className="border-neutral-300 bg-card shadow-sm dark:border-neutral-700">
         <CardContent className="space-y-4 p-4 sm:p-6">
           <div>
-            <h2 className="text-lg font-semibold">結論：元が取れる条件</h2>
+            <h2 className="heading-sub">結論：元が取れる条件</h2>
             <div className="mt-1 text-sm text-muted-foreground">
               <MarkdownBody size="compact">{data.premise}</MarkdownBody>
             </div>

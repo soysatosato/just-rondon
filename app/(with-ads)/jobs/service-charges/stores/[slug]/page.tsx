@@ -111,7 +111,7 @@ export default async function StorePage({ params }: Props) {
           <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
             店舗別サービスチャージ
           </p>
-          <h1 className="text-2xl font-bold leading-tight tracking-tight md:text-3xl">
+          <h1 className="heading-page">
             {store.storeName || "（店舗名不明）"}のサービスチャージ
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -159,7 +159,7 @@ export default async function StorePage({ params }: Props) {
         )}
 
         <section className="mt-12 space-y-4">
-          <h2 className="text-lg font-bold tracking-tight">
+          <h2 className="heading-sub">
             寄せられた回答
             <span className="ml-2 text-sm font-normal text-muted-foreground">
               新しい順に{store.responseCount}件
@@ -177,7 +177,7 @@ export default async function StorePage({ params }: Props) {
 
         {nearby.length > 0 && (
           <section className="mt-12">
-            <h2 className="text-lg font-bold tracking-tight">
+            <h2 className="heading-sub">
               近くの店舗
               <span className="ml-2 text-sm font-normal text-muted-foreground">
                 同じ{store.postcode?.split(" ")[0]}エリア
@@ -192,7 +192,7 @@ export default async function StorePage({ params }: Props) {
         )}
 
         <section className="mt-12 rounded-xl border border-border p-5 sm:p-6">
-          <h2 className="text-base font-bold tracking-tight">
+          <h2 className="heading-box">
             この数字を読む前に
           </h2>
           <dl className="mt-3 space-y-3">

@@ -113,7 +113,7 @@ export default function MasterpieceStatus({
     >
       <h2
         id="masterpiece-status"
-        className="flex flex-wrap items-center gap-2 text-lg font-semibold tracking-tight"
+        className="flex flex-wrap items-center gap-2 heading-sub"
       >
         <MapPin className="h-5 w-5 text-muted-foreground" aria-hidden />
         いま見られるか

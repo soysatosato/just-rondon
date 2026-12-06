@@ -57,7 +57,7 @@ export default function FxRateWidget() {
   return (
     <Card className="border-border">
       <CardContent className="p-5">
-        <h2 className="text-base font-bold text-foreground">
+        <h2 className="heading-box text-foreground">
           ポンド円の参考レート
         </h2>
 

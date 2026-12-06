@@ -176,7 +176,7 @@ export default function MuseumsHub({
           <span className="inline-block rounded-full bg-sky-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Browse
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
+          <h2 className="mt-3 heading-section">
             目的から選ぶ
           </h2>
         </div>
@@ -214,7 +214,7 @@ export default function MuseumsHub({
               <span className="inline-block rounded-full bg-emerald-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
                 Highlights
               </span>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight">
+              <h2 className="mt-3 heading-section">
                 まずこの館へ
               </h2>
             </div>
@@ -271,7 +271,7 @@ export default function MuseumsHub({
           <span className="inline-block rounded-full bg-amber-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Before You Go
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
+          <h2 className="mt-3 heading-section">
             行く前に知っておくこと
           </h2>
         </div>
@@ -299,7 +299,7 @@ export default function MuseumsHub({
           <span className="inline-block rounded-full bg-rose-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Itinerary
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
+          <h2 className="mt-3 heading-section">
             美術館の一日の組み立て方
           </h2>
         </div>
@@ -354,7 +354,7 @@ export default function MuseumsHub({
           <span className="inline-block rounded-full bg-violet-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             How to Look
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
+          <h2 className="mt-3 heading-section">
             展示の「並び方」を見る
           </h2>
         </div>
@@ -402,7 +402,7 @@ export default function MuseumsHub({
           <span className="inline-block rounded-full bg-slate-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             FAQ
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">よくある質問</h2>
+          <h2 className="mt-3 heading-section">よくある質問</h2>
         </div>
         {/* 開閉は details/summary。閉じていても答えが DOM にあり、Google が
             本文として読める(理由は components/guides/GuideFaq.tsx)。 */}
@@ -429,7 +429,7 @@ export default function MuseumsHub({
 
       {/* 締め */}
       <section className="rounded-2xl border border-border bg-gradient-to-br from-indigo-50 via-background to-sky-50 p-8 text-center dark:from-indigo-950/30 dark:via-background dark:to-sky-950/20">
-        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+        <h2 className="heading-section">
           どこから始めますか
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">

@@ -15,7 +15,7 @@ export default function GuideSources({
 }) {
   return (
     <section className="mt-12 rounded-xl border border-border bg-muted p-6">
-      <h2 className="text-sm font-semibold text-body">
+      <h2 className="heading-box text-body">
         参考・公式情報
       </h2>
       <ul className="mt-3 space-y-2 text-sm">

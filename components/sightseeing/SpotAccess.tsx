@@ -64,7 +64,7 @@ export default function SpotAccess({
 
   return (
     <section id={id} className="scroll-mt-24 space-y-4">
-      <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+      <h2 className="heading-section">
         {fromLondon ? `ロンドンから${name}への行き方` : `${name}への行き方と地図`}
       </h2>
 

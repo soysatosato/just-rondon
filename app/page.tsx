@@ -412,7 +412,7 @@ export default async function Page() {
                 </p>
                 {thisMonth.guide ? (
                   <>
-                    <h2 className="mt-1 text-xl font-bold tracking-tight">
+                    <h2 className="mt-1 heading-section">
                       <Link
                         href={thisMonth.guideHref}
                         className="underline-offset-4 hover:underline"
@@ -427,7 +427,7 @@ export default async function Page() {
                     </p>
                   </>
                 ) : (
-                  <h2 className="mt-1 text-xl font-bold tracking-tight">
+                  <h2 className="mt-1 heading-section">
                     {thisMonth.month}月の行事
                   </h2>
                 )}
@@ -463,7 +463,7 @@ export default async function Page() {
       >
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <div className="border-b border-foreground/15 pb-5">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 className="heading-section">
               英国を読む
             </h2>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -507,7 +507,7 @@ export default async function Page() {
                       </span>
                     )}
                   </p>
-                  <h3 className="mt-2.5 break-words text-xl font-bold leading-snug tracking-tight decoration-1 underline-offset-4 group-hover:underline sm:text-2xl">
+                  <h3 className="mt-2.5 break-words heading-section decoration-1 underline-offset-4 group-hover:underline">
                     {readingLead.heading}
                   </h3>
                   {readingLead.subheading && (
@@ -623,7 +623,7 @@ export default async function Page() {
       >
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <div className="max-w-2xl border-b border-foreground/15 pb-5">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 className="heading-section">
               ロンドンで見る・する
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -701,7 +701,7 @@ export default async function Page() {
       <section className="relative left-1/2 right-1/2 -mx-[50vw] w-screen bg-muted/40 text-foreground">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <div data-home-module="index">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 className="heading-section">
               このサイトにあるもの
             </h2>
             <div className="mt-6 border-t border-border/70 sm:mt-8">
@@ -726,7 +726,7 @@ export default async function Page() {
             掲載数はDBから数える。
           */}
           <div data-home-module="policy" className="mt-14 max-w-3xl border-t pt-8">
-            <h2 className="text-xl font-bold tracking-tight">
+            <h2 className="heading-section">
               このサイトの書き方
             </h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-muted-foreground/60">

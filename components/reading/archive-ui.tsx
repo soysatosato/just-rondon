@@ -39,7 +39,7 @@ export function ArchiveHeading({
         </p>
         <h2
           id={id}
-          className="mt-2 text-xl font-bold tracking-tight sm:text-2xl"
+          className="mt-2 heading-section"
         >
           {title}
         </h2>

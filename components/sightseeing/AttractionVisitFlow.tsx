@@ -79,7 +79,7 @@ export default function AttractionVisitFlow({
   return (
     <section id={id} className="scroll-mt-24 space-y-6">
       <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+        <h2 className="heading-section">
           {heading ?? "着いてからの歩き方"}
         </h2>
         {leadText && (
@@ -105,7 +105,7 @@ export default function AttractionVisitFlow({
                   {style.label}
                 </span>
               </div>
-              <h3 className="mt-1 text-base font-semibold tracking-tight">
+              <h3 className="mt-1 heading-box">
                 {step.title}
               </h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

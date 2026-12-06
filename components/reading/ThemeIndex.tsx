@@ -58,7 +58,7 @@ export default function ThemeIndex({
   return (
     <section aria-labelledby={id}>
       <div className="mb-5 border-b border-foreground/20 pb-2">
-        <h2 id={id} className="text-lg font-bold tracking-tight sm:text-xl">
+        <h2 id={id} className="heading-sub">
           {heading}
         </h2>
         {description && (
@@ -78,7 +78,7 @@ export default function ThemeIndex({
               id={`theme-${theme.key}`}
               className="flex scroll-mt-24 flex-col rounded-2xl border border-border bg-white p-4 dark:bg-neutral-900/60 sm:p-5"
             >
-              <h3 className="flex items-baseline justify-between gap-2 text-base font-bold leading-snug">
+              <h3 className="flex items-baseline justify-between gap-2 heading-box">
                 <span>{theme.label}</span>
                 <span className="shrink-0 text-xs font-medium text-muted-foreground">
                   {theme.items.length}本

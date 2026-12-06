@@ -166,7 +166,7 @@ export default async function AreasHubPage() {
       <Breadcrumbs path="/sightseeing/areas" />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           ロンドンのエリアガイド
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -214,7 +214,7 @@ export default async function AreasHubPage() {
 
       <section aria-labelledby="find-your-area" className="space-y-5">
         <div className="space-y-2">
-          <h2 id="find-your-area" className="text-xl font-bold md:text-2xl">
+          <h2 id="find-your-area" className="heading-section">
             どこを歩くか決まっていない場合
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -250,7 +250,7 @@ export default async function AreasHubPage() {
 
       <section aria-labelledby="all-areas" className="space-y-8">
         <div className="space-y-2">
-          <h2 id="all-areas" className="text-xl font-bold md:text-2xl">
+          <h2 id="all-areas" className="heading-section">
             エリア一覧
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -266,7 +266,7 @@ export default async function AreasHubPage() {
           return (
             <div key={category} className="space-y-3">
               <div className="space-y-1">
-                <h3 className="text-base font-semibold text-body">
+                <h3 className="heading-box text-body">
                   {AREA_CATEGORY_LABELS[category]}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -307,7 +307,7 @@ export default async function AreasHubPage() {
       <GuideFaq items={FAQ_ITEMS} />
 
       <div className="mt-10 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           エリアと一緒に決まること
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

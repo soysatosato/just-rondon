@@ -29,7 +29,7 @@ export default function ChangeIssueList({
         <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           {eng}
         </p>
-        <h2 className="mt-1.5 text-lg font-bold tracking-tight sm:text-xl dark:text-white">
+        <h2 className="mt-1.5 heading-sub dark:text-white">
           {heading}
         </h2>
       </div>

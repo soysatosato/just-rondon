@@ -29,7 +29,7 @@ export default function BackIssueList({
         <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           Back Issues
         </p>
-        <h2 className="mt-1.5 text-lg font-bold tracking-tight sm:text-xl dark:text-white">
+        <h2 className="mt-1.5 heading-sub dark:text-white">
           バックナンバー
         </h2>
       </div>

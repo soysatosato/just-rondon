@@ -34,7 +34,7 @@ export default function NewYearBand({ today }: { today: string }) {
       <div className="relative grid gap-6 px-5 pb-7 pt-10 sm:px-8 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-end lg:gap-10">
         <div className="min-w-0">
           <p className="text-xs font-bold text-amber-300">特集</p>
-          <h2 className="mt-1.5 text-2xl font-bold leading-tight sm:text-3xl">ロンドンのお正月 {newYear}</h2>
+          <h2 className="mt-1.5 heading-section">ロンドンのお正月 {newYear}</h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-white/85">
             年越し花火と元日のパレード、大晦日と元日に開いている所、日本へ年賀状を送る期限をまとめています。
           </p>

@@ -240,7 +240,7 @@ export default function VisaHubPage() {
       <Breadcrumbs path="/visa" />
 
       <header className="mt-6">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           英国ビザガイド
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -277,7 +277,7 @@ export default function VisaHubPage() {
       </div>
 
       <section aria-labelledby="find-your-route" className="mt-10">
-        <h2 id="find-your-route" className="text-xl font-bold md:text-2xl">
+        <h2 id="find-your-route" className="heading-section">
           自分の状況を選んでください
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -317,7 +317,7 @@ export default function VisaHubPage() {
         ここを満たせないと申請自体が通らないので、額は最初に見せておく。
       */}
       <section aria-labelledby="thresholds" className="mt-10">
-        <h2 id="thresholds" className="text-xl font-bold md:text-2xl">
+        <h2 id="thresholds" className="heading-section">
           用意しておく資金
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -366,7 +366,7 @@ export default function VisaHubPage() {
       <GuideFaq items={FAQ_ITEMS} />
 
       <div className="mt-10 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           働き始めてからのこと
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

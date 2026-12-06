@@ -116,7 +116,7 @@ export default function SectionHub({
         <section key={group.name ?? "all"} className={group.name ? "mt-8" : ""}>
           {/* 束の見出し(旅の準備の「出発前」など)。束を持たないハブでは出さない。 */}
           {group.name && (
-            <h2 className="border-b border-border pb-2 text-base font-bold">
+            <h2 className="border-b border-border pb-2 heading-box">
               {group.name}
             </h2>
           )}
@@ -174,7 +174,7 @@ export default function SectionHub({
 
       {aside && (
         <section className="mt-8 rounded-xl border border-border bg-muted/40 p-5">
-          <h2 className="text-sm font-bold">{aside.heading}</h2>
+          <h2 className="heading-box">{aside.heading}</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
             {aside.note}
           </p>

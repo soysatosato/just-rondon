@@ -144,7 +144,7 @@ export default function ChangeIssueView({
                 <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
                   {section.eng}
                 </p>
-                <h2 className="mt-1.5 text-xl font-bold tracking-tight sm:text-2xl dark:text-white">
+                <h2 className="mt-1.5 heading-section dark:text-white">
                   {section.heading(monthLabel)}
                 </h2>
                 <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground dark:text-neutral-400">

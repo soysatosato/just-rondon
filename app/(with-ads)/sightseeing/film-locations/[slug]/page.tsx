@@ -110,7 +110,7 @@ export default function FilmWorkPage({ params }: Props) {
         <p className="text-sm font-medium tracking-wide text-sky-700 dark:text-sky-300 mb-2">
           {work.eyebrow} · {work.years}
         </p>
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-snug mb-4">
+        <h1 className="heading-page mb-4">
           {work.title}のロケ地巡り
         </h1>
         <p className="text-sm text-muted-foreground mb-4">
@@ -141,7 +141,7 @@ export default function FilmWorkPage({ params }: Props) {
       )}
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-body">
+        <h2 className="heading-sub text-body">
           掲載スポット
         </h2>
         <ul className="list-none space-y-3 border-l border-neutral-300 dark:border-neutral-700 pl-3">
@@ -174,7 +174,7 @@ export default function FilmWorkPage({ params }: Props) {
             <p className="text-xs font-medium tracking-wide text-sky-700 dark:text-sky-300 mb-1">
               {spot.scene}
             </p>
-            <h2 className="text-xl sm:text-2xl font-semibold">
+            <h2 className="heading-section">
               {idx + 1}. {spot.name}
             </h2>
             <p className="text-sm text-muted-foreground italic mt-1">
@@ -264,7 +264,7 @@ export default function FilmWorkPage({ params }: Props) {
       ))}
 
       <section className="border-t border-slate-200 dark:border-slate-700 pt-8 space-y-4">
-        <h2 className="text-xl font-semibold">ほかの作品のロケ地</h2>
+        <h2 className="heading-section">ほかの作品のロケ地</h2>
         <ul className="space-y-2 text-sm">
           {filmWorks
             .filter((w) => w.slug !== work.slug)

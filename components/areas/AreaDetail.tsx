@@ -103,7 +103,7 @@ export default function AreaDetail({
             </span>
           </div>
 
-          <h1 className="text-xl font-bold leading-snug tracking-tight sm:text-3xl">
+          <h1 className="heading-page">
             {content.title}
           </h1>
 
@@ -211,7 +211,7 @@ export default function AreaDetail({
                 <span className="mb-1.5 inline-block rounded-full bg-indigo-100 px-2 py-0.5 text-eyebrow font-bold uppercase text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h2 className="text-lg font-bold leading-snug tracking-tight sm:text-2xl">
+                <h2 className="heading-sub">
                   {sec.title}
                 </h2>
                 {sec.subtitle && (
@@ -273,7 +273,7 @@ export default function AreaDetail({
           考え始めた読者を、比較表と手続きのガイドに引き継ぐ。 */}
       {(hasHotelArea || hasGuideRoute) && (
         <section className="mt-10 rounded-2xl border border-slate-200 bg-muted/40 p-5 dark:border-slate-800 sm:p-7">
-          <h2 className="text-base font-bold tracking-tight sm:text-lg">
+          <h2 className="heading-box">
             この街に泊まる・住む・歩く
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">

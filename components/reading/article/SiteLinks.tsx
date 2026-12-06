@@ -26,7 +26,7 @@ export default function SiteLinks({
     <section aria-labelledby="site-links">
       <h2
         id="site-links"
-        className="text-lg font-bold tracking-tight text-foreground sm:text-xl"
+        className="heading-sub text-foreground"
       >
         {heading}
       </h2>

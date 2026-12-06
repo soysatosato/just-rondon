@@ -41,7 +41,7 @@ export default function BrandRelated({
   return (
     <section className="mt-12 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-slate-200 pb-3 dark:border-slate-700">
-        <h2 className="text-xl font-semibold sm:text-2xl">
+        <h2 className="heading-section">
           ほかのイギリスブランド
         </h2>
         <Link
@@ -80,7 +80,7 @@ export default function BrandRelated({
 
               <div className="min-w-0 flex-1 p-3">
                 <div className="flex flex-wrap items-baseline gap-x-1.5">
-                  <h3 className="text-sm font-bold leading-snug group-hover:underline">
+                  <h3 className="heading-box group-hover:underline">
                     {b.name}
                   </h3>
                   <span className="text-xs italic text-muted-foreground">

@@ -53,7 +53,7 @@ export default function DeleteAccountSection() {
       aria-labelledby="delete-account-heading"
       className="rounded-xl border border-red-200 p-5 dark:border-red-900/60 sm:p-6"
     >
-      <h2 id="delete-account-heading" className="text-base font-semibold">
+      <h2 id="delete-account-heading" className="heading-box">
         アカウントを削除
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

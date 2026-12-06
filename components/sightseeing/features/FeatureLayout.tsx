@@ -86,7 +86,7 @@ export default async function FeatureLayout({
             {meta.eyebrow}
           </p>
         )}
-        <h1 className="mt-2 text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+        <h1 className="mt-2 heading-page">
           {article.title}
         </h1>
         {article.engTitle && (
@@ -109,7 +109,7 @@ export default async function FeatureLayout({
         <section className="space-y-3 rounded-xl border border-border bg-neutral-50 p-5 dark:bg-neutral-800/60">
           {article.notes.map((note) => (
             <div key={note.title}>
-              <h2 className="text-sm font-bold">{note.title}</h2>
+              <h2 className="heading-box">{note.title}</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {note.description}
               </p>
@@ -155,7 +155,7 @@ export default async function FeatureLayout({
 
       {article.related && article.related.length > 0 && (
         <section className="mt-14 rounded-xl border border-border p-5">
-          <h2 className="text-lg font-semibold">あわせて読みたい</h2>
+          <h2 className="heading-sub">あわせて読みたい</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {article.related.map((rel) => (
               <li key={rel.href}>
@@ -265,7 +265,7 @@ function FeatureItemBlock({
                 {item.engTitle}
               </p>
             )}
-            <h2 className="mt-1 text-base font-bold leading-snug decoration-1 underline-offset-2 group-hover:underline">
+            <h2 className="mt-1 heading-box decoration-1 underline-offset-2 group-hover:underline">
               {item.title}
             </h2>
             {facts && (
@@ -322,7 +322,7 @@ function FeatureItemBlock({
             {item.engTitle}
           </p>
         )}
-        <h2 className="mt-1 text-base font-bold leading-snug sm:text-lg">
+        <h2 className="mt-1 heading-box">
           {item.title}
         </h2>
         {facts && (
@@ -346,7 +346,7 @@ function FeatureItemBlock({
                 key={section.title}
                 className="border-l-2 border-neutral-300 pl-4 dark:border-neutral-600"
               >
-                <h3 className="text-sm font-semibold">{section.title}</h3>
+                <h3 className="heading-box">{section.title}</h3>
                 {section.description && (
                   <div className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     <ReactMarkdown

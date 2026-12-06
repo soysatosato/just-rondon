@@ -53,7 +53,7 @@ export default function EventDetailCard({
         </span>
 
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-semibold dark:text-white">{event.title}</h3>
+          <h3 className="heading-box dark:text-white">{event.title}</h3>
 
           <div className="mt-2 flex flex-wrap gap-1.5">
             {event.isFree && (

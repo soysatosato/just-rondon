@@ -42,7 +42,7 @@ export default function InsightList({ insights }: { insights: Insight[] }) {
 
   return (
     <section aria-labelledby="insights-heading">
-      <h2 id="insights-heading" className="text-base font-bold tracking-tight">
+      <h2 id="insights-heading" className="heading-box">
         この条件で知っておきたいこと
       </h2>
       <ul className="relative mt-3 grid gap-3 md:grid-cols-2">

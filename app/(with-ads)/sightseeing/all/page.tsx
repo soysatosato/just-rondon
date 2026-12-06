@@ -50,7 +50,7 @@ export default async function AllAttractionsPage() {
         <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           All Spots
         </span>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="heading-page">
           ロンドンの観光スポット 全{attractions.length}件
         </h1>
         <div className="max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">

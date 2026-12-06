@@ -69,7 +69,7 @@ export default function StoreDirectory({
       {groups.map((group) => (
         <section key={group.key}>
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="text-base font-bold tracking-tight">
+            <h3 className="heading-box">
               {group.label}
             </h3>
             <p className="text-xs tabular-nums text-muted-foreground">

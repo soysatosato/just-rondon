@@ -25,7 +25,7 @@ export default function ErrorPage({
 }) {
   return (
     <div className="mx-auto flex min-h-[50vh] max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
-      <h1 className="mb-3 text-2xl font-bold">ページを表示できませんでした</h1>
+      <h1 className="mb-3 heading-page">ページを表示できませんでした</h1>
       <p className="mb-8 text-muted-foreground">
         読み込みの途中で問題が起きました。もう一度読み込むと表示されることがあります。
       </p>

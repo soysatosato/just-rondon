@@ -91,7 +91,7 @@ export default async function PassesGuide() {
       />
 
       <header className="mt-6">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {passesMeta.title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -306,7 +306,7 @@ export default async function PassesGuide() {
           <div className="mt-5 space-y-5">
             {grouped.map((g) => (
               <div key={g.category}>
-                <h3 className="flex items-baseline gap-2 text-sm font-bold text-foreground">
+                <h3 className="flex items-baseline gap-2 heading-box text-foreground">
                   {g.label}
                   <span className="font-mono text-xs font-normal text-muted-foreground">
                     {g.spots.length}
@@ -462,7 +462,7 @@ export default async function PassesGuide() {
       <GuideSources sources={passesSources} dataAsOf={passesMeta.dataAsOf} />
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">ほかの旅行ガイド</h2>
+        <h2 className="heading-sub">ほかの旅行ガイド</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {relatedGuides.map((g) => (
             <CrossLink
@@ -476,7 +476,7 @@ export default async function PassesGuide() {
       </section>
 
       <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">
@@ -537,7 +537,7 @@ function Section({
 
   return (
     <section id={id} className="scroll-mt-20">
-      <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-bold text-foreground">
+      <h2 className="mb-4 flex items-baseline gap-2.5 heading-section text-foreground">
         <span className="text-base font-bold text-emerald-700 dark:text-emerald-400">
           {n}
         </span>

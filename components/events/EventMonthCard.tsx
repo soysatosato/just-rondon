@@ -53,7 +53,7 @@ export default function EventMonthCard({
 
           <div className="flex-1">
             <SeasonBadge monthNumber={monthNumber} className="mb-2" />
-            <h3 className="text-lg font-semibold leading-snug dark:text-white">
+            <h3 className="heading-sub dark:text-white">
               {content.title}
             </h3>
             {climate && (

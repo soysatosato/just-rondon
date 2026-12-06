@@ -52,7 +52,7 @@ export default function BrandCard({ brand }: { brand: Brand }) {
 
       <div className="min-w-0 flex-1 space-y-1.5 p-3.5">
         <div className="flex flex-wrap items-baseline gap-x-2">
-          <h3 className="text-base font-bold leading-snug group-hover:underline">
+          <h3 className="heading-box group-hover:underline">
             {brand.name}
           </h3>
           <span className="text-xs italic text-muted-foreground">

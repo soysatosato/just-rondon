@@ -312,7 +312,7 @@ export default async function musicalDetailsPage({
         />
 
         <div id="theatre-info" className="scroll-mt-24 space-y-2">
-          <h2 className="text-xl md:text-2xl font-semibold text-foreground">
+          <h2 className="heading-section text-foreground">
             劇場情報
           </h2>
           <Card className="rounded-2xl border-border shadow-sm">

@@ -137,7 +137,7 @@ export default function CaseStoryIndexPage() {
       </div>
 
       <header className="space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {TITLE}
         </h1>
         <p className="text-base leading-relaxed text-body">
@@ -163,7 +163,7 @@ export default function CaseStoryIndexPage() {
 
       {/* 結論を先に */}
       <section className="rounded-xl border border-neutral-300 dark:border-neutral-700 bg-muted p-6">
-        <h2 className="text-lg font-semibold">結論から</h2>
+        <h2 className="heading-sub">結論から</h2>
         <dl className="mt-4 grid gap-4 sm:grid-cols-3">
           <div>
             <dt className="text-xs text-muted-foreground">
@@ -207,7 +207,7 @@ export default function CaseStoryIndexPage() {
 
       {/* 経過 */}
       <section className="mt-10">
-        <h2 className="text-lg font-semibold">経過</h2>
+        <h2 className="heading-sub">経過</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           順序と、間隔の感覚が伝わるように書きました。
         </p>
@@ -215,7 +215,7 @@ export default function CaseStoryIndexPage() {
           {timeline.map((t) => (
             <li key={t.phase} className="relative">
               <span className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full bg-blue-600 dark:bg-blue-400" />
-              <h3 className="text-sm font-semibold">{t.phase}</h3>
+              <h3 className="heading-box">{t.phase}</h3>
               <p className="mt-1 text-sm leading-relaxed text-body">
                 {t.text}
               </p>
@@ -226,7 +226,7 @@ export default function CaseStoryIndexPage() {
 
       {/* 経過の章 */}
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">記録</h2>
+        <h2 className="heading-sub">記録</h2>
         <GateNote />
         <div className="mt-4 space-y-3">
           {storyChapters.map((c) => (
@@ -253,7 +253,7 @@ export default function CaseStoryIndexPage() {
 
       {/* 実用の章 */}
       <section className="mt-10">
-        <h2 className="text-lg font-semibold">自分のケースに使う</h2>
+        <h2 className="heading-sub">自分のケースに使う</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           経過を読まなくても、ここから始められます。
         </p>
@@ -284,7 +284,7 @@ export default function CaseStoryIndexPage() {
 
       {/* 関連 */}
       <div className="mt-12 rounded-xl border border-border bg-muted p-6 space-y-3">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">

@@ -55,7 +55,7 @@ export default function GuideLayout({ article }: { article: JobGuideArticle }) {
       />
 
       <header className="space-y-3">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {article.title}
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -85,7 +85,7 @@ export default function GuideLayout({ article }: { article: JobGuideArticle }) {
       <div className="space-y-8">
         {article.sections.map((section, i) => (
           <GuideSectionCard key={section.title}>
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="heading-sub text-foreground">
               {i + 1}. {section.title}
             </h2>
             {section.subtitle && (
@@ -99,7 +99,7 @@ export default function GuideLayout({ article }: { article: JobGuideArticle }) {
       </div>
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">関連ガイド</h2>
+        <h2 className="heading-sub">関連ガイド</h2>
         <div className="mt-4 space-y-3">
           {relatedGuides.map((g) => (
             <Link key={g.slug} href={guidePath(g.slug)} className="block">
@@ -119,7 +119,7 @@ export default function GuideLayout({ article }: { article: JobGuideArticle }) {
       </section>
 
       <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">

@@ -77,7 +77,7 @@ async function CalendarFallback() {
 
   return (
     <div data-page-main className="container mx-auto px-0 sm:px-4 pt-4 pb-10">
-      <h1 className="mb-6 text-center text-3xl font-bold dark:text-white">
+      <h1 className="mb-6 text-center heading-page dark:text-white">
         ロンドンイベントカレンダー 2026
       </h1>
       <p className="mb-10 text-center text-muted-foreground dark:text-neutral-400">
@@ -192,7 +192,7 @@ export default async function EventsPage() {
             This Month
           </p>
           <Link href={`/changes/${changeIssue.slug}`} className="group mt-2 block">
-            <h2 className="text-lg font-bold tracking-tight group-hover:underline sm:text-xl dark:text-white">
+            <h2 className="heading-sub group-hover:underline dark:text-white">
               {formatMonthJa(changeIssue.monthStart)}に変わったロンドン
             </h2>
             <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground dark:text-neutral-400">
@@ -216,7 +216,7 @@ export default async function EventsPage() {
         </p>
         <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
           <div className="min-w-0 flex-1">
-            <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight sm:text-xl dark:text-white">
+            <h2 className="flex items-center gap-2 heading-sub dark:text-white">
               <CalendarRange className="h-4 w-4 shrink-0 opacity-60" />
               年間のイベントを探す
             </h2>

@@ -150,6 +150,33 @@
   }
 
   /*
+    見出しの4つの型(2026-12 の UI 監査)。以前は h1 が31通り、h2 が29通り、
+    h3 が20通りの組み合わせで直書きされていた。大きさ・太さ・行送り・字間は
+    ここで決め、色と余白は使う側で付ける。写真の上の表紙の大見出し
+    (text-5xl 以上)と、英字の小見出し(text-eyebrow)は型の外。
+
+      heading-page     ページの題(h1)       24px → md 36px
+      heading-section  章の題(h2)           20px → sm 24px
+      heading-sub      節の題(h2/h3)        18px
+      heading-box      枠やカードの題       16px
+  */
+  .heading-page {
+    @apply text-2xl font-bold leading-tight tracking-tight md:text-4xl;
+  }
+
+  .heading-section {
+    @apply text-xl font-bold leading-snug tracking-tight sm:text-2xl;
+  }
+
+  .heading-sub {
+    @apply text-lg font-bold leading-snug;
+  }
+
+  .heading-box {
+    @apply text-base font-semibold leading-snug;
+  }
+
+  /*
    * スタンプ帳の台紙。生成りの紙に、薄い方眼の点。
    * スタンプは mix-blend-multiply で押すので、ライトでは紙に染みて見える。
    */

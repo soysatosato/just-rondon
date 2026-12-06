@@ -134,7 +134,7 @@ export default async function BritishEnglishHubPage() {
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-rose-500" />
             Phrasebook
           </p>
-          <h2 className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
+          <h2 className="mt-2 heading-sub">
             場面別フレーズ集 — パブ・店・交通の逆引き
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">

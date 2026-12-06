@@ -816,7 +816,7 @@ export default function PlanBuilder({ spots }: { spots: PlanSpot[] }) {
             どれも刺さらなかった人にとっては、ここが唯一の入口になる。
           */}
           <section className="space-y-3 rounded-2xl border border-border p-4 print:hidden sm:p-5">
-            <h2 className="flex items-center gap-2 text-base font-bold tracking-tight">
+            <h2 className="flex items-center gap-2 heading-box">
               <Plus className="h-4 w-4 text-indigo-600" aria-hidden />
               行き先を直接えらぶ
             </h2>

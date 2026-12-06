@@ -66,7 +66,7 @@ export default function PlanCostPanel({
     >
       <header className="flex flex-wrap items-end justify-between gap-3 border-b border-border bg-muted/40 px-4 py-3">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight">
+          <h2 className="flex items-center gap-2 heading-sub">
             <Receipt className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden />
             費用の目安
           </h2>

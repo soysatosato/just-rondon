@@ -103,7 +103,7 @@ export default function DishView({
       <Breadcrumbs path="/restaurants" current={dish.name} />
 
       <header className="mt-6 space-y-2">
-        <h1 className="text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+        <h1 className="heading-page">
           {dish.name}
           <span className="ml-2 text-base font-normal italic text-muted-foreground">
             {dish.engName}
@@ -156,7 +156,7 @@ export default function DishView({
       {/* 店を比べる。スマホでも横スクロールにせず、1店1行で積む。 */}
       {rows.length > 0 && (
         <section className="mt-8">
-          <h2 className="text-xl font-semibold sm:text-2xl">
+          <h2 className="heading-section">
             {dish.name}の店を比べる
           </h2>
           <ul className="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
@@ -216,13 +216,13 @@ export default function DishView({
 
       {dish.howTo && (
         <section className="mt-10 rounded-xl border border-warning-border bg-warning-surface p-5">
-          <h2 className="mb-1 text-xl font-semibold">頼み方・食べ方</h2>
+          <h2 className="mb-1 heading-section">頼み方・食べ方</h2>
           <MarkdownBody className="text-base">{dish.howTo}</MarkdownBody>
         </section>
       )}
 
       <section className="mt-10">
-        <h2 className="mb-1 text-xl font-semibold">
+        <h2 className="mb-1 heading-section">
           {dish.name}とは何なのか
         </h2>
         <MarkdownBody className="text-base">{dish.body}</MarkdownBody>
@@ -232,7 +232,7 @@ export default function DishView({
 
       {pageShops.length > 0 && (
         <section className="mt-12 space-y-4">
-          <h2 className="text-xl font-semibold sm:text-2xl">
+          <h2 className="heading-section">
             店のページがある店
           </h2>
           <ul className="grid gap-4 sm:grid-cols-2">
@@ -286,7 +286,7 @@ export default function DishView({
       {cardShops.length > 0 && (
         <section className="mt-12 space-y-5">
           <div className="space-y-2 border-b border-slate-200 pb-3 dark:border-slate-700">
-            <h2 className="text-xl font-semibold sm:text-2xl">
+            <h2 className="heading-section">
               {pageShops.length > 0 ? "ほかの店" : `${dish.name}が食べられる店`}
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
@@ -309,7 +309,7 @@ export default function DishView({
 
       {others.length > 0 && (
         <section className="mt-12 space-y-3">
-          <h2 className="text-lg font-semibold">ほかの料理</h2>
+          <h2 className="heading-sub">ほかの料理</h2>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {others.map((d) => (
               <li key={d.id}>

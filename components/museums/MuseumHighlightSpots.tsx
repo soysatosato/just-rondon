@@ -27,7 +27,7 @@ export default function MuseumHighlightSpots({
         <span className="inline-block rounded-full bg-emerald-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Must See
         </span>
-        <h2 className="mt-3 text-2xl font-bold tracking-tight">
+        <h2 className="mt-3 heading-section">
           これだけは見て帰りたい
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

@@ -122,7 +122,7 @@ export default function WeeklyCard({
   return (
     <div className="flex h-full flex-col rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h2 className="text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+        <h2 className="heading-section">
           {isThisWeek ? "今週のロンドン" : "ロンドン週報"}
         </h2>
         {!isThisWeek && (

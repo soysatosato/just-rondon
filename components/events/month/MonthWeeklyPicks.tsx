@@ -63,7 +63,7 @@ function PickList({ title, picks }: { title: string; picks: Pick[] }) {
 
   return (
     <div className="mt-6 first:mt-0">
-      <h3 className="text-base font-bold text-foreground">
+      <h3 className="heading-box text-foreground">
         {title}
         <span className="ml-2 text-xs font-normal text-muted-foreground">
           {picks.length}件

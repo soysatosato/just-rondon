@@ -290,7 +290,7 @@ export default function Overview({
       {/* 分配方法 ---------------------------------------------------- */}
       <section>
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="text-base font-bold tracking-tight">
+          <h3 className="heading-box">
             集めたサービスチャージは、どう配られているか
           </h3>
           <p className="text-xs text-muted-foreground">
@@ -366,7 +366,7 @@ export default function Overview({
 
       {/* 雇用主の義務 ------------------------------------------------ */}
       <section>
-        <h3 className="text-base font-bold tracking-tight">
+        <h3 className="heading-box">
           雇用主に義務づけられていることは、守られているか
         </h3>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

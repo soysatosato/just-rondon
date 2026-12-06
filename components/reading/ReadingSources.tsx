@@ -130,7 +130,7 @@ export default function ReadingSources({
       <div className="flex items-baseline justify-between gap-4">
         <h2
           id="sources-heading"
-          className="text-lg font-bold tracking-tight sm:text-xl"
+          className="heading-sub"
         >
           参考資料
         </h2>

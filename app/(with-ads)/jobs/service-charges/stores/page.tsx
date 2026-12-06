@@ -131,7 +131,7 @@ export default async function StoresPage() {
         </section>
 
         <section className="mt-10 rounded-xl border border-border bg-muted/40 p-5 sm:p-6">
-          <h2 className="text-base font-bold tracking-tight">
+          <h2 className="heading-box">
             バッジの読み方
           </h2>
           <dl className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -171,7 +171,7 @@ export default async function StoresPage() {
 
         <section className="mt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 className="text-xl font-bold tracking-tight">
+            <h2 className="heading-section">
               エリア別の店舗一覧
             </h2>
             <Link
@@ -235,7 +235,7 @@ export default async function StoresPage() {
         </section>
 
         <section className="mt-12 border-t border-border pt-6">
-          <h2 className="text-sm font-semibold text-foreground">
+          <h2 className="heading-box text-foreground">
             このデータの限界
           </h2>
           <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-muted-foreground">

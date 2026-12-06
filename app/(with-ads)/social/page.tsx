@@ -153,7 +153,7 @@ export default function SocialHubPage() {
       <Breadcrumbs path="/social" />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           ロンドンで人と出会う
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -176,7 +176,7 @@ export default function SocialHubPage() {
 
       <section aria-labelledby="find-your-stage" className="space-y-5">
         <div className="space-y-2">
-          <h2 id="find-your-stage" className="text-xl font-bold md:text-2xl">
+          <h2 id="find-your-stage" className="heading-section">
             渡英して、どのくらいですか
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -215,7 +215,7 @@ export default function SocialHubPage() {
       <AdSenseUnit slot={AD_SLOTS.listing} className="my-10" />
 
       <section aria-labelledby="the-mechanism" className="space-y-4">
-        <h2 id="the-mechanism" className="text-xl font-bold md:text-2xl">
+        <h2 id="the-mechanism" className="heading-section">
           友だちができないのは、性格の問題ではありません
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
@@ -241,7 +241,7 @@ export default function SocialHubPage() {
 
       <section aria-labelledby="all-guides" className="space-y-8">
         <div className="space-y-2">
-          <h2 id="all-guides" className="text-xl font-bold md:text-2xl">
+          <h2 id="all-guides" className="heading-section">
             出会いと人間関係のガイド一覧
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -256,7 +256,7 @@ export default function SocialHubPage() {
 
           return (
             <div key={category} className="space-y-3">
-              <h3 className="text-base font-semibold text-body">
+              <h3 className="heading-box text-body">
                 {SOCIAL_CATEGORY_LABELS[category]}
               </h3>
               <div className="space-y-3">
@@ -290,7 +290,7 @@ export default function SocialHubPage() {
       <GuideFaq items={FAQ_ITEMS} />
 
       <div className="mt-10 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           あわせて読みたい
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

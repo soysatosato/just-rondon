@@ -128,7 +128,7 @@ export default function PlanDay({
       >
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-            <h2 className="text-lg font-bold tracking-tight">{plan.day}日目</h2>
+            <h2 className="heading-sub">{plan.day}日目</h2>
             {date && (
               <span
                 className="rounded-full px-2.5 py-0.5 text-xs font-semibold text-white"

@@ -398,7 +398,7 @@ export default async function MuseumDetailsPage({
           <span className="inline-block rounded-full bg-sky-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Access
           </span>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">場所</h2>
+          <h2 className="mt-3 heading-section">場所</h2>
           <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
             {museum.address}
@@ -457,7 +457,7 @@ export default async function MuseumDetailsPage({
       )}
 
       <section className="mx-4 rounded-2xl border border-border bg-card p-6 text-center">
-        <h2 className="text-lg font-bold tracking-tight">
+        <h2 className="heading-sub">
           ほかの美術館も見る
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">

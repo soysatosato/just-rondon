@@ -26,7 +26,7 @@ export default function BeyondHighlights({
 
   return (
     <section className="mt-8 space-y-4">
-      <h2 className="text-lg font-semibold">現地の見どころ</h2>
+      <h2 className="heading-sub">現地の見どころ</h2>
       <div className="space-y-4">
         {highlights.map((spot) => (
           <Card
@@ -56,7 +56,7 @@ export default function BeyondHighlights({
               )}
 
               <div>
-                <h3 className="text-base font-semibold">{spot.name}</h3>
+                <h3 className="heading-box">{spot.name}</h3>
                 <p className="text-xs text-muted-foreground">
                   {spot.engName}
                 </p>

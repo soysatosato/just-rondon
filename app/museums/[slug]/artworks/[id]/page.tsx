@@ -215,7 +215,7 @@ export default async function ArtworkDetailPage({
           {/* {artwork?.engTitle && ( */}
           <p className="text-sm text-muted-foreground italic">{artwork?.engTitle}</p>
           {/* )} */}
-          <h1 className="text-2xl md:text-3xl font-serif font-bold">
+          <h1 className="heading-page font-serif">
             {artwork?.title}
           </h1>
         </div>
@@ -268,7 +268,7 @@ export default async function ArtworkDetailPage({
       )}
 
       <section className="rounded-xl border border-border bg-card p-5">
-        <h2 className="mb-2 border-b border-border pb-2 text-xl font-bold tracking-tight">
+        <h2 className="mb-2 border-b border-border pb-2 heading-section">
           作品の概要
         </h2>
         {artwork?.description && (
@@ -288,7 +288,7 @@ export default async function ArtworkDetailPage({
 
       {artwork?.highlights && (
         <section className="rounded-xl border border-border bg-card p-5">
-          <h2 className="mb-2 border-b border-border pb-2 text-lg font-bold tracking-tight md:text-xl">
+          <h2 className="mb-2 border-b border-border pb-2 heading-sub">
             ここがポイント
           </h2>
           <ul className="space-y-2">

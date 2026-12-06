@@ -81,7 +81,7 @@ export default function HarryPotterWinter({
       )}
     >
       {heading && (
-        <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-foreground">
+        <h2 className="mb-3 flex items-center gap-2 heading-sub text-foreground">
           <WandSparkles className="h-5 w-5 text-amber-700 dark:text-amber-400" aria-hidden="true" />
           ハリー・ポッターの冬({year}年)
         </h2>

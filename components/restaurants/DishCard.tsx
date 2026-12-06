@@ -66,7 +66,7 @@ export default function DishCard({ dish }: { dish: DishWithRestaurants }) {
           {dish.engName}
         </p>
 
-        <h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+        <h2 className="mt-1 heading-section">
           <Link
             href={dishPath(dish.slug)}
             className="underline-offset-4 hover:underline"

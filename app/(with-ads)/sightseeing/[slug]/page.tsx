@@ -128,7 +128,7 @@ function StoryBlock({
   return (
     <div className="space-y-3">
       {heading && (
-        <h3 className="text-lg font-semibold tracking-tight md:text-xl">
+        <h3 className="heading-sub">
           {heading}
         </h3>
       )}
@@ -321,7 +321,7 @@ export default async function AttractionDetail({
           持っていて、ここで px-6 を足すと本文の幅が 310px まで細る。 */}
       <article className="mx-auto max-w-3xl space-y-10 py-6 sm:px-6">
         <header className="space-y-4">
-          <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
+          <h1 className="heading-page">
             {attraction.name}
             {attraction.engName ? (
               <span className="mt-1 block text-sm font-normal tracking-wide text-muted-foreground md:text-base">
@@ -440,7 +440,7 @@ export default async function AttractionDetail({
           />
         ) : highlightStories.length > 0 ? (
           <section id={SECTION.highlights} className="scroll-mt-24 space-y-6">
-            <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+            <h2 className="heading-section">
               {highlightsHeading}
             </h2>
             {highlightStories.map((story) => (
@@ -481,7 +481,7 @@ export default async function AttractionDetail({
 
         {historyStories.length > 0 && (
           <section id={SECTION.history} className="scroll-mt-24 space-y-8">
-            <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+            <h2 className="heading-section">
               {attraction.name}の歴史と背景
             </h2>
             {historyStories.map((story) => (
@@ -496,7 +496,7 @@ export default async function AttractionDetail({
 
         {triviaStories.length > 0 && (
           <section id={SECTION.trivia} className="scroll-mt-24 space-y-6">
-            <h2 className="text-xl font-semibold tracking-tight md:text-2xl">
+            <h2 className="heading-section">
               豆知識
             </h2>
             {triviaStories.map((story) => (

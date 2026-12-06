@@ -57,7 +57,7 @@ export default function BillsGuideLayout({
       <Breadcrumbs path={BILLS_BASE} current={meta?.label ?? article.title} />
 
       <header className="mt-6">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {article.title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -79,7 +79,7 @@ export default function BillsGuideLayout({
 
       {article.atAGlance && article.atAGlance.length > 0 && (
         <section className="mt-8 mb-8 rounded-xl border border-neutral-300 bg-card p-5 shadow-sm dark:border-neutral-700">
-          <h2 className="text-base font-bold">要点</h2>
+          <h2 className="heading-box">要点</h2>
           <dl className="mt-4 grid gap-4 sm:grid-cols-2">
             {article.atAGlance.map((fact) => (
               <div key={fact.label}>
@@ -112,7 +112,7 @@ export default function BillsGuideLayout({
       <div className="space-y-8">
         {article.sections.map((section, i) => (
           <GuideSectionCard key={section.id} id={section.id}>
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="heading-sub text-foreground">
               {i + 1}. {section.title}
             </h2>
             {section.subtitle && (
@@ -152,7 +152,7 @@ export default function BillsGuideLayout({
       </p>
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">ほかの光熱費・契約ガイド</h2>
+        <h2 className="heading-sub">ほかの光熱費・契約ガイド</h2>
         <ul className="mt-4 divide-y divide-border">
           {relatedGuides.map((g) => (
             <li key={g.slug}>
@@ -171,7 +171,7 @@ export default function BillsGuideLayout({
       </section>
 
       <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">

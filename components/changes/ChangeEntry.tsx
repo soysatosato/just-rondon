@@ -104,7 +104,7 @@ export default function ChangeEntry({
             )}
           </div>
 
-          <h3 className="text-lg font-bold leading-snug tracking-tight sm:text-lg dark:text-white">
+          <h3 className="heading-sub dark:text-white">
             {item.title}
           </h3>
 

@@ -77,7 +77,7 @@ export default async function VoicesPage({ searchParams }: Props) {
         </nav>
 
         <header className="space-y-3">
-          <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
+          <h1 className="heading-page">
             寄せられた回答をすべて読む
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">

@@ -76,7 +76,7 @@ export default function MuseumRankedList({
               </div>
 
               <div>
-                <h2 className="text-xl font-bold tracking-tight">
+                <h2 className="heading-section">
                   <Link
                     href={`/museums/${m.slug}`}
                     className="transition hover:text-indigo-600 dark:hover:text-indigo-400"

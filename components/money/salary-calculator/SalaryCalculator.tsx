@@ -736,7 +736,7 @@ export default function SalaryCalculator() {
             />
           </section>
           <section className="rounded-2xl border bg-card p-5 sm:p-6" aria-labelledby="rate-chart-heading">
-            <h3 id="rate-chart-heading" className="text-base font-bold tracking-tight">
+            <h3 id="rate-chart-heading" className="heading-box">
               額面が増えると、税の割合はどう変わるか
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

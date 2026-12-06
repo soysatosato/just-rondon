@@ -79,7 +79,7 @@ export default function EventGuidesPage() {
       <Breadcrumbs path="/events/guides" className="mb-6" />
 
       <header>
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           ロンドンの年中行事ガイド
         </h1>
         <p className="mt-4 text-base leading-relaxed text-body">
@@ -97,7 +97,7 @@ export default function EventGuidesPage() {
               <p className="text-xs font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                 {entry.timing}
               </p>
-              <h2 className="mt-1 flex items-center gap-2 text-lg font-bold">
+              <h2 className="mt-1 flex items-center gap-2 heading-sub">
                 {entry.title}
                 <ArrowRight className="h-4 w-4 shrink-0 opacity-50 transition-transform group-hover:translate-x-0.5" />
               </h2>

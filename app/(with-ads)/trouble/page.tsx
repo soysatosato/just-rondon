@@ -191,7 +191,7 @@ export default function TroubleHubPage() {
       <Breadcrumbs path="/trouble" />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           ロンドンのトラブル対応ガイド
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -263,7 +263,7 @@ export default function TroubleHubPage() {
 
       <section aria-labelledby="find-your-situation" className="space-y-5">
         <div className="space-y-2">
-          <h2 id="find-your-situation" className="text-xl font-bold md:text-2xl">
+          <h2 id="find-your-situation" className="heading-section">
             何が起きましたか
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -298,7 +298,7 @@ export default function TroubleHubPage() {
       <AdSenseUnit slot={AD_SLOTS.listing} className="my-10" />
 
       <section aria-labelledby="the-order" className="space-y-4">
-        <h2 id="the-order" className="text-xl font-bold md:text-2xl">
+        <h2 id="the-order" className="heading-section">
           どのトラブルでも、共通する順番があります
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
@@ -323,7 +323,7 @@ export default function TroubleHubPage() {
 
       <section aria-labelledby="all-guides" className="space-y-8">
         <div className="space-y-2">
-          <h2 id="all-guides" className="text-xl font-bold md:text-2xl">
+          <h2 id="all-guides" className="heading-section">
             トラブル対応ガイド一覧
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -338,7 +338,7 @@ export default function TroubleHubPage() {
 
           return (
             <div key={category} className="space-y-3">
-              <h3 className="text-base font-semibold text-body">
+              <h3 className="heading-box text-body">
                 {TROUBLE_CATEGORY_LABELS[category]}
               </h3>
               <div className="space-y-3">
@@ -370,7 +370,7 @@ export default function TroubleHubPage() {
       </section>
 
       <section className="mt-10 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           在英国日本国大使館
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -406,7 +406,7 @@ export default function TroubleHubPage() {
       <GuideFaq items={FAQ_ITEMS} />
 
       <div className="mt-10 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           あわせて読みたい
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

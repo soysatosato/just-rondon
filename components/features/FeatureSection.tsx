@@ -66,7 +66,7 @@ export default function FeatureSection({
 }) {
   return (
     <section id={id} className={cn("mt-16 scroll-mt-24 first-of-type:mt-0", className)}>
-      <h2 className="flex items-start gap-3 text-xl font-bold leading-snug text-foreground sm:text-2xl">
+      <h2 className="flex items-start gap-3 heading-section text-foreground">
         <SectionMark n={n} theme={theme} />
         <span className="pt-1">{title}</span>
       </h2>

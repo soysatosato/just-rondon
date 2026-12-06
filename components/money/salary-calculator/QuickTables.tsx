@@ -21,7 +21,7 @@ export default function QuickTables() {
   return (
     <div className="space-y-12">
       <section aria-labelledby="quick-table-heading">
-        <h2 id="quick-table-heading" className="text-xl font-bold tracking-tight md:text-2xl">
+        <h2 id="quick-table-heading" className="heading-section">
           年収別の手取り早見表（{label}年度）
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -78,7 +78,7 @@ export default function QuickTables() {
       </section>
 
       <section aria-labelledby="hourly-matrix-heading">
-        <h2 id="hourly-matrix-heading" className="text-xl font-bold tracking-tight md:text-2xl">
+        <h2 id="hourly-matrix-heading" className="heading-section">
           時給と週の時間から見る、手取りの月額
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

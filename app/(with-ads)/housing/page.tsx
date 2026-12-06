@@ -208,7 +208,7 @@ export default function HousingHubPage() {
       <Breadcrumbs path="/housing" />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           ロンドンの住まい探しガイド
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -275,7 +275,7 @@ export default function HousingHubPage() {
 
       <section aria-labelledby="find-your-stage" className="space-y-5">
         <div className="space-y-2">
-          <h2 id="find-your-stage" className="text-xl font-bold md:text-2xl">
+          <h2 id="find-your-stage" className="heading-section">
             自分の状況を選んでください
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -310,7 +310,7 @@ export default function HousingHubPage() {
       <AdSenseUnit slot={AD_SLOTS.listing} className="my-10" />
 
       <section aria-labelledby="cost-overview" className="space-y-4">
-        <h2 id="cost-overview" className="text-xl font-bold md:text-2xl">
+        <h2 id="cost-overview" className="heading-section">
           相場と、払ってよい金額の上限
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
@@ -344,7 +344,7 @@ export default function HousingHubPage() {
 
       <section aria-labelledby="all-guides" className="space-y-8">
         <div className="space-y-2">
-          <h2 id="all-guides" className="text-xl font-bold md:text-2xl">
+          <h2 id="all-guides" className="heading-section">
             住まい探しガイド一覧
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -359,7 +359,7 @@ export default function HousingHubPage() {
 
           return (
             <div key={category} className="space-y-3">
-              <h3 className="text-base font-semibold text-body">
+              <h3 className="heading-box text-body">
                 {HOUSING_CATEGORY_LABELS[category]}
               </h3>
               <div className="space-y-3">
@@ -393,7 +393,7 @@ export default function HousingHubPage() {
       <GuideFaq items={FAQ_ITEMS} />
 
       <div className="mt-10 rounded-xl border border-border bg-muted p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           住まいが決まる前後に必要になること
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

@@ -8,7 +8,7 @@ export default function SignUpPage() {
   return (
     <section className="mx-auto flex max-w-md flex-col items-center gap-8 py-10">
       <div className="text-center">
-        <h1 className="text-2xl font-semibold">アカウント登録</h1>
+        <h1 className="heading-page">アカウント登録</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           スタンプ帳と旅行プランのためのアカウントです。
           行った場所の記録と組んだ旅程が、端末を変えても残ります。

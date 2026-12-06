@@ -87,7 +87,7 @@ export default function BritishEnglishTraits() {
         <span className="inline-block rounded-full bg-red-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Basics
         </span>
-        <h2 className="mt-3 text-xl font-bold tracking-tight sm:text-2xl">
+        <h2 className="mt-3 heading-section">
           そもそもイギリス英語って、何が違うの？
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -114,7 +114,7 @@ export default function BritishEnglishTraits() {
                   <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
                     {trait.label}
                   </p>
-                  <h3 className="text-base font-bold leading-snug sm:text-lg">
+                  <h3 className="heading-box">
                     {trait.title}
                   </h3>
                 </div>

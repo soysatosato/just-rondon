@@ -123,7 +123,7 @@ function LightCard({ item, today }: { item: ResolvedItem; today: string }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-lg font-bold leading-snug">{item.title}</h3>
+          <h3 className="heading-sub">{item.title}</h3>
           <p className="text-xs text-muted-foreground">{item.engTitle}</p>
         </div>
         <StatusChip status={statusOn(edition, today, item.kind)} kind={item.kind} />
@@ -295,7 +295,7 @@ export default function ChristmasLightsPage() {
                   className="scroll-mt-28 rounded-2xl border border-red-200 bg-gradient-to-br from-red-50 to-white p-5 dark:border-red-900/50 dark:from-red-950/20 dark:to-neutral-950"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-lg font-bold leading-snug">{shopWindow.store}</h3>
+                    <h3 className="heading-sub">{shopWindow.store}</h3>
                     <span className="shrink-0 pt-1 text-xs tabular-nums text-muted-foreground">
                       {revealedLabel(shopWindow)}
                     </span>

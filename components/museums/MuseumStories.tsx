@@ -42,7 +42,7 @@ export default function MuseumStories({
               >
                 {eyebrow.label}
               </span>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight">
+              <h2 className="mt-3 heading-section">
                 {heading}
               </h2>
             </div>

@@ -142,7 +142,7 @@ export default async function BrandsPage() {
       <Breadcrumbs path="/brands" />
 
       <header className="mt-6 space-y-4">
-        <h1 className="text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
+        <h1 className="heading-page">
           イギリスのブランド
         </h1>
         <p className="leading-relaxed text-body">
@@ -162,7 +162,7 @@ export default async function BrandsPage() {
 
       {/* 目的から入る。 */}
       <section className="mt-8">
-        <h2 className="text-xl font-semibold">何をしに行くか</h2>
+        <h2 className="heading-section">何をしに行くか</h2>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {PURPOSES.map((p) => (
             <li key={p.title}>
@@ -184,7 +184,7 @@ export default async function BrandsPage() {
       {flagshipPins.length > 0 && (
         <section id="flagships" className="mt-10 scroll-mt-16 space-y-4">
           <div className="space-y-1">
-            <h2 className="text-xl font-semibold">旗艦店の地図</h2>
+            <h2 className="heading-section">旗艦店の地図</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
               番地と郵便番号まで確かめられた{flagshipPins.length}店を置いています。位置は郵便番号の中心点で、建物の入口とは少しずれます。
             </p>
@@ -219,7 +219,7 @@ export default async function BrandsPage() {
 
       {/* 買い方の前提。各ブランドを見る前にここで一度片付けておく。 */}
       <section className="mt-10 space-y-4">
-        <h2 className="text-xl font-semibold">買う前に知っておくこと</h2>
+        <h2 className="heading-section">買う前に知っておくこと</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           {BUYING_BASICS.map((b) => (
             <Card
@@ -227,7 +227,7 @@ export default async function BrandsPage() {
               className="border-slate-200 dark:border-slate-800"
             >
               <CardContent className="space-y-2 p-4">
-                <h3 className="text-sm font-bold">{b.title}</h3>
+                <h3 className="heading-box">{b.title}</h3>
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   {b.body}
                 </p>
@@ -277,7 +277,7 @@ export default async function BrandsPage() {
               className="scroll-mt-16 space-y-5"
             >
               <div className="space-y-2 border-b border-slate-200 pb-3 dark:border-slate-700">
-                <h2 className="text-xl font-semibold sm:text-2xl">{g.label}</h2>
+                <h2 className="heading-section">{g.label}</h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   {g.description}
                 </p>
@@ -302,7 +302,7 @@ export default async function BrandsPage() {
       <AdSenseUnit slot={AD_SLOTS.articleBottom} className="mt-10" />
 
       <section className="mt-12 space-y-3 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-        <h2 className="text-lg font-semibold">あわせて読みたい</h2>
+        <h2 className="heading-sub">あわせて読みたい</h2>
         <ul className="space-y-2 text-sm">
           <li>
             <Link

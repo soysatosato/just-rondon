@@ -16,7 +16,7 @@ export default function GuideToc({
       aria-label="目次"
       className="rounded-xl border border-border bg-muted p-5"
     >
-      <h2 className="text-sm font-semibold text-body">
+      <h2 className="heading-box text-body">
         目次
       </h2>
       <ul className="mt-3 list-none space-y-2 border-l border-neutral-300 dark:border-neutral-700 pl-4">

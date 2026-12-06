@@ -76,7 +76,7 @@ export default function ConsultPage() {
 
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
-            <h2 className="text-sm font-semibold text-foreground">
+            <h2 className="heading-box text-foreground">
               できること
             </h2>
             <ul className="mt-2 space-y-2">
@@ -91,7 +91,7 @@ export default function ConsultPage() {
             </ul>
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-foreground">
+            <h2 className="heading-box text-foreground">
               できないこと
             </h2>
             <ul className="mt-2 space-y-2">

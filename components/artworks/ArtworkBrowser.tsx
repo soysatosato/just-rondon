@@ -199,7 +199,7 @@ export default function ArtworkBrowser({
         grouped.map(({ room, items }) => (
           <section key={room} id={roomAnchor(room)} className="scroll-mt-40">
             <div className="mb-3 flex items-baseline gap-3 border-b border-border pb-2">
-              <h2 className="text-base font-bold tracking-tight md:text-xl">{room}</h2>
+              <h2 className="heading-box">{room}</h2>
               <span className="text-xs text-muted-foreground">{items.length}点</span>
             </div>
             <ArtworkGrid slug={slug} items={items} />
@@ -256,7 +256,7 @@ function ArtworkGrid({
             </div>
 
             <div className="flex flex-1 flex-col gap-1 p-3">
-              <h3 className="line-clamp-2 text-sm font-bold leading-snug transition group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+              <h3 className="line-clamp-2 heading-box transition group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
                 {art.title}
               </h3>
               {art.engTitle && (

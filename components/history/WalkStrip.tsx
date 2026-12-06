@@ -23,7 +23,7 @@ export default function WalkStrip() {
         </p>
         <h2
           id="walk"
-          className="mt-3 text-xl font-bold tracking-tight sm:text-2xl"
+          className="mt-3 heading-section"
         >
           1日で2000年を歩く
         </h2>

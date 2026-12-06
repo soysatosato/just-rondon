@@ -52,7 +52,7 @@ function SectionHeading({
           <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
             {eng}
           </p>
-          <h2 className="mt-1.5 flex items-center gap-2 text-xl font-bold tracking-tight sm:text-2xl dark:text-white">
+          <h2 className="mt-1.5 flex items-center gap-2 heading-section dark:text-white">
             <Icon className="h-4 w-4 shrink-0 opacity-60" />
             {heading}
           </h2>

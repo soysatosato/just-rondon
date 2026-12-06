@@ -43,7 +43,7 @@ export default function VisaRouteFactsPanel({
 
   return (
     <section className="mb-8 rounded-xl border border-neutral-300 bg-card p-5 shadow-sm dark:border-neutral-700">
-      <h2 className="text-base font-bold">このビザの要件</h2>
+      <h2 className="heading-box">このビザの要件</h2>
 
       <p className="mt-3">
         <span

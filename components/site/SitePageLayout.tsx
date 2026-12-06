@@ -135,7 +135,7 @@ export function SiteSections({ sections }: { sections: SiteSection[] }) {
           </p>
 
           <div className="space-y-4">
-            <h2 className="text-lg font-bold tracking-tight md:text-xl">
+            <h2 className="heading-sub">
               {section.title}
             </h2>
             <SectionBody section={section} />

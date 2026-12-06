@@ -62,7 +62,7 @@ export default async function KidsMuseumsPage() {
         <span className="inline-block rounded-full bg-sky-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           For Kids
         </span>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="heading-page">
           子どもと行く博物館・美術館
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
@@ -94,7 +94,7 @@ export default async function KidsMuseumsPage() {
             key={tip.title}
             className="rounded-xl border border-border bg-card p-4"
           >
-            <h2 className="text-sm font-semibold tracking-tight">
+            <h2 className="heading-box">
               {tip.title}
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -107,7 +107,7 @@ export default async function KidsMuseumsPage() {
       <MuseumRankedList museums={museums} showKidsBadge />
 
       <section className="mt-12 rounded-2xl border border-border bg-card p-6 text-center">
-        <h2 className="text-lg font-bold tracking-tight">
+        <h2 className="heading-sub">
           大人だけの時間もつくるなら
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">

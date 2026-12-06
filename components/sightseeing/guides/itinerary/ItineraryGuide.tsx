@@ -102,7 +102,7 @@ export default function ItineraryGuide() {
       />
 
       <header className="mt-6">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {itineraryMeta.title}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -274,7 +274,7 @@ export default function ItineraryGuide() {
                     コストパフォーマンスが最も高い
                   </p>
                 )}
-                <h3 className="mt-0.5 text-base font-bold text-foreground">
+                <h3 className="mt-0.5 heading-box text-foreground">
                   {o.name}
                 </h3>
                 <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
@@ -408,7 +408,7 @@ export default function ItineraryGuide() {
       />
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">ほかの旅行ガイド</h2>
+        <h2 className="heading-sub">ほかの旅行ガイド</h2>
         <div className="mt-4 space-y-3">
           {relatedGuides.map((g) => (
             <Link key={g.slug} href={travelGuidePath(g.slug)} className="block">
@@ -431,7 +431,7 @@ export default function ItineraryGuide() {
       </section>
 
       <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">
@@ -463,7 +463,7 @@ function DaySection({
 }) {
   return (
     <section id={`day-${day.n}`} className="scroll-mt-20">
-      <h2 className="mb-1 flex items-baseline gap-2.5 text-xl font-bold text-foreground">
+      <h2 className="mb-1 flex items-baseline gap-2.5 heading-section text-foreground">
         <span className="text-base font-bold text-emerald-700 dark:text-emerald-400">
           {n}
         </span>
@@ -491,7 +491,7 @@ function Section({
 
   return (
     <section id={id} className="scroll-mt-20">
-      <h2 className="mb-4 flex items-baseline gap-2.5 text-xl font-bold text-foreground">
+      <h2 className="mb-4 flex items-baseline gap-2.5 heading-section text-foreground">
         <span className="text-base font-bold text-emerald-700 dark:text-emerald-400">
           {n}
         </span>

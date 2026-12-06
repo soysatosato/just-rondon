@@ -133,7 +133,7 @@ export default async function PricesPage() {
         <p className="border-b border-foreground/20 py-2 font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           London Price Board
         </p>
-        <h1 className="pt-6 text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl dark:text-white">
+        <h1 className="pt-6 heading-page dark:text-white">
           ロンドンの物価
         </h1>
         <p className="mt-5 max-w-[42rem] text-sm leading-[2] text-muted-foreground dark:text-neutral-400">
@@ -179,7 +179,7 @@ export default async function PricesPage() {
           <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
             This Month
           </p>
-          <h2 className="mt-1.5 text-lg font-bold tracking-tight dark:text-white">
+          <h2 className="mt-1.5 heading-sub dark:text-white">
             {checked?.m}月の物価メモ
           </h2>
           <p className="mt-2 text-sm leading-[1.9] dark:text-neutral-200">{latest.memo}</p>
@@ -236,7 +236,7 @@ export default async function PricesPage() {
         <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           How We Count
         </p>
-        <h2 className="mt-1.5 text-lg font-bold tracking-tight dark:text-white">数字の基準</h2>
+        <h2 className="mt-1.5 heading-sub dark:text-white">数字の基準</h2>
         <dl className="mt-3 divide-y divide-border text-xs leading-relaxed dark:divide-neutral-800">
           {PRICE_BASIS_ORDER.filter((id) => PRICE_ITEMS.some((i) => i.basis === id)).map(
             (id) => {

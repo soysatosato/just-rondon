@@ -51,7 +51,7 @@ export default function HousingGuideLayout({
       <Breadcrumbs path="/housing" current={meta?.label ?? article.title} />
 
       <header className="mt-6 space-y-3">
-        <h1 className="text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="heading-page">
           {article.title}
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -74,7 +74,7 @@ export default function HousingGuideLayout({
       */}
       {article.atAGlance && article.atAGlance.length > 0 && (
         <section className="mb-8 overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700">
-          <h2 className="border-b border-neutral-300 dark:border-neutral-700 bg-muted px-4 py-2 text-sm font-semibold">
+          <h2 className="border-b border-neutral-300 dark:border-neutral-700 bg-muted px-4 py-2 heading-box">
             要点
           </h2>
           <dl className="divide-y divide-border">
@@ -108,7 +108,7 @@ export default function HousingGuideLayout({
       <div className="mt-8 space-y-8">
         {article.sections.map((section, i) => (
           <GuideSectionCard key={section.id} id={section.id}>
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="heading-sub text-foreground">
               {i + 1}. {section.title}
             </h2>
             {section.subtitle && (
@@ -169,7 +169,7 @@ export default function HousingGuideLayout({
       />
 
       <section className="mt-12">
-        <h2 className="text-lg font-semibold">ほかの住まい探しガイド</h2>
+        <h2 className="heading-sub">ほかの住まい探しガイド</h2>
         <div className="mt-4 space-y-3">
           {relatedGuides.map((g) => (
             <Link key={g.slug} href={housingGuidePath(g.slug)} className="block">
@@ -192,7 +192,7 @@ export default function HousingGuideLayout({
       </section>
 
       <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
-        <h2 className="text-sm font-semibold text-body">
+        <h2 className="heading-box text-body">
           関連ページ
         </h2>
         <ul className="space-y-2 text-sm">
