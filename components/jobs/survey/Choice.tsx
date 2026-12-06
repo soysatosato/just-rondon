@@ -51,7 +51,7 @@ export default function Choice<T extends string>({
             key={option.value}
             htmlFor={id}
             className={cn(
-              "flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition",
+              "flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition",
               selected
                 ? "border-foreground/60 bg-muted/60"
                 : "border-border hover:border-foreground/30 hover:bg-muted/30",
@@ -101,7 +101,7 @@ export function Question({
         <p className="text-[0.9375rem] font-semibold leading-snug text-foreground">
           {label}
           {optional && (
-            <span className="ml-2 rounded bg-muted px-1.5 py-0.5 text-[0.6875rem] font-medium text-muted-foreground">
+            <span className="ml-2 rounded-md bg-muted px-1.5 py-0.5 text-[0.6875rem] font-medium text-muted-foreground">
               {optionalLabel}
             </span>
           )}

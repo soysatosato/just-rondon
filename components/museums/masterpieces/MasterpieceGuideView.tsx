@@ -67,7 +67,7 @@ export default function MasterpieceGuideView({
 
       <figure className="space-y-1.5">
         <div
-          className="relative mx-auto w-full max-w-xl overflow-hidden rounded-lg bg-muted"
+          className="relative mx-auto w-full max-w-xl overflow-hidden rounded-xl bg-muted"
           style={{ aspectRatio: `${guide.photo.width} / ${guide.photo.height}` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

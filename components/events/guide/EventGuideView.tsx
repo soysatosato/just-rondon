@@ -166,7 +166,7 @@ export default function EventGuideView({
           {glance.map((item) => (
             <div
               key={item.label}
-              className="rounded-lg border border-border bg-card p-3.5"
+              className="rounded-xl border border-border bg-card p-3.5"
             >
               <dt className="text-xs font-semibold text-muted-foreground">
                 {item.label}
@@ -193,7 +193,7 @@ export default function EventGuideView({
           title={`${edition.year}年の日程`}
         >
           {!upcoming && (
-            <p className="mb-4 rounded-lg border border-amber-600/30 bg-amber-600/5 p-3.5 text-sm leading-relaxed text-body">
+            <p className="mb-4 rounded-xl border border-amber-600/30 bg-amber-600/5 p-3.5 text-sm leading-relaxed text-body">
               {edition.year}
               年の開催は終わりました。次回の日程はまだ発表されていないか、このページにまだ載せていません。例年は{guide.usualTiming}です。
             </p>
@@ -209,7 +209,7 @@ export default function EventGuideView({
             </AddToCalendarLink>
           )}
           {previous && (
-            <details className="mt-4 rounded-lg border border-border p-4">
+            <details className="mt-4 rounded-xl border border-border p-4">
               <summary className="cursor-pointer text-sm font-semibold text-body">
                 前回({previous.year}年)の記録
               </summary>
@@ -292,7 +292,7 @@ export default function EventGuideView({
           <Summary>{guide.wear.summary}</Summary>
           <ItemList items={guide.wear.items} className="mt-4" />
           {guide.wear.banned.length > 0 && (
-            <div className="mt-4 rounded-lg bg-neutral-50 p-4 dark:bg-neutral-800/60">
+            <div className="mt-4 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-800/60">
               <p className="text-xs font-bold tracking-wide text-muted-foreground">
                 持ち込めないもの
               </p>
@@ -328,7 +328,7 @@ export default function EventGuideView({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="block rounded-lg border border-border px-4 py-3 text-sm font-medium text-foreground transition hover:border-emerald-400"
+                className="block rounded-xl border border-border px-4 py-3 text-sm font-medium text-foreground transition hover:border-emerald-400"
               >
                 {link.label}
               </Link>
@@ -337,7 +337,7 @@ export default function EventGuideView({
         </ul>
       </section>
 
-      <section className="mt-12 rounded-lg border border-border bg-muted p-6">
+      <section className="mt-12 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           参考・公式情報
         </h2>
@@ -391,7 +391,7 @@ function EditionBlock({ edition }: { edition: GuideEdition }) {
         {edition.dates.map((d) => (
           <li
             key={`${d.label ?? ""}${d.date}`}
-            className="flex gap-3 rounded-lg border border-border p-3.5"
+            className="flex gap-3 rounded-xl border border-border p-3.5"
           >
             <CalendarCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
             <div className="min-w-0">

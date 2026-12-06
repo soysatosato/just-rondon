@@ -265,7 +265,7 @@ export default async function OpenDayPageView({
 
       <section
         aria-labelledby="about-list"
-        className="mt-10 rounded-lg border border-border bg-muted p-5"
+        className="mt-10 rounded-xl border border-border bg-muted p-5"
       >
         <h2
           id="about-list"

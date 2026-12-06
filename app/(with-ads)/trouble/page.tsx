@@ -216,7 +216,7 @@ export default function TroubleHubPage() {
         101 と 159 を併記するのは、この2つが日本語圏でほとんど知られておらず、
         知らないことによる実害(999 で切られる/詐欺にかけ直す)が大きいため。
       */}
-      <div className="mt-8 rounded-lg border border-danger-border bg-danger-surface p-5">
+      <div className="mt-8 rounded-xl border border-danger-border bg-danger-surface p-5">
         <p className="text-sm font-bold text-red-800 dark:text-red-300">
           いま必要な番号は、この3つです
         </p>
@@ -369,7 +369,7 @@ export default function TroubleHubPage() {
         })}
       </section>
 
-      <section className="mt-10 rounded-lg border border-border bg-muted p-6">
+      <section className="mt-10 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           在英国日本国大使館
         </h2>
@@ -405,7 +405,7 @@ export default function TroubleHubPage() {
 
       <GuideFaq items={FAQ_ITEMS} />
 
-      <div className="mt-10 rounded-lg border border-border bg-muted p-6">
+      <div className="mt-10 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           あわせて読みたい
         </h2>
@@ -449,7 +449,7 @@ export default function TroubleHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの情報は{TROUBLE_AS_OF}
         時点のもので、手続きの流れを説明する情報提供です。法的な助言ではありません。
         警察・大使館・保険会社・交通機関の運用や手数料は改定されることがあります

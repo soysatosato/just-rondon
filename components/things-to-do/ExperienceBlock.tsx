@@ -133,7 +133,7 @@ export default function ExperienceBlock({
               <li className="w-[136px] shrink-0 snap-start sm:w-[158px]">
                 <Link
                   href={href}
-                  className="group flex h-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center transition hover:border-foreground/40 hover:bg-muted/50"
+                  className="group flex h-full flex-col items-center justify-center gap-2 rounded-md border border-dashed text-center transition hover:border-foreground/40 hover:bg-muted/50"
                 >
                   <span className="px-3 text-xs font-semibold leading-snug">
                     {label}をすべて見る

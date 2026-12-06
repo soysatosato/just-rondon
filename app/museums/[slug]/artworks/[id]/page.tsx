@@ -247,7 +247,7 @@ export default async function ArtworkDetailPage({
 
       {artwork?.image && (
         <figure>
-          <div className="relative mx-auto overflow-hidden rounded-lg shadow-sm transform hover:scale-[1.01] transition duration-200 w-full max-w-2xl aspect-[4/3]">
+          <div className="relative mx-auto overflow-hidden rounded-xl shadow-sm transform hover:scale-[1.01] transition duration-200 w-full max-w-2xl aspect-[4/3]">
             <img
               src={artwork.image}
               alt={artwork.title}

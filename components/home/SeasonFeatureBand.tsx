@@ -80,7 +80,7 @@ export default function SeasonFeatureBand({ today }: { today: string }) {
     <div
       className={cn(
         styles.night,
-        "relative isolate overflow-hidden rounded-3xl text-white ring-1 ring-black/5",
+        "relative isolate overflow-hidden rounded-2xl text-white ring-1 ring-black/5",
       )}
     >
       <div

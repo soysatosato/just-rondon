@@ -104,7 +104,7 @@ export default async function FreeAttractionsPage() {
       </div>
 
       {/* 目次。カテゴリー数が7前後あるので、上から順に読ませない。 */}
-      <nav className="rounded-lg border border-border bg-neutral-50 p-4 dark:bg-neutral-800/60">
+      <nav className="rounded-xl border border-border bg-neutral-50 p-4 dark:bg-neutral-800/60">
         <p className="text-xs font-bold tracking-wide text-muted-foreground">
           ジャンル
         </p>
@@ -138,12 +138,12 @@ export default async function FreeAttractionsPage() {
                 <Link
                   key={spot.slug}
                   href={attractionPagePath(spot.slug)}
-                  className="group flex gap-3 rounded-lg border border-border p-3 transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
+                  className="group flex gap-3 rounded-xl border border-border p-3 transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
                 >
                   <img
                     {...responsiveImage(spot.image, "80px")}
                     alt={`${spot.name}｜ロンドンの無料観光スポット`}
-                    className="h-20 w-20 flex-none rounded object-cover"
+                    className="h-20 w-20 flex-none rounded-md object-cover"
                     loading="lazy"
                     decoding="async"
                     fetchPriority="low"
@@ -173,7 +173,7 @@ export default async function FreeAttractionsPage() {
         ))}
       </div>
 
-      <section className="mt-14 rounded-lg border border-border p-5">
+      <section className="mt-14 rounded-xl border border-border p-5">
         <h2 className="text-lg font-semibold">あわせて読みたい</h2>
         <ul className="mt-3 space-y-2 text-sm">
           <li>

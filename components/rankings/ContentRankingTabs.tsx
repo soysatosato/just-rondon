@@ -421,7 +421,7 @@ function RankedPanel({
                     <img
                       {...responsiveImage(item.image, "56px")}
                       alt=""
-                      className="hidden h-14 w-14 shrink-0 rounded-lg object-cover sm:block"
+                      className="hidden h-14 w-14 shrink-0 rounded-md object-cover sm:block"
                       loading="lazy"
                       decoding="async"
                     />

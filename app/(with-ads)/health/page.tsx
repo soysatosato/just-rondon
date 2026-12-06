@@ -215,7 +215,7 @@ export default function HealthHubPage() {
         緊急連絡先をハブの最上部に固定で置く。
         体調が悪い人がカードを読み比べる前提に立たない。
       */}
-      <div className="mt-8 rounded-lg border border-danger-border bg-danger-surface p-5">
+      <div className="mt-8 rounded-xl border border-danger-border bg-danger-surface p-5">
         <p className="text-sm font-bold text-red-800 dark:text-red-300">
           いま緊急なら、この番号です
         </p>
@@ -275,7 +275,7 @@ export default function HealthHubPage() {
           <strong>{HEALTH_CHARGE_REVISION}に改定</strong>されます。
         </p>
 
-        <div className="mt-5 rounded-lg border-l-4 border-emerald-500 bg-emerald-50 px-4 py-3 dark:bg-emerald-950/25">
+        <div className="mt-5 rounded-xl border-l-4 border-emerald-500 bg-emerald-50 px-4 py-3 dark:bg-emerald-950/25">
           <p className="text-sm font-bold text-foreground">
             無料になるもの（IHS 支払い済み・通常居住者）
           </p>
@@ -340,7 +340,7 @@ export default function HealthHubPage() {
           ].map((row) => (
             <div
               key={row.label}
-              className="rounded-lg border border-border p-4"
+              className="rounded-xl border border-border p-4"
             >
               <dt className="text-xs font-bold text-muted-foreground">
                 {row.label}
@@ -355,7 +355,7 @@ export default function HealthHubPage() {
           ))}
         </dl>
 
-        <p className="mt-4 rounded-lg border-l-4 border-sky-500 bg-sky-50 px-4 py-3 text-sm leading-relaxed text-body dark:bg-sky-950/25">
+        <p className="mt-4 rounded-xl border-l-4 border-sky-500 bg-sky-50 px-4 py-3 text-sm leading-relaxed text-body dark:bg-sky-950/25">
           <strong className="text-foreground">
             処方箋が有料なのはイングランドだけです。
           </strong>
@@ -369,7 +369,7 @@ export default function HealthHubPage() {
 
       <GuideFaq items={FAQ_ITEMS} />
 
-      <div className="mt-10 rounded-lg border border-border bg-muted p-6">
+      <div className="mt-10 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           渡英後の手続きで、あわせて必要になること
         </h2>
@@ -406,7 +406,7 @@ export default function HealthHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの情報は{HEALTH_AS_OF}
         時点のもので、NHS の制度と手続きを説明する情報提供です。医学的な助言・診断では
         ありません。症状の判断は必ず医療者に委ねてください。ここで扱う制度はイングランドの

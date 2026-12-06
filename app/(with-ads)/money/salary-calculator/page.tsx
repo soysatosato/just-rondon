@@ -184,7 +184,7 @@ export default function SalaryCalculatorPage() {
 
       <GuideFaq items={SALARY_FAQ} />
 
-      <section className="mt-12 rounded-lg border border-border bg-muted p-6">
+      <section className="mt-12 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           税率と閾値の出典
         </h2>
@@ -208,7 +208,7 @@ export default function SalaryCalculatorPage() {
         </p>
       </section>
 
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         この計算機は、公表されている税率と閾値から手取りの目安を出すもので、税務上の助言ではありません。
         実際の控除額は、ほかの所得、税コードの調整、給与の支払い方、年金の制度によって変わります。
         正確な額は給与明細と HMRC の個人アカウントで確認してください。

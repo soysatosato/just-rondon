@@ -123,7 +123,7 @@ export default function MonthWeeklyPicks({
       )}
 
       {briefs.length > 0 && (
-        <div className="mt-6 rounded-lg bg-neutral-50 p-4 dark:bg-neutral-800/60">
+        <div className="mt-6 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-800/60">
           <p className="text-xs font-semibold text-muted-foreground">
             {month}月の「今週のロンドン」
           </p>

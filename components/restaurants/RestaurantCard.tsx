@@ -87,7 +87,7 @@ export default function RestaurantCard({
           </p>
         </div>
 
-        <div className="space-y-1.5 rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
+        <div className="space-y-1.5 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
           <p className="flex items-start gap-2">
             <MapPin className="mt-0.5 h-4 w-4 flex-none text-muted-foreground" />
             <span>{restaurant.area}</span>

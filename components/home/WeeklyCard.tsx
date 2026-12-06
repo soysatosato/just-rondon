@@ -140,7 +140,7 @@ export default function WeeklyCard({
           href="/events"
           className="mt-5 flex min-w-0 items-start gap-3 rounded-xl bg-red-50/80 p-3.5 transition-colors hover:bg-red-100/70 dark:bg-red-950/30 dark:hover:bg-red-950/50"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-600/10">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-red-600/10">
             <TriangleAlert className="h-4 w-4 text-red-600" aria-hidden />
           </span>
           <span className="min-w-0 flex-1">
@@ -166,7 +166,7 @@ export default function WeeklyCard({
                   {getKindMeta(item.kind).label}
                 </span>
                 {item.isFree && (
-                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
+                  <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
                     無料
                   </span>
                 )}

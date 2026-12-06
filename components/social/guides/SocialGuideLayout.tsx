@@ -67,7 +67,7 @@ export default function SocialGuideLayout({
         実際に危険が伴う文脈に限定して価値を保つ。
       */}
       {article.showSafetyNotice && (
-        <div className="mt-6 rounded-lg border border-danger-border bg-danger-surface p-4">
+        <div className="mt-6 rounded-xl border border-danger-border bg-danger-surface p-4">
           <p className="text-sm font-bold text-red-800 dark:text-red-300">
             身の危険を感じたら
           </p>
@@ -97,7 +97,7 @@ export default function SocialGuideLayout({
       {article.takeaways && article.takeaways.length > 0 && (
         <section
           aria-labelledby="takeaways"
-          className="mt-6 rounded-lg border-2 border-info-border bg-info-surface p-5"
+          className="mt-6 rounded-xl border-2 border-info-border bg-info-surface p-5"
         >
           <h2
             id="takeaways"
@@ -131,7 +131,7 @@ export default function SocialGuideLayout({
       <Separator className="my-6" />
 
       {article.atAGlance && article.atAGlance.length > 0 && (
-        <section className="mb-8 overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-700">
+        <section className="mb-8 overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700">
           <h2 className="border-b border-neutral-300 dark:border-neutral-700 bg-muted px-4 py-2 text-sm font-semibold">
             要点
           </h2>
@@ -177,7 +177,7 @@ export default function SocialGuideLayout({
             <MarkdownBody>{section.body}</MarkdownBody>
 
             {section.tips && section.tips.length > 0 && (
-              <div className="mt-5 rounded-lg border border-border bg-neutral-50 dark:bg-neutral-800/60 p-4">
+              <div className="mt-5 rounded-xl border border-border bg-neutral-50 dark:bg-neutral-800/60 p-4">
                 <p className="text-xs font-bold tracking-wide text-muted-foreground">
                   実務メモ
                 </p>
@@ -208,7 +208,7 @@ export default function SocialGuideLayout({
         免責。人付き合いの話に「正解」を持たせないための断り。
         手続きの記事と違い、ここで書けるのは傾向でしかない。
       */}
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事で書いているのは、ロンドンでよく見られる傾向と、
         その背景にある仕組みです。人付き合いの形は人それぞれで、
         ここに書いたとおりに進まないことのほうが普通です。
@@ -239,7 +239,7 @@ export default function SocialGuideLayout({
         </div>
       </section>
 
-      <div className="mt-6 rounded-lg border border-border bg-muted p-6 space-y-2">
+      <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

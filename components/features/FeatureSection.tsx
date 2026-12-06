@@ -41,7 +41,7 @@ export function Bauble({ n }: { n: number }) {
           : "bg-gradient-to-br from-emerald-600 to-emerald-800",
       )}
     >
-      <span className="absolute -top-1.5 left-1/2 h-2 w-3 -translate-x-1/2 rounded-sm bg-amber-400 ring-1 ring-amber-600/40" />
+      <span className="absolute -top-1.5 left-1/2 h-2 w-3 -translate-x-1/2 rounded-md bg-amber-400 ring-1 ring-amber-600/40" />
       {n}
     </span>
   );

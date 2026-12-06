@@ -533,7 +533,7 @@ function MuseumResultCard({
               {m.highlights.slice(0, 3).map((h) => (
                 <li
                   key={h}
-                  className="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground"
+                  className="rounded-md bg-muted px-1.5 py-0.5 text-xs text-muted-foreground"
                 >
                   {h}
                 </li>

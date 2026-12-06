@@ -88,7 +88,7 @@ function Tile({
     <Link
       href={item.href}
       prefetch={false}
-      className={`group relative min-h-0 overflow-hidden rounded-lg bg-slate-800 ${className}`}
+      className={`group relative min-h-0 overflow-hidden rounded-xl bg-slate-800 ${className}`}
     >
       <img
         {...responsiveImage(

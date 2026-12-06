@@ -364,7 +364,7 @@ export default function SalaryCalculator() {
       <div id={CALCULATOR_ANCHOR_ID} className="scroll-mt-4 space-y-8">
         <div
           ref={shellRef}
-          className="overflow-clip rounded-3xl border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-24px_rgba(0,0,0,0.25)]"
+          className="overflow-clip rounded-2xl border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-24px_rgba(0,0,0,0.25)]"
         >
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.04fr)]">
             {/* ---------------- 入力 ---------------- */}

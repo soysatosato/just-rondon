@@ -73,7 +73,7 @@ export default function HousingGuideLayout({
         「いくら・何が要る・どこで詰まるか」を目次より前に置く。
       */}
       {article.atAGlance && article.atAGlance.length > 0 && (
-        <section className="mb-8 overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-700">
+        <section className="mb-8 overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700">
           <h2 className="border-b border-neutral-300 dark:border-neutral-700 bg-muted px-4 py-2 text-sm font-semibold">
             要点
           </h2>
@@ -119,7 +119,7 @@ export default function HousingGuideLayout({
             <MarkdownBody>{section.body}</MarkdownBody>
 
             {section.tips && section.tips.length > 0 && (
-              <div className="mt-5 rounded-lg border border-border bg-neutral-50 dark:bg-neutral-800/60 p-4">
+              <div className="mt-5 rounded-xl border border-border bg-neutral-50 dark:bg-neutral-800/60 p-4">
                 <p className="text-xs font-bold tracking-wide text-muted-foreground">
                   実務メモ
                 </p>
@@ -150,7 +150,7 @@ export default function HousingGuideLayout({
         免責。賃貸は契約書に署名した時点で拘束され、敷金・違約金という形で
         すぐ実害が出るため、旅行ガイドの「料金は変わります」より一段強い文言を出す。
       */}
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事は情報提供を目的としたもので、法的助言ではありません。ここで扱う制度は
         イングランドのものです（スコットランド・ウェールズ・北アイルランドは別の法律が適用されます）。
         Renters&apos; Rights Act 2025 は段階的に施行が続いており、記載内容が最新でない可能性があります。
@@ -191,7 +191,7 @@ export default function HousingGuideLayout({
         </div>
       </section>
 
-      <div className="mt-6 rounded-lg border border-border bg-muted p-6 space-y-2">
+      <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

@@ -144,7 +144,7 @@ export default function SeasonCalendar({
                         >
                           {item.shortTitle}
                         </Link>
-                        <div className="relative h-5 rounded bg-muted">
+                        <div className="relative h-5 rounded-md bg-muted">
                           <span className="sr-only">{summary}</span>
                           {segs.length === 0 ? (
                             <span className="absolute inset-y-0 left-2 flex items-center text-xs font-medium text-amber-800 dark:text-amber-300">
@@ -156,7 +156,7 @@ export default function SeasonCalendar({
                                 key={seg.start}
                                 aria-hidden="true"
                                 className={cn(
-                                  "absolute inset-y-0.5 rounded-sm",
+                                  "absolute inset-y-0.5 rounded-md",
                                   BAR[kind],
                                   !seg.open && styles.fade,
                                 )}
@@ -172,7 +172,7 @@ export default function SeasonCalendar({
                             christmas <= axis.end && (
                               <span
                                 aria-hidden="true"
-                                className={cn("absolute inset-y-0 rounded-sm", styles.hatch)}
+                                className={cn("absolute inset-y-0 rounded-md", styles.hatch)}
                                 style={{
                                   left: `${axisPercent(axis, christmas)}%`,
                                   width: `${widthPercent(axis, christmas, christmas)}%`,
@@ -202,7 +202,7 @@ export default function SeasonCalendar({
                 className="absolute inset-y-0 border-l-2 border-neutral-900 dark:border-white"
                 style={{ left: `${axisPercent(axis, today)}%` }}
               >
-                <span className="absolute -top-0.5 left-1 whitespace-nowrap rounded bg-neutral-900 px-1 text-xs font-bold leading-4 text-white dark:bg-white dark:text-neutral-900">
+                <span className="absolute -top-0.5 left-1 whitespace-nowrap rounded-md bg-neutral-900 px-1 text-xs font-bold leading-4 text-white dark:bg-white dark:text-neutral-900">
                   今日
                 </span>
               </span>

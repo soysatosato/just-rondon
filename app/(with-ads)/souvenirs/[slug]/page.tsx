@@ -161,7 +161,7 @@ export default async function SouvenirPage({
       {(souvenir.priceRange || souvenir.buyAt.length > 0) && (
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {souvenir.priceRange && (
-            <div className="flex items-start gap-2 rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
+            <div className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
               <Wallet className="mt-0.5 h-4 w-4 flex-none text-muted-foreground" />
               <div>
                 <p className="text-xs font-semibold text-muted-foreground">
@@ -173,7 +173,7 @@ export default async function SouvenirPage({
           )}
 
           {souvenir.buyAt.length > 0 && (
-            <div className="flex items-start gap-2 rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
+            <div className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
               <MapPin className="mt-0.5 h-4 w-4 flex-none text-muted-foreground" />
               <div>
                 <p className="text-xs font-semibold text-muted-foreground">
@@ -200,7 +200,7 @@ export default async function SouvenirPage({
         <MarkdownBody className="text-base">{souvenir.body}</MarkdownBody>
 
         {souvenir.tips && (
-          <p className="mt-6 rounded-lg border-l-4 border-amber-400 bg-warning-surface py-2 pl-3 pr-2 text-sm leading-relaxed text-warning-foreground">
+          <p className="mt-6 rounded-md border-l-4 border-amber-400 bg-warning-surface py-2 pl-3 pr-2 text-sm leading-relaxed text-warning-foreground">
             <span className="font-semibold">ひとこと: </span>
             {souvenir.tips}
           </p>
@@ -282,7 +282,7 @@ export default async function SouvenirPage({
       {faqItems.length > 0 && <GuideFaq items={faqItems} />}
 
       {categoryLabel && categoryDescription && (
-        <section className="mt-12 space-y-2 rounded-lg border border-slate-200 p-5 dark:border-slate-800">
+        <section className="mt-12 space-y-2 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
           <h2 className="text-lg font-semibold">
             {categoryLabel}をお土産にするなら
           </h2>
@@ -303,7 +303,7 @@ export default async function SouvenirPage({
       <AdSenseUnit slot={AD_SLOTS.articleBottom} className="mt-10" />
 
       {related.length > 0 && (
-        <section className="mt-12 space-y-3 rounded-lg border border-slate-200 p-5 dark:border-slate-800">
+        <section className="mt-12 space-y-3 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
           <h2 className="text-lg font-semibold">ほかのお土産</h2>
           <ul className="grid gap-2 text-sm sm:grid-cols-2">
             {related.map((s) => (

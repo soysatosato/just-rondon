@@ -81,7 +81,7 @@ export default function SouvenirCard({ souvenir }: { souvenir: Souvenir }) {
           </p>
         </div>
 
-        <dl className="space-y-2 rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
+        <dl className="space-y-2 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
           {souvenir.priceRange && (
             <div className="flex gap-2">
               <dt className="w-16 flex-none text-xs font-semibold text-muted-foreground">

@@ -58,7 +58,7 @@ export default function BrandRelated({
           <li key={b.id}>
             <Link
               href={brandPath(b.slug)}
-              className="group flex h-full overflow-hidden rounded-lg border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70"
+              className="group flex h-full overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70"
             >
               <div className="relative w-24 flex-none self-stretch bg-slate-100 dark:bg-slate-800">
                 {b.image ? (

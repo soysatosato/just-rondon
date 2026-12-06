@@ -108,7 +108,7 @@ export default async function SongDetailsPage({
             {" "}
             {/* 16:9比率 */}
             <iframe
-              className="absolute top-0 left-0 w-full h-full rounded-lg shadow-md"
+              className="absolute top-0 left-0 w-full h-full rounded-xl shadow-md"
               src={`https://www.youtube.com/embed/${song.youtubeId}`}
               title={song.name}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

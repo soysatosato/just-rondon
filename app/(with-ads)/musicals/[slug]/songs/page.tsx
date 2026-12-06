@@ -108,7 +108,7 @@ export default async function SongsPage({
             <li key={song.id}>
               <Link
                 href={`/musicals/${params.slug}/songs/${song.id}`}
-                className="flex w-full items-center px-4 py-4 hover:bg-muted active:bg-neutral-100 dark:active:bg-neutral-700 transition rounded-lg"
+                className="flex w-full items-center px-4 py-4 hover:bg-muted active:bg-neutral-100 dark:active:bg-neutral-700 transition rounded-xl"
               >
                 <div className="flex items-center space-x-4 min-w-0 w-full">
                   <span className="text-muted-foreground font-semibold w-6 text-center shrink-0">
@@ -116,7 +116,7 @@ export default async function SongsPage({
                   </span>
 
                   {song.youtubeId && (
-                    <div className="w-16 h-10 relative flex-shrink-0 rounded overflow-hidden">
+                    <div className="w-16 h-10 relative flex-shrink-0 rounded-md overflow-hidden">
                       <img
                         src={`https://img.youtube.com/vi/${song.youtubeId}/mqdefault.jpg`}
                         alt={song.name}

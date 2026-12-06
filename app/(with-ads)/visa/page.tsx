@@ -261,7 +261,7 @@ export default function VisaHubPage() {
         以前は下の方に「費用の目安」として GFM の表で置いていたが、
         表の8行が伝えていたことの中心はこの一文だった。
       */}
-      <div className="mt-6 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-3 dark:bg-amber-950/25">
+      <div className="mt-6 rounded-xl border-l-4 border-amber-500 bg-amber-50 px-4 py-3 dark:bg-amber-950/25">
         <p className="text-sm font-bold text-foreground">
           金額の大部分は申請料ではなく IHS（医療サーチャージ）です
         </p>
@@ -293,7 +293,7 @@ export default function VisaHubPage() {
           ))}
         </div>
 
-        <div className="mt-5 rounded-lg border border-info-border bg-info-surface p-4 text-sm leading-relaxed">
+        <div className="mt-5 rounded-xl border border-info-border bg-info-surface p-4 text-sm leading-relaxed">
           <p className="font-semibold text-foreground">
             どれにも当てはまらない、迷っている
           </p>
@@ -347,7 +347,7 @@ export default function VisaHubPage() {
           ].map((row) => (
             <div
               key={row.label}
-              className="rounded-lg border border-border p-4"
+              className="rounded-xl border border-border p-4"
             >
               <dt className="text-xs font-bold text-muted-foreground">
                 {row.label}
@@ -365,7 +365,7 @@ export default function VisaHubPage() {
 
       <GuideFaq items={FAQ_ITEMS} />
 
-      <div className="mt-10 rounded-lg border border-border bg-muted p-6">
+      <div className="mt-10 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           働き始めてからのこと
         </h2>
@@ -393,7 +393,7 @@ export default function VisaHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの情報は{RATES_AS_OF}
         時点のもので、法的助言ではありません。英国移民法は頻繁に改正され、個別の事情によって
         適用される規則が変わります。申請にあたっては必ず GOV.UK

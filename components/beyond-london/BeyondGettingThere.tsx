@@ -73,7 +73,7 @@ export default function BeyondGettingThere({
         乗ってしまう事故が、この一点だけ性質が違うから。
       */}
       <div
-        className={`rounded-lg border-l-4 px-4 py-3 ${
+        className={`rounded-xl border-l-4 px-4 py-3 ${
           gettingThere.oysterValid
             ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/25"
             : "border-red-500 bg-red-50 dark:bg-red-950/25"
@@ -183,7 +183,7 @@ export default function BeyondGettingThere({
           拾えない。
         */}
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg bg-neutral-50 p-3 dark:bg-neutral-800/60">
+          <div className="rounded-xl bg-neutral-50 p-3 dark:bg-neutral-800/60">
             <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
               半日なら
             </p>
@@ -194,7 +194,7 @@ export default function BeyondGettingThere({
             </div>
           </div>
           {onArrival.fullDay && (
-            <div className="rounded-lg bg-neutral-50 p-3 dark:bg-neutral-800/60">
+            <div className="rounded-xl bg-neutral-50 p-3 dark:bg-neutral-800/60">
               <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
                 1日使うなら
               </p>

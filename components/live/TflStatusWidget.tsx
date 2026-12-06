@@ -110,12 +110,12 @@ export default function TflStatusWidget() {
     return (
       <Card className="border-border">
         <CardContent className="p-5">
-          <div className="h-5 w-40 animate-pulse rounded bg-neutral-200 dark:bg-neutral-800" />
+          <div className="h-5 w-40 animate-pulse rounded-md bg-neutral-200 dark:bg-neutral-800" />
           <div className="mt-4 space-y-3">
             {[0, 1, 2].map((i) => (
               <div
                 key={i}
-                className="h-4 w-full animate-pulse rounded bg-neutral-100 dark:bg-neutral-900"
+                className="h-4 w-full animate-pulse rounded-md bg-neutral-100 dark:bg-neutral-900"
               />
             ))}
           </div>

@@ -162,7 +162,7 @@ export default function CaseStoryIndexPage() {
       <Separator className="my-6" />
 
       {/* 結論を先に */}
-      <section className="rounded-lg border border-neutral-300 dark:border-neutral-700 bg-muted p-6">
+      <section className="rounded-xl border border-neutral-300 dark:border-neutral-700 bg-muted p-6">
         <h2 className="text-lg font-semibold">結論から</h2>
         <dl className="mt-4 grid gap-4 sm:grid-cols-3">
           <div>
@@ -283,7 +283,7 @@ export default function CaseStoryIndexPage() {
       <ConsultAsk className="mt-10" />
 
       {/* 関連 */}
-      <div className="mt-12 rounded-lg border border-border bg-muted p-6 space-y-3">
+      <div className="mt-12 rounded-xl border border-border bg-muted p-6 space-y-3">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

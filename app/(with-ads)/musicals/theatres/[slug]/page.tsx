@@ -162,7 +162,7 @@ export default async function TheatreDetailPage({
                     href={`/musicals/${m.slug}`}
                     className="group flex gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:border-primary hover:shadow-md"
                   >
-                    <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-lg">
+                    <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-xl">
                       <Image
                         src={m.image}
                         unoptimized={!isResizableImage(m.image)}

@@ -285,7 +285,7 @@ export default async function ReadingHubPage() {
           淡い面を敷いているのも同じ理由で、本文の白から浮かせて
           「このページの主役はここ」と分かるようにしている。
          ------------------------------------------------------------------ */}
-      <section className="relative mt-8 overflow-hidden rounded-3xl border border-violet-200/70 bg-gradient-to-b from-violet-50/80 via-transparent to-transparent px-4 py-6 dark:border-violet-900/50 dark:from-violet-950/40 sm:px-7 sm:py-8">
+      <section className="relative mt-8 overflow-hidden rounded-2xl border border-violet-200/70 bg-gradient-to-b from-violet-50/80 via-transparent to-transparent px-4 py-6 dark:border-violet-900/50 dark:from-violet-950/40 sm:px-7 sm:py-8">
         <div
           aria-hidden
           className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 via-rose-500 to-indigo-500"
@@ -424,7 +424,7 @@ export default async function ReadingHubPage() {
                     <li key={ch.slug}>
                       <Link
                         href={`${HISTORY_BASE}/${ch.slug}`}
-                        className="group flex h-full w-40 flex-col rounded-lg border border-slate-200 p-3 transition hover:border-amber-400 hover:bg-amber-50/50 dark:border-slate-800 dark:hover:border-amber-700 dark:hover:bg-amber-950/20"
+                        className="group flex h-full w-40 flex-col rounded-xl border border-slate-200 p-3 transition hover:border-amber-400 hover:bg-amber-50/50 dark:border-slate-800 dark:hover:border-amber-700 dark:hover:bg-amber-950/20"
                       >
                         <span
                           className={`text-xs font-bold ${HISTORY_STYLE.text}`}

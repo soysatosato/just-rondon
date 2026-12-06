@@ -384,7 +384,7 @@ export default function ChristmasLightsPage() {
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 距離は立ち寄り先どうしの直線距離の合計で、実際の道のりは角を曲がるぶん少し長くなります。時間は時速4kmで歩いた目安で、見物の時間は入っていません。
               </p>
-              <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm leading-relaxed text-body dark:bg-amber-950/20">
+              <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-body dark:bg-amber-950/20">
                 {route.when}
               </p>
 

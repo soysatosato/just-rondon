@@ -222,7 +222,7 @@ export default function TransportHubPage() {
         「まず Oyster カードを買いましょう」から始まるものが多く、
         読者が空港や駅で券売機の列に並ぶという実害が出ているため。
       */}
-      <div className="mt-8 rounded-lg border border-success-border bg-success-surface p-5">
+      <div className="mt-8 rounded-xl border border-success-border bg-success-surface p-5">
         <p className="text-sm font-bold text-foreground">
           先に結論：ロンドンで切符は買いません
         </p>
@@ -357,7 +357,7 @@ export default function TransportHubPage() {
         */}
         <Link
           href="/plan"
-          className="block rounded-lg border border-neutral-300 p-4 transition hover:border-blue-400 dark:border-neutral-700 dark:hover:border-blue-500"
+          className="block rounded-xl border border-neutral-300 p-4 transition hover:border-blue-400 dark:border-neutral-700 dark:hover:border-blue-500"
         >
           <span className="block text-sm font-semibold text-foreground">
             自分の旅程で交通費を計算する
@@ -425,7 +425,7 @@ export default function TransportHubPage() {
 
       <GuideFaq items={FAQ_ITEMS} />
 
-      <div className="mt-10 rounded-lg border border-border bg-muted p-6">
+      <div className="mt-10 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           移動と一緒に決まること
         </h2>
@@ -477,7 +477,7 @@ export default function TransportHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの料金・制度は{TRANSPORT_AS_OF}時点で TfL・GOV.UK
         の公式情報を確認したものです。地下鉄・鉄道の運賃は毎年3月に改定されます。バス・トラムの運賃は
         {jpDate(TRANSPORT_KEY_DATES.busFareRise)}に改定済みです。Congestion Charge

@@ -80,7 +80,7 @@ const markdownComponents = {
     </a>
   ),
   blockquote: ({ children }: { children?: React.ReactNode }) => (
-    <blockquote className="my-5 rounded-r-lg border-l-[3px] border-border bg-muted/50 py-1 pl-4 pr-4 text-[0.9375rem] [&>p]:my-2">
+    <blockquote className="my-5 rounded-r-md border-l-[3px] border-border bg-muted/50 py-1 pl-4 pr-4 text-[0.9375rem] [&>p]:my-2">
       {children}
     </blockquote>
   ),

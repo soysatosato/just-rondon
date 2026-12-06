@@ -133,7 +133,7 @@ export default function StepFreeGuide() {
               return (
                 <li
                   key={m.name}
-                  className={`flex items-start gap-3 rounded-lg border-2 p-3 ${
+                  className={`flex items-start gap-3 rounded-xl border-2 p-3 ${
                     bad
                       ? "border-red-400 bg-red-50 dark:border-red-800 dark:bg-red-950/30"
                       : ok
@@ -142,7 +142,7 @@ export default function StepFreeGuide() {
                   }`}
                 >
                   <span
-                    className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-bold ${
+                    className={`mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${
                       bad
                         ? "bg-red-600 text-white"
                         : ok
@@ -165,7 +165,7 @@ export default function StepFreeGuide() {
             })}
           </ul>
 
-          <div className="mt-5 rounded-lg border border-border p-4">
+          <div className="mt-5 rounded-xl border border-border p-4">
             <p className="text-sm font-semibold text-foreground">
               {principle.why.title}
             </p>
@@ -174,7 +174,7 @@ export default function StepFreeGuide() {
             </p>
           </div>
 
-          <p className="mt-4 rounded-lg border-2 border-danger-border bg-danger-surface px-4 py-3 text-sm font-semibold leading-relaxed text-danger-foreground">
+          <p className="mt-4 rounded-xl border-2 border-danger-border bg-danger-surface px-4 py-3 text-sm font-semibold leading-relaxed text-danger-foreground">
             {principle.warning}
           </p>
 
@@ -201,7 +201,7 @@ export default function StepFreeGuide() {
                       {h.title}
                     </span>
                     {h.badge && (
-                      <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+                      <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
                         {h.badge}
                       </span>
                     )}
@@ -234,7 +234,7 @@ export default function StepFreeGuide() {
                       {symbols.map((s) => (
                         <div
                           key={s.mark}
-                          className={`rounded-lg border-2 p-4 ${
+                          className={`rounded-xl border-2 p-4 ${
                             s.filled
                               ? "border-blue-500 bg-blue-50 dark:border-blue-700 dark:bg-blue-950/30"
                               : "border-neutral-400 dark:border-neutral-500"
@@ -300,7 +300,7 @@ export default function StepFreeGuide() {
             {assistance.steps.map((s, i) => (
               <li
                 key={s}
-                className="flex gap-3 rounded-lg border border-border p-3"
+                className="flex gap-3 rounded-xl border border-border p-3"
               >
                 <span
                   aria-hidden
@@ -319,7 +319,7 @@ export default function StepFreeGuide() {
             {[assistance.nationalRail, assistance.bus].map((t) => (
               <div
                 key={t.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {t.title}
@@ -343,7 +343,7 @@ export default function StepFreeGuide() {
           </p>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-border p-4">
+            <div className="rounded-xl border border-border p-4">
               <p className="text-sm font-semibold text-foreground">
                 何ができるか
               </p>
@@ -361,7 +361,7 @@ export default function StepFreeGuide() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-border p-4">
+            <div className="rounded-xl border border-border p-4">
               <p className="text-sm font-semibold text-foreground">
                 乗り方
               </p>
@@ -385,7 +385,7 @@ export default function StepFreeGuide() {
             {bus.fares.map((f) => (
               <li
                 key={f.label}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-xs font-semibold text-muted-foreground">
                   {f.label}
@@ -397,7 +397,7 @@ export default function StepFreeGuide() {
             ))}
           </ul>
 
-          <p className="mt-4 rounded-lg bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
+          <p className="mt-4 rounded-xl bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
             {bus.hopperPoint}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-body">
@@ -438,7 +438,7 @@ export default function StepFreeGuide() {
             {taxi.others.map((o) => (
               <div
                 key={o.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {o.title}
@@ -500,7 +500,7 @@ export default function StepFreeGuide() {
             {[attractions.callAhead, attractions.theatre].map((t) => (
               <div
                 key={t.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {t.title}
@@ -543,7 +543,7 @@ export default function StepFreeGuide() {
           </div>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-border p-4">
+            <div className="rounded-xl border border-border p-4">
               <p className="text-sm font-semibold text-foreground">
                 {hotelsToilets.toilet.title}
               </p>
@@ -557,11 +557,11 @@ export default function StepFreeGuide() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 rounded bg-neutral-50 p-3 text-sm leading-relaxed text-body dark:bg-neutral-800/60">
+              <p className="mt-2 rounded-md bg-neutral-50 p-3 text-sm leading-relaxed text-body dark:bg-neutral-800/60">
                 {hotelsToilets.toilet.radar}
               </p>
             </div>
-            <div className="rounded-lg border border-border p-4">
+            <div className="rounded-xl border border-border p-4">
               <p className="text-sm font-semibold text-foreground">
                 {hotelsToilets.changingPlaces.title}
               </p>
@@ -592,7 +592,7 @@ export default function StepFreeGuide() {
             {[discounts.transport, discounts.pavement].map((d) => (
               <div
                 key={d.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {d.title}
@@ -621,7 +621,7 @@ export default function StepFreeGuide() {
             {planning.rules.map((r, i) => (
               <li
                 key={r.head}
-                className="flex gap-3 rounded-lg border border-border p-4"
+                className="flex gap-3 rounded-xl border border-border p-4"
               >
                 <span
                   aria-hidden
@@ -649,7 +649,7 @@ export default function StepFreeGuide() {
               {planning.model.steps.map((s) => (
                 <li
                   key={s.when}
-                  className="flex items-baseline gap-3 rounded-lg bg-neutral-50 px-3 py-2 dark:bg-neutral-800/60"
+                  className="flex items-baseline gap-3 rounded-md bg-neutral-50 px-3 py-2 dark:bg-neutral-800/60"
                 >
                   <span className="w-10 shrink-0 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                     {s.when}
@@ -702,7 +702,7 @@ export default function StepFreeGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

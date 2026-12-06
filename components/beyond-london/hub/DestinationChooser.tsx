@@ -89,7 +89,7 @@ export default function DestinationChooser({
                   type="button"
                   onClick={() => setTime(on ? null : b.id)}
                   aria-pressed={on}
-                  className={`rounded-lg px-4 py-2 text-left text-sm font-semibold transition ${
+                  className={`rounded-md px-4 py-2 text-left text-sm font-semibold transition ${
                     on
                       ? "bg-emerald-700 text-white"
                       : "border border-neutral-300 bg-white text-neutral-700 hover:border-emerald-400 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
@@ -152,7 +152,7 @@ export default function DestinationChooser({
       </div>
 
       {bucket && (
-        <p className="mt-4 rounded-lg border-l-4 border-emerald-500 bg-emerald-50 px-4 py-3 text-sm leading-relaxed text-body dark:bg-emerald-950/30">
+        <p className="mt-4 rounded-xl border-l-4 border-emerald-500 bg-emerald-50 px-4 py-3 text-sm leading-relaxed text-body dark:bg-emerald-950/30">
           {bucket.note}
         </p>
       )}
@@ -164,7 +164,7 @@ export default function DestinationChooser({
       </ul>
 
       {ranked.length === 0 && (
-        <p className="mt-5 rounded-lg border border-border p-5 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-5 rounded-xl border border-border p-5 text-sm leading-relaxed text-muted-foreground">
           その組み合わせに当てはまる行き先はありません。条件を減らしてみてください。
         </p>
       )}

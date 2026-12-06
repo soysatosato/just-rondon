@@ -36,7 +36,7 @@ export function SurveyAskLine({
     <Link
       href={href}
       className={cn(
-        "group flex items-start gap-2 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-sm leading-relaxed transition hover:border-foreground/40 hover:bg-muted",
+        "group flex items-start gap-2 rounded-md border border-border bg-muted/40 px-3.5 py-2.5 text-sm leading-relaxed transition hover:border-foreground/40 hover:bg-muted",
         className,
       )}
     >

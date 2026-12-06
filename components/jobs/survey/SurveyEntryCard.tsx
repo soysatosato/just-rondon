@@ -254,7 +254,7 @@ export default function SurveyEntryCard({
                           onClick={() => pick(r)}
                           onMouseEnter={() => setActive(i)}
                           className={cn(
-                            "flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5",
+                            "flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5",
                             i === active && "bg-muted",
                           )}
                         >

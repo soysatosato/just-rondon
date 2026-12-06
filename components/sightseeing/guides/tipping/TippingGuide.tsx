@@ -130,7 +130,7 @@ export default function TippingGuide() {
       <div className="space-y-12">
         {/* --------------------------------------------- 1. チップ */}
         <Section n={1} id="tipping">
-          <p className="rounded-lg bg-muted px-4 py-3 text-sm font-semibold leading-relaxed text-foreground">
+          <p className="rounded-xl bg-muted px-4 py-3 text-sm font-semibold leading-relaxed text-foreground">
             {tippingRule}
           </p>
 
@@ -138,10 +138,10 @@ export default function TippingGuide() {
             {tipCases.map((c) => (
               <li
                 key={c.where}
-                className="flex items-start gap-3 rounded-lg border border-border p-3"
+                className="flex items-start gap-3 rounded-xl border border-border p-3"
               >
                 <span
-                  className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-bold ${
+                  className={`mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${
                     c.verdict === "不要"
                       ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
                       : c.verdict === "加算済み"
@@ -171,7 +171,7 @@ export default function TippingGuide() {
             ))}
           </ul>
 
-          <div className="mt-5 rounded-lg border border-border p-4">
+          <div className="mt-5 rounded-xl border border-border p-4">
             <p className="text-sm font-semibold text-foreground">
               {tippingVsJapan.title}
             </p>
@@ -208,7 +208,7 @@ export default function TippingGuide() {
             </p>
           </div>
 
-          <div className="mt-5 rounded-lg border border-border p-4">
+          <div className="mt-5 rounded-xl border border-border p-4">
             <p className="text-sm font-semibold text-foreground">
               {removeWhen.title}
             </p>
@@ -234,7 +234,7 @@ export default function TippingGuide() {
             {[terminalTip, doubleTip].map((t) => (
               <div
                 key={t.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {t.title}
@@ -264,7 +264,7 @@ export default function TippingGuide() {
               return (
                 <li
                   key={b.brand}
-                  className={`flex items-start gap-3 rounded-lg border-2 p-4 ${
+                  className={`flex items-start gap-3 rounded-xl border-2 p-4 ${
                     bad
                       ? "border-red-400 bg-red-50 dark:border-red-800 dark:bg-red-950/30"
                       : "border-neutral-200 dark:border-neutral-700"
@@ -295,7 +295,7 @@ export default function TippingGuide() {
             })}
           </ul>
 
-          <p className="mt-4 rounded-lg border-2 border-danger-border bg-danger-surface px-4 py-3 text-sm font-semibold leading-relaxed text-danger-foreground">
+          <p className="mt-4 rounded-xl border-2 border-danger-border bg-danger-surface px-4 py-3 text-sm font-semibold leading-relaxed text-danger-foreground">
             {cashless.jcbWarning}
           </p>
 
@@ -303,7 +303,7 @@ export default function TippingGuide() {
             {[cashless.contactless, cashless.phone].map((t) => (
               <div
                 key={t.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {t.title}
@@ -323,7 +323,7 @@ export default function TippingGuide() {
           <p className="text-sm text-muted-foreground">
             決済端末やATMで、こう聞かれることがあります。
           </p>
-          <p className="mt-2 rounded-lg border border-neutral-300 bg-muted px-4 py-3 text-base font-semibold text-foreground dark:border-neutral-700">
+          <p className="mt-2 rounded-xl border border-neutral-300 bg-muted px-4 py-3 text-base font-semibold text-foreground dark:border-neutral-700">
             「{dcc.asked}」
           </p>
 
@@ -337,7 +337,7 @@ export default function TippingGuide() {
 
             {/* 端末に実際に出る文字列。これを探せば済む。 */}
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg bg-card p-4">
+              <div className="rounded-xl bg-card p-4">
                 <p className="text-xs font-semibold text-muted-foreground">
                   決済端末で押すもの
                 </p>
@@ -352,7 +352,7 @@ export default function TippingGuide() {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-lg bg-card p-4">
+              <div className="rounded-xl bg-card p-4">
                 <p className="text-xs font-semibold text-muted-foreground">
                   ATM で押すもの
                 </p>
@@ -373,7 +373,7 @@ export default function TippingGuide() {
             </p>
           </div>
 
-          <div className="mt-5 rounded-lg border border-border p-4">
+          <div className="mt-5 rounded-xl border border-border p-4">
             <p className="text-sm font-semibold text-foreground">
               なぜ損なのか
             </p>
@@ -405,7 +405,7 @@ export default function TippingGuide() {
               {cash.uses.map((u) => (
                 <li
                   key={u}
-                  className="rounded bg-muted px-2.5 py-1 text-xs text-body"
+                  className="rounded-md bg-muted px-2.5 py-1 text-xs text-body"
                 >
                   {u}
                 </li>
@@ -413,7 +413,7 @@ export default function TippingGuide() {
             </ul>
           </div>
 
-          <p className="mt-5 rounded-lg border-2 border-danger-border bg-danger-surface px-4 py-3 text-sm font-bold text-danger-foreground">
+          <p className="mt-5 rounded-xl border-2 border-danger-border bg-danger-surface px-4 py-3 text-sm font-bold text-danger-foreground">
             {cash.exchangeRule}
           </p>
 
@@ -424,10 +424,10 @@ export default function TippingGuide() {
               return (
                 <li
                   key={e.how}
-                  className="flex items-start gap-3 rounded-lg border border-border p-3"
+                  className="flex items-start gap-3 rounded-xl border border-border p-3"
                 >
                   <span
-                    className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-bold ${
+                    className={`mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${
                       good
                         ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
                         : "bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-300"
@@ -449,7 +449,7 @@ export default function TippingGuide() {
           </ul>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-border p-4">
+            <div className="rounded-xl border border-border p-4">
               <p className="text-sm font-semibold text-foreground">
                 {cash.notes_banknotes.title}
               </p>
@@ -464,7 +464,7 @@ export default function TippingGuide() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-border p-4">
+            <div className="rounded-xl border border-border p-4">
               <p className="text-sm font-semibold text-foreground">
                 {cash.noRate.title}
               </p>
@@ -481,7 +481,7 @@ export default function TippingGuide() {
         <Section n={6} id="vat">
           <div className="rounded-xl border-2 border-danger-border bg-danger-surface p-5">
             <p className="flex flex-wrap items-baseline gap-3">
-              <span className="rounded bg-red-600 px-2.5 py-1 text-sm font-bold text-white">
+              <span className="rounded-md bg-red-600 px-2.5 py-1 text-sm font-bold text-white">
                 {vat.verdict}
               </span>
               <span className="text-sm text-muted-foreground">
@@ -494,19 +494,19 @@ export default function TippingGuide() {
             <p className="mt-2 text-sm leading-relaxed text-body">
               {vat.body}
             </p>
-            <p className="mt-3 rounded-lg bg-card p-3 text-sm font-semibold leading-relaxed text-foreground">
+            <p className="mt-3 rounded-xl bg-card p-3 text-sm font-semibold leading-relaxed text-foreground">
               {vat.warning}
             </p>
           </div>
 
-          <p className="mt-4 rounded-lg border border-border p-4 text-sm leading-relaxed text-body">
+          <p className="mt-4 rounded-xl border border-border p-4 text-sm leading-relaxed text-body">
             {vat.eu}
           </p>
         </Section>
 
         {/* --------------------------------------------- 7. 表示価格 */}
         <Section n={7} id="prices">
-          <div className="rounded-lg border border-border p-4">
+          <div className="rounded-xl border border-border p-4">
             <p className="text-sm font-semibold text-foreground">
               {prices.vatIncluded.title}
             </p>
@@ -518,7 +518,7 @@ export default function TippingGuide() {
           <p className="mt-5 text-sm font-semibold text-foreground">
             あとから乗るもの
           </p>
-          <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
+          <ul className="mt-2 divide-y divide-border rounded-xl border border-border">
             {pricesData.addOns.map((a) => (
               <li key={a.what} className="px-4 py-2.5">
                 <p className="text-sm font-semibold text-foreground">
@@ -531,7 +531,7 @@ export default function TippingGuide() {
             ))}
           </ul>
 
-          <div className="mt-4 rounded-lg border border-border p-4">
+          <div className="mt-4 rounded-xl border border-border p-4">
             <p className="text-sm font-semibold text-foreground">
               {prices.sunday.title}
             </p>
@@ -568,7 +568,7 @@ export default function TippingGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

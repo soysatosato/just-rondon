@@ -184,7 +184,7 @@ export default function MoneyHubPage() {
         この記事群で最も実害を防げるのが、口座 → 住居 → 高街銀行 という
         順序の提示だから。逆順で動くと卵と鶏の循環に入って動けなくなる。
       */}
-      <div className="mt-8 rounded-lg border border-info-border bg-info-surface p-5">
+      <div className="mt-8 rounded-xl border border-info-border bg-info-surface p-5">
         <p className="text-sm font-bold text-foreground">
           順番を間違えなければ、卵と鶏の循環には入りません
         </p>
@@ -375,7 +375,7 @@ ${TRANSFER_SERVICES.map(
 
       <GuideFaq items={FAQ_ITEMS} />
 
-      <div className="mt-10 rounded-lg border border-border bg-muted p-6">
+      <div className="mt-10 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           渡英直後に、あわせて片づけること
         </h2>
@@ -428,7 +428,7 @@ ${TRANSFER_SERVICES.map(
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの情報は{MONEY_AS_OF}
         時点のもので、金融商品の推奨や投資助言ではありません。手数料・為替の上乗せ・
         口座開設の条件は各社が予告なく変更します。実際に送金・申込みをする前に、

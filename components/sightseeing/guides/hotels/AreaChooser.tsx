@@ -136,7 +136,7 @@ export default function AreaChooser({
       </ul>
 
       {ranked.length === 0 && (
-        <p className="mt-5 rounded-lg border border-border p-5 text-sm text-muted-foreground">
+        <p className="mt-5 rounded-xl border border-border p-5 text-sm text-muted-foreground">
           その組み合わせに当てはまるエリアはありません。条件を減らしてみてください。
         </p>
       )}

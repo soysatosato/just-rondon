@@ -50,14 +50,14 @@ export default function RelatedReading({
                   <img
                     {...responsiveImage(item.image, "80px", 330)}
                     alt=""
-                    className="h-20 w-20 shrink-0 rounded-lg object-cover"
+                    className="h-20 w-20 shrink-0 rounded-md object-cover"
                     loading="lazy"
                     decoding="async"
                   />
                 ) : (
                   <span
                     aria-hidden
-                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-muted px-1 text-center text-[13px] font-extrabold leading-tight text-rose-700 dark:text-rose-400"
+                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md bg-muted px-1 text-center text-[13px] font-extrabold leading-tight text-rose-700 dark:text-rose-400"
                   >
                     {isEnglish ? (
                       item.engTitle

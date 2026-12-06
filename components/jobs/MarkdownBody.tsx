@@ -106,7 +106,7 @@ const components = {
     );
   },
   code: ({ children }: { children?: React.ReactNode }) => (
-    <code className="rounded bg-muted px-1.5 py-0.5 text-[0.85em] font-mono">
+    <code className="rounded-md bg-muted px-1.5 py-0.5 text-[0.85em] font-mono">
       {children}
     </code>
   ),

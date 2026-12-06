@@ -70,13 +70,13 @@ export default function Segmented<T extends string>({
                 <motion.span
                   layoutId={`${name}-thumb`}
                   aria-hidden
-                  className="absolute inset-0 rounded-lg bg-background shadow-sm ring-1 ring-border/70"
+                  className="absolute inset-0 rounded-md bg-background shadow-sm ring-1 ring-border/70"
                   transition={{ type: "spring", stiffness: 520, damping: 40 }}
                 />
               )}
               <span
                 className={cn(
-                  "relative flex h-full cursor-pointer select-none flex-col items-center justify-center rounded-lg text-center leading-tight transition-colors",
+                  "relative flex h-full cursor-pointer select-none flex-col items-center justify-center rounded-md text-center leading-tight transition-colors",
                   "peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-1 peer-focus-visible:ring-offset-background",
                   size === "sm" ? "px-2 py-1.5 text-xs" : "px-3 py-2 text-sm",
                   checked

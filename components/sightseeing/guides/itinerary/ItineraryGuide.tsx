@@ -119,7 +119,7 @@ export default function ItineraryGuide() {
           {itineraryMeta.summary}
         </p>
 
-        <div className="mt-6 rounded-lg border border-border bg-muted p-4">
+        <div className="mt-6 rounded-xl border border-border bg-muted p-4">
           <p className="text-sm font-semibold text-body">
             このコースの前提
           </p>
@@ -207,14 +207,14 @@ export default function ItineraryGuide() {
               return (
                 <li
                   key={b.what}
-                  className={`flex items-start gap-3 rounded-lg border p-3 ${
+                  className={`flex items-start gap-3 rounded-xl border p-3 ${
                     b.highlight
                       ? "border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30"
                       : "border-neutral-200 dark:border-neutral-700"
                   }`}
                 >
                   <span
-                    className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-bold ${
+                    className={`mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${
                       must
                         ? "bg-red-600 text-white"
                         : none
@@ -237,7 +237,7 @@ export default function ItineraryGuide() {
             })}
           </ul>
 
-          <p className="mt-4 rounded-lg bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
+          <p className="mt-4 rounded-xl bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
             {skyGardenNote}
           </p>
 
@@ -345,7 +345,7 @@ export default function ItineraryGuide() {
             {otherPlans.map((p) => (
               <div
                 key={p.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {p.title}
@@ -364,7 +364,7 @@ export default function ItineraryGuide() {
             {[tips.time, tips.weekday].map((t) => (
               <div
                 key={t.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {t.title}
@@ -386,7 +386,7 @@ export default function ItineraryGuide() {
             ))}
           </div>
 
-          <div className="mt-4 rounded-lg border border-border p-4">
+          <div className="mt-4 rounded-xl border border-border p-4">
             <p className="text-sm font-semibold text-foreground">
               {tips.walking.title}
             </p>
@@ -430,7 +430,7 @@ export default function ItineraryGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

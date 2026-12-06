@@ -50,7 +50,7 @@ export default function MonthSun({
       </div>
 
       {clockChange && (
-        <div className="mt-3 rounded-lg border border-amber-600/30 bg-amber-600/5 p-3.5 text-sm leading-relaxed text-body">
+        <div className="mt-3 rounded-xl border border-amber-600/30 bg-amber-600/5 p-3.5 text-sm leading-relaxed text-body">
           <p className="font-semibold text-amber-700 dark:text-amber-400">
             {month}月{clockChange.day}日(日)に時計が変わります
           </p>

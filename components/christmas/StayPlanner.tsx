@@ -166,7 +166,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
               min={`${payload.year}-10-01`}
               max={`${payload.year + 1}-01-31`}
               onChange={(e) => update({ from: e.target.value, to })}
-              className="mt-1 block h-11 w-full rounded-lg border border-neutral-300 bg-background px-3 text-base text-foreground dark:border-neutral-600"
+              className="mt-1 block h-11 w-full rounded-md border border-neutral-300 bg-background px-3 text-base text-foreground dark:border-neutral-600"
             />
           </label>
           <label className="block text-sm font-semibold text-body">
@@ -177,14 +177,14 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
               min={from || `${payload.year}-10-01`}
               max={`${payload.year + 1}-01-31`}
               onChange={(e) => update({ from, to: e.target.value })}
-              className="mt-1 block h-11 w-full rounded-lg border border-neutral-300 bg-background px-3 text-base text-foreground dark:border-neutral-600"
+              className="mt-1 block h-11 w-full rounded-md border border-neutral-300 bg-background px-3 text-base text-foreground dark:border-neutral-600"
             />
           </label>
           {range && (
             <button
               type="button"
               onClick={() => update({ from: "", to: "" })}
-              className="inline-flex h-11 items-center justify-center gap-1 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-white/70 dark:hover:bg-neutral-800"
+              className="inline-flex h-11 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium text-muted-foreground hover:bg-white/70 dark:hover:bg-neutral-800"
             >
               <X className="h-4 w-4" aria-hidden="true" />
               消す

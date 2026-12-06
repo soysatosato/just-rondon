@@ -20,7 +20,7 @@ function PercentInput({
   return (
     <label className="block">
       <span className="text-xs font-medium text-muted-foreground">{label}</span>
-      <span className="mt-1 flex items-center rounded-lg border bg-background px-3 focus-within:border-foreground/40">
+      <span className="mt-1 flex items-center rounded-md border bg-background px-3 focus-within:border-foreground/40">
         <input
           type="number"
           inputMode="decimal"

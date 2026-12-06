@@ -41,7 +41,7 @@ export default function FeatureHero({
     <header
       className={cn(
         christmas ? christmasStyles.night : styles.dawn,
-        "relative isolate overflow-hidden rounded-3xl text-white shadow-lg ring-1 ring-black/5",
+        "relative isolate overflow-hidden rounded-2xl text-white shadow-lg ring-1 ring-black/5",
       )}
     >
       <div

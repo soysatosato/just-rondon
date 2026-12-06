@@ -466,7 +466,7 @@ export default function MusicalHomePage({
             <div
               role="group"
               aria-label="表示の切り替え"
-              className="inline-flex w-fit items-center rounded-lg bg-muted p-1 text-muted-foreground"
+              className="inline-flex w-fit items-center rounded-md bg-muted p-1 text-muted-foreground"
             >
               {(
                 [

@@ -154,7 +154,7 @@ export default function TravelTipsGuide() {
               <h3 className="text-base font-bold text-foreground">
                 {beforeYouFly.eta.title}
               </h3>
-              <span className="rounded bg-emerald-700 px-2 py-0.5 text-xs font-bold text-white">
+              <span className="rounded-md bg-emerald-700 px-2 py-0.5 text-xs font-bold text-white">
                 {beforeYouFly.eta.verdict}
               </span>
             </div>
@@ -181,7 +181,7 @@ export default function TravelTipsGuide() {
 
             <Link
               href={beforeYouFly.eta.link.href}
-              className="mt-4 block rounded-lg border border-emerald-300 bg-card p-4 transition hover:border-emerald-500 dark:border-emerald-800"
+              className="mt-4 block rounded-xl border border-emerald-300 bg-card p-4 transition hover:border-emerald-500 dark:border-emerald-800"
             >
               <span className="block text-sm font-semibold text-emerald-700 dark:text-emerald-400">
                 {beforeYouFly.eta.link.label}
@@ -196,7 +196,7 @@ export default function TravelTipsGuide() {
             {beforeYouFly.others.map((o) => (
               <div
                 key={o.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {o.title}
@@ -249,7 +249,7 @@ export default function TravelTipsGuide() {
               {power.rule.title}
             </p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg bg-emerald-50 p-4 dark:bg-emerald-950/30">
+              <div className="rounded-xl bg-emerald-50 p-4 dark:bg-emerald-950/30">
                 <p className="font-mono text-sm font-bold text-emerald-800 dark:text-emerald-300">
                   {power.rule.ok}
                 </p>
@@ -257,7 +257,7 @@ export default function TravelTipsGuide() {
                   {power.rule.okBody}
                 </p>
               </div>
-              <div className="rounded-lg bg-red-50 p-4 dark:bg-red-950/30">
+              <div className="rounded-xl bg-red-50 p-4 dark:bg-red-950/30">
                 <p className="font-mono text-sm font-bold text-red-800 dark:text-red-300">
                   {power.rule.ng}
                 </p>
@@ -276,7 +276,7 @@ export default function TravelTipsGuide() {
               {power.danger.items.map((i) => (
                 <li
                   key={i}
-                  className="rounded bg-card px-2.5 py-1 text-sm font-medium text-red-700 dark:text-red-300"
+                  className="rounded-md bg-card px-2.5 py-1 text-sm font-medium text-red-700 dark:text-red-300"
                 >
                   {i}
                 </li>
@@ -287,7 +287,7 @@ export default function TravelTipsGuide() {
             </p>
           </div>
 
-          <div className="mt-5 overflow-hidden rounded-lg border border-border">
+          <div className="mt-5 overflow-hidden rounded-xl border border-border">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-muted">
@@ -328,7 +328,7 @@ export default function TravelTipsGuide() {
             {weatherRules.map((r) => (
               <div
                 key={r.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {r.title}
@@ -398,7 +398,7 @@ export default function TravelTipsGuide() {
             ))}
           </div>
 
-          <div className="mt-5 rounded-lg border border-border p-4">
+          <div className="mt-5 rounded-xl border border-border p-4">
             <p className="text-sm font-semibold text-foreground">
               {connectivity.wifi.title}
             </p>
@@ -439,7 +439,7 @@ export default function TravelTipsGuide() {
             {health.triage.map((t) => (
               <li
                 key={t.when}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-xs font-semibold text-muted-foreground">
                   {t.when}
@@ -456,7 +456,7 @@ export default function TravelTipsGuide() {
             ))}
           </ul>
 
-          <div className="mt-5 rounded-lg border border-border p-4">
+          <div className="mt-5 rounded-xl border border-border p-4">
             <p className="text-sm font-semibold text-foreground">
               {health.medication.title}
             </p>
@@ -465,7 +465,7 @@ export default function TravelTipsGuide() {
             </p>
           </div>
 
-          <div className="mt-4 rounded-lg border border-border bg-muted p-4">
+          <div className="mt-4 rounded-xl border border-border bg-muted p-4">
             <p className="text-sm font-semibold text-foreground">
               {health.longStay.title}
             </p>
@@ -508,7 +508,7 @@ export default function TravelTipsGuide() {
               {safety.emergency.map((e) => (
                 <li
                   key={e.number}
-                  className="rounded-lg bg-card p-3"
+                  className="rounded-xl bg-card p-3"
                 >
                   <a
                     href={`tel:${e.number}`}
@@ -547,7 +547,7 @@ export default function TravelTipsGuide() {
             {safety.actions.map((a, i) => (
               <li
                 key={a.do}
-                className="flex gap-3 rounded-lg border border-border p-3"
+                className="flex gap-3 rounded-xl border border-border p-3"
               >
                 <span
                   aria-hidden
@@ -570,7 +570,7 @@ export default function TravelTipsGuide() {
           </ol>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-border p-4">
+            <div className="rounded-xl border border-border p-4">
               <p className="text-sm font-semibold text-foreground">
                 スリが多発する場所
               </p>
@@ -578,14 +578,14 @@ export default function TravelTipsGuide() {
                 {safety.hotspots.map((h) => (
                   <li
                     key={h}
-                    className="rounded bg-muted px-2 py-1 text-xs text-body"
+                    className="rounded-md bg-muted px-2 py-1 text-xs text-body"
                   >
                     {h}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-border p-4">
+            <div className="rounded-xl border border-border p-4">
               <p className="text-sm font-semibold text-foreground">
                 {safety.taxi.title}
               </p>
@@ -604,7 +604,7 @@ export default function TravelTipsGuide() {
             {money.points.map((p) => (
               <li
                 key={p.head}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {p.head}
@@ -618,7 +618,7 @@ export default function TravelTipsGuide() {
 
           <Link
             href={money.link.href}
-            className="mt-4 block rounded-lg border border-neutral-300 p-4 transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500"
+            className="mt-4 block rounded-xl border border-neutral-300 p-4 transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500"
           >
             <span className="block text-sm font-semibold text-foreground">
               {money.link.label}
@@ -642,7 +642,7 @@ export default function TravelTipsGuide() {
               {calendar.christmas.closures.map((c) => (
                 <li
                   key={c.what}
-                  className="flex items-baseline justify-between gap-3 rounded bg-card px-3 py-2 text-sm"
+                  className="flex items-baseline justify-between gap-3 rounded-md bg-card px-3 py-2 text-sm"
                 >
                   <span className="text-body">
                     {c.what}
@@ -662,7 +662,7 @@ export default function TravelTipsGuide() {
             {calendar.others.map((o) => (
               <div
                 key={o.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {o.title}
@@ -681,7 +681,7 @@ export default function TravelTipsGuide() {
             {manners.map((m) => (
               <li
                 key={m.head}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {m.head}
@@ -732,7 +732,7 @@ export default function TravelTipsGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

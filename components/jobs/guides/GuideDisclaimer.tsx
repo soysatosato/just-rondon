@@ -1,6 +1,6 @@
 export default function GuideDisclaimer() {
   return (
-    <aside className="mt-10 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-warning-foreground">
+    <aside className="mt-10 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-warning-foreground">
       <p className="font-semibold">この記事について</p>
       <p className="mt-2">
         本記事は一般的な情報提供を目的としたものであり、法律アドバイスではありません。

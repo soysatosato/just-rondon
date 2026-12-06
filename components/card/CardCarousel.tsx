@@ -48,7 +48,7 @@ export function CardCarousel({ children }: { children: React.ReactNode }) {
           <button
             onClick={() => emblaApi?.scrollPrev()}
             disabled={!canPrev}
-            className="flex items-center gap-1 rounded border px-2 py-1 disabled:opacity-30"
+            className="flex items-center gap-1 rounded-md border px-2 py-1 disabled:opacity-30"
           >
             <ChevronLeft size={14} />
             前へ
@@ -57,7 +57,7 @@ export function CardCarousel({ children }: { children: React.ReactNode }) {
           <button
             onClick={() => emblaApi?.scrollNext()}
             disabled={!canNext}
-            className="flex items-center gap-1 rounded border px-2 py-1 disabled:opacity-30"
+            className="flex items-center gap-1 rounded-md border px-2 py-1 disabled:opacity-30"
           >
             次へ
             <ChevronRight size={14} />

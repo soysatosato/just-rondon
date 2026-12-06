@@ -33,7 +33,7 @@ export default function BrandCard({ brand }: { brand: Brand }) {
   return (
     <Link
       href={brandPath(brand.slug)}
-      className="group flex h-full overflow-hidden rounded-lg border border-slate-200 bg-white transition hover:border-emerald-500 dark:border-slate-800 dark:bg-slate-900/70"
+      className="group flex h-full overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-emerald-500 dark:border-slate-800 dark:bg-slate-900/70"
     >
       <div className="relative w-28 flex-none self-stretch sm:w-32">
         {brand.image ? (

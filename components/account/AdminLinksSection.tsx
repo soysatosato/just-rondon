@@ -37,7 +37,7 @@ export default function AdminLinksSection() {
           <li key={l.href}>
             <Link
               href={l.href}
-              className="block rounded-lg border bg-background px-4 py-3 transition-colors hover:bg-accent"
+              className="block rounded-xl border bg-background px-4 py-3 transition-colors hover:bg-accent"
             >
               <span className="text-sm font-semibold">{l.label}</span>
               <span className="mt-0.5 block text-xs text-muted-foreground">

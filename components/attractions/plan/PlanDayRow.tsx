@@ -176,7 +176,7 @@ export default function PlanDayRow({
         <img
           {...responsiveImage(row.spot.image, "64px")}
           alt=""
-          className="hidden h-16 w-16 shrink-0 rounded-lg object-cover sm:block print:hidden"
+          className="hidden h-16 w-16 shrink-0 rounded-md object-cover sm:block print:hidden"
           loading="lazy"
           decoding="async"
         />

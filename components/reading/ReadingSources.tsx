@@ -55,7 +55,7 @@ function SourceRow({ source, index }: { source: ReadingSource; index: number }) 
         </span>
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
           <span
-            className={`rounded px-1.5 py-px text-xs font-semibold tracking-wider ring-1 ring-inset ${KIND_STYLES[source.kind]}`}
+            className={`rounded-md px-1.5 py-px text-xs font-semibold tracking-wider ring-1 ring-inset ${KIND_STYLES[source.kind]}`}
           >
             {sourceKindLabel(source.kind)}
           </span>
@@ -99,7 +99,7 @@ function SourceRow({ source, index }: { source: ReadingSource; index: number }) 
           href={source.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={`group -mx-3 rounded-lg px-3 transition-colors hover:bg-muted/50 ${rowClass}`}
+          className={`group -mx-3 rounded-md px-3 transition-colors hover:bg-muted/50 ${rowClass}`}
         >
           {body}
           <span className="sr-only">(新しいタブで開きます)</span>

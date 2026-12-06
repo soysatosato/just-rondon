@@ -40,14 +40,14 @@ export default function MonthNav({ month }: { month: number }) {
             {m === month ? (
               <span
                 aria-current="page"
-                className="block rounded-lg bg-emerald-700 py-1.5 text-center text-sm font-semibold text-white"
+                className="block rounded-md bg-emerald-700 py-1.5 text-center text-sm font-semibold text-white"
               >
                 {m}月
               </span>
             ) : (
               <Link
                 href={eventMonthPath(m)}
-                className="block rounded-lg border border-border py-1.5 text-center text-sm text-body transition hover:border-emerald-400"
+                className="block rounded-md border border-border py-1.5 text-center text-sm text-body transition hover:border-emerald-400"
               >
                 {m}月
               </Link>

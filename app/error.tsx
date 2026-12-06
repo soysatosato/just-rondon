@@ -33,13 +33,13 @@ export default function ErrorPage({
         <button
           type="button"
           onClick={reset}
-          className="rounded-lg bg-primary px-6 py-2.5 font-semibold text-primary-foreground transition hover:opacity-90"
+          className="rounded-md bg-primary px-6 py-2.5 font-semibold text-primary-foreground transition hover:opacity-90"
         >
           もう一度読み込む
         </button>
         <Link
           href="/"
-          className="rounded-lg border px-6 py-2.5 font-semibold transition hover:bg-muted"
+          className="rounded-md border px-6 py-2.5 font-semibold transition hover:bg-muted"
         >
           ホームに戻る
         </Link>

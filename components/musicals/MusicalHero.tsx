@@ -141,7 +141,7 @@ export default function MusicalHero({
           )}
 
           {!isOnShow && (
-            <p className="rounded-lg border border-border bg-muted/60 px-3 py-2 text-sm font-medium">
+            <p className="rounded-md border border-border bg-muted/60 px-3 py-2 text-sm font-medium">
               ロンドンでの上演は終わっています。このページは作品の紹介として残しています。
             </p>
           )}

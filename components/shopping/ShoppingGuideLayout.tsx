@@ -76,7 +76,7 @@ export default function ShoppingGuideLayout({
         読者が多いので、目次より前に曜日と時間を置く。
       */}
       {article.atAGlance && article.atAGlance.length > 0 && (
-        <section className="mb-8 overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-700">
+        <section className="mb-8 overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700">
           <h2 className="border-b border-neutral-300 bg-muted px-4 py-2 text-sm font-semibold dark:border-neutral-700">
             要点
           </h2>
@@ -131,7 +131,7 @@ export default function ShoppingGuideLayout({
             )}
 
             {section.tips && section.tips.length > 0 && (
-              <div className="mt-5 rounded-lg border border-border bg-neutral-50 p-4 dark:bg-neutral-800/60">
+              <div className="mt-5 rounded-xl border border-border bg-neutral-50 p-4 dark:bg-neutral-800/60">
                 <p className="text-xs font-bold tracking-wide text-muted-foreground">
                   実務メモ
                 </p>
@@ -179,7 +179,7 @@ export default function ShoppingGuideLayout({
         })}
       </section>
 
-      <div className="mt-6 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

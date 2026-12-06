@@ -215,7 +215,7 @@ export default function DishView({
       )}
 
       {dish.howTo && (
-        <section className="mt-10 rounded-lg border border-warning-border bg-warning-surface p-5">
+        <section className="mt-10 rounded-xl border border-warning-border bg-warning-surface p-5">
           <h2 className="mb-1 text-xl font-semibold">頼み方・食べ方</h2>
           <MarkdownBody className="text-base">{dish.howTo}</MarkdownBody>
         </section>
@@ -314,7 +314,7 @@ export default function DishView({
             {others.map((d) => (
               <li key={d.id}>
                 <Link href={dishPath(d.slug)} className="group block">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted">
                     {d.image && (
                       <img
                         {...responsiveImage(d.image, IMAGE_SIZES.grid3)}

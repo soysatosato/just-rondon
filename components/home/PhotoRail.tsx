@@ -108,7 +108,7 @@ export function RailList({
           <Link
             href={href}
             prefetch={false}
-            className="group flex h-full w-[128px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center transition hover:border-foreground/40 hover:bg-muted/50 sm:w-[150px]"
+            className="group flex h-full w-[128px] flex-col items-center justify-center gap-2 rounded-md border border-dashed text-center transition hover:border-foreground/40 hover:bg-muted/50 sm:w-[150px]"
           >
             <span className="text-sm font-semibold leading-snug">
               {moreLabel}
@@ -130,7 +130,7 @@ function RailCard({ item }: { item: RailItem }) {
       prefetch={false}
       className="group block w-[178px] sm:w-[212px]"
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted">
         <img
           {...responsiveImage(item.image, "(min-width: 640px) 212px, 178px", 500)}
           alt=""

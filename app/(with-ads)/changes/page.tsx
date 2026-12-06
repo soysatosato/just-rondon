@@ -113,7 +113,7 @@ export default async function ChangesHubPage() {
                   <p className="text-sm font-bold tabular-nums dark:text-white">
                     {formatScheduledDate(change)}
                     {change.recurring && (
-                      <span className="ml-2 rounded-sm border border-foreground/25 px-1 py-0.5 align-middle text-xs font-bold text-foreground/70 dark:text-neutral-300">
+                      <span className="ml-2 rounded-md border border-foreground/25 px-1 py-0.5 align-middle text-xs font-bold text-foreground/70 dark:text-neutral-300">
                         例年
                       </span>
                     )}

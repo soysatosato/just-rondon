@@ -27,7 +27,7 @@ export default function NewYearBand({ today }: { today: string }) {
 
   return (
     <div
-      className={cn(styles.dawn, "relative isolate overflow-hidden rounded-3xl text-white ring-1 ring-black/5")}
+      className={cn(styles.dawn, "relative isolate overflow-hidden rounded-2xl text-white ring-1 ring-black/5")}
     >
       <div aria-hidden="true" className={cn(styles.seigaiha, "pointer-events-none absolute inset-0 -z-10")} />
 

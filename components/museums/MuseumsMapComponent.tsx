@@ -63,7 +63,7 @@ export default function MuseumsMapComponent({ museums }: Props) {
           <Popup>
             <Card className="max-w-[200px] md:max-w-xs">
               {museum.image && (
-                <div className="relative w-full h-24 rounded-t-lg overflow-hidden">
+                <div className="relative w-full h-24 rounded-t-xl overflow-hidden">
                   <img
                     {...responsiveImage(museum.image, "320px")}
                     alt={museum.name}

@@ -35,7 +35,7 @@ export default function DeductionBar({
   return (
     <div>
       <div
-        className="flex h-3.5 w-full gap-[2px] overflow-hidden rounded bg-muted"
+        className="flex h-3.5 w-full gap-[2px] overflow-hidden rounded-md bg-muted"
         role="img"
         aria-label={`額面の内訳: ${visible
           .map(

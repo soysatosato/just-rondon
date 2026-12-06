@@ -26,10 +26,10 @@ function BlockView({ block }: { block: Block }) {
           {block.items.map((v) => (
             <li
               key={v.label}
-              className="flex items-start gap-3 rounded-lg border border-border p-3"
+              className="flex items-start gap-3 rounded-xl border border-border p-3"
             >
               <span
-                className={`mt-0.5 shrink-0 rounded px-2 py-0.5 text-xs font-bold ${
+                className={`mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-xs font-bold ${
                   v.tone === "good"
                     ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
                     : v.tone === "bad"
@@ -64,7 +64,7 @@ function BlockView({ block }: { block: Block }) {
           {block.items.map((c) => (
             <li
               key={c.head}
-              className={`rounded-lg border p-4 ${
+              className={`rounded-xl border p-4 ${
                 c.best
                   ? "border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30"
                   : "border-neutral-200 dark:border-neutral-700"
@@ -91,7 +91,7 @@ function BlockView({ block }: { block: Block }) {
         <div
           className={
             block.title
-              ? "rounded-lg border border-border p-4"
+              ? "rounded-xl border border-border p-4"
               : ""
           }
         >
@@ -127,7 +127,7 @@ function BlockView({ block }: { block: Block }) {
 
     case "rows":
       return (
-        <ul className="divide-y divide-border rounded-lg border border-border">
+        <ul className="divide-y divide-border rounded-xl border border-border">
           {block.items.map((r) => (
             <li key={r.name} className="px-4 py-3">
               <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -135,7 +135,7 @@ function BlockView({ block }: { block: Block }) {
                   {r.name}
                 </span>
                 {r.free && (
-                  <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+                  <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
                     無料
                   </span>
                 )}
@@ -167,7 +167,7 @@ function BlockView({ block }: { block: Block }) {
           {block.items.map((s, i) => (
             <li
               key={s}
-              className="flex gap-3 rounded-lg border border-border p-3"
+              className="flex gap-3 rounded-xl border border-border p-3"
             >
               <span
                 aria-hidden

@@ -151,7 +151,7 @@ export default function FootballFixturesPage() {
         {next?.overdue && (
           <p
             role="note"
-            className="mt-3 flex items-start gap-2 rounded-lg border border-warning-border bg-warning-surface p-3 text-sm leading-relaxed text-warning-foreground"
+            className="mt-3 flex items-start gap-2 rounded-xl border border-warning-border bg-warning-surface p-3 text-sm leading-relaxed text-warning-foreground"
           >
             <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             公式は{formatAnnouncement(next)}に第{next.from}〜{next.to}
@@ -258,7 +258,7 @@ export default function FootballFixturesPage() {
 
       <section
         aria-labelledby="sources"
-        className="mt-10 rounded-lg border border-border bg-muted p-5"
+        className="mt-10 rounded-xl border border-border bg-muted p-5"
       >
         <h2 id="sources" className="text-sm font-semibold text-body">
           このページの日程について

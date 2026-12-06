@@ -129,7 +129,7 @@ export default function ReadingMarkdown({
           code: ({ children }) => (
             <code
               className={cn(
-                "rounded px-[0.3em] py-[0.1em] font-sans text-[0.95em] font-medium",
+                "rounded-md px-[0.3em] py-[0.1em] font-sans text-[0.95em] font-medium",
                 accent.phrase,
               )}
             >
@@ -210,7 +210,7 @@ export function ReadingInline({
         code: ({ children }) => (
           <code
             className={cn(
-              "rounded px-[0.3em] py-[0.1em] font-sans text-[0.95em] font-medium",
+              "rounded-md px-[0.3em] py-[0.1em] font-sans text-[0.95em] font-medium",
               accent.phrase,
             )}
           >

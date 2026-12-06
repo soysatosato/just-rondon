@@ -67,7 +67,7 @@ export default function MoneyGuideLayout({
         最初に確定させたい読者が大半なので、目次より前に置く。
       */}
       {article.atAGlance && article.atAGlance.length > 0 && (
-        <section className="mb-8 overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-700">
+        <section className="mb-8 overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700">
           <h2 className="border-b border-neutral-300 dark:border-neutral-700 bg-muted px-4 py-2 text-sm font-semibold">
             要点
           </h2>
@@ -113,7 +113,7 @@ export default function MoneyGuideLayout({
             <MarkdownBody>{section.body}</MarkdownBody>
 
             {section.tips && section.tips.length > 0 && (
-              <div className="mt-5 rounded-lg border border-border bg-neutral-50 dark:bg-neutral-800/60 p-4">
+              <div className="mt-5 rounded-xl border border-border bg-neutral-50 dark:bg-neutral-800/60 p-4">
                 <p className="text-xs font-bold tracking-wide text-muted-foreground">
                   実務メモ
                 </p>
@@ -144,7 +144,7 @@ export default function MoneyGuideLayout({
         免責。手数料と口座条件は事業者が予告なく変えるため、
         「記事の数字ではなく申込画面の数字が正」と明示する。
       */}
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事は情報提供を目的としたもので、金融商品の推奨や投資助言ではありません。
         手数料・為替の上乗せ・口座開設の条件は各社が予告なく変更します。実際に送金・
         申込みをする前に、必ず申込画面に表示される金額とレートをご確認ください。
@@ -175,7 +175,7 @@ export default function MoneyGuideLayout({
         </div>
       </section>
 
-      <div className="mt-6 rounded-lg border border-border bg-muted p-6 space-y-2">
+      <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

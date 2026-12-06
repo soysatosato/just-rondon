@@ -40,7 +40,7 @@ export default function BritishEnglishScenesPage() {
         <Breadcrumbs path="/british-english" current="場面別フレーズ集" />
       </div>
 
-      <header className="relative mb-8 overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50 via-background to-sky-50 px-6 py-9 dark:border-rose-900/50 dark:from-rose-950/25 dark:via-background dark:to-sky-950/20 sm:px-9 sm:py-11">
+      <header className="relative mb-8 overflow-hidden rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50 via-background to-sky-50 px-6 py-9 dark:border-rose-900/50 dark:from-rose-950/25 dark:via-background dark:to-sky-950/20 sm:px-9 sm:py-11">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full bg-rose-400/20 blur-3xl dark:bg-rose-500/10"

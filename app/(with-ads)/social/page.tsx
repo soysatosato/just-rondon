@@ -190,7 +190,7 @@ export default function SocialHubPage() {
             <Link key={s.href} href={s.href} className="block">
               <Card className="h-full border-neutral-300 bg-card shadow-sm transition hover:border-sky-400 dark:border-neutral-700 dark:hover:border-sky-500">
                 <CardContent className="flex h-full flex-col p-5">
-                  <span className="inline-flex w-fit rounded bg-muted px-2 py-0.5 text-xs font-bold text-muted-foreground">
+                  <span className="inline-flex w-fit rounded-md bg-muted px-2 py-0.5 text-xs font-bold text-muted-foreground">
                     {s.stage}
                   </span>
                   <p className="mt-2.5 text-sm font-semibold leading-snug text-foreground">
@@ -289,7 +289,7 @@ export default function SocialHubPage() {
 
       <GuideFaq items={FAQ_ITEMS} />
 
-      <div className="mt-10 rounded-lg border border-border bg-muted p-6">
+      <div className="mt-10 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           あわせて読みたい
         </h2>
@@ -332,7 +332,7 @@ export default function SocialHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本セクションで書いているのは、ロンドンでよく見られる傾向と、
         その背景にある仕組みです。人付き合いの形は人それぞれで、
         ここに書いたとおりに進まないことのほうが普通です。

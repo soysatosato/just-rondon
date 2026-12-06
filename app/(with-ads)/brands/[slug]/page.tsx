@@ -216,7 +216,7 @@ export default async function BrandPage({
       {/* 判断に使う3つ。店頭で迷わないための要約。 */}
       <dl className="mt-5 grid gap-2 sm:grid-cols-3">
         {brand.priceRange && (
-          <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
+          <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
             <dt className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
               <Wallet className="h-3.5 w-3.5" aria-hidden />
               価格の目安
@@ -228,7 +228,7 @@ export default async function BrandPage({
           </div>
         )}
         {flagship && (
-          <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
+          <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
             <dt className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
               <Store className="h-3.5 w-3.5" aria-hidden />
               旗艦店
@@ -246,7 +246,7 @@ export default async function BrandPage({
           </div>
         )}
         {outlets.length > 0 && (
-          <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
+          <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
             <dt className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
               <MapPin className="h-3.5 w-3.5" aria-hidden />
               アウトレット
@@ -271,7 +271,7 @@ export default async function BrandPage({
             {brand.items.map((item) => (
               <li
                 key={item.id}
-                className="flex overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800"
+                className="flex overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800"
               >
                 {item.image && (
                   <div className="relative w-28 flex-none bg-slate-100 dark:bg-slate-800 sm:w-32">
@@ -349,7 +349,7 @@ export default async function BrandPage({
               return (
                 <li
                   key={store.id}
-                  className="flex gap-3 rounded-lg border border-slate-200 p-4 dark:border-slate-800"
+                  className="flex gap-3 rounded-xl border border-slate-200 p-4 dark:border-slate-800"
                 >
                   <span
                     aria-hidden
@@ -439,7 +439,7 @@ export default async function BrandPage({
           </div>
         ))}
         {brand.tips && (
-          <p className="mt-4 rounded-lg border-l-4 border-amber-400 bg-warning-surface py-2 pl-3 pr-2 text-sm leading-relaxed text-warning-foreground">
+          <p className="mt-4 rounded-md border-l-4 border-amber-400 bg-warning-surface py-2 pl-3 pr-2 text-sm leading-relaxed text-warning-foreground">
             <span className="font-semibold">ひとこと: </span>
             {brand.tips}
           </p>

@@ -103,7 +103,7 @@ export default function BriefEntry({
           // 影響大の支障だけは枠を持たせる。旅程が崩れる情報を、
           // 罫だけで区切られた並びの中に埋もれさせない。
           isCritical &&
-            "rounded-r border-l-[3px] border-red-500 bg-red-500/[0.045] py-5 pl-4 pr-4 sm:pl-5 dark:bg-red-500/[0.07]"
+            "rounded-r-md border-l-[3px] border-red-500 bg-red-500/[0.045] py-5 pl-4 pr-4 sm:pl-5 dark:bg-red-500/[0.07]"
         )}
       >
         {/* 番号。狭い画面では見出し行に混ぜるので、この列は隠す。 */}
@@ -169,7 +169,7 @@ export default function BriefEntry({
 
             {/* 「今週」は既定なので出さない。「予告」だけを目立たせる。 */}
             {item.timing === "announced" && timingLabel && (
-              <span className="rounded-sm border border-foreground/25 px-1.5 py-0.5 text-xs font-bold leading-none text-foreground/70 dark:text-neutral-300">
+              <span className="rounded-md border border-foreground/25 px-1.5 py-0.5 text-xs font-bold leading-none text-foreground/70 dark:text-neutral-300">
                 {timingLabel}
               </span>
             )}
@@ -185,7 +185,7 @@ export default function BriefEntry({
              * ここだけ塗りにして一覧の中で拾えるようにする。
              */}
             {endingThisWeek && (
-              <span className="inline-flex items-center gap-1 rounded-sm bg-rose-600 px-1.5 py-1 text-xs font-bold leading-none text-white">
+              <span className="inline-flex items-center gap-1 rounded-md bg-rose-600 px-1.5 py-1 text-xs font-bold leading-none text-white">
                 <CalendarX className="h-3 w-3" />
                 今週で見納め
               </span>

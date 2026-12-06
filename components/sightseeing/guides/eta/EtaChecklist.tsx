@@ -71,7 +71,7 @@ export default function EtaChecklist() {
       </div>
 
       {complete && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+        <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
           準備できています。<a href="#steps" className="underline underline-offset-2">申請6ステップへ進む</a>
         </p>
       )}
@@ -91,11 +91,11 @@ export default function EtaChecklist() {
                       type="button"
                       onClick={() => toggle(item.id)}
                       aria-pressed={on}
-                      className="flex w-full items-start gap-3 rounded-lg px-2 py-2 text-left transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
+                      className="flex w-full items-start gap-3 rounded-md px-2 py-2 text-left transition hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
                     >
                       <span
                         aria-hidden
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition ${
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 transition ${
                           on
                             ? "border-emerald-500 bg-emerald-700 text-white"
                             : "border-neutral-300 dark:border-neutral-600"

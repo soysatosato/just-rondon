@@ -314,7 +314,7 @@ function PickerRow({
       <img
         {...responsiveImage(spot.image, "48px")}
         alt=""
-        className="h-12 w-12 shrink-0 rounded-lg object-cover"
+        className="h-12 w-12 shrink-0 rounded-md object-cover"
         loading="lazy"
         decoding="async"
       />

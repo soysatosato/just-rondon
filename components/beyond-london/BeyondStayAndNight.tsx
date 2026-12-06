@@ -41,7 +41,7 @@ export default function BeyondStayAndNight({ data }: { data: StayAndNight }) {
       </dl>
 
       {data.levyNote && (
-        <div className="mt-4 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-3 dark:bg-amber-950/25">
+        <div className="mt-4 rounded-xl border-l-4 border-amber-500 bg-amber-50 px-4 py-3 dark:bg-amber-950/25">
           <p className="text-xs font-bold text-muted-foreground">
             宿泊税
           </p>

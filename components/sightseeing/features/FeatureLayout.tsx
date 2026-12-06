@@ -106,7 +106,7 @@ export default async function FeatureLayout({
       </div>
 
       {article.notes && article.notes.length > 0 && (
-        <section className="space-y-3 rounded-lg border border-border bg-neutral-50 p-5 dark:bg-neutral-800/60">
+        <section className="space-y-3 rounded-xl border border-border bg-neutral-50 p-5 dark:bg-neutral-800/60">
           {article.notes.map((note) => (
             <div key={note.title}>
               <h2 className="text-sm font-bold">{note.title}</h2>
@@ -154,7 +154,7 @@ export default async function FeatureLayout({
       </div>
 
       {article.related && article.related.length > 0 && (
-        <section className="mt-14 rounded-lg border border-border p-5">
+        <section className="mt-14 rounded-xl border border-border p-5">
           <h2 className="text-lg font-semibold">あわせて読みたい</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {article.related.map((rel) => (
@@ -245,7 +245,7 @@ function FeatureItemBlock({
       <article id={item.slug} className="scroll-mt-24">
         <Link
           href={href}
-          className="group flex flex-col overflow-hidden rounded-lg border border-border transition hover:shadow-md sm:flex-row"
+          className="group flex flex-col overflow-hidden rounded-xl border border-border transition hover:shadow-md sm:flex-row"
         >
           {image && (
             <div className="relative aspect-[16/9] w-full shrink-0 bg-muted sm:aspect-auto sm:w-56">
@@ -298,7 +298,7 @@ function FeatureItemBlock({
   return (
     <article
       id={item.slug}
-      className="scroll-mt-24 overflow-hidden rounded-lg border border-border"
+      className="scroll-mt-24 overflow-hidden rounded-xl border border-border"
     >
       {image && (
         <img

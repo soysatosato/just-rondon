@@ -111,7 +111,7 @@ export default function QuickTables() {
                       <ApplyConditionLink
                         href={cell.href}
                         label={`時給${hourlyGbp(row.hourly)}・週${cell.hours}時間の条件で計算機を開く`}
-                        className="block rounded-lg px-3 py-1.5 tabular-nums transition hover:bg-muted"
+                        className="block rounded-md px-3 py-1.5 tabular-nums transition hover:bg-muted"
                       >
                         {formatGbp(cell.monthly)}
                       </ApplyConditionLink>

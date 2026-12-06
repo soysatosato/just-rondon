@@ -136,7 +136,7 @@ export default async function HotelsGuide() {
         </div>
         <a
           href="#areas"
-          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
         >
           目的からエリアを選ぶ
           <span aria-hidden>↓</span>
@@ -188,7 +188,7 @@ export default async function HotelsGuide() {
                       {airportAreas.map((a) => (
                         <li
                           key={a.airport}
-                          className="rounded-lg bg-neutral-50 p-3 dark:bg-neutral-800/60"
+                          className="rounded-xl bg-neutral-50 p-3 dark:bg-neutral-800/60"
                         >
                           <p className="text-sm font-semibold text-foreground">
                             {a.airport}
@@ -250,7 +250,7 @@ export default async function HotelsGuide() {
 
           <Link
             href={areaGuideLink.href}
-            className="mt-4 block rounded-lg border border-neutral-300 p-4 transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500"
+            className="mt-4 block rounded-xl border border-neutral-300 p-4 transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500"
           >
             <span className="block text-sm font-semibold text-foreground">
               {areaGuideLink.label}
@@ -269,7 +269,7 @@ export default async function HotelsGuide() {
             {lodgingTypes.map((t) => (
               <li
                 key={t.type}
-                className={`rounded-lg border p-4 ${
+                className={`rounded-xl border p-4 ${
                   t.recommended
                     ? "border-emerald-400 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-950/30"
                     : "border-neutral-200 dark:border-neutral-700"
@@ -295,7 +295,7 @@ export default async function HotelsGuide() {
             <MarkdownBody>{hubPremierInn.body}</MarkdownBody>
           </div>
 
-          <div className="mt-4 rounded-lg border border-border bg-muted p-4">
+          <div className="mt-4 rounded-xl border border-border bg-muted p-4">
             <p className="text-sm font-semibold text-foreground">
               {longStay.title}
             </p>
@@ -336,7 +336,7 @@ export default async function HotelsGuide() {
               {roomTypes.map((r) => (
                 <li
                   key={r.en}
-                  className="rounded-lg bg-card p-3"
+                  className="rounded-xl bg-card p-3"
                 >
                   <p className="font-mono text-sm font-bold text-foreground">
                     {r.en}
@@ -362,7 +362,7 @@ export default async function HotelsGuide() {
             {gotchas.map((g) => (
               <li
                 key={g.head}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {g.head}
@@ -401,7 +401,7 @@ export default async function HotelsGuide() {
               {BOOKING_FILTER_VOCAB.map((f) => (
                 <li
                   key={f.en}
-                  className="rounded-lg bg-card p-3"
+                  className="rounded-xl bg-card p-3"
                 >
                   <p className="flex flex-wrap items-baseline gap-x-2">
                     <span className="font-mono text-sm font-bold text-foreground">
@@ -438,7 +438,7 @@ export default async function HotelsGuide() {
               {booking.timing.avoid.map((a) => (
                 <li
                   key={a}
-                  className="rounded bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 dark:bg-red-950/40 dark:text-red-300"
+                  className="rounded-md bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 dark:bg-red-950/40 dark:text-red-300"
                 >
                   {a}
                 </li>
@@ -450,7 +450,7 @@ export default async function HotelsGuide() {
             {booking.items.map((i) => (
               <div
                 key={i.title}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-semibold text-foreground">
                   {i.title}
@@ -472,7 +472,7 @@ export default async function HotelsGuide() {
             {avoid.map((a) => (
               <li
                 key={a.head}
-                className="flex gap-3 rounded-lg border border-border p-4"
+                className="flex gap-3 rounded-xl border border-border p-4"
               >
                 <span
                   aria-hidden
@@ -520,7 +520,7 @@ export default async function HotelsGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>
@@ -623,7 +623,7 @@ function AreaCard({
             </span>
             {area.name}
           </h3>
-          <span className="rounded bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+          <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
             {area.price}
             {area.priceNote && `・${area.priceNote}`}
           </span>
@@ -642,7 +642,7 @@ function AreaCard({
             {area.needs.map((n) => (
               <li
                 key={n}
-                className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
+                className="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
               >
                 {needLabel(n)}
               </li>
@@ -707,7 +707,7 @@ function AreaCard({
             href={searchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 px-3.5 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 dark:border-emerald-500 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-emerald-600 px-3.5 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 dark:border-emerald-500 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
           >
             {area.name.split("／")[0]}の宿を探す
             <span aria-hidden className="text-xs">↗</span>

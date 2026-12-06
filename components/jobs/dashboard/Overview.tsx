@@ -111,7 +111,7 @@ function InviteTile({ label, sub }: { label: string; sub: string }) {
  */
 function Pending({ title, body }: { title: string; body: string }) {
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-dashed border-border p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-xl border border-dashed border-border p-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p className="text-sm font-medium text-foreground">{title}</p>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

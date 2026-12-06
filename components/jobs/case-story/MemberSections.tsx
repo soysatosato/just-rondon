@@ -174,7 +174,7 @@ export default function MemberSections({
   return (
     <section
       id="continue"
-      className="mt-8 scroll-mt-20 rounded-lg border border-neutral-300 bg-muted p-5 dark:border-neutral-700 sm:p-6"
+      className="mt-8 scroll-mt-20 rounded-xl border border-neutral-300 bg-muted p-5 dark:border-neutral-700 sm:p-6"
     >
       {signedOut && (
         <>

@@ -98,7 +98,7 @@ export default function ChangeEntry({
             </span>
 
             {audience && (
-              <span className="rounded-sm border border-foreground/20 px-1.5 py-0.5 text-xs font-bold leading-none text-foreground/70 dark:text-neutral-300">
+              <span className="rounded-md border border-foreground/20 px-1.5 py-0.5 text-xs font-bold leading-none text-foreground/70 dark:text-neutral-300">
                 {audience}
               </span>
             )}

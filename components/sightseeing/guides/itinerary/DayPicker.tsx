@@ -28,7 +28,7 @@ export default function DayPicker() {
               type="button"
               onClick={() => setNights(p.nights)}
               aria-pressed={on}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+              className={`rounded-md px-4 py-2 text-sm font-semibold transition ${
                 on
                   ? "bg-emerald-700 text-white"
                   : "border border-neutral-300 text-neutral-700 hover:border-emerald-400 dark:border-neutral-700 dark:text-neutral-300"
@@ -68,7 +68,7 @@ export default function DayPicker() {
           </p>
 
           {p.nights === 1 && (
-            <ol className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-1.5 rounded-lg bg-neutral-50 p-3 dark:bg-neutral-800/60">
+            <ol className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-1.5 rounded-xl bg-neutral-50 p-3 dark:bg-neutral-800/60">
               {oneDayRoute.map((r, i) => (
                 <li
                   key={r}

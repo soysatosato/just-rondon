@@ -118,7 +118,7 @@ export default function GuideLayout({ article }: { article: JobGuideArticle }) {
         </div>
       </section>
 
-      <div className="mt-6 rounded-lg border border-border bg-muted p-6 space-y-2">
+      <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

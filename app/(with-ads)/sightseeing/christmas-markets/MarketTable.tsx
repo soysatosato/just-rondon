@@ -28,7 +28,7 @@ export default function MarketTable({
       <h2 id="market-table" className="text-lg font-bold">
         {year}年の会期と比較
       </h2>
-      <div className="mt-3 overflow-x-auto rounded-lg border border-border">
+      <div className="mt-3 overflow-x-auto rounded-md border border-border">
         <table className="w-full min-w-[40rem] text-left text-sm">
           <thead className="bg-neutral-50 text-xs text-muted-foreground dark:bg-neutral-800/60">
             <tr>

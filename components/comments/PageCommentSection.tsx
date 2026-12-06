@@ -82,7 +82,7 @@ function OfficialReply({
             <span className="text-sm font-semibold text-foreground">
               {SITE_NAME}
             </span>
-            <span className="rounded bg-rose-600 px-1.5 py-0.5 text-xs font-bold leading-none text-white">
+            <span className="rounded-md bg-rose-600 px-1.5 py-0.5 text-xs font-bold leading-none text-white">
               運営
             </span>
           </p>
@@ -275,7 +275,7 @@ export default function PageCommentSection({
           {comments.map((c) => (
             <li
               key={c.id}
-              className="rounded-lg border border-border bg-muted p-4"
+              className="rounded-xl border border-border bg-muted p-4"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <span className="text-sm font-semibold text-body">

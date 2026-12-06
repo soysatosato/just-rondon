@@ -96,7 +96,7 @@ export default function AdvancedOptions({
                   onChange({ hoursPerWeek: Math.min(100, next) });
                 }
               }}
-              className="h-10 w-24 rounded-lg border bg-background px-3 text-base font-semibold tabular-nums outline-none focus:border-foreground/40"
+              className="h-10 w-24 rounded-md border bg-background px-3 text-base font-semibold tabular-nums outline-none focus:border-foreground/40"
             />
             <span className="text-sm text-muted-foreground">時間</span>
           </div>
@@ -173,7 +173,7 @@ export default function AdvancedOptions({
           aria-invalid={code !== "" && !result.taxCodeValid}
           aria-describedby={`${codeId}-status`}
           className={cn(
-            "mt-2 h-10 w-full rounded-lg border bg-background px-3 font-mono text-base uppercase tracking-wide outline-none placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground/60 focus:border-foreground/40",
+            "mt-2 h-10 w-full rounded-md border bg-background px-3 font-mono text-base uppercase tracking-wide outline-none placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground/60 focus:border-foreground/40",
             code !== "" && !result.taxCodeValid && "border-rose-500/70",
           )}
         />

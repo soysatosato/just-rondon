@@ -301,7 +301,7 @@ export default function SurveyForm({
 
       {/* どの店について答えているか。2問目以降は店舗欄が見えないので、ここに残す。 */}
       {storeName && currentStep !== 1 && (
-        <div className="mt-6 flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5">
+        <div className="mt-6 flex items-center justify-between gap-3 rounded-md border border-border bg-muted/40 px-3.5 py-2.5">
           <p className="min-w-0 truncate text-sm">
             <span className="text-muted-foreground">{copy.answeringAbout}</span>
             <span className="font-medium text-foreground">{storeName}</span>
@@ -487,7 +487,7 @@ export default function SurveyForm({
                 options={distributionOptions}
               />
 
-              <div className="mt-3 rounded-lg border border-border/70 bg-muted/40 p-3.5 text-xs leading-relaxed text-muted-foreground">
+              <div className="mt-3 rounded-xl border border-border/70 bg-muted/40 p-3.5 text-xs leading-relaxed text-muted-foreground">
                 {copy.distribution.law}
               </div>
             </Question>
@@ -496,7 +496,7 @@ export default function SurveyForm({
 
         {/* 4. 分配の中身 ------------------------------------------ */}
         <section className={stepClass(4)}>
-          <div className="rounded-lg border border-border bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
+          <div className="rounded-xl border border-border bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
             {copy.detailsIntro}
           </div>
 
@@ -600,7 +600,7 @@ export default function SurveyForm({
             </div>
 
             {diagnosis.hourly !== null && (
-              <p className="mt-3 rounded-lg bg-muted/60 px-3.5 py-3 text-sm tabular-nums">
+              <p className="mt-3 rounded-xl bg-muted/60 px-3.5 py-3 text-sm tabular-nums">
                 {copy.amount.hourlySentence(
                   diagnosis.hourly.toFixed(2),
                   hourlyMedian != null ? hourlyMedian.toFixed(2) : null,
@@ -612,7 +612,7 @@ export default function SurveyForm({
 
         {/* 5. 自由記述 -------------------------------------------- */}
         <section className={stepClass(5)}>
-          <div className="rounded-lg border border-border bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
+          <div className="rounded-xl border border-border bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
             {copy.commentsIntro}
           </div>
 
@@ -671,7 +671,7 @@ export default function SurveyForm({
           </div>
 
           {detailsMissing && (
-            <div className="flex flex-col gap-3 rounded-lg border border-border p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-xl border border-border p-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {copy.result.skippedNote}
               </p>

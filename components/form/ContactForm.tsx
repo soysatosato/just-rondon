@@ -59,7 +59,7 @@ function Field({
     <div className="space-y-2">
       <label htmlFor={id} className="flex items-center gap-2 text-sm font-semibold">
         {label}
-        <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
+        <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
           必須
         </span>
       </label>
@@ -106,7 +106,7 @@ export default function ContactForm() {
 
   if (state.success) {
     return (
-      <div className="flex gap-3 rounded-lg border border-emerald-600/30 bg-emerald-50 p-5 dark:bg-emerald-950/30">
+      <div className="flex gap-3 rounded-xl border border-emerald-600/30 bg-emerald-50 p-5 dark:bg-emerald-950/30">
         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
         <div className="space-y-1">
           <p className="text-sm font-semibold text-emerald-900 dark:text-emerald-200">

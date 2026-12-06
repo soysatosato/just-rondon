@@ -250,7 +250,7 @@ export default function ShopView({
 
       {/* 3. 判断に使う4つ。すべて公式で確かめた値。 */}
       <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
+        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
           <dt className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
             <Wallet className="h-3.5 w-3.5" aria-hidden />
             予算の例
@@ -268,7 +268,7 @@ export default function ShopView({
             <dd className="text-xs text-muted-foreground">{cheapest.label}</dd>
           )}
         </div>
-        <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
+        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
           <dt className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
             <CalendarCheck className="h-3.5 w-3.5" aria-hidden />
             予約
@@ -282,7 +282,7 @@ export default function ShopView({
             </a>
           </dd>
         </div>
-        <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
+        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
           <dt className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
             <Clock className="h-3.5 w-3.5" aria-hidden />
             営業
@@ -291,7 +291,7 @@ export default function ShopView({
             {timeSummary || "公式サイトで確認"}
           </dd>
         </div>
-        <div className="rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
+        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
           <dt className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
             <Train className="h-3.5 w-3.5" aria-hidden />
             最寄駅
@@ -365,7 +365,7 @@ export default function ShopView({
             {examples.map((e) => (
               <li
                 key={e.label}
-                className="rounded-lg border border-slate-200 p-4 dark:border-slate-700"
+                className="rounded-xl border border-slate-200 p-4 dark:border-slate-700"
               >
                 <p className="text-sm font-semibold">{e.label}</p>
                 <ul className="mt-2 space-y-1 text-sm">
@@ -429,7 +429,7 @@ export default function ShopView({
           <MarkdownBody className="text-base">{shop.bookingNote}</MarkdownBody>
         )}
         {(shop.dressCode || shop.serviceChargePercent != null) && (
-          <dl className="mt-4 space-y-2 rounded-lg bg-slate-50 p-4 text-sm dark:bg-slate-800/60">
+          <dl className="mt-4 space-y-2 rounded-xl bg-slate-50 p-4 text-sm dark:bg-slate-800/60">
             {shop.dressCode && (
               <div className="flex gap-3">
                 <dt className="w-24 flex-none text-xs font-semibold text-muted-foreground">
@@ -522,7 +522,7 @@ export default function ShopView({
             return (
               <li
                 key={b.id}
-                className="flex gap-3 rounded-lg border border-slate-200 p-3 text-sm dark:border-slate-700"
+                className="flex gap-3 rounded-xl border border-slate-200 p-3 text-sm dark:border-slate-700"
               >
                 <span
                   aria-hidden
@@ -587,7 +587,7 @@ export default function ShopView({
       {/* 11. 出典と確認日 */}
       <section
         id="sources"
-        className="mt-12 scroll-mt-20 rounded-lg border border-border bg-muted p-5"
+        className="mt-12 scroll-mt-20 rounded-xl border border-border bg-muted p-5"
       >
         <h2 className="text-sm font-semibold text-body">
           出典と確認日
@@ -626,7 +626,7 @@ export default function ShopView({
               <li key={r.slug}>
                 <Link
                   href={r.href}
-                  className="block h-full rounded-lg border border-slate-200 p-3 transition hover:border-sky-400 dark:border-slate-700"
+                  className="block h-full rounded-xl border border-slate-200 p-3 transition hover:border-sky-400 dark:border-slate-700"
                 >
                   <span className="block text-sm font-semibold">
                     {r.name}

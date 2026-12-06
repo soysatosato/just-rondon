@@ -54,7 +54,7 @@ export default function HubMasthead({
   const accent = READING_ACCENT[accentName];
 
   return (
-    <header className="relative mb-12 overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-white sm:px-12 sm:py-16">
+    <header className="relative mb-12 overflow-hidden rounded-2xl bg-slate-950 px-6 py-12 text-white sm:px-12 sm:py-16">
       {image && (
         <img
           {...responsiveImage(image, IMAGE_SIZES.wide)}

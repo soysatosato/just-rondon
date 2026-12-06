@@ -37,7 +37,7 @@ export default function MealDealPrices({
           return (
             <li
               key={deal.label}
-              className={`rounded-lg border p-4 ${
+              className={`rounded-xl border p-4 ${
                 isCheapest
                   ? "border-emerald-400 bg-emerald-50/60 dark:border-emerald-700 dark:bg-emerald-950/25"
                   : "border-neutral-200 bg-white dark:border-neutral-700 dark:bg-neutral-900"

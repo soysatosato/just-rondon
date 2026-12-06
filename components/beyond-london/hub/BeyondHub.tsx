@@ -245,7 +245,7 @@ export default function BeyondHub() {
         {prerequisites.map((p) => (
           <div
             key={p.id}
-            className="rounded-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-3 dark:bg-amber-950/25"
+            className="rounded-xl border-l-4 border-amber-500 bg-amber-50 px-4 py-3 dark:bg-amber-950/25"
           >
             <p className="text-sm font-bold text-foreground">
               {p.headline}
@@ -282,7 +282,7 @@ export default function BeyondHub() {
 
       <GuideFaq items={hubFaq} />
 
-      <div className="mt-10 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-10 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

@@ -81,7 +81,7 @@ export default function VisaRouteFactsPanel({
         「2年働いたのに1日も算入されていなかった」が起きる。
       */}
       <div
-        className={`mt-4 rounded-lg border-l-4 px-4 py-3 ${
+        className={`mt-4 rounded-xl border-l-4 px-4 py-3 ${
           facts.countsTowardsIlr
             ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/25"
             : "border-red-500 bg-red-50 dark:bg-red-950/25"

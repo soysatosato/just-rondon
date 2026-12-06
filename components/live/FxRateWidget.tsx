@@ -47,8 +47,8 @@ export default function FxRateWidget() {
     return (
       <Card className="border-border">
         <CardContent className="p-5">
-          <div className="h-5 w-36 animate-pulse rounded bg-neutral-200 dark:bg-neutral-800" />
-          <div className="mt-4 h-16 w-full animate-pulse rounded bg-neutral-100 dark:bg-neutral-900" />
+          <div className="h-5 w-36 animate-pulse rounded-md bg-neutral-200 dark:bg-neutral-800" />
+          <div className="mt-4 h-16 w-full animate-pulse rounded-md bg-neutral-100 dark:bg-neutral-900" />
         </CardContent>
       </Card>
     );
@@ -73,7 +73,7 @@ export default function FxRateWidget() {
           {QUICK_AMOUNTS.map((amount) => (
             <li
               key={amount}
-              className="rounded-lg border border-border px-2 py-2 text-center"
+              className="rounded-md border border-border px-2 py-2 text-center"
             >
               <span className="block text-xs text-muted-foreground">
                 £{amount}

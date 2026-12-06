@@ -117,7 +117,7 @@ export default function BeyondLayout({ article }: { article: BeyondArticle }) {
 
       {/* レール実務記事の要点表。こちらは行き方の表と重複しない。 */}
       {article.kind === "railHowTo" && article.atAGlance && (
-        <section className="mt-8 mb-8 overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-700">
+        <section className="mt-8 mb-8 overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700">
           <h2 className="border-b border-neutral-300 bg-muted px-4 py-2 text-sm font-semibold dark:border-neutral-700">
             要点
           </h2>
@@ -265,7 +265,7 @@ export default function BeyondLayout({ article }: { article: BeyondArticle }) {
         </div>
       </section>
 
-      <div className="mt-8 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-8 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

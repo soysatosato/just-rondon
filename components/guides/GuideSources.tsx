@@ -14,7 +14,7 @@ export default function GuideSources({
   dataAsOf: string;
 }) {
   return (
-    <section className="mt-12 rounded-lg border border-border bg-muted p-6">
+    <section className="mt-12 rounded-xl border border-border bg-muted p-6">
       <h2 className="text-sm font-semibold text-body">
         参考・公式情報
       </h2>

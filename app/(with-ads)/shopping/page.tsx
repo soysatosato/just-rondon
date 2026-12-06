@@ -178,7 +178,7 @@ export default function ShoppingHubPage() {
 
       <AdSenseUnit slot={AD_SLOTS.articleBottom} className="mt-10" />
 
-      <section className="mt-12 space-y-3 rounded-lg border border-slate-200 p-5 dark:border-slate-800">
+      <section className="mt-12 space-y-3 rounded-xl border border-slate-200 p-5 dark:border-slate-800">
         <h2 className="text-lg font-semibold">あわせて読みたい</h2>
         <ul className="space-y-2 text-sm">
           <li>

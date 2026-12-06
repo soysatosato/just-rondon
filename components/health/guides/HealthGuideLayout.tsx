@@ -76,7 +76,7 @@ export default function HealthGuideLayout({
         緊急連絡先は全記事の最上部に固定で出す。
         体調が悪い人が目次を読んで該当記事を探す前提に立たない。
       */}
-      <div className="mt-6 rounded-lg border border-danger-border bg-danger-surface p-4">
+      <div className="mt-6 rounded-xl border border-danger-border bg-danger-surface p-4">
         <p className="text-sm font-bold text-red-800 dark:text-red-300">
           いま緊急なら
         </p>
@@ -165,7 +165,7 @@ export default function HealthGuideLayout({
         免責。医療情報は誤読が健康被害に直結するため、
         住まいガイドより一段強く「診断ではない」と明示する。
       */}
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事は NHS の制度と手続きを説明する情報提供であり、医学的な助言・診断では
         ありません。症状の判断は必ず医療者に委ねてください。ここで扱う制度は
         イングランドのものです（スコットランド・ウェールズ・北アイルランドでは
@@ -197,7 +197,7 @@ export default function HealthGuideLayout({
         </ul>
       </section>
 
-      <div className="mt-6 rounded-lg border border-border bg-muted p-6 space-y-2">
+      <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

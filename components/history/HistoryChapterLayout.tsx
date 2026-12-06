@@ -63,7 +63,7 @@ export default function HistoryChapterLayout({
         className="mb-6"
       />
 
-      <header className="relative overflow-hidden rounded-3xl bg-slate-950 px-5 py-8 text-white sm:px-10 sm:py-11">
+      <header className="relative overflow-hidden rounded-2xl bg-slate-950 px-5 py-8 text-white sm:px-10 sm:py-11">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-amber-500/25 blur-3xl"
@@ -181,7 +181,7 @@ export default function HistoryChapterLayout({
             )}
 
             {section.tips && section.tips.length > 0 && (
-              <div className="mt-5 rounded-lg border border-border bg-neutral-50 p-4 dark:bg-neutral-800/60">
+              <div className="mt-5 rounded-xl border border-border bg-neutral-50 p-4 dark:bg-neutral-800/60">
                 <p className="text-xs font-bold tracking-wide text-muted-foreground">
                   覚えておくと効くこと
                 </p>
@@ -232,7 +232,7 @@ export default function HistoryChapterLayout({
               </p>
               <p className="mt-1 text-sm leading-relaxed">{entry.event}</p>
               {entry.japan && (
-                <p className="mt-1.5 rounded-lg bg-slate-50 px-3 py-1.5 text-xs leading-relaxed text-slate-600 dark:bg-slate-800/60 dark:text-slate-400">
+                <p className="mt-1.5 rounded-md bg-slate-50 px-3 py-1.5 text-xs leading-relaxed text-slate-600 dark:bg-slate-800/60 dark:text-slate-400">
                   <span className="mr-1.5 font-bold">日本では</span>
                   {entry.japan}
                 </p>

@@ -17,7 +17,7 @@ export default function ChapterNav({ slug }: { slug: string }) {
         {prev ? (
           <Link
             href={chapterPath(prev.slug)}
-            className="rounded-lg border border-border p-4 hover:bg-muted"
+            className="rounded-xl border border-border p-4 hover:bg-muted"
           >
             <span className="text-xs text-muted-foreground">
               ← 第{prev.number}章
@@ -36,7 +36,7 @@ export default function ChapterNav({ slug }: { slug: string }) {
         {next && (
           <Link
             href={chapterPath(next.slug)}
-            className="rounded-lg border border-border p-4 text-right hover:bg-muted sm:col-start-2"
+            className="rounded-xl border border-border p-4 text-right hover:bg-muted sm:col-start-2"
           >
             <span className="text-xs text-muted-foreground">
               第{next.number}章 →

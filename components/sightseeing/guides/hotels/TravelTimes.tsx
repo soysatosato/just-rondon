@@ -47,7 +47,7 @@ function Chip({ leg }: { leg: TravelLeg }) {
   if (!dest) return null;
 
   return (
-    <li className="rounded-lg bg-neutral-50 px-2.5 py-2 dark:bg-neutral-800/60">
+    <li className="rounded-md bg-neutral-50 px-2.5 py-2 dark:bg-neutral-800/60">
       <p className="truncate text-xs text-muted-foreground" title={dest.label}>
         {dest.label}
       </p>

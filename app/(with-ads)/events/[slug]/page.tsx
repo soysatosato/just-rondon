@@ -390,7 +390,7 @@ export default async function MonthPage({
                 {guide.wear.items.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-lg border border-border p-4"
+                    className="rounded-xl border border-border p-4"
                   >
                     <dt className="text-sm font-bold text-foreground">
                       {item.label}
@@ -401,7 +401,7 @@ export default async function MonthPage({
                   </div>
                 ))}
               </dl>
-              <div className="mt-4 rounded-lg bg-neutral-50 p-4 dark:bg-neutral-800/60">
+              <div className="mt-4 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-800/60">
                 <p className="text-xs font-bold tracking-wide text-muted-foreground">
                   日本から持っていくもの
                 </p>
@@ -479,7 +479,7 @@ export default async function MonthPage({
           )}
           {fallback && (
             <div className={events.length > 0 ? "mt-8" : undefined}>
-              <p className="mb-4 rounded-lg border border-amber-600/30 bg-amber-600/5 p-3.5 text-sm leading-relaxed text-body">
+              <p className="mb-4 rounded-xl border border-amber-600/30 bg-amber-600/5 p-3.5 text-sm leading-relaxed text-body">
                 {year}年{month}月に始まる行事の日程は、まだ登録していません。下は
                 {fallback.year}
                 年の日程です。定番の行事は毎年ほぼ同じ時期に開かれますが、日付は公式サイトで確かめてください。
@@ -532,7 +532,7 @@ export default async function MonthPage({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="block rounded-lg border border-border px-4 py-3 text-sm font-medium text-foreground transition hover:border-emerald-400"
+                className="block rounded-xl border border-border px-4 py-3 text-sm font-medium text-foreground transition hover:border-emerald-400"
               >
                 {link.label}
               </Link>
@@ -543,7 +543,7 @@ export default async function MonthPage({
 
       <MonthNav month={month} />
 
-      <section className="mt-12 rounded-lg border border-border bg-muted p-6">
+      <section className="mt-12 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           参考・公式情報
         </h2>

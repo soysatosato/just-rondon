@@ -64,7 +64,7 @@ export default function BeyondHighlights({
 
               <MarkdownBody>{spot.body}</MarkdownBody>
 
-              <dl className="grid grid-cols-1 gap-1 rounded-lg border border-border bg-neutral-50 p-3 text-sm dark:bg-neutral-800/60 sm:grid-cols-[6rem_1fr] sm:gap-x-3">
+              <dl className="grid grid-cols-1 gap-1 rounded-xl border border-border bg-neutral-50 p-3 text-sm dark:bg-neutral-800/60 sm:grid-cols-[6rem_1fr] sm:gap-x-3">
                 <dt className="text-xs font-semibold text-muted-foreground">
                   入場料
                 </dt>

@@ -56,7 +56,7 @@ export default function PhotoTile({
   return (
     <Link
       href={item.href}
-      className={`group relative block min-h-0 overflow-hidden rounded-lg bg-slate-800 ${className}`}
+      className={`group relative block min-h-0 overflow-hidden rounded-xl bg-slate-800 ${className}`}
     >
       <img
         {...responsiveImage(item.image, sizes ?? DEFAULT_SIZES[size])}

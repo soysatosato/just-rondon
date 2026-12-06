@@ -22,7 +22,7 @@ export default function BeyondBreakEven({ data }: { data: BreakEven }) {
             </div>
           </div>
 
-          <div className="rounded-lg border border-success-border bg-success-surface p-4">
+          <div className="rounded-xl border border-success-border bg-success-surface p-4">
             <MarkdownBody size="compact">{data.verdict}</MarkdownBody>
           </div>
 

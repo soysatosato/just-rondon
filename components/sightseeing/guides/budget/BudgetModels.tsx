@@ -22,7 +22,7 @@ export default function BudgetModels() {
       <div
         role="tablist"
         aria-label="予算帯"
-        className="flex gap-1 rounded-lg bg-muted p-1"
+        className="flex gap-1 rounded-md bg-muted p-1"
       >
         {tiers.map((t) => {
           const on = t.id === active;

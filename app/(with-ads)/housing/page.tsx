@@ -231,7 +231,7 @@ export default function HousingHubPage() {
         読者が古い知識のまま動くと実害（不要な固定期間の受け入れ、
         違法な前払いの要求への服従）が出るため。
       */}
-      <div className="mt-8 rounded-lg border border-info-border bg-info-surface p-5">
+      <div className="mt-8 rounded-xl border border-info-border bg-info-surface p-5">
         <p className="text-sm font-bold text-foreground">
           {jpDate(HOUSING_KEY_DATES.phase1)}、英国の賃貸制度は根本から変わりました
         </p>
@@ -392,7 +392,7 @@ export default function HousingHubPage() {
 
       <GuideFaq items={FAQ_ITEMS} />
 
-      <div className="mt-10 rounded-lg border border-border bg-muted p-6">
+      <div className="mt-10 rounded-xl border border-border bg-muted p-6">
         <h2 className="text-sm font-semibold text-body">
           住まいが決まる前後に必要になること
         </h2>
@@ -429,7 +429,7 @@ export default function HousingHubPage() {
         </ul>
       </div>
 
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本サイトの情報は{HOUSING_AS_OF}
         時点のもので、法的助言ではありません。ここで扱う制度はイングランドのものです
         （スコットランド・ウェールズ・北アイルランドには別の法律が適用されます）。

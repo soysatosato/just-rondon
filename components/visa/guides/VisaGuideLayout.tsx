@@ -156,7 +156,7 @@ export default function VisaGuideLayout({
         免責。ビザは判断を誤ると入国拒否・将来の申請不利につながるため、
         旅行ガイドの「料金は変わります」より一段強い文言を出す。
       */}
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事は情報提供を目的としたもので、法的助言ではありません。英国移民法は
         頻繁に改正され、個別の事情によって適用される規則が変わります。実際の申請にあたっては
         必ず GOV.UK の最新情報を確認し、複雑な事案（過去の却下歴・オーバーステイ・
@@ -200,7 +200,7 @@ export default function VisaGuideLayout({
         </ul>
       </section>
 
-      <div className="mt-6 rounded-lg border border-border bg-muted p-6 space-y-2">
+      <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

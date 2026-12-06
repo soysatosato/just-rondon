@@ -15,7 +15,7 @@ import { responsiveImage } from "@/lib/wikimedia-image";
  */
 export default function WalkStrip() {
   return (
-    <div className="overflow-hidden rounded-3xl bg-slate-950 text-white">
+    <div className="overflow-hidden rounded-2xl bg-slate-950 text-white">
       <div className="px-5 py-7 sm:px-8 sm:py-9">
         <p className="flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.24em] text-amber-300">
           <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />

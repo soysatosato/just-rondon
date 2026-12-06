@@ -83,7 +83,7 @@ export default function PlanDateBar({ dayCount }: { dayCount: number }) {
               setStartDate(e.target.value || null);
               if (e.target.value) trackPlan("set_date");
             }}
-            className="rounded-lg border border-border bg-background px-2.5 py-1.5 text-base sm:text-xs"
+            className="rounded-md border border-border bg-background px-2.5 py-1.5 text-base sm:text-xs"
           />
           {start && (
             <button
@@ -112,7 +112,7 @@ export default function PlanDateBar({ dayCount }: { dayCount: number }) {
             id="plan-start-time"
             value={startMinutes}
             onChange={(e) => setStartMinutes(Number(e.target.value))}
-            className="rounded-lg border border-border bg-background px-2.5 py-1.5 text-base sm:text-xs tabular-nums"
+            className="rounded-md border border-border bg-background px-2.5 py-1.5 text-base sm:text-xs tabular-nums"
           >
             {START_OPTIONS.map((minutes) => (
               <option key={minutes} value={minutes}>

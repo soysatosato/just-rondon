@@ -68,7 +68,7 @@ export default function TroubleGuideLayout({
         101 を併記するのは、終わった盗難を 999 にかけて
         「緊急ではない」と切られる経験が多いため。
       */}
-      <div className="mt-6 rounded-lg border border-danger-border bg-danger-surface p-4">
+      <div className="mt-6 rounded-xl border border-danger-border bg-danger-surface p-4">
         <p className="text-sm font-bold text-red-800 dark:text-red-300">
           いま危険な状況なら
         </p>
@@ -90,7 +90,7 @@ export default function TroubleGuideLayout({
       {article.immediateSteps && article.immediateSteps.length > 0 && (
         <section
           aria-labelledby="immediate-steps"
-          className="mt-6 rounded-lg border-2 border-info-border bg-info-surface p-5"
+          className="mt-6 rounded-xl border-2 border-info-border bg-info-surface p-5"
         >
           <h2
             id="immediate-steps"
@@ -106,7 +106,7 @@ export default function TroubleGuideLayout({
                 </span>
                 <div className="space-y-1">
                   <p className="text-sm font-semibold leading-snug text-foreground">
-                    <span className="mr-2 rounded bg-sky-200 px-1.5 py-0.5 text-xs font-bold text-sky-900 dark:bg-sky-900 dark:text-sky-200">
+                    <span className="mr-2 rounded-md bg-sky-200 px-1.5 py-0.5 text-xs font-bold text-sky-900 dark:bg-sky-900 dark:text-sky-200">
                       {step.timing}
                     </span>
                     {step.action}
@@ -126,7 +126,7 @@ export default function TroubleGuideLayout({
       <Separator className="my-6" />
 
       {article.atAGlance && article.atAGlance.length > 0 && (
-        <section className="mb-8 overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-700">
+        <section className="mb-8 overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700">
           <h2 className="border-b border-neutral-300 dark:border-neutral-700 bg-muted px-4 py-2 text-sm font-semibold">
             要点
           </h2>
@@ -172,7 +172,7 @@ export default function TroubleGuideLayout({
             <MarkdownBody>{section.body}</MarkdownBody>
 
             {section.tips && section.tips.length > 0 && (
-              <div className="mt-5 rounded-lg border border-border bg-neutral-50 dark:bg-neutral-800/60 p-4">
+              <div className="mt-5 rounded-xl border border-border bg-neutral-50 dark:bg-neutral-800/60 p-4">
                 <p className="text-xs font-bold tracking-wide text-muted-foreground">
                   実務メモ
                 </p>
@@ -203,7 +203,7 @@ export default function TroubleGuideLayout({
         免責。手数料と窓口の運用は改定されるため、
         「ここを読んで終わりにしない」ことを明示する。
       */}
-      <p className="mt-6 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
+      <p className="mt-6 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-body">
         本記事は手続きの流れを説明する情報提供であり、法的な助言ではありません。
         警察・大使館・保険会社の運用や手数料は改定されることがあります
         （領事手数料は{" "}
@@ -236,7 +236,7 @@ export default function TroubleGuideLayout({
         </div>
       </section>
 
-      <div className="mt-6 rounded-lg border border-border bg-muted p-6 space-y-2">
+      <div className="mt-6 rounded-xl border border-border bg-muted p-6 space-y-2">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>

@@ -25,7 +25,7 @@ export default function DeadlineNotice({
   return (
     <div
       role={advice.tone === "ok" ? undefined : "alert"}
-      className={cn("flex gap-3 rounded-lg border p-4", TONE[advice.tone], className)}
+      className={cn("flex gap-3 rounded-xl border p-4", TONE[advice.tone], className)}
     >
       <Icon
         aria-hidden

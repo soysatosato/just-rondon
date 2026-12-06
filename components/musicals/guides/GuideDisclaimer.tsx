@@ -1,6 +1,6 @@
 export default function GuideDisclaimer() {
   return (
-    <aside className="mt-10 rounded-lg border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-warning-foreground">
+    <aside className="mt-10 rounded-xl border border-warning-border bg-warning-surface p-4 text-xs leading-relaxed text-warning-foreground">
       <p className="font-semibold">この記事について</p>
       <p className="mt-2">
         料金・割引制度・開演時間・上演時間などは作品や劇場、時期によって変動します。

@@ -50,7 +50,7 @@ export default function SearchTrigger({
     >
       <Search className="h-4 w-4 shrink-0" aria-hidden />
       <span className="min-w-0 flex-1 truncate">{placeholder}</span>
-      <kbd className="hidden shrink-0 rounded border border-border px-1.5 font-sans text-[11px] text-muted-foreground lg:inline">
+      <kbd className="hidden shrink-0 rounded-md border border-border px-1.5 font-sans text-[11px] text-muted-foreground lg:inline">
         /
       </kbd>
     </button>

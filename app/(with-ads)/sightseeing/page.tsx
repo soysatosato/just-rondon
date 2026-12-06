@@ -409,7 +409,7 @@ export default async function Page() {
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           {THEMES.map((theme) => (
             <Link key={theme.href} href={theme.href} className="group block">
-              <div className="flex h-full gap-3.5 rounded-lg border bg-card p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+              <div className="flex h-full gap-3.5 rounded-xl border bg-card p-4 transition hover:-translate-y-0.5 hover:shadow-md">
                 <span
                   className={`w-1 shrink-0 rounded-full ${theme.stripe}`}
                   aria-hidden

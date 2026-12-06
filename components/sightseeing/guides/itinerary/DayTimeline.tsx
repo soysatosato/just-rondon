@@ -33,7 +33,7 @@ export default function DayTimeline({ day }: { day: Day }) {
       </ol>
 
       {day.tips && day.tips.length > 0 && (
-        <div className="mt-5 rounded-lg border border-border bg-neutral-50 p-4 dark:bg-neutral-800/60">
+        <div className="mt-5 rounded-xl border border-border bg-neutral-50 p-4 dark:bg-neutral-800/60">
           <p className="text-xs font-bold tracking-wide text-muted-foreground">
             実務メモ
           </p>
@@ -76,7 +76,7 @@ function PartBlock({ part }: { part: DayPart }) {
             {part.choice.map((c) => (
               <div
                 key={c.label}
-                className="rounded-lg border border-border p-3"
+                className="rounded-xl border border-border p-3"
               >
                 <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
                   {c.label}
@@ -103,7 +103,7 @@ function StopCard({ stop, compact }: { stop: Stop; compact?: boolean }) {
       className={
         compact
           ? ""
-          : "rounded-lg border border-border bg-card p-3"
+          : "rounded-xl border border-border bg-card p-3"
       }
     >
       <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -111,12 +111,12 @@ function StopCard({ stop, compact }: { stop: Stop; compact?: boolean }) {
           {stop.name}
         </span>
         {stop.free && (
-          <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+          <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
             無料
           </span>
         )}
         {stop.duration && (
-          <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground">
+          <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground">
             {stop.duration}
           </span>
         )}

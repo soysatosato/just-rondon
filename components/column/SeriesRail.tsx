@@ -179,7 +179,7 @@ function SeriesCard({ series }: { series: ColumnSeries }) {
           <li key={entry.id}>
             <Link
               href={`/column/${entry.slug}`}
-              className="group flex items-center gap-2 rounded-lg px-2 py-1.5 transition hover:bg-amber-50 dark:hover:bg-amber-950/30"
+              className="group flex items-center gap-2 rounded-md px-2 py-1.5 transition hover:bg-amber-50 dark:hover:bg-amber-950/30"
             >
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-black tabular-nums text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                 {entry.seriesOrder ?? "–"}

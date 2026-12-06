@@ -136,7 +136,7 @@ export default async function PassesGuide() {
           ))}
         </ul>
 
-        <div className="mt-4 rounded-lg border border-border bg-muted p-4">
+        <div className="mt-4 rounded-xl border border-border bg-muted p-4">
           <p className="text-sm font-bold text-foreground">
             こういう旅程なら買わないでください
           </p>
@@ -209,7 +209,7 @@ export default async function PassesGuide() {
               return (
                 <li
                   key={r.name}
-                  className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg border p-3 ${
+                  className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl border p-3 ${
                     cleared
                       ? "border-emerald-400 bg-emerald-50 dark:border-emerald-700 dark:bg-emerald-950/30"
                       : "border-neutral-200 dark:border-neutral-700"
@@ -267,7 +267,7 @@ export default async function PassesGuide() {
             {breakEven.priceNote}
           </p>
 
-          <div className="mt-4 rounded-lg border border-neutral-300 p-4 dark:border-neutral-700">
+          <div className="mt-4 rounded-xl border border-neutral-300 p-4 dark:border-neutral-700">
             <p className="text-sm font-bold text-foreground">
               パス側に有利な補正
             </p>
@@ -299,7 +299,7 @@ export default async function PassesGuide() {
             {covered.intro}
           </p>
 
-          <p className="mt-3 rounded-lg border border-border bg-muted p-4 text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-3 rounded-xl border border-border bg-muted p-4 text-xs leading-relaxed text-muted-foreground">
             {covered.caveat}
           </p>
 
@@ -317,7 +317,7 @@ export default async function PassesGuide() {
                     <li key={spot.slug}>
                       <Link
                         href={attractionPagePath(spot.slug)}
-                        className="block rounded-lg border border-border p-3 text-sm transition hover:border-emerald-400 dark:hover:border-emerald-500"
+                        className="block rounded-xl border border-border p-3 text-sm transition hover:border-emerald-400 dark:hover:border-emerald-500"
                       >
                         <span className="font-semibold text-foreground">
                           {spot.name}
@@ -336,7 +336,7 @@ export default async function PassesGuide() {
           </div>
 
           {/* 読者は必ず「大英博物館は？」と探す。無いことの説明を置く。 */}
-          <div className="mt-5 rounded-lg border border-neutral-300 p-4 dark:border-neutral-700">
+          <div className="mt-5 rounded-xl border border-neutral-300 p-4 dark:border-neutral-700">
             <p className="text-sm font-bold text-foreground">
               無料の館をここに入れていない理由
             </p>
@@ -360,7 +360,7 @@ export default async function PassesGuide() {
             {notIncluded.rows.map((r) => (
               <li
                 key={r.name}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {r.name}
@@ -427,7 +427,7 @@ export default async function PassesGuide() {
             ))}
           </ul>
 
-          <div className="mt-4 rounded-lg border border-border bg-muted p-4">
+          <div className="mt-4 rounded-xl border border-border bg-muted p-4">
             <p className="text-sm font-bold text-foreground">
               {goldenPassNote.name}
             </p>
@@ -443,7 +443,7 @@ export default async function PassesGuide() {
             {traps.map((t) => (
               <li
                 key={t.id}
-                className="rounded-lg border border-border p-4"
+                className="rounded-xl border border-border p-4"
               >
                 <p className="text-sm font-bold text-foreground">
                   {t.title}
@@ -475,7 +475,7 @@ export default async function PassesGuide() {
         </div>
       </section>
 
-      <div className="mt-6 space-y-2 rounded-lg border border-border bg-muted p-4 sm:p-6">
+      <div className="mt-6 space-y-2 rounded-xl border border-border bg-muted p-4 sm:p-6">
         <h2 className="text-sm font-semibold text-body">
           関連ページ
         </h2>
@@ -511,7 +511,7 @@ function CrossLink({
   return (
     <Link
       href={href}
-      className="mt-4 block rounded-lg border border-neutral-300 p-4 transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500"
+      className="mt-4 block rounded-xl border border-neutral-300 p-4 transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500"
     >
       <span className="block text-sm font-semibold text-foreground">
         {label}

@@ -37,7 +37,7 @@ export default function AreaSpotList({
           <Link
             key={spot.slug}
             href={attractionPagePath(spot.slug)}
-            className="group flex gap-3 rounded-lg border border-neutral-300 bg-card p-3 transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500"
+            className="group flex gap-3 rounded-xl border border-neutral-300 bg-card p-3 transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500"
           >
             <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md">
               <Image
@@ -53,7 +53,7 @@ export default function AreaSpotList({
             <div className="min-w-0 flex-1">
               <div className="flex items-start gap-1.5">
                 {spot.mustSee && (
-                  <span className="mt-0.5 shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+                  <span className="mt-0.5 shrink-0 rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
                     必見
                   </span>
                 )}

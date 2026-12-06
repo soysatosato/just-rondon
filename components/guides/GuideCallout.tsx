@@ -39,7 +39,7 @@ export default function GuideCallout({
   const style = TONE_STYLES[tone];
 
   return (
-    <div className={`mt-5 rounded-lg border p-4 ${style.wrapper}`}>
+    <div className={`mt-5 rounded-xl border p-4 ${style.wrapper}`}>
       <p className={`text-xs font-bold tracking-wide ${style.label}`}>
         {style.text}
       </p>

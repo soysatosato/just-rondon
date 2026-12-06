@@ -45,7 +45,7 @@ export default function MonthClimate({
         {stats.map((s) => (
           <li
             key={s.label}
-            className="rounded-lg border border-border p-3"
+            className="rounded-xl border border-border p-3"
           >
             <p className="text-xs text-muted-foreground">{s.label}</p>
             <p className="mt-0.5 text-lg font-bold tabular-nums text-foreground">
@@ -55,7 +55,7 @@ export default function MonthClimate({
         ))}
       </ul>
 
-      <div className="mt-3 rounded-lg bg-neutral-50 p-3 text-sm dark:bg-neutral-800/60">
+      <div className="mt-3 rounded-xl bg-neutral-50 p-3 text-sm dark:bg-neutral-800/60">
         <p className="text-xs font-semibold text-muted-foreground">
           東京と比べると
         </p>

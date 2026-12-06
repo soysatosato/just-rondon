@@ -43,7 +43,7 @@ export default function SeasonBand({
       <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-body">
         {band.entries.map((entry) => (
           <li key={entry.title}>
-            <span className="mr-1.5 inline-block rounded bg-card px-1.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200 dark:text-emerald-300 dark:ring-emerald-900">
+            <span className="mr-1.5 inline-block rounded-md bg-card px-1.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200 dark:text-emerald-300 dark:ring-emerald-900">
               {entry.relation === "here" ? "ここで" : entry.relation === "nearby" ? "すぐ近くで" : "関連"}
             </span>
             <Link href={entry.href} className="font-semibold underline-offset-2 hover:underline">
@@ -57,7 +57,7 @@ export default function SeasonBand({
         ))}
         {band.closures.map((closure) => (
           <li key={closure.name}>
-            <span className="mr-1.5 inline-block rounded bg-card px-1.5 text-xs font-semibold text-red-800 ring-1 ring-red-200 dark:text-red-300 dark:ring-red-900">
+            <span className="mr-1.5 inline-block rounded-md bg-card px-1.5 text-xs font-semibold text-red-800 ring-1 ring-red-200 dark:text-red-300 dark:ring-red-900">
               {closure.kind === "long" ? "休館中" : "年末年始"}
             </span>
             {closure.kind === "days" ? (
