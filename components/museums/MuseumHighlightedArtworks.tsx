@@ -56,33 +56,57 @@ export default function HighlightedArtworks({
                 href={`/museums/${slug}/artworks/${artwork.id}`}
                 className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition hover:shadow-lg"
               >
-                <div className="relative h-56 w-full overflow-hidden bg-muted">
-                  {artwork.image && (
+                {/*
+                  画像がある作品は写真の上に題名を重ねる。画像の無い作品
+                  (権利の都合で載せていないもの)は、灰色の箱に白い文字が
+                  乗って読めなかったので、題名を本文側に出す。
+                */}
+                {artwork.image ? (
+                  <div className="relative h-56 w-full overflow-hidden bg-neutral-900">
                     <img
                       {...responsiveImage(artwork.image, "(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw")}
-                      alt={artwork.title}
+                      alt=""
                       className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
                       loading="lazy"
                       decoding="async"
                     />
-                  )}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 py-3">
-                    <h3 className="font-semibold leading-snug text-white">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 py-3">
+                      <h3 className="font-semibold leading-snug text-white">
+                        {artwork.title}
+                      </h3>
+                      {(artwork.artist || artwork.year) && (
+                        <p className="mt-0.5 text-xs text-white/85">
+                          {[artwork.artist, artwork.year]
+                            .filter(Boolean)
+                            .join(" — ")}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="border-b border-border bg-muted px-4 py-4">
+                    <h3 className="font-semibold leading-snug text-foreground">
                       {artwork.title}
                     </h3>
                     {(artwork.artist || artwork.year) && (
-                      <p className="mt-0.5 text-xs text-white/75">
+                      <p className="mt-0.5 text-xs text-muted-foreground">
                         {[artwork.artist, artwork.year]
                           .filter(Boolean)
                           .join(" — ")}
                       </p>
                     )}
                   </div>
-                </div>
+                )}
                 {artwork.description && (
-                  <p className="line-clamp-3 p-4 text-sm leading-relaxed text-muted-foreground">
-                    {artwork.description}
-                  </p>
+                  /*
+                    余白は外側の div に持たせる。line-clamp と padding を同じ
+                    要素に付けると、省略したはずの4行目が下の余白に覗く。
+                  */
+                  <div className="p-4">
+                    <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                      {artwork.description}
+                    </p>
+                  </div>
                 )}
               </Link>
             </li>
