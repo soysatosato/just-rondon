@@ -51,11 +51,12 @@ export default function MusicalHero({
 
   return (
     <div>
-      <div className="relative min-h-[320px] sm:min-h-[420px] rounded-2xl overflow-hidden shadow-lg">
+      {/* 地は濃い色に。写真が欠けても、上に重ねた白い文字が読める。 */}
+      <div className="relative min-h-[320px] sm:min-h-[420px] rounded-2xl overflow-hidden bg-neutral-900 shadow-lg">
         <Image
           src={image}
           unoptimized={!isResizableImage(image)}
-          alt={name}
+          alt=""
           fill
           priority
           sizes="(min-width: 1024px) 960px, 100vw"

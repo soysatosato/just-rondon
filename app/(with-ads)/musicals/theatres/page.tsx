@@ -72,7 +72,7 @@ export default async function TheatresHubPage() {
                 className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:border-primary hover:shadow-md"
               >
                 {showing ? (
-                  <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-neutral-900">
                     <Image
                       src={showing.image}
                       unoptimized={!isResizableImage(showing.image)}

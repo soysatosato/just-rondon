@@ -3,7 +3,6 @@ import { useMemo, useState } from "react";
 import type { BrowseMusical } from "./browse-types";
 import MusicalFinder from "./MusicalFinder";
 import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Accordion,
   AccordionItem,
@@ -82,11 +81,16 @@ function MusicalPosterCard({ musical }: { musical: BrowseMusical }) {
       href={`/musicals/${musical.slug}`}
       className="group block h-full overflow-hidden rounded-2xl border border-border bg-card shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
     >
-      <div className="relative aspect-[3/4] w-full overflow-hidden">
+      {/*
+        地は濃い色にしておく。画像が欠けた・まだ読み込めていないときに、
+        白い文字が明るい地に乗って読めなくなるのを防ぐ。画像の alt は空
+        (作品名は下の見出しにあるので、読み上げで二度読まない)。
+      */}
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-900">
         <Image
           src={musical.image}
           unoptimized={!isResizableImage(musical.image)}
-          alt={musical.name}
+          alt=""
           fill
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 33vw, 50vw"
           className="object-cover transition-transform duration-500 group-hover:scale-110"
@@ -100,7 +104,7 @@ function MusicalPosterCard({ musical }: { musical: BrowseMusical }) {
               上演終了
             </Badge>
           ) : musical.opens ? (
-            <Badge className="bg-sky-600 text-white border-transparent shadow">
+            <Badge className="bg-sky-700 text-white border-transparent shadow">
               {formatRunDateShort(musical.opens)}開幕
             </Badge>
           ) : musical.closes ? (
@@ -114,20 +118,29 @@ function MusicalPosterCard({ musical }: { musical: BrowseMusical }) {
           ) : (
             <span />
           )}
-          <span className="rounded-full bg-black/50 backdrop-blur-sm px-2 py-1">
+          {/* 2列のスマホでは札と星が1行に収まらないので、星は下の文字の側へ回す。 */}
+          <span className="hidden rounded-full bg-black/50 backdrop-blur-sm px-2 py-1 sm:block">
             <RecommendStars level={musical.recommendLevel} />
           </span>
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-          <h3 className="text-lg font-bold leading-snug drop-shadow">
+        {/*
+          スマホの2列(カード幅150px前後)では、題名・英題・あらすじ・
+          「詳細を見る」を重ねると写真の高さを超え、題名が上の札に食い込んで
+          いた。スマホでは題名(2行まで)・英題・星だけにする。
+        */}
+        <div className="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+          <div className="mb-1.5 sm:hidden">
+            <RecommendStars level={musical.recommendLevel} />
+          </div>
+          <h3 className="line-clamp-2 text-base font-bold leading-snug drop-shadow sm:text-lg">
             {musical.name}
           </h3>
-          <p className="text-xs text-white/80 mt-0.5">{musical.engName}</p>
-          <p className="mt-2 line-clamp-2 text-xs text-white/85 leading-relaxed">
+          <p className="mt-0.5 line-clamp-1 text-xs text-white/85">{musical.engName}</p>
+          <p className="mt-2 hidden text-xs leading-relaxed text-white/90 sm:line-clamp-2">
             {musical.summary}
           </p>
-          <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-white/95 group-hover:gap-2 transition-all">
+          <span className="mt-3 hidden items-center gap-1 text-xs font-semibold text-white group-hover:gap-2 transition-all sm:inline-flex">
             詳細を見る <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </div>
@@ -206,7 +219,8 @@ export default function MusicalHomePage({
   return (
     <div className="bg-background text-foreground pb-16">
       {/* ===== ヒーロー ===== */}
-      <section className="relative isolate flex min-h-[480px] items-center overflow-hidden pb-24 pt-20 sm:min-h-[560px] sm:pb-28">
+      {/* 地を濃くしておく。写真が欠けても白い文字が読める。 */}
+      <section className="relative isolate flex min-h-[480px] items-center overflow-hidden bg-neutral-950 pb-24 pt-20 sm:min-h-[560px] sm:pb-28">
         <div className="absolute inset-0 grid grid-cols-2 sm:grid-cols-4">
           {heroImages.map((m, i) => (
             <div key={m.id} className="relative h-full w-full">
@@ -275,9 +289,10 @@ export default function MusicalHomePage({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
+                aria-pressed={mustSeeOnly}
                 onClick={() => update({ mustSeeOnly: !mustSeeOnly })}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                  "inline-flex h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors",
                   mustSeeOnly
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-transparent text-muted-foreground hover:bg-muted",
@@ -287,9 +302,10 @@ export default function MusicalHomePage({
               </button>
               <button
                 type="button"
+                aria-pressed={onShowOnly}
                 onClick={() => update({ onShowOnly: !onShowOnly })}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                  "inline-flex h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors",
                   onShowOnly
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-transparent text-muted-foreground hover:bg-muted",
@@ -301,7 +317,7 @@ export default function MusicalHomePage({
                 value={sortBy}
                 onValueChange={(v) => update({ sortBy: v as SortOption })}
               >
-                <SelectTrigger className="w-36">
+                <SelectTrigger className="h-11 w-36" aria-label="並び替え">
                   <SelectValue placeholder="並び替え" />
                 </SelectTrigger>
                 <SelectContent>
@@ -422,8 +438,9 @@ export default function MusicalHomePage({
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious className="hidden sm:flex" />
-              <CarouselNext className="hidden sm:flex" />
+              {/* 前後ボタンは枠の外(左右48px)に出る。lg 未満では画面の端で切れるので出さない(スワイプ・ドラッグで送れる)。 */}
+              <CarouselPrevious className="hidden lg:flex" />
+              <CarouselNext className="hidden lg:flex" />
             </Carousel>
           </section>
         )}
@@ -441,12 +458,38 @@ export default function MusicalHomePage({
               </p>
             </div>
 
-            <Tabs value={view} onValueChange={(v) => setView(v as ViewMode)}>
-              <TabsList>
-                <TabsTrigger value="grid">カード表示</TabsTrigger>
-                <TabsTrigger value="list">リスト表示</TabsTrigger>
-              </TabsList>
-            </Tabs>
+            {/*
+              表示の切り替え。タブの部品(role="tab")だと、切り替わる中身の
+              パネルが無いので aria-controls が存在しない要素を指していた。
+              押し込み式のボタン2つにする。
+            */}
+            <div
+              role="group"
+              aria-label="表示の切り替え"
+              className="inline-flex w-fit items-center rounded-lg bg-muted p-1 text-muted-foreground"
+            >
+              {(
+                [
+                  ["grid", "カード表示"],
+                  ["list", "リスト表示"],
+                ] as const
+              ).map(([mode, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={view === mode}
+                  onClick={() => setView(mode)}
+                  className={cn(
+                    "inline-flex h-10 items-center rounded-md px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    view === mode
+                      ? "bg-background text-foreground shadow-sm"
+                      : "hover:text-foreground",
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {filteredMusicals.length === 0 ? (
