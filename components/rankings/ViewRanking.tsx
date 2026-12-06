@@ -87,7 +87,7 @@ export default function ViewRanking({
                     href={item.href}
                     className="group flex min-w-0 items-center gap-3 px-4 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
                   >
-                    <span className="w-5 shrink-0 text-center text-lg font-black tabular-nums text-slate-300 dark:text-slate-700 sm:w-6">
+                    <span className="w-5 shrink-0 text-center text-lg font-black tabular-nums text-muted-foreground sm:w-6">
                       {i + 1}
                     </span>
                     {item.image && (
@@ -134,7 +134,7 @@ export default function ViewRanking({
                     href={item.href}
                     className="group flex min-w-0 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
                   >
-                    <span className="w-5 shrink-0 text-center text-base font-black tabular-nums text-slate-300 dark:text-slate-700">
+                    <span className="w-5 shrink-0 text-center text-base font-black tabular-nums text-muted-foreground">
                       {i + 1}
                     </span>
                     <span className="min-w-0 flex-1">

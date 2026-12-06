@@ -60,7 +60,7 @@ export default function PhotoTile({
     >
       <img
         {...responsiveImage(item.image, sizes ?? DEFAULT_SIZES[size])}
-        alt={item.name}
+        alt=""
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
@@ -74,7 +74,7 @@ export default function PhotoTile({
       >
         {item.engName && (
           <p
-            className={`truncate font-semibold uppercase tracking-[0.18em] text-white/60 ${
+            className={`truncate font-semibold uppercase tracking-[0.18em] text-white/85 ${
               isLg ? "text-[10px]" : "text-[9px]"
             }`}
           >

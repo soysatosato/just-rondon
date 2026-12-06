@@ -1,3 +1,4 @@
+import { Children } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
@@ -128,11 +129,16 @@ const components = {
       </table>
     </div>
   ),
-  th: ({ children }: { children?: React.ReactNode }) => (
-    <th className="border border-neutral-300 dark:border-neutral-600 bg-neutral-100 dark:bg-neutral-800 px-2 py-1 text-left font-semibold">
-      {children}
-    </th>
-  ),
+  th: ({ children }: { children?: React.ReactNode }) => {
+    // 左上の空いた角(「| | 単価 | …」の1マス目)は見出しではないので td で出す。
+    // 空の th は、読み上げで中身の無い見出しとして扱われる。
+    const empty = Children.toArray(children).every(
+      (c) => typeof c === "string" && c.trim() === "",
+    );
+    const cls =
+      "border border-neutral-300 dark:border-neutral-600 bg-neutral-100 dark:bg-neutral-800 px-2 py-1 text-left font-semibold";
+    return empty ? <td className={cls} /> : <th className={cls}>{children}</th>;
+  },
   td: ({ children }: { children?: React.ReactNode }) => (
     <td className="border border-neutral-300 dark:border-neutral-600 px-2 py-1 align-top">
       {children}

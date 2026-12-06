@@ -96,7 +96,7 @@ function Tile({
           isLead ? LEAD_SIZES : TILE_SIZES,
           MAX_IMAGE_WIDTH,
         )}
-        alt={item.name}
+        alt=""
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
@@ -110,7 +110,7 @@ function Tile({
       >
         {/* 英語名は主役のタイルだけ。小さいタイルの9pxでは、写真によって読めなかった。 */}
         {isLead && item.engName && (
-          <p className="truncate text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">
+          <p className="truncate text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90">
             {item.engName}
           </p>
         )}
@@ -122,7 +122,7 @@ function Tile({
           {item.name}
         </p>
         {isLead && item.blurb && (
-          <p className="mt-1.5 line-clamp-2 max-w-md text-xs leading-relaxed text-white/75">
+          <p className="mt-1.5 line-clamp-2 max-w-md text-xs leading-relaxed text-white/90">
             {item.blurb}
           </p>
         )}

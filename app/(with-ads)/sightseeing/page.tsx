@@ -223,7 +223,7 @@ export default async function Page() {
       </header>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Button asChild className="bg-red-600 hover:bg-red-700">
+        <Button asChild className="bg-red-600 text-white hover:bg-red-700">
           <Link href="/sightseeing/itinerary">1〜5日のモデルコース →</Link>
         </Button>
         <Button asChild variant="outline">

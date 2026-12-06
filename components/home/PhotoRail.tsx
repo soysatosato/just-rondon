@@ -133,7 +133,7 @@ function RailCard({ item }: { item: RailItem }) {
       <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-muted">
         <img
           {...responsiveImage(item.image, "(min-width: 640px) 212px, 178px", 500)}
-          alt={item.name}
+          alt=""
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />

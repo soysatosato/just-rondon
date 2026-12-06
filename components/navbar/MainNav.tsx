@@ -66,6 +66,7 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="サイト全体"
       onFocusCapture={header.reveal}
       className={`sticky top-0 z-40 w-full bg-background transition-transform duration-300 motion-reduce:transition-none print:hidden xl:static ${
         header.hidden ? "max-xl:-translate-y-full" : ""
@@ -114,7 +115,7 @@ export default function Navbar() {
                   </SheetTitle>
                 </SheetHeader>
 
-                <nav className="flex flex-col space-y-3 mt-4">
+                <nav aria-label="メニュー" className="flex flex-col space-y-3 mt-4">
                   <Link
                     href="/"
                     className="hover:text-red-600 transition"
