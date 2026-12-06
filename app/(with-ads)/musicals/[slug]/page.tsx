@@ -21,6 +21,7 @@ import {
   hasMusicalStory,
   musicalStoryPath,
 } from "@/components/musicals/stories/stories";
+import { isRetiredMusical } from "@/lib/musicals/retired";
 import {
   Card,
   CardContent,
@@ -78,6 +79,8 @@ export async function generateMetadata({
   // ミュージカルは英題で検索されることも多いので engName は残す。
   // 観光スポットや美術館と違い、英題そのものが検索語になる。
   const fullName = `${musical.name}・${musical.engName}`;
+  // 終演して再演の予定もない作品は検索から外す(lib/musicals/retired.js)。
+  const noindex = isRetiredMusical(musical.slug, musical.isOnShow);
 
   /*
     あらすじ専用ページ(/musicals/[slug]/story)を持つ作品は、作品ページの
@@ -108,6 +111,7 @@ export async function generateMetadata({
       titleSuffix: false,
       description: practicalDescription(musical),
       type: "article",
+      noindex,
     });
   }
 
@@ -118,6 +122,7 @@ export async function generateMetadata({
     // Musical.summary は必須カラムなのでフォールバックは要らない。
     description: truncateDescription(musical.summary),
     type: "article",
+    noindex,
   });
 }
 

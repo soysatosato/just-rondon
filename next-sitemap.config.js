@@ -11,6 +11,7 @@ const {
   writtenMonthPaths,
 } = require("./lib/london-months/written-months");
 const { featureSitemapPaths } = require("./lib/features");
+const { isRetiredMusical } = require("./lib/musicals/retired");
 const prisma = new PrismaClient();
 
 /**
@@ -172,6 +173,21 @@ async function thinArtworkListPaths() {
     .map((m) => `/museums/${m.slug}/artworks`);
 }
 
+/**
+ * 終演して再演の予定もない作品のページ(noindex。lib/musicals/retired.js)。
+ * DB の isOnShow だけで判定する。千秋楽(lib/musicals/runs.ts)は TS なので
+ * 読めず、DB を倒すまではページだけが先に noindex になる。
+ */
+async function retiredMusicalPaths() {
+  const musicals = await prisma.musical.findMany({
+    where: { isOnShow: false },
+    select: { slug: true },
+  });
+  return musicals
+    .filter((m) => isRetiredMusical(m.slug, false))
+    .map((m) => `/musicals/${m.slug}`);
+}
+
 /** @type {import('next-sitemap').IConfig} */
 /**
  * public/robots.txt と public/sitemap*.xml は postbuild でここから生成される。
@@ -246,6 +262,9 @@ module.exports = {
     // 作品が数点しかない館の作品一覧(noindex。lib/museums/artwork-list.js)。
     // 作品のある館の一覧はすべて事前生成されるので、ここで外さないと載る。
     ...(await thinArtworkListPaths()),
+    // 終演した作品のページ。作品ページはすべて事前生成されるので、
+    // ここと additionalPaths の両方で外す。
+    ...(await retiredMusicalPaths()),
   ],
   robotsTxtOptions: {
     // 索引(sitemap.xml)と robots.txt の両方に足される(next-sitemap 4 の仕様)。
@@ -654,7 +673,11 @@ module.exports = {
       paths.push(await config.transform(config, p));
     }
     const musicals = await prisma.musical.findMany({
-      select: { slug: true, _count: { select: { songs: true } } },
+      select: {
+        slug: true,
+        isOnShow: true,
+        _count: { select: { songs: true } },
+      },
     });
 
     // あらすじ専用ページ(/musicals/<slug>/story)を持つ作品。
@@ -673,6 +696,8 @@ module.exports = {
     ];
 
     for (const mu of musicals) {
+      // 終演した作品(上の exclude と同じ判定)。その下の曲一覧・story も出さない。
+      if (isRetiredMusical(mu.slug, mu.isOnShow)) continue;
       paths.push(await config.transform(config, `/musicals/${mu.slug}`));
       // 曲一覧を出すかは lib/musicals/song-pages.js が決める。
       // SONGS_PUBLISHED が false の間は全作品で出さない(ページも 404)。

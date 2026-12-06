@@ -25,6 +25,8 @@
  *   isOnShow を false に倒し、ここからも消してよい(倒すまでの安全網)。
  * ★ ここで上演中に「戻す」ことはしない。再演の初日(opens)を過ぎても、
  *   上演中にするのは人が確かめて isOnShow を true にしたときだけ。
+ * ★ isOnShow が false の作品に opens を足したら、lib/musicals/retired.js の
+ *   UPCOMING_REVIVALS にも slug を足す。足さないと終演扱いで noindex になる。
  */
 
 export type MusicalRunSource = { label: string; url: string };

@@ -31,6 +31,17 @@ type ReadingCategory = keyof typeof READING_BASES;
 const isReadingCategory = (value: string): value is ReadingCategory =>
   value in READING_BASES;
 
+/**
+ * 週報を sitemap に載せる期間。週の初日からこの日数を過ぎた号は外す。
+ *
+ * 号のページは残す(リンクも canonical もそのまま)。外すのは sitemap だけ。
+ * 2026-12-06 の SEO 監査で、公開から30日以上たって表示ゼロの週報が
+ * ほぼ全部「クロール済み・未登録」か「検出・未登録」だった。終わった週の
+ * 催しを探す人はいないので、毎週1本ずつ増える古い号にクロールを割かせず、
+ * 今週と来週の号に回す。28日 = 4号ぶん(終わった直後の週も検索される)。
+ */
+const WEEKLY_SITEMAP_DAYS = 28;
+
 const escapeXml = (value: string) =>
   value
     .replace(/&/g, "&amp;")
@@ -58,7 +69,12 @@ export async function GET() {
         orderBy: { publishedAt: "desc" },
       }),
       db.weeklyBrief.findMany({
-        where: { published: true },
+        where: {
+          published: true,
+          weekStart: {
+            gte: new Date(now.getTime() - WEEKLY_SITEMAP_DAYS * 86_400_000),
+          },
+        },
         select: { slug: true, updatedAt: true },
         orderBy: { weekStart: "desc" },
       }),
