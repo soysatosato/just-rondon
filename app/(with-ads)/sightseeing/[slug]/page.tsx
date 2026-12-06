@@ -42,7 +42,8 @@ import AttractionColumnLinks from "@/components/sightseeing/AttractionColumnLink
 import { visibleStories, type StoryLike } from "@/components/sightseeing/stories";
 import AttractionTags from "@/components/sightseeing/AttractionTags";
 import StoryFigure from "@/components/sightseeing/StoryFigure";
-import SpotKeyFacts from "@/components/sightseeing/SpotKeyFacts";
+import SpotKeyFacts, { type SpotFactsInput } from "@/components/sightseeing/SpotKeyFacts";
+import SpotQuickFacts from "@/components/sightseeing/SpotQuickFacts";
 import SpotBeforeYouGo from "@/components/sightseeing/SpotBeforeYouGo";
 import SpotAccess from "@/components/sightseeing/SpotAccess";
 import SpotNearby from "@/components/sightseeing/SpotNearby";
@@ -250,6 +251,23 @@ export default async function AttractionDetail({
 
   const highlightsHeading = `${attraction.name}の${profile.highlightsNoun}`;
 
+  // 題名の下の札と早わかりは同じ値から作る(書き方を割らない)。
+  const keyFactsInput: SpotFactsInput = {
+    profile,
+    priceAdult: attraction.priceAdult,
+    priceChild: attraction.priceChild,
+    durationText: attraction.durationText,
+    nearestStation: attraction.nearestStation,
+    openingHours: attraction.openingHours,
+    closedWeekdays: attraction.closedWeekdays,
+    closedDaysCheckedAt: attraction.closedDaysCheckedAt,
+    closedNote: attraction.closedNote,
+    tickets: practical?.tickets ?? null,
+    website: attraction.website,
+    accessAnchor: hasAccess ? SECTION.access : undefined,
+    ticketsAnchor: practical?.tickets ? SECTION.tickets : undefined,
+  };
+
   return (
     <div data-page-main className="mx-auto w-full max-w-5xl">
       <JsonLd data={attractionBreadcrumbJsonLd(attraction)} />
@@ -314,9 +332,6 @@ export default async function AttractionDetail({
         className="mt-1.5 px-2 text-right"
       />
 
-      {/* ヒーローのほかの写真。検索の多い20か所にだけある(lib/sightseeing/gallery.ts)。 */}
-      <SpotGallery slug={attraction.slug} name={attraction.name} />
-
       {/* 左右の余白はスマホでは付けない。外側の container が既に 16px を
           持っていて、ここで px-6 を足すと本文の幅が 310px まで細る。 */}
       <article className="mx-auto max-w-3xl space-y-10 py-6 sm:px-6">
@@ -329,6 +344,12 @@ export default async function AttractionDetail({
               </span>
             ) : null}
           </h1>
+
+          {/*
+            料金・所要時間・休み(催しは会期)の札。早わかりの欄は要約の下で、
+            スマホでは1画面目に入らなかった。全文は「詳しく」から早わかりへ。
+          */}
+          <SpotQuickFacts {...keyFactsInput} />
 
           {attraction.tagline && (
             <p className="text-base font-medium leading-relaxed text-muted-foreground md:text-lg">
@@ -362,21 +383,7 @@ export default async function AttractionDetail({
         {guardSchedule && <GuardSchedule result={guardSchedule} />}
 
         <div className="space-y-4">
-          <SpotKeyFacts
-            profile={profile}
-            priceAdult={attraction.priceAdult}
-            priceChild={attraction.priceChild}
-            durationText={attraction.durationText}
-            nearestStation={attraction.nearestStation}
-            openingHours={attraction.openingHours}
-            closedWeekdays={attraction.closedWeekdays}
-            closedDaysCheckedAt={attraction.closedDaysCheckedAt}
-            closedNote={attraction.closedNote}
-            tickets={practical?.tickets ?? null}
-            website={attraction.website}
-            accessAnchor={hasAccess ? SECTION.access : undefined}
-            ticketsAnchor={practical?.tickets ? SECTION.tickets : undefined}
-          />
+          <SpotKeyFacts {...keyFactsInput} />
 
           {/*
             行くと決めた人の次の一手(旅行プランに追加)と、もう行った人の一手
@@ -398,6 +405,13 @@ export default async function AttractionDetail({
             />
           </div>
         </div>
+
+        {/*
+          ヒーローのほかの写真。検索の多い20か所にだけある(lib/sightseeing/gallery.ts)。
+          以前はヒーローと題名の間にあり、写真の多いスポットほど題名と早わかりが
+          下がっていた(フラワーショーは題名が1画面目に入らなかった)。
+        */}
+        <SpotGallery slug={attraction.slug} name={attraction.name} />
 
         {/*
           この場所のクリスマス。冬だけのリンクや催し、年末年始の休館を

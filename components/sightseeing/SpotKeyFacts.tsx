@@ -70,21 +70,10 @@ function isFreeText(value: string | null): boolean {
   return !!value && /^無料/.test(value.trim());
 }
 
-export default function SpotKeyFacts({
-  profile,
-  priceAdult,
-  priceChild,
-  durationText,
-  nearestStation,
-  openingHours,
-  closedWeekdays,
-  closedDaysCheckedAt,
-  closedNote,
-  tickets,
-  website,
-  accessAnchor,
-  ticketsAnchor,
-}: {
+export type SpotFactKey = FactKey;
+export type SpotFact = Fact;
+
+export type SpotFactsInput = {
   profile: SpotKindProfile;
   priceAdult: string | null;
   priceChild: string | null;
@@ -101,7 +90,26 @@ export default function SpotKeyFacts({
   accessAnchor?: string;
   /** チケットの詳しい説明へのページ内リンク。 */
   ticketsAnchor?: string;
-}) {
+};
+
+/**
+ * 欄ごとの値。早わかり(このファイル)と、題名の下の札(SpotQuickFacts)が
+ * 同じ値を出すために、組み立てをここにまとめる。
+ */
+export function buildSpotFactMap({
+  profile,
+  priceAdult,
+  priceChild,
+  durationText,
+  nearestStation,
+  openingHours,
+  closedWeekdays,
+  closedDaysCheckedAt,
+  closedNote,
+  tickets,
+  accessAnchor,
+  ticketsAnchor,
+}: SpotFactsInput): Record<FactKey, Fact | null> {
   // 大人と子どもが同額(どちらも「無料」など)なら1つにまとめる。
   const priceValue =
     priceAdult && priceChild && priceAdult !== priceChild
@@ -213,7 +221,15 @@ export default function SpotKeyFacts({
         }
       : null,
   };
+  return all;
+}
 
+/** 題名の下の札(SpotQuickFacts)から飛ぶ先。 */
+export const SPOT_FACTS_ID = "facts";
+
+export default function SpotKeyFacts(props: SpotFactsInput) {
+  const { profile, website } = props;
+  const all = buildSpotFactMap(props);
   const facts = ORDER[profile.kind]
     .map((key) => all[key])
     .filter((f): f is Fact => f !== null);
@@ -222,8 +238,9 @@ export default function SpotKeyFacts({
 
   return (
     <section
+      id={SPOT_FACTS_ID}
       aria-label="早わかり"
-      className="card-panel bg-muted/40 p-4 sm:p-5"
+      className="scroll-mt-24 card-panel bg-muted/40 p-4 sm:p-5"
     >
       {/*
         dl の各組は div > dt + dd に限る(間に div を挟むと、読み上げで
