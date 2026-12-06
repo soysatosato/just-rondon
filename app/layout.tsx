@@ -2,7 +2,7 @@ import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Providers from "./providers";
 import { ClerkProvider } from "@clerk/nextjs";
-import { jaJP } from "@clerk/localizations";
+import { clerkLocalization } from "@/lib/clerk-localization";
 import { defaultMetadata } from "./metadata";
 import MainFooter from "@/components/home/MainFooter";
 import MainNav from "@/components/navbar/MainNav";
@@ -39,11 +39,11 @@ export default function RootLayout({
       返り、記事の本文は loading.tsx の骨組みの後ろ(<div hidden>)に
       流し込まれていた。dynamic を渡す・v5 に戻す、はどちらも同じことになる。
 
-      localization に jaJP を渡しているのは、サインイン画面の文言が
-      英語のままだと、日本語で書かれたサイトの中で Clerk の画面だけが
-      別サービスに飛ばされたように見えるため。
+      localization に日本語(jaJP をもとに一部を直したもの)を渡しているのは、
+      サインイン画面の文言が英語のままだと、日本語で書かれたサイトの中で
+      Clerk の画面だけが別サービスに飛ばされたように見えるため。
     */
-    <ClerkProvider localization={jaJP}>
+    <ClerkProvider localization={clerkLocalization}>
       <html lang="ja" suppressHydrationWarning>
         <head>
           {/* 英国・EEA・スイスの同意の初期値。GA の config より先に置く。 */}
