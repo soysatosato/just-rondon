@@ -95,6 +95,37 @@ export type VisaRouteFacts = {
   processing: string;
 };
 
+/**
+ * 提出書類のチェックリストの1行(VisaDocumentChecklist)。
+ *
+ * 書類は本文の2〜3章(収入・関係の証拠・その他など)に分かれて書かれていて、
+ * 揃えるには読み通すしかなかった(2026-12 の UX 監査。配偶者ビザの最後の
+ * 書類は14.7画面目)。ここは本文に書いてあることを書類の名前で抜き出すだけで、
+ * 本文にないことは書かない。本文を直したら、ここも合わせること。
+ */
+export type VisaDocumentItem = {
+  /** localStorage の印に使う。記事の中で一意に。 */
+  id: string;
+  /** 書類の名前。平文で短く。 */
+  label: string;
+  /** 条件や中身。「〜の場合」「〜以内」。平文。 */
+  note?: string;
+  /** 詳しく書いた章の id。 */
+  section: string;
+};
+
+export type VisaDocumentGroup = {
+  /** 段の見出し。1段だけなら空でよい。 */
+  title: string;
+  items: VisaDocumentItem[];
+};
+
+export type VisaDocumentChecklistData = {
+  groups: VisaDocumentGroup[];
+  /** 表の下に添える一言(要らない書類、期限など)。平文。 */
+  footnote?: string;
+};
+
 export type VisaGuideArticle = {
   slug: string;
   title: string;
@@ -108,6 +139,8 @@ export type VisaGuideArticle = {
   /** 冒頭の要約表。費用・滞在期間・主要要件など4〜6行。 */
   atAGlance?: VisaGuideFact[];
   sections: VisaGuideSection[];
+  /** 提出書類のチェックリスト。申請するルートの記事だけが持つ。 */
+  documents?: VisaDocumentChecklistData;
   /** 情報の基準時点。例 "2026年8月"。通常 RATES_AS_OF を渡す。 */
   dataAsOf: string;
   /** ISO日付(YYYY-MM-DD)。通常 RATES_UPDATED_AT を渡す。 */

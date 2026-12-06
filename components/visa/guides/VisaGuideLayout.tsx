@@ -23,6 +23,7 @@ import {
   visaGuides,
 } from "./guides";
 import VisaRouteFactsPanel from "./VisaRouteFactsPanel";
+import VisaDocumentChecklist, { VISA_DOCUMENTS_ID } from "./VisaDocumentChecklist";
 import type { VisaGuideArticle } from "./types";
 import { stripInlineMarkdown } from "@/lib/plain-text";
 
@@ -36,10 +37,14 @@ export default function VisaGuideLayout({
   const pageUrl = `${SITE_URL}${visaGuidePath(article.slug)}`;
 
   // navLabel が無い記事は見出しをそのまま出す(ビザ7本はすべて持つ)。
-  const navSections = article.sections.map((sec) => ({
+  const chapterNav = article.sections.map((sec) => ({
     id: sec.id,
     navLabel: sec.navLabel ?? sec.title,
   }));
+  const navSections = article.documents
+    ? [{ id: VISA_DOCUMENTS_ID, navLabel: "提出書類" }, ...chapterNav]
+    : chapterNav;
+  const sectionLabels = Object.fromEntries(chapterNav.map((s) => [s.id, s.navLabel]));
 
   return (
     <div data-page-main className="mx-auto max-w-4xl sm:px-4 pt-4 pb-10 text-foreground">
@@ -70,6 +75,17 @@ export default function VisaGuideLayout({
         <p className="mt-4 text-base leading-relaxed text-body">
           {stripInlineMarkdown(article.summary)}
         </p>
+        {/* 書類を揃えに来た読者は、要件と本文を飛ばしてここへ行ける。 */}
+        {article.documents && (
+          <p className="mt-3 text-sm">
+            <a
+              href={`#${VISA_DOCUMENTS_ID}`}
+              className="font-semibold text-link underline underline-offset-2 hover:opacity-80"
+            >
+              提出書類のチェックリストへ
+            </a>
+          </p>
+        )}
       </header>
 
       {/*
@@ -123,6 +139,13 @@ export default function VisaGuideLayout({
       <GuideSectionNav sections={navSections} />
 
       <div className="space-y-8">
+        {article.documents && (
+          <VisaDocumentChecklist
+            slug={article.slug}
+            data={article.documents}
+            sectionLabels={sectionLabels}
+          />
+        )}
         {article.sections.map((section, i) => (
           <GuideSectionCard key={section.id} id={section.id}>
             <h2 className="heading-sub text-foreground">

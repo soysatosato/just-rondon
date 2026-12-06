@@ -242,6 +242,35 @@ Skilled Worker との差は決定的です。Skilled Worker は転職のたび�
       ],
     },
   ],
+  documents: {
+    groups: [
+      {
+        title: "推薦申請(1段階目)",
+        items: [
+          {
+            id: "letters",
+            label: "推薦状3通",
+            note: "少なくとも1通は利害関係のない第三者から。レターヘッド・署名・日付入り",
+            section: "evidence",
+          },
+          {
+            id: "statement",
+            label: "個人陳述(personal statement)",
+            note: "英国で何をしたいか、なぜ英国か",
+            section: "evidence",
+          },
+          { id: "cv", label: "CV(職務経歴書)", section: "evidence" },
+          {
+            id: "evidence",
+            label: "証拠書類(最大10点)",
+            note: "分野ごとに指定されたカテゴリから選び、英訳する",
+            section: "evidence",
+          },
+        ],
+      },
+    ],
+    footnote: "推薦が下りたら、3ヶ月以内にビザ申請(2段階目)に進みます。",
+  },
   faq: [
     {
       question: "本当にノーベル賞級の実績が必要ですか？",

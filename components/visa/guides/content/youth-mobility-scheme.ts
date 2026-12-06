@@ -401,6 +401,46 @@ YMS は延長できません。期限までに次のビザが取れなければ�
       ],
     },
   ],
+  documents: {
+    groups: [
+      {
+        title: "",
+        items: [
+          {
+            id: "passport",
+            label: "パスポート",
+            note: "申請フォームにはパスポート記載どおりのローマ字で入力",
+            section: "apply",
+          },
+          {
+            id: "balance",
+            label: "英文残高証明書",
+            note: "氏名がパスポートと同じローマ字、口座番号・残高・発行日、銀行の押印か署名",
+            section: "bank-documents",
+          },
+          {
+            id: "passbook",
+            label: "通帳のコピー",
+            note: "表紙・氏名と口座番号のページ・28日間の取引履歴・最新残高。通帳がなければ取引明細の PDF",
+            section: "bank-documents",
+          },
+          {
+            id: "translation",
+            label: "日本語の書類の認証翻訳",
+            note: "日本語の書類を出す場合。英文残高証明を銀行から出してもらえば不要",
+            section: "bank-documents",
+          },
+          {
+            id: "atas",
+            label: "ATAS 証明",
+            note: "特定の技術分野を学ぶ場合",
+            section: "apply",
+          },
+        ],
+      },
+    ],
+    footnote: `資金は本人名義の口座に${gbp(VISA_THRESHOLDS.youthMobility.funds)}以上を28日間続けて。28日目から31日以内に申請します。`,
+  },
   faq: [
     {
       question: "内定がなくても申請できますか？",

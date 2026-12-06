@@ -320,6 +320,63 @@ Graduate の期間が18ヶ月に短縮されると、この活動時間がさら
       ],
     },
   ],
+  documents: {
+    groups: [
+      {
+        title: "学校から",
+        items: [
+          {
+            id: "passport",
+            label: "パスポート",
+            note: "CAS の氏名とローマ字表記が1文字も違わないこと",
+            section: "cas",
+          },
+          {
+            id: "cas",
+            label: "CAS の参照番号",
+            note: "発行から6ヶ月以内に申請。氏名・コース・学費の支払済み額を確かめる",
+            section: "cas",
+          },
+          {
+            id: "atas",
+            label: "ATAS の承認",
+            note: "CAS に「required」とある場合。取得に数週間",
+            section: "cas",
+          },
+        ],
+      },
+      {
+        title: "資金",
+        items: [
+          {
+            id: "funds",
+            label: "資金証明",
+            note: `学費の未払い分＋生活費を${VISA_THRESHOLDS.student.fundsDays}日間続けて保持(28日目が申請日から31日以内)`,
+            section: "money",
+          },
+          {
+            id: "parent",
+            label: "親子関係の証明と、親の同意書",
+            note: "親名義の口座を使う場合。戸籍謄本＋認証翻訳か出生証明書、署名入りの同意書",
+            section: "money",
+          },
+          {
+            id: "scholarship",
+            label: "奨学金の証明書",
+            note: "政府や公的機関の奨学金で資金証明が免除される場合",
+            section: "money",
+          },
+        ],
+      },
+      {
+        title: "その他",
+        items: [
+          { id: "english", label: "英語力の証明", section: "cost-process" },
+          { id: "tb", label: "結核検査証明", note: "必要な場合", section: "cost-process" },
+        ],
+      },
+    ],
+  },
   faq: [
     {
       question: "資金証明は親の口座でも大丈夫ですか？",

@@ -356,6 +356,46 @@ CoS は、**実在する求人に対して、実際に雇用する企業が発�
       },
     },
   ],
+  documents: {
+    groups: [
+      {
+        title: "",
+        items: [
+          {
+            id: "cos",
+            label: "CoS の参照番号",
+            note: "雇用主が発行。発行から3ヶ月以内に申請",
+            section: "requirements",
+          },
+          { id: "passport", label: "パスポート", section: "cost-and-process" },
+          {
+            id: "english",
+            label: "英語力の証明(CEFR B1)",
+            note: `IELTS for UKVI などの SELT か、英語圏の大学の学位。${jpDate(VISA_KEY_DATES.englishB2From)}申請分から B2`,
+            section: "requirements",
+          },
+          {
+            id: "funds",
+            label: "生活資金の証明",
+            note: `${gbp(VISA_THRESHOLDS.skilledWorker.maintenance)}を28日間続けて保持(28日目が申請日から31日以内)。雇用主が CoS で負担を証明すれば不要`,
+            section: "requirements",
+          },
+          {
+            id: "tb",
+            label: "結核(TB)検査証明",
+            note: "必要な場合",
+            section: "requirements",
+          },
+          {
+            id: "criminal",
+            label: "犯罪経歴証明書",
+            note: "医療・教育・社会福祉など、子どもや弱者と接する職種。都道府県警察本部で申請し、発行に数週間",
+            section: "requirements",
+          },
+        ],
+      },
+    ],
+  },
   faq: [
     {
       question: "内定がなくても Skilled Worker を申請できますか？",

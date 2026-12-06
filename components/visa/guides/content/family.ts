@@ -324,6 +324,105 @@ ILR には **Life in the UK テスト**と **CEFR B1** が必要です。申請�
       ],
     },
   ],
+  documents: {
+    groups: [
+      {
+        title: "本人と結婚",
+        items: [
+          { id: "passport", label: "有効なパスポート", section: "english-and-docs" },
+          {
+            id: "marriage",
+            label: "婚姻証明書(シビルパートナーシップ証明書)と認証翻訳",
+            note: "日本で結婚したなら婚姻届受理証明書と英訳。未婚のパートナーは2年以上の同居を示す書類",
+            section: "genuine",
+          },
+        ],
+      },
+      {
+        title: "収入の証明(英国側のパートナー)",
+        items: [
+          {
+            id: "income-employed",
+            label: "直近6ヶ月の給与明細と銀行明細",
+            note: "同じ雇用主で6ヶ月以上働いている場合。6ヶ月未満なら直近12ヶ月の収入合計で判定",
+            section: "income",
+          },
+          {
+            id: "income-self",
+            label: "直近の完了した会計年度の確定申告書(SA302 等)",
+            note: "自営業の場合",
+            section: "income",
+          },
+          {
+            id: "income-other",
+            label: "年金の受給証明/不動産収入・投資収益の直近12ヶ月分",
+            note: "その収入を使う場合",
+            section: "income",
+          },
+          {
+            id: "savings",
+            label: `現金貯蓄 ${gbp(VISA_THRESHOLDS.family.cashSavings)}`,
+            note: "収入の代わりに使う場合。6ヶ月以上続けて、すぐ引き出せる形で保持していること",
+            section: "income",
+          },
+        ],
+      },
+      {
+        title: "関係の証拠",
+        items: [
+          {
+            id: "cohabit",
+            label: "同居・生活の共有",
+            note: "共同名義の賃貸契約書(最も強い証拠)、共同名義の口座・公共料金、同じ住所宛の双方の名前の郵便物",
+            section: "genuine",
+          },
+          {
+            id: "visits",
+            label: "会い続けてきた記録",
+            note: "搭乗券・パスポートの入出国スタンプ、ホテルの予約確認、日付と場所を添えた一緒の写真",
+            section: "genuine",
+          },
+          {
+            id: "contact",
+            label: "連絡が続いてきた記録",
+            note: "メッセージアプリの履歴(時期を分散させた抜粋)、通話記録",
+            section: "genuine",
+          },
+          {
+            id: "family-friends",
+            label: "家族・友人との関係",
+            note: "家族と写った写真、結婚式の記録・招待状、署名と連絡先入りの支援の手紙",
+            section: "genuine",
+          },
+        ],
+      },
+      {
+        title: "その他",
+        items: [
+          {
+            id: "english",
+            label: "英語の証明(初回は CEFR A1)",
+            note: "UKVI 承認の SELT。英語圏の大学で学位を取った人などは免除",
+            section: "english-and-docs",
+          },
+          {
+            id: "housing",
+            label: "住居の証明",
+            note: "賃貸契約書、間取り、大家の同意書など。過密に当たらない広さであること",
+            section: "english-and-docs",
+          },
+          {
+            id: "translation",
+            label: "日本語の書類の認証翻訳",
+            note: "翻訳者の氏名・連絡先、正確であることの宣言、署名、日付",
+            section: "genuine",
+          },
+        ],
+      },
+    ],
+    footnote:
+      "結核(TB)検査証明は日本在住なら不要、犯罪経歴証明書は通常は不要です。書類はビザ申請センターでの本人確認のときに出します。",
+  },
   faq: [
     {
       question: "私（日本側）の収入は要件に使えますか？",
