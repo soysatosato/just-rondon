@@ -47,7 +47,7 @@ function Line({
       <div className="min-w-0">
         <p
           className={cn(
-            "font-mono text-[13px] tracking-tight",
+            "font-mono text-sm tracking-tight",
             strong ? "font-semibold text-foreground" : "text-foreground/90",
           )}
         >
@@ -61,7 +61,7 @@ function Line({
       />
       <p
         className={cn(
-          "shrink-0 font-mono text-[13px] tabular-nums",
+          "shrink-0 font-mono text-sm tabular-nums",
           strong ? "text-base font-semibold text-foreground" : "text-foreground/90",
         )}
       >

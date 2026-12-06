@@ -247,7 +247,7 @@ export default async function Page() {
         {/* 棚の見出しは PhotoRail 側が h3 を出すので、束ねる h2 をここに置く。
             無いと h1 の次がいきなり h3 になり、見出しの階層が飛ぶ。 */}
         <div className="max-w-3xl border-b border-foreground/15 pb-5">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-red-500" />
             Spots
           </p>
@@ -316,7 +316,7 @@ export default async function Page() {
       */}
       <section className="mt-16">
         <div className="max-w-3xl border-b border-foreground/15 pb-5">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-red-500" />
             Neighbourhoods
           </p>
@@ -357,7 +357,7 @@ export default async function Page() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-4">
-                  <p className="truncate text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="truncate text-eyebrow font-bold uppercase text-muted-foreground">
                     {area.eyebrow}
                   </p>
                   <p className="mt-1 text-sm font-bold leading-snug decoration-1 underline-offset-2 group-hover:underline">
@@ -393,7 +393,7 @@ export default async function Page() {
       {/* 3. テーマ。旧版の6カルーセル(約5画面)をここ1グリッドに畳んでいる。 */}
       <section className="mt-16">
         <div className="max-w-3xl border-b border-foreground/15 pb-5">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-red-500" />
             Themes
           </p>
@@ -416,7 +416,7 @@ export default async function Page() {
                 />
                 <span className="min-w-0">
                   <span
-                    className={`block text-[10px] font-bold uppercase tracking-[0.15em] ${theme.text}`}
+                    className={`block text-eyebrow font-bold uppercase ${theme.text}`}
                   >
                     {theme.eyebrow}
                   </span>
@@ -442,7 +442,7 @@ export default async function Page() {
       */}
       <section className="mt-16">
         <div className="max-w-3xl border-b border-foreground/15 pb-5">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-sky-500" />
             Travel Essentials
           </p>
@@ -466,7 +466,7 @@ export default async function Page() {
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                  <span className="block text-eyebrow font-bold uppercase text-muted-foreground">
                     {guide.eyebrow}
                   </span>
                   <span className="mt-0.5 block text-sm font-bold leading-snug decoration-1 underline-offset-2 group-hover:underline">
@@ -496,7 +496,7 @@ export default async function Page() {
             aria-hidden
           />
           <span className="min-w-0 flex-1">
-            <span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-indigo-600 dark:text-indigo-400">
+            <span className="block text-eyebrow font-bold uppercase text-indigo-600 dark:text-indigo-400">
               Trip Planner
             </span>
             <span className="mt-0.5 block text-sm font-bold leading-snug decoration-1 underline-offset-2 group-hover:underline">
@@ -518,7 +518,7 @@ export default async function Page() {
       */}
       <section className="mt-16">
         <div className="max-w-3xl border-b border-foreground/15 pb-5">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-red-500" />
             FAQ
           </p>

@@ -47,10 +47,10 @@ export default function ChangeIssueView({
       <header className="mb-10">
         <div className="h-[3px] bg-foreground" />
         <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-2">
-          <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.28em] text-muted-foreground sm:text-[11px]">
+          <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
             What Changed in London
           </p>
-          <p className="shrink-0 font-serif text-[11px] font-semibold tabular-nums tracking-[0.14em] text-muted-foreground">
+          <p className="shrink-0 font-serif text-xs font-semibold tabular-nums tracking-[0.14em] text-muted-foreground">
             {issue.slug.replace("-", ".")}
           </p>
         </div>
@@ -63,7 +63,7 @@ export default function ChangeIssueView({
           <p className="mt-4">
             <span
               className={cn(
-                "inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em]",
+                "inline-flex items-center gap-2 text-eyebrow font-bold uppercase",
                 freshness.isPast
                   ? "text-muted-foreground"
                   : "text-emerald-700 dark:text-emerald-400",
@@ -79,7 +79,7 @@ export default function ChangeIssueView({
             </span>
           </p>
 
-          <p className="mt-6 text-[17px] font-semibold leading-[1.9] sm:text-lg dark:text-neutral-100">
+          <p className="mt-6 text-lg font-semibold leading-[1.9] sm:text-lg dark:text-neutral-100">
             {issue.headline}
           </p>
           <p className="mt-5 max-w-[42rem] text-sm leading-[2] text-muted-foreground dark:text-neutral-400">
@@ -141,7 +141,7 @@ export default function ChangeIssueView({
             />
             <div className="flex items-start justify-between gap-4 pt-3">
               <div className="min-w-0">
-                <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
                   {section.eng}
                 </p>
                 <h2 className="mt-1.5 text-xl font-bold tracking-tight sm:text-2xl dark:text-white">

@@ -216,7 +216,7 @@ export default function ContentRankingTabs({
       {/* 見出しとタブ。広い画面では同じ行に並べ、狭い画面ではタブが下に落ちる。 */}
       <div className="flex flex-col gap-4 border-b border-foreground/15 pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="flex flex-wrap items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
             <span
               className={clsx("h-3 w-0.5 shrink-0 rounded-full", theme.bar)}
             />
@@ -265,7 +265,7 @@ export default function ContentRankingTabs({
                 </span>
               )}
               {tab.label}
-              <span className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] md:inline">
+              <span className="hidden text-eyebrow font-semibold uppercase md:inline">
                 {tab.eng}
               </span>
             </TabsPrimitive.Trigger>
@@ -358,7 +358,7 @@ function RankedPanel({
 
           <div className="relative p-5 sm:p-6">
             <div className="mb-2.5 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-slate-900 shadow-sm">
+              <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-eyebrow font-black uppercase text-slate-900 shadow-sm">
                 No.1
               </span>
               {lead.badge && (
@@ -507,7 +507,7 @@ function LatestPanel({
                     {i === 0 && (
                       <span
                         className={clsx(
-                          "rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.18em]",
+                          "rounded-full px-2 py-0.5 text-eyebrow font-black uppercase",
                           t.chip,
                         )}
                       >

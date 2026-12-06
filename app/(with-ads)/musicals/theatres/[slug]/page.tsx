@@ -291,7 +291,7 @@ function HeaderFact({
         <Icon size={16} />
       </span>
       <div className="min-w-0">
-        <dt className="text-xs uppercase tracking-widest font-semibold text-muted-foreground">
+        <dt className="text-eyebrow uppercase font-semibold text-muted-foreground">
           {label}
         </dt>
         <dd className="mt-0.5 text-sm text-foreground">{value}</dd>

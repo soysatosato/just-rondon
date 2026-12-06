@@ -95,7 +95,7 @@ export default function AreaDetail({
 
         <div className="relative">
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-indigo-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+            <span className="rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
               {content.engTitle ?? "London Neighbourhood"}
             </span>
             <span className="text-xs text-muted-foreground">
@@ -150,7 +150,7 @@ export default function AreaDetail({
       {content.summary && (
         <div className="mt-8 rounded-2xl border-l-4 border-indigo-500 bg-muted/50 px-5 py-4">
           <div
-            className={`${proseClass} prose-p:my-0 text-[15px] font-medium leading-relaxed`}
+            className={`${proseClass} prose-p:my-0 text-base font-medium leading-relaxed`}
           >
             <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
               {content.summary}
@@ -208,7 +208,7 @@ export default function AreaDetail({
                 className="mt-1 h-8 w-1.5 shrink-0 rounded-full bg-indigo-500"
               />
               <div className="min-w-0">
-                <span className="mb-1.5 inline-block rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.15em] text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">
+                <span className="mb-1.5 inline-block rounded-full bg-indigo-100 px-2 py-0.5 text-eyebrow font-bold uppercase text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h2 className="text-lg font-bold leading-snug tracking-tight sm:text-2xl">

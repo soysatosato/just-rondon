@@ -66,7 +66,7 @@ export default async function SurveyPage({ searchParams }: Props) {
 
         {quick ? (
           <header className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               2店舗目からの短縮版・所要1分
             </p>
             <h1 className="text-2xl font-bold leading-tight tracking-tight md:text-3xl">
@@ -87,7 +87,7 @@ export default async function SurveyPage({ searchParams }: Props) {
           </header>
         ) : (
         <header className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
             匿名アンケート・所要3分
           </p>
           <h1 className="text-2xl font-bold leading-tight tracking-tight md:text-3xl">

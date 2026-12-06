@@ -49,7 +49,7 @@ function SectionHeading({
       <div className={cn("h-[3px] w-full", accentClass)} />
       <div className="flex items-start justify-between gap-4 pt-3">
         <div className="min-w-0">
-          <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
             {eng}
           </p>
           <h2 className="mt-1.5 flex items-center gap-2 text-xl font-bold tracking-tight sm:text-2xl dark:text-white">

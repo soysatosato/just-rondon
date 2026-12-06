@@ -143,7 +143,7 @@ export default function MuseumInfo({
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
       <div className="mb-6">
-        <span className="inline-block rounded-full bg-slate-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+        <span className="inline-block rounded-full bg-slate-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Essentials
         </span>
         <h2 className="mt-3 text-2xl font-bold tracking-tight">基本情報</h2>

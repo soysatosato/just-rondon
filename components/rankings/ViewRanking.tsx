@@ -53,7 +53,7 @@ export default function ViewRanking({
   return (
     <div>
       <div className="max-w-3xl border-b border-foreground/15 pb-5">
-        <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
           <span
             className={`h-3 w-0.5 shrink-0 rounded-full ${accentClassName}`}
           />
@@ -75,7 +75,7 @@ export default function ViewRanking({
         {/* 週間。写真つきで、順位を大きく見せる。 */}
         {hasWeekly && (
           <div className="min-w-0 lg:col-span-7">
-            <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-eyebrow font-bold uppercase text-muted-foreground">
               <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-red-500" />
               {weeklyLabel}
             </p>
@@ -122,7 +122,7 @@ export default function ViewRanking({
         {/* 総合。写真を出さず、順位と名前だけに絞る。 */}
         {allTime.length > 0 && (
           <div className={`min-w-0 ${hasWeekly ? "lg:col-span-5" : ""}`}>
-            <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-eyebrow font-bold uppercase text-muted-foreground">
               <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-slate-400" />
               {allTimeLabel}
             </p>

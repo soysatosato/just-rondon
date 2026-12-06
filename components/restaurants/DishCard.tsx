@@ -62,7 +62,7 @@ export default function DishCard({ dish }: { dish: DishWithRestaurants }) {
       </Link>
 
       <div className="mt-3.5">
-        <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="truncate text-eyebrow font-semibold uppercase text-muted-foreground">
           {dish.engName}
         </p>
 

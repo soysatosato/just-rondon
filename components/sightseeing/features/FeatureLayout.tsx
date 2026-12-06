@@ -81,7 +81,7 @@ export default async function FeatureLayout({
           見出し+説明は導入が3段落あると読み出しの位置が毎行変わる。 */}
       <header className="mt-6 max-w-3xl">
         {meta && (
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
             <span className={`h-3 w-0.5 shrink-0 rounded-full ${meta.stripe}`} />
             {meta.eyebrow}
           </p>
@@ -261,7 +261,7 @@ function FeatureItemBlock({
           )}
           <div className="min-w-0 flex-1 p-4 sm:p-5">
             {item.engTitle && (
-              <p className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="truncate text-eyebrow font-semibold uppercase text-muted-foreground">
                 {item.engTitle}
               </p>
             )}
@@ -318,7 +318,7 @@ function FeatureItemBlock({
       />
       <div className="p-4 sm:p-6">
         {item.engTitle && (
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
             {item.engTitle}
           </p>
         )}

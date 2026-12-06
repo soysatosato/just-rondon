@@ -212,7 +212,7 @@ function FilterGroup<T extends string>({
 
   return (
     <div>
-      <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+      <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase text-muted-foreground">
         <Icon className="h-3.5 w-3.5" />
         {label}
       </p>

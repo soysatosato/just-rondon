@@ -149,7 +149,7 @@ function Figure({
 }) {
   return (
     <div className="flex items-baseline gap-1.5">
-      <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+      <dt className="text-eyebrow font-semibold uppercase text-muted-foreground">
         {label}
       </dt>
       <dd className="text-base font-bold tabular-nums leading-none">

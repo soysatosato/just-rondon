@@ -70,7 +70,7 @@ export default function MusicalStoryArticle({
   return (
     <article className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
       <header className="space-y-4">
-        <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+        <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Story
         </span>
         <h1 className="text-3xl font-extrabold leading-snug tracking-tight sm:text-4xl">
@@ -128,7 +128,7 @@ export default function MusicalStoryArticle({
       <StoryToc story={story} />
 
       <section id="intro" className="mt-10 scroll-mt-20">
-        <MarkdownBody className="text-[15px] leading-loose sm:text-base">
+        <MarkdownBody className="text-base leading-loose sm:text-base">
           {story.intro}
         </MarkdownBody>
       </section>
@@ -191,7 +191,7 @@ export default function MusicalStoryArticle({
       {story.acts.map((act) => (
         <section key={act.id} id={act.id} className="mt-14 scroll-mt-20">
           <div className="border-b border-border pb-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="text-eyebrow font-semibold uppercase text-primary">
               {act.period}
             </p>
             <h2 className="mt-1 text-2xl font-extrabold text-foreground sm:text-3xl">
@@ -208,7 +208,7 @@ export default function MusicalStoryArticle({
                 <h3 className="text-lg font-bold text-foreground">
                   {scene.title}
                 </h3>
-                <MarkdownBody className="text-[15px] leading-loose">
+                <MarkdownBody className="text-base leading-loose">
                   {scene.body}
                 </MarkdownBody>
                 {scene.songs && scene.songs.length > 0 && (
@@ -244,7 +244,7 @@ export default function MusicalStoryArticle({
                 </span>
               </AccordionTrigger>
               <AccordionContent className="px-5 pb-5">
-                <MarkdownBody className="text-[15px] leading-loose">
+                <MarkdownBody className="text-base leading-loose">
                   {story.ending}
                 </MarkdownBody>
               </AccordionContent>

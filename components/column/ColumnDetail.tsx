@@ -132,7 +132,7 @@ export default function ColumnDetail({
 
         {/* 署名。誰がどう作っているかは /about の編集方針に書いてある。
             資料で裏を取った記事は、末尾の参考資料欄へ飛べるようにする。 */}
-        <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+        <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           <span>
             <ArticleDates content={content} />
           </span>

@@ -83,7 +83,7 @@ export function SurveyAskCard({
         className,
       )}
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
         匿名アンケート・3分
       </p>
       <p className="mt-2 text-base font-semibold text-foreground">{title}</p>

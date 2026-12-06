@@ -182,7 +182,7 @@ export default async function ThingsToDoPage() {
       {/* 1. ヒーロー。左に文言と段取り、右に実物の写真。 */}
       <section className="mt-5 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-500">
+          <p className="text-eyebrow font-semibold uppercase text-amber-700 dark:text-amber-500">
             Things to Do
           </p>
           <h1 className="mt-2 text-4xl font-bold leading-none tracking-tight md:text-5xl">
@@ -195,7 +195,7 @@ export default async function ThingsToDoPage() {
           <ol className="mt-7 space-y-4 border-l-2 border-amber-500/40 pl-4">
             {PLAN.map((step) => (
               <li key={step.what}>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-500">
+                <p className="text-eyebrow font-bold uppercase text-amber-700 dark:text-amber-500">
                   {step.when}
                 </p>
                 <p className="mt-0.5 text-sm font-bold">{step.what}</p>
@@ -268,7 +268,7 @@ export default async function ThingsToDoPage() {
       */}
       {photos.themes.length > 0 && (
         <section className="mt-12 border-t pt-8">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="text-eyebrow font-bold uppercase text-muted-foreground">
             By Theme
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight">

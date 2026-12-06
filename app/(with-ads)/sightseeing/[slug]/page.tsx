@@ -343,7 +343,7 @@ export default async function AttractionDetail({
             下にあり、スマホでは約2画面下だった。名前のすぐ下に置く。
           */}
           {attraction.summary && (
-            <p className="whitespace-pre-line text-[17px] leading-relaxed text-body">
+            <p className="whitespace-pre-line text-lg leading-relaxed text-body">
               {attraction.summary}
             </p>
           )}

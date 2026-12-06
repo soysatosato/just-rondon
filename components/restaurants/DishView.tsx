@@ -198,7 +198,7 @@ export default function DishView({
                       <li
                         key={s.id}
                         title={s.basis}
-                        className="rounded-full border border-slate-300 px-2 py-0.5 text-[12px] dark:border-slate-600"
+                        className="rounded-full border border-slate-300 px-2 py-0.5 text-xs dark:border-slate-600"
                       >
                         {s.label}
                       </li>

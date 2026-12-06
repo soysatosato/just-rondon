@@ -56,7 +56,7 @@ export default function WeekTimeline({
 
   return (
     <section aria-label="今週の日別の予定と天気" className="mb-12">
-      <p className="mb-2 font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+      <p className="mb-2 font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
         The Week at a Glance
       </p>
 

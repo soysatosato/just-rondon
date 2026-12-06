@@ -136,7 +136,7 @@ function InfoItem({
         <Icon size={20} />
       </span>
       <div>
-        <div className="text-xs uppercase tracking-widest font-semibold text-muted-foreground">
+        <div className="text-eyebrow uppercase font-semibold text-muted-foreground">
           {label}
         </div>
         <div className="text-sm font-medium text-foreground mt-1">

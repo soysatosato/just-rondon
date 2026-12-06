@@ -108,7 +108,7 @@ export default async function StorePage({ params }: Props) {
         />
 
         <header className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
             店舗別サービスチャージ
           </p>
           <h1 className="text-2xl font-bold leading-tight tracking-tight md:text-3xl">

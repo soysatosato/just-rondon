@@ -93,7 +93,7 @@ export default function PlanStarter({ spots }: { spots: PlanSpot[] }) {
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-[0.15em] text-indigo-600 dark:text-indigo-400">
+                  <p className="text-eyebrow font-bold uppercase text-indigo-600 dark:text-indigo-400">
                     {template.span}
                   </p>
                   <p className="mt-1 text-base font-bold leading-snug">

@@ -130,7 +130,7 @@ export default async function PricesPage() {
 
       <header className="mb-8">
         <div className="h-[3px] bg-foreground" />
-        <p className="border-b border-foreground/20 py-2 font-serif text-[10px] font-semibold uppercase tracking-[0.28em] text-muted-foreground sm:text-[11px]">
+        <p className="border-b border-foreground/20 py-2 font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           London Price Board
         </p>
         <h1 className="pt-6 text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl dark:text-white">
@@ -176,7 +176,7 @@ export default async function PricesPage() {
 
       {latest?.memo && (
         <section className="mb-10">
-          <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
             This Month
           </p>
           <h2 className="mt-1.5 text-lg font-bold tracking-tight dark:text-white">
@@ -201,7 +201,7 @@ export default async function PricesPage() {
         return (
           <section key={group.id} className="mb-10" aria-labelledby={`group-${group.id}`}>
             <div className="border-t-2 border-foreground pt-3">
-              <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
                 {group.eyebrow}
               </p>
               <h2
@@ -233,7 +233,7 @@ export default async function PricesPage() {
       })}
 
       <section id="basis" className="scroll-mt-20 border-t-2 border-foreground pt-3">
-        <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           How We Count
         </p>
         <h2 className="mt-1.5 text-lg font-bold tracking-tight dark:text-white">数字の基準</h2>

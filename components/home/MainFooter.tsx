@@ -74,7 +74,7 @@ function FooterSiteIndex() {
     >
       {MENU_SECTIONS.map((section) => (
         <div key={section.href} className="min-w-0">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em]">
+          <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase">
             <span
               aria-hidden
               className={`h-3 w-0.5 shrink-0 rounded-full ${section.accent.stripe}`}
@@ -98,7 +98,7 @@ function FooterSiteIndex() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-11 items-center text-[13px] leading-snug hover:text-foreground hover:underline lg:min-h-0 lg:py-1"
+                  className="inline-flex min-h-11 items-center text-sm leading-snug hover:text-foreground hover:underline lg:min-h-0 lg:py-1"
                 >
                   {shortLabel(link.label)}
                 </Link>
@@ -109,7 +109,7 @@ function FooterSiteIndex() {
       ))}
 
       <div className="min-w-0">
-        <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em]">
+        <p className="flex items-center gap-1.5 text-eyebrow font-semibold uppercase">
           <span
             aria-hidden
             className="h-3 w-0.5 shrink-0 rounded-full bg-indigo-500"
@@ -124,7 +124,7 @@ function FooterSiteIndex() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="inline-flex min-h-11 items-center text-[13px] leading-snug hover:text-foreground hover:underline lg:min-h-0 lg:py-1"
+                className="inline-flex min-h-11 items-center text-sm leading-snug hover:text-foreground hover:underline lg:min-h-0 lg:py-1"
               >
                 {link.label}
               </Link>

@@ -90,7 +90,7 @@ export default function ModernBritainDetail({
           </ReadingMarkdown>
         )}
 
-        <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+        <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           <span>
             <ArticleDates content={content} />
           </span>
@@ -111,7 +111,7 @@ export default function ModernBritainDetail({
           </span>
           <span>約{minutes}分で読めます</span>
         </p>
-        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {formatDate(publishedDateOf(content))}
           時点の報道と公式発表をもとに書いています。出典は本文のリンク先です。
         </p>

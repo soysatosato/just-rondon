@@ -92,7 +92,7 @@ export default function ChangeEntry({
                 )}
               />
               {kind.label}
-              <span className="font-serif text-[10px] font-semibold uppercase tracking-[0.14em] opacity-55">
+              <span className="font-serif text-eyebrow font-semibold uppercase opacity-55">
                 {kind.eng}
               </span>
             </span>
@@ -104,7 +104,7 @@ export default function ChangeEntry({
             )}
           </div>
 
-          <h3 className="text-[17px] font-bold leading-snug tracking-tight sm:text-lg dark:text-white">
+          <h3 className="text-lg font-bold leading-snug tracking-tight sm:text-lg dark:text-white">
             {item.title}
           </h3>
 

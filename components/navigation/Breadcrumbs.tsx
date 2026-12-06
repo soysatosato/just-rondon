@@ -37,7 +37,7 @@ export default function Breadcrumbs({
         切れて見えていた。いまは残りの幅に収めて「…」で終える。上の階層だけで
         幅を超えるときは、これまでどおり横にスクロールできる。
       */}
-      <ol className="flex min-w-full items-center gap-1.5 text-xs leading-6 text-muted-foreground sm:gap-2 sm:text-[13px]">
+      <ol className="flex min-w-full items-center gap-1.5 text-xs leading-6 text-muted-foreground sm:gap-2 sm:text-sm sm:leading-6">
         {crumbs.map((crumb, i) => {
           const isCurrent = i === crumbs.length - 1;
 

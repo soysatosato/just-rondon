@@ -197,7 +197,7 @@ export default function SearchDialog() {
                         <Link
                           href={link.href}
                           onClick={close}
-                          className="block py-2.5 text-[15px] hover:underline"
+                          className="block py-2.5 text-base hover:underline"
                         >
                           {link.label}
                         </Link>

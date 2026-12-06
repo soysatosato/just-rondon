@@ -20,7 +20,7 @@ import { IMAGE_SIZES, responsiveImage } from "@/lib/wikimedia-image";
 function ImageFallback({ souvenir }: { souvenir: Souvenir }) {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-100 to-slate-200 px-6 text-center dark:from-slate-800 dark:to-slate-900">
-      <span className="text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+      <span className="text-eyebrow uppercase text-slate-500 dark:text-slate-400">
         {SOUVENIR_CATEGORY_LABELS[souvenir.category as SouvenirCategory] ??
           "Souvenir"}
       </span>

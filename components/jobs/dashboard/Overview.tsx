@@ -208,7 +208,7 @@ export default function Overview({
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <Card className="flex flex-col justify-between p-5 md:p-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               この調査でいちばん多い訴え
             </p>
             <p className="mt-3 text-sm text-muted-foreground">

@@ -45,7 +45,7 @@ export default function TimeRouteSection({
     >
       <div className="mb-5">
         {variant === "museum" && (
-          <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Time
           </span>
         )}

@@ -67,7 +67,7 @@ export default async function AllMuseumsPage() {
       </div>
 
       <header className="mb-8 space-y-4">
-        <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+        <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           All Museums
         </span>
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">

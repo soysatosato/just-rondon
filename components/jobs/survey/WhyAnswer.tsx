@@ -75,7 +75,7 @@ export default function WhyAnswer({
     >
       <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <div className="p-5 sm:p-7">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
             回答のお願い
           </p>
           <h2

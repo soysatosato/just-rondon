@@ -45,13 +45,13 @@ export default function KeyPoints({
       </h2>
 
       {isTable ? (
-        <dl className="mt-3 divide-y divide-neutral-200/80 text-[15px] leading-[1.75] dark:divide-neutral-700/70">
+        <dl className="mt-3 divide-y divide-neutral-200/80 text-base leading-[1.75] dark:divide-neutral-700/70">
           {labeled.map((p, i) => (
             <div
               key={i}
               className="grid gap-x-4 gap-y-0.5 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[6.5em_1fr]"
             >
-              <dt className="text-[13px] font-bold text-muted-foreground sm:pt-[0.15em]">
+              <dt className="text-sm font-bold text-muted-foreground sm:pt-[0.15em]">
                 {p!.label}
               </dt>
               <dd className="text-body">
@@ -63,7 +63,7 @@ export default function KeyPoints({
       ) : (
         <ul
           className={cn(
-            "mt-3 list-disc space-y-2 pl-5 text-[15px] leading-[1.75] text-body",
+            "mt-3 list-disc space-y-2 pl-5 text-base leading-[1.75] text-body",
             accent.marker,
           )}
         >

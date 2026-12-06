@@ -50,7 +50,7 @@ function SourceRow({ source, index }: { source: ReadingSource; index: number }) 
       </span>
 
       <span className="min-w-0 space-y-1.5">
-        <span className="block text-sm font-medium leading-relaxed text-foreground decoration-muted-foreground/40 underline-offset-4 group-hover:underline sm:text-[15px]">
+        <span className="block text-sm font-medium leading-relaxed text-foreground decoration-muted-foreground/40 underline-offset-4 group-hover:underline sm:text-base sm:leading-relaxed">
           {source.title}
         </span>
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
@@ -136,7 +136,7 @@ export default function ReadingSources({
         </h2>
         <p
           aria-hidden
-          className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground"
+          className="text-eyebrow font-semibold uppercase text-muted-foreground"
         >
           Sources
           <span className="ml-2 tabular-nums">

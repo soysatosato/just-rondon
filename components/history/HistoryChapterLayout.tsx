@@ -70,7 +70,7 @@ export default function HistoryChapterLayout({
         />
 
         <div className="relative">
-          <p className="flex flex-wrap items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.28em] text-amber-300">
+          <p className="flex flex-wrap items-center gap-2.5 text-eyebrow font-bold uppercase text-amber-300">
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
             A History of Britain
             {meta && (
@@ -98,7 +98,7 @@ export default function HistoryChapterLayout({
           <h1 className="mt-4 text-2xl font-black leading-tight tracking-tight sm:text-4xl">
             {chapter.title}
           </h1>
-          <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">
+          <p className="mt-2 text-eyebrow font-bold uppercase text-white/40">
             {chapter.engTitle}
           </p>
 
@@ -116,7 +116,7 @@ export default function HistoryChapterLayout({
         今日の疑問から入ると、そのあとの年号に理由がつく。
       */}
       <section className="mt-10">
-        <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
           <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
           Still here today
         </p>
@@ -130,7 +130,7 @@ export default function HistoryChapterLayout({
               key={legacy.question}
               className="overflow-hidden rounded-2xl border border-amber-200 bg-white dark:border-amber-900/60 dark:bg-slate-900/70"
             >
-              <p className="flex items-start gap-3 border-b border-amber-100 bg-warning-surface px-4 py-3 text-[15px] font-bold leading-snug dark:border-amber-950/60 sm:px-5">
+              <p className="flex items-start gap-3 border-b border-amber-100 bg-warning-surface px-4 py-3 text-base font-bold leading-snug dark:border-amber-950/60 sm:px-5">
                 <span
                   aria-hidden
                   className="shrink-0 font-serif text-xl leading-none text-amber-500/60"
@@ -208,7 +208,7 @@ export default function HistoryChapterLayout({
         年を左に立てて線でつなぐと、そのまま時間の流れとして読める。
       */}
       <section className="mt-12">
-        <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
           <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
           Timeline
         </p>
@@ -248,7 +248,7 @@ export default function HistoryChapterLayout({
         /museums・/sightseeing への送客もここが担う。
       */}
       <section className="mt-12">
-        <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
           <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
           Where to stand
         </p>
@@ -272,10 +272,10 @@ export default function HistoryChapterLayout({
                     {i + 1}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-[15px] font-bold leading-snug tracking-tight">
+                    <h3 className="text-base font-bold leading-snug tracking-tight">
                       {place.name}
                     </h3>
-                    <p className="mt-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+                    <p className="mt-0.5 text-eyebrow uppercase text-muted-foreground">
                       {place.engName}
                     </p>
                   </div>

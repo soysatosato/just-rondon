@@ -68,13 +68,13 @@ export default function InsightList({ insights }: { insights: Insight[] }) {
                   <p className="mt-0.5 text-sm font-semibold leading-snug text-foreground">
                     {insight.title}
                   </p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                     {insight.body}
                   </p>
                   {insight.href && insight.cta && (
                     <Link
                       href={insight.href}
-                      className="mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-blue-700 underline-offset-4 hover:underline dark:text-blue-400"
+                      className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-blue-700 underline-offset-4 hover:underline dark:text-blue-400"
                     >
                       {insight.cta}
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden />

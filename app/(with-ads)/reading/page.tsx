@@ -346,7 +346,7 @@ export default async function ReadingHubPage() {
                     className="group block border-b border-slate-100 p-5 dark:border-slate-800"
                   >
                     <p
-                      className={`break-words text-[10px] font-bold uppercase tracking-[0.2em] ${cat.text}`}
+                      className={`break-words text-eyebrow font-bold uppercase ${cat.text}`}
                     >
                       {cat.eyebrow}
                     </p>
@@ -405,7 +405,7 @@ export default async function ReadingHubPage() {
                 className="block border-b border-slate-100 p-5 dark:border-slate-800"
               >
                 <p
-                  className={`break-words text-[10px] font-bold uppercase tracking-[0.2em] ${HISTORY_STYLE.text}`}
+                  className={`break-words text-eyebrow font-bold uppercase ${HISTORY_STYLE.text}`}
                 >
                   {HISTORY_STYLE.eyebrow}
                 </p>

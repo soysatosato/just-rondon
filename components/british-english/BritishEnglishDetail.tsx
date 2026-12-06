@@ -98,7 +98,7 @@ export default function BritishEnglishDetail({
           </ReadingMarkdown>
         )}
 
-        <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+        <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
           <span>
             <ArticleDates content={content} />
           </span>

@@ -140,7 +140,7 @@ export default function BriefEntry({
                 )}
               />
               {kind.label}
-              <span className="font-serif text-[10px] font-semibold uppercase tracking-[0.14em] opacity-55">
+              <span className="font-serif text-eyebrow font-semibold uppercase opacity-55">
                 {kind.eng}
               </span>
             </span>
@@ -197,7 +197,7 @@ export default function BriefEntry({
               "font-bold tracking-tight dark:text-white",
               featured
                 ? "text-xl leading-snug sm:text-2xl md:text-[1.75rem]"
-                : "text-[17px] leading-snug sm:text-lg"
+                : "text-lg leading-snug sm:text-lg"
             )}
           >
             {item.title}

@@ -38,7 +38,7 @@ export default function ConsultAsk({
         className,
       )}
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
         日本語で相談できます・無料
       </p>
       <p className="mt-2 text-base font-semibold text-foreground">

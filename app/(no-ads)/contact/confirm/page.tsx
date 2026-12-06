@@ -75,7 +75,7 @@ export default async function ConfirmPage({
 
   return (
     <SitePageShell>
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+      <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
         {result.kicker}
       </p>
       <h1

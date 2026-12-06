@@ -78,13 +78,13 @@ export default function ThemeIndex({
               id={`theme-${theme.key}`}
               className="flex scroll-mt-24 flex-col rounded-2xl border border-border bg-white p-4 dark:bg-neutral-900/60 sm:p-5"
             >
-              <h3 className="flex items-baseline justify-between gap-2 text-[15px] font-bold leading-snug">
+              <h3 className="flex items-baseline justify-between gap-2 text-base font-bold leading-snug">
                 <span>{theme.label}</span>
                 <span className="shrink-0 text-xs font-medium text-muted-foreground">
                   {theme.items.length}本
                 </span>
               </h3>
-              <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {theme.blurb}
               </p>
 
@@ -101,7 +101,7 @@ export default function ThemeIndex({
 
               {rest.length > 0 && (
                 <details className="group">
-                  <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-[13px] font-semibold text-link hover:underline [&::-webkit-details-marker]:hidden">
+                  <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-link hover:underline [&::-webkit-details-marker]:hidden">
                     <span className="group-open:hidden">
                       ほか{rest.length}本を見る
                     </span>
@@ -117,7 +117,7 @@ export default function ThemeIndex({
 
               {theme.guides.length > 0 && (
                 <div className="mt-auto pt-4">
-                  <p className="flex flex-wrap gap-x-3 border-t border-border pt-1 text-[13px]">
+                  <p className="flex flex-wrap gap-x-3 border-t border-border pt-1 text-sm">
                     {theme.guides.map((g) => (
                       <Link
                         key={g.href}

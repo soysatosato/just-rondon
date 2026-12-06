@@ -95,7 +95,7 @@ export default function SectionHub({
       <header className="mt-6 border-y-2 border-foreground/80 py-5">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               {eyebrow}
             </p>
             <h1 className="mt-1.5 text-3xl font-bold leading-none tracking-tight md:text-5xl">
@@ -132,7 +132,7 @@ export default function SectionHub({
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                      <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
                         {section.eyebrow}
                       </p>
 

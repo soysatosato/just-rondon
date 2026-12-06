@@ -44,7 +44,7 @@ export default function PhotoRail({
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
           {eyebrow && (
-            <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+            <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
               <span className={`h-3 w-0.5 shrink-0 rounded-full ${accentClassName}`} />
               {eyebrow}
             </p>
@@ -139,7 +139,7 @@ function RailCard({ item }: { item: RailItem }) {
         />
       </div>
       {item.engName && (
-        <p className="mt-2.5 truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        <p className="mt-2.5 truncate text-eyebrow font-semibold uppercase text-muted-foreground">
           {item.engName}
         </p>
       )}

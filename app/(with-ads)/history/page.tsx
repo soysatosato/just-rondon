@@ -271,7 +271,7 @@ export default function HistoryHubPage() {
       */}
       <section aria-labelledby="questions" className="mb-14">
         <div className="mb-5 border-b border-foreground/15 pb-4">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
             Start with a question
           </p>
@@ -293,7 +293,7 @@ export default function HistoryHubPage() {
 
       <section aria-labelledby="all-chapters" className="mb-14">
         <div className="mb-6 border-b border-foreground/15 pb-4">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
             Ten chapters
           </p>
@@ -348,7 +348,7 @@ export default function HistoryHubPage() {
 
       <section aria-labelledby="visit" className="mb-14">
         <div className="mb-5 border-b border-foreground/15 pb-4">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
             Go and see it
           </p>

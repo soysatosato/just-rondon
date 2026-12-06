@@ -41,7 +41,7 @@ export default function EraRail() {
           <span className="mt-3 block font-serif text-xs tabular-nums text-white/45">
             {eraRange(era)}
           </span>
-          <span className="mt-1 block text-[13px] font-bold leading-snug text-white">
+          <span className="mt-1 block text-sm font-bold leading-snug text-white">
             {HISTORY_ERA_LABELS[era]}
           </span>
           <span className="mt-1.5 block text-xs font-bold tracking-wide text-amber-300/85">

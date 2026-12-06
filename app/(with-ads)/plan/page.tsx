@@ -108,7 +108,7 @@ export default async function PlanPage() {
       </div>
 
       <header className="mb-8 print:mb-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white print:hidden">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white print:hidden">
           <CalendarRange className="h-3 w-3" aria-hidden />
           Trip Planner
         </span>

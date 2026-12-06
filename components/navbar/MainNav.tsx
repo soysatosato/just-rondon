@@ -287,7 +287,7 @@ export default function Navbar() {
                       <div className="flex gap-8">
                         <div className="w-52 shrink-0 space-y-2">
                           <p
-                            className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${section.accent.text}`}
+                            className={`text-eyebrow font-semibold uppercase ${section.accent.text}`}
                           >
                             {section.eyebrow}
                           </p>

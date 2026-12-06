@@ -57,7 +57,7 @@ export default function RelatedReading({
                 ) : (
                   <span
                     aria-hidden
-                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md bg-muted px-1 text-center text-[13px] font-extrabold leading-tight text-rose-700 dark:text-rose-400"
+                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md bg-muted px-1 text-center text-sm font-extrabold leading-tight text-rose-700 dark:text-rose-400"
                   >
                     {isEnglish ? (
                       item.engTitle
@@ -72,7 +72,7 @@ export default function RelatedReading({
                   >
                     {RELATED_KIND_LABEL[item.kind]}
                   </span>
-                  <span className="mt-0.5 block line-clamp-3 text-[15px] font-semibold leading-snug text-foreground group-hover:underline">
+                  <span className="mt-0.5 block line-clamp-3 text-base font-semibold leading-snug text-foreground group-hover:underline">
                     {isEnglish ? (
                       <>
                         <span className="text-rose-700 dark:text-rose-400">

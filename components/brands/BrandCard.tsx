@@ -19,7 +19,7 @@ import { responsiveImage } from "@/lib/wikimedia-image";
 function ImageFallback({ brand }: { brand: Brand }) {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-gradient-to-br from-slate-100 to-slate-200 px-2 text-center dark:from-slate-800 dark:to-slate-900">
-      <span className="text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
+      <span className="text-eyebrow uppercase text-slate-500 dark:text-slate-400">
         {BRAND_CATEGORY_LABELS[brand.category as BrandCategory] ?? "Brand"}
       </span>
       <span className="text-sm font-semibold leading-snug text-slate-700 dark:text-slate-200">

@@ -34,7 +34,7 @@ export default function HighlightedArtworks({
   return (
     <section className="mx-auto max-w-5xl px-4 py-10">
       <div className="mb-6">
-        <span className="inline-block rounded-full bg-violet-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+        <span className="inline-block rounded-full bg-violet-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Artworks
         </span>
         <h2 className="mt-3 text-2xl font-bold tracking-tight">見どころ作品</h2>

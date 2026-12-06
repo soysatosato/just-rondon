@@ -662,7 +662,7 @@ export default function SurveyForm({
         {/* 6. 診断と送信 ------------------------------------------ */}
         <section className={stepClass(6)}>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               {copy.result.kicker}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">

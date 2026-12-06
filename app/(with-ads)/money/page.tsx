@@ -232,7 +232,7 @@ export default function MoneyHubPage() {
         <Link href="/money/salary-calculator" className="block">
           <Card className="h-full border-success-border bg-success-surface shadow-sm transition hover:border-emerald-500 dark:hover:border-emerald-600">
             <CardContent className="flex h-full flex-col p-5">
-              <span className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+              <span className="text-eyebrow font-semibold uppercase text-emerald-700 dark:text-emerald-400">
                 Take-Home Pay Calculator
               </span>
               <span className="mt-2 text-base font-bold text-foreground">

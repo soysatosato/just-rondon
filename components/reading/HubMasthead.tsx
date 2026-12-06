@@ -86,7 +86,7 @@ export default function HubMasthead({
       <div className="relative">
         <p
           className={clsx(
-            "flex flex-wrap items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.28em]",
+            "flex flex-wrap items-center gap-2.5 text-eyebrow font-bold uppercase",
             accent.eyebrowOnDark,
           )}
         >
@@ -116,7 +116,7 @@ export default function HubMasthead({
           <dl className="mt-9 flex flex-wrap items-end gap-x-10 gap-y-4 border-t border-white/15 pt-5">
             {stats.map((s) => (
               <div key={s.label}>
-                <dt className="text-xs font-bold uppercase tracking-[0.2em] text-white/60">
+                <dt className="text-eyebrow font-bold uppercase text-white/60">
                   {s.label}
                 </dt>
                 <dd className="mt-1 text-2xl font-black leading-none tracking-tight">

@@ -54,7 +54,7 @@ export default function ArticleSection({
         {section.title}
       </h2>
       {section.subtitle && (
-        <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-base leading-relaxed text-muted-foreground">
           {section.subtitle}
         </p>
       )}
@@ -77,7 +77,7 @@ export default function ArticleSection({
           {(section.imageSummary || section.imageCredit) && (
             <figcaption className="space-y-0.5">
               {section.imageSummary && (
-                <p className="text-[13px] leading-relaxed text-muted-foreground">
+                <p className="text-sm leading-relaxed text-muted-foreground">
                   {section.imageSummary}
                 </p>
               )}

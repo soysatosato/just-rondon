@@ -17,7 +17,7 @@ export default function ArtworksIntro({
 
   return (
     <header className="mb-8 space-y-4">
-      <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+      <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
         Collection
       </span>
       <h1 className="text-xl font-extrabold leading-tight tracking-tight md:text-3xl">

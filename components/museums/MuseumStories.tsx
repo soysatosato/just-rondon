@@ -38,7 +38,7 @@ export default function MuseumStories({
           >
             <div className="mb-6">
               <span
-                className={`inline-block rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white ${eyebrow.className}`}
+                className={`inline-block rounded-full px-3 py-1 text-eyebrow font-semibold uppercase text-white ${eyebrow.className}`}
               >
                 {eyebrow.label}
               </span>

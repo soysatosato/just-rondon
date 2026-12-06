@@ -609,7 +609,7 @@ export default function AttractionBrowser({
               return (
                 <section key={meta.slug} className="space-y-4">
                   <div className="border-l-4 border-indigo-500 pl-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+                    <p className="text-eyebrow font-semibold uppercase text-indigo-600 dark:text-indigo-400">
                       {meta.eyebrow}
                     </p>
                     <h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
@@ -769,7 +769,7 @@ function SpotCard({
         <CardContent className="flex flex-1 flex-col gap-1.5 p-3 sm:gap-2 sm:p-4">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <h3 className="line-clamp-2 text-[15px] font-bold leading-snug tracking-tight transition group-hover:text-indigo-600 dark:group-hover:text-indigo-400 sm:text-base">
+              <h3 className="line-clamp-2 text-base font-bold leading-snug tracking-tight transition group-hover:text-indigo-600 dark:group-hover:text-indigo-400 sm:text-base">
                 {a.name}
               </h3>
               {a.engName && (

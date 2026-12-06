@@ -84,7 +84,7 @@ export default function MuseumHero({
 
         <div className="absolute inset-x-0 bottom-0 p-5 md:p-8">
           {museum.engName && (
-            <p className="text-xs uppercase tracking-[0.2em] text-white/80 md:text-sm">
+            <p className="text-eyebrow uppercase text-white/80">
               {museum.engName}
             </p>
           )}

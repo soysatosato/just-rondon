@@ -80,7 +80,7 @@ export default function ModernBritainCard({ item }: { item: Content }) {
           {formatDate(publishedDateOf(item))}
         </p>
 
-        <h3 className="mt-1.5 line-clamp-4 text-[15px] font-bold leading-snug tracking-tight text-foreground">
+        <h3 className="mt-1.5 line-clamp-4 text-base font-bold leading-snug tracking-tight text-foreground">
           {item.title}
         </h3>
 

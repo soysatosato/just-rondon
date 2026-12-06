@@ -17,7 +17,7 @@ export default function WalkStrip() {
   return (
     <div className="overflow-hidden rounded-2xl bg-slate-950 text-white">
       <div className="px-5 py-7 sm:px-8 sm:py-9">
-        <p className="flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.24em] text-amber-300">
+        <p className="flex items-center gap-2.5 text-eyebrow font-bold uppercase text-amber-300">
           <span className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500" />
           Walk the timeline
         </p>
@@ -63,14 +63,14 @@ export default function WalkStrip() {
               </div>
 
               <div className="p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/45">
+                <p className="text-eyebrow font-bold uppercase text-white/45">
                   {stop.station}
                 </p>
 
-                <p className="mt-1.5 text-[15px] font-bold leading-snug">
+                <p className="mt-1.5 text-base font-bold leading-snug">
                   {stop.place}
                 </p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-wide text-white/35">
+                <p className="mt-0.5 text-eyebrow uppercase text-white/35">
                   {stop.engPlace}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-white/65">

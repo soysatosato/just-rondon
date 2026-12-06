@@ -61,7 +61,7 @@ export default async function DashboardPage() {
         {/* ヘッダー。答える入口を見出しの隣に置き、最初の画面から外さない。 */}
         <header className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-center lg:gap-12">
           <div className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               ロンドンの飲食店 実態調査
             </p>
             <h1 className="text-3xl font-bold leading-tight tracking-tight md:text-[2.5rem] md:leading-[1.15] lg:text-[2.25rem]">
@@ -211,7 +211,7 @@ export default async function DashboardPage() {
             href="/jobs/service-charges/case-story"
             className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               実例・裁判記録
             </p>
             <p className="mt-1.5 font-semibold text-foreground">
@@ -227,7 +227,7 @@ export default async function DashboardPage() {
             href="/jobs/service-charges/case-story/check-your-service-charge"
             className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               計算する
             </p>
             <p className="mt-1.5 font-semibold text-foreground">
@@ -242,7 +242,7 @@ export default async function DashboardPage() {
             href="/jobs/minimum-wage"
             className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               給与明細の見方
             </p>
             <p className="mt-1.5 font-semibold text-foreground">
@@ -257,7 +257,7 @@ export default async function DashboardPage() {
             href="/jobs/employment-contract"
             className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               労働契約の基本
             </p>
             <p className="mt-1.5 font-semibold text-foreground">

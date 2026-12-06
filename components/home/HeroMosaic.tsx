@@ -110,7 +110,7 @@ function Tile({
       >
         {/* 英語名は主役のタイルだけ。小さいタイルの9pxでは、写真によって読めなかった。 */}
         {isLead && item.engName && (
-          <p className="truncate text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90">
+          <p className="truncate text-eyebrow font-semibold uppercase text-white/90">
             {item.engName}
           </p>
         )}

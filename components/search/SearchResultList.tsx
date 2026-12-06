@@ -43,7 +43,7 @@ export default function SearchResultList({
                 {result.s}
               </span>
             )}
-            <span className="block text-[15px] font-semibold leading-snug">
+            <span className="block text-base font-semibold leading-snug">
               {result.t}
             </span>
             {result.d && (

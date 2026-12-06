@@ -399,7 +399,7 @@ export default function MuseumBrowser({
           {sections.map(({ meta, items }) => (
             <section key={meta.slug} className="space-y-4">
               <div className="border-l-4 border-indigo-500 pl-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-400">
+                <p className="text-eyebrow font-semibold uppercase text-indigo-600 dark:text-indigo-400">
                   {meta.eyebrow}
                 </p>
                 <h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">

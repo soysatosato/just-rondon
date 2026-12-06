@@ -52,7 +52,7 @@ export default async function ChangesHubPage() {
 
       <header className="mb-10">
         <div className="h-[3px] bg-foreground" />
-        <p className="border-b border-foreground/20 py-2 font-serif text-[10px] font-semibold uppercase tracking-[0.28em] text-muted-foreground sm:text-[11px]">
+        <p className="border-b border-foreground/20 py-2 font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           What Changed in London
         </p>
         <h1 className="pt-6 text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl dark:text-white">
@@ -67,7 +67,7 @@ export default async function ChangesHubPage() {
 
       {latest && (
         <section className="mb-12">
-          <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
             Latest Issue
           </p>
           <Link
@@ -94,7 +94,7 @@ export default async function ChangesHubPage() {
       {upcoming.length > 0 && (
         <section className="mb-12" id="schedule">
           <div className="mb-2 border-t-2 border-foreground pt-3">
-            <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+            <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
               Coming Up
             </p>
             <h2 className="mt-1.5 text-lg font-bold tracking-tight sm:text-xl dark:text-white">

@@ -75,12 +75,12 @@ export default function AreaCard({ item }: { item: Content }) {
 
       <div className="flex min-w-0 flex-1 flex-col px-5 pb-5 pt-4">
         {item.engTitle && (
-          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-muted-foreground">
             {item.engTitle}
           </p>
         )}
 
-        <h3 className="mt-1.5 line-clamp-4 text-[15px] font-bold leading-snug tracking-tight text-foreground">
+        <h3 className="mt-1.5 line-clamp-4 text-base font-bold leading-snug tracking-tight text-foreground">
           {item.title}
         </h3>
 

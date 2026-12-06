@@ -170,7 +170,7 @@ export default function ItineraryGuide() {
           aria-hidden
         />
         <span className="min-w-0 flex-1">
-          <span className="block text-[10px] font-bold uppercase tracking-[0.15em] text-indigo-600 dark:text-indigo-400">
+          <span className="block text-eyebrow font-bold uppercase text-indigo-600 dark:text-indigo-400">
             Trip Planner
           </span>
           <span className="mt-0.5 block text-sm font-bold leading-snug decoration-1 underline-offset-2 group-hover:underline">

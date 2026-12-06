@@ -45,16 +45,16 @@ export default function QuestionCards({
                 )}
               </div>
 
-              <p className="mt-2 text-[15px] font-bold leading-snug tracking-tight transition-colors group-hover:text-amber-700 dark:group-hover:text-amber-400">
+              <p className="mt-2 text-base font-bold leading-snug tracking-tight transition-colors group-hover:text-amber-700 dark:group-hover:text-amber-400">
                 {q.question}
               </p>
             </div>
 
             <div className="border-t border-amber-100 bg-warning-surface px-4 py-3 dark:border-amber-950/60 sm:px-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-400">
+              <p className="text-eyebrow font-bold uppercase text-amber-700 dark:text-amber-400">
                 Answer
               </p>
-              <p className="mt-1 text-[13px] font-medium leading-relaxed text-warning-foreground">
+              <p className="mt-1 text-sm font-medium leading-relaxed text-warning-foreground">
                 {q.answer}
               </p>
             </div>

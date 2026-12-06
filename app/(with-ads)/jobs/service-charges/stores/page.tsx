@@ -85,7 +85,7 @@ export default async function StoresPage() {
         <Breadcrumbs path="/jobs/service-charges/stores" className="mb-6" />
 
         <header className="max-w-2xl space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
             ロンドンの飲食店 実態調査
           </p>
           <h1 className="text-3xl font-bold leading-tight tracking-tight md:text-[2.5rem] md:leading-[1.15]">
@@ -207,7 +207,7 @@ export default async function StoresPage() {
             href="/jobs/service-charges"
             className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               制度を知る
             </p>
             <p className="mt-1.5 font-semibold text-foreground">
@@ -222,7 +222,7 @@ export default async function StoresPage() {
             href="/jobs/service-charges/case-story"
             className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
               実例・裁判記録
             </p>
             <p className="mt-1.5 font-semibold text-foreground">

@@ -97,7 +97,7 @@ export default async function InstagramLinksPage() {
                         decoding="async"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-rose-50 p-1 text-center text-[10px] font-bold leading-tight text-rose-600 dark:bg-rose-950 dark:text-rose-300">
+                      <div className="flex h-full w-full items-center justify-center bg-rose-50 p-1 text-center text-xs font-bold leading-tight text-rose-600 dark:bg-rose-950 dark:text-rose-300">
                         {engTitle ?? "English"}
                       </div>
                     )}

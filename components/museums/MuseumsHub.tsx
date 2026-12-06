@@ -118,7 +118,7 @@ export default function MuseumsHub({
     <div data-page-main className="mx-auto max-w-6xl sm:px-4 pt-4 pb-8 space-y-14 md:pb-10">
       {/* Hero */}
       <section className="space-y-5">
-        <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+        <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Museums &amp; Galleries
         </span>
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
@@ -173,7 +173,7 @@ export default function MuseumsHub({
       {/* テーマ別の入口 */}
       <section className="space-y-5">
         <div>
-          <span className="inline-block rounded-full bg-sky-700 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-sky-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Browse
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight">
@@ -189,7 +189,7 @@ export default function MuseumsHub({
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 space-y-1">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                    <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
                       {eyebrow}
                     </p>
                     <h3 className="font-bold tracking-tight transition group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
@@ -211,7 +211,7 @@ export default function MuseumsHub({
         <section className="space-y-5">
           <div className="flex items-baseline justify-between gap-4">
             <div>
-              <span className="inline-block rounded-full bg-emerald-700 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+              <span className="inline-block rounded-full bg-emerald-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
                 Highlights
               </span>
               <h2 className="mt-3 text-2xl font-bold tracking-tight">
@@ -268,7 +268,7 @@ export default function MuseumsHub({
       {/* 実用Tips */}
       <section className="space-y-5">
         <div>
-          <span className="inline-block rounded-full bg-amber-700 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-amber-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Before You Go
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight">
@@ -296,7 +296,7 @@ export default function MuseumsHub({
       {/* 一日の組み立て方 */}
       <section className="space-y-5">
         <div>
-          <span className="inline-block rounded-full bg-rose-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-rose-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Itinerary
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight">
@@ -351,7 +351,7 @@ export default function MuseumsHub({
       {/* 見方のヒント */}
       <section className="space-y-5">
         <div>
-          <span className="inline-block rounded-full bg-violet-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-violet-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             How to Look
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight">
@@ -399,7 +399,7 @@ export default function MuseumsHub({
       {/* FAQ */}
       <section className="space-y-5">
         <div>
-          <span className="inline-block rounded-full bg-slate-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-slate-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             FAQ
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight">よくある質問</h2>

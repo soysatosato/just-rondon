@@ -34,7 +34,7 @@ export default function BriefSectionNav({
       {/* 狭い画面では横スクロールさせ、折り返して2段になるのを避ける。 */}
       <ul className="flex snap-x items-stretch overflow-x-auto px-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <li className="hidden shrink-0 items-center pr-5 sm:flex">
-          <span className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          <span className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
             Contents
           </span>
         </li>

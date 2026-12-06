@@ -138,7 +138,7 @@ export default function ServiceChargeGuidePage() {
 
       {/* Title */}
       <header className="mx-auto max-w-[46rem] space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
           英国で働く人のためのガイド
         </p>
         <h1 className="text-3xl font-bold leading-tight tracking-tight md:text-[2.75rem] md:leading-[1.15]">
@@ -164,7 +164,7 @@ export default function ServiceChargeGuidePage() {
       <div className="mt-10 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
         {/* 目次（デスクトップでは追従、モバイルでは本文の前に置く） */}
         <nav aria-label="目次" className="lg:sticky lg:top-24 lg:self-start">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
             目次
           </p>
           <ol className="mt-3 space-y-1 border-l border-border">
@@ -232,7 +232,7 @@ export default function ServiceChargeGuidePage() {
                   href="/jobs/service-charges/stores"
                   className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
                     実態調査データ
                   </p>
                   <p className="mt-1.5 font-semibold text-foreground">
@@ -247,7 +247,7 @@ export default function ServiceChargeGuidePage() {
                   href="/jobs/service-charges/case-story"
                   className="group block rounded-xl border border-border p-5 transition hover:border-foreground/40 hover:bg-muted/40"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
                     実例・裁判記録
                   </p>
                   <p className="mt-1.5 font-semibold text-foreground">

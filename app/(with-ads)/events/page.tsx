@@ -138,7 +138,7 @@ export default async function EventsPage() {
           href={`/events/week/${upcoming.slug}`}
           className="group mb-5 flex items-center gap-3 border-b border-border pb-3 transition-colors hover:border-foreground/40"
         >
-          <span className="shrink-0 font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          <span className="shrink-0 font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
             Next Issue
           </span>
           <span className="min-w-0 flex-1 text-xs font-bold leading-snug tabular-nums dark:text-neutral-200">
@@ -159,7 +159,7 @@ export default async function EventsPage() {
        */}
       {seasonFeatures.length > 0 && (
         <div className="mb-5 flex items-baseline gap-3 border-b border-border pb-3">
-          <span className="shrink-0 font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          <span className="shrink-0 font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
             Season
           </span>
           <ul className="flex min-w-0 flex-1 flex-wrap gap-x-4 gap-y-1">
@@ -188,7 +188,7 @@ export default async function EventsPage() {
        */}
       {changeIssue && (
         <section className="mb-12 border-t-2 border-foreground pt-4">
-          <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
             This Month
           </p>
           <Link href={`/changes/${changeIssue.slug}`} className="group mt-2 block">
@@ -211,7 +211,7 @@ export default async function EventsPage() {
        * 塗った箱にしない。囲うと、号より後に置いた補足のほうが強く見える。
        */}
       <section className="border-t-2 border-foreground pt-4">
-        <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           The Year Ahead
         </p>
         <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">

@@ -118,7 +118,7 @@ export default function SalaryCalculatorPage() {
       <Breadcrumbs path={MONEY_BASE} current={PAGE_NAME} />
 
       <header className="mt-6 max-w-3xl space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
+        <p className="text-eyebrow font-semibold uppercase text-emerald-700 dark:text-emerald-400">
           UK Take-Home Pay Calculator · {year.label}
         </p>
         <h1 className="text-3xl font-bold leading-tight tracking-tight md:text-5xl">

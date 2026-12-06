@@ -61,7 +61,7 @@ export default function BriefMasthead({
       <div className="h-[3px] bg-foreground" />
 
       <div className="flex items-baseline justify-between gap-4 border-b border-foreground/20 py-2">
-        <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.28em] text-muted-foreground sm:text-[11px]">
+        <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           This Week in London
         </p>
         {designation && (
@@ -86,7 +86,7 @@ export default function BriefMasthead({
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
           <span
             className={cn(
-              "inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em]",
+              "inline-flex items-center gap-2 text-eyebrow font-bold uppercase",
               freshness.isPast
                 ? "text-muted-foreground"
                 : "text-sky-700 dark:text-sky-400"
@@ -110,7 +110,7 @@ export default function BriefMasthead({
         </p>
 
         {/* リード。この号を読むかどうかは、ここ数行で決まる。 */}
-        <p className="mt-6 text-[17px] font-semibold leading-[1.9] sm:text-lg dark:text-neutral-100">
+        <p className="mt-6 text-lg font-semibold leading-[1.9] sm:text-lg dark:text-neutral-100">
           {headline}
         </p>
 

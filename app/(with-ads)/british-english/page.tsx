@@ -130,7 +130,7 @@ export default async function BritishEnglishHubPage() {
         className="group mb-14 flex flex-col gap-3 rounded-2xl border border-danger-border bg-danger-surface p-5 transition hover:border-danger-border hover:bg-danger-surface sm:flex-row sm:items-center sm:gap-6 sm:p-6"
       >
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-rose-700 dark:text-rose-400">
+          <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-rose-700 dark:text-rose-400">
             <span className="h-3 w-0.5 shrink-0 rounded-full bg-rose-500" />
             Phrasebook
           </p>

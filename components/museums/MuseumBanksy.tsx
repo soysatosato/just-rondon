@@ -65,7 +65,7 @@ export default function MuseumBanksy() {
     <div data-page-main className="mx-auto max-w-6xl sm:px-4 pt-4 pb-8 space-y-14 md:pb-10">
       {/* Hero */}
       <section className="space-y-5">
-        <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+        <span className="inline-block rounded-full bg-indigo-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Street Art
         </span>
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
@@ -121,7 +121,7 @@ export default function MuseumBanksy() {
       {/* バンクシーとは */}
       <section className="space-y-5">
         <div>
-          <span className="inline-block rounded-full bg-rose-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-rose-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Who Is Banksy
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight">
@@ -207,7 +207,7 @@ export default function MuseumBanksy() {
       {/* 地図 */}
       <section className="space-y-5">
         <div>
-          <span className="inline-block rounded-full bg-sky-700 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-sky-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Map
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight">
@@ -232,7 +232,7 @@ export default function MuseumBanksy() {
         return (
           <section key={area.key} className="space-y-5">
             <div>
-              <span className="inline-block rounded-full bg-emerald-700 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+              <span className="inline-block rounded-full bg-emerald-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
                 {area.name}
               </span>
               <h2 className="mt-3 text-2xl font-bold tracking-tight">
@@ -328,7 +328,7 @@ export default function MuseumBanksy() {
       {/* 見に行く前に */}
       <section className="space-y-5">
         <div>
-          <span className="inline-block rounded-full bg-amber-700 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-amber-700 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Before You Go
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight">
@@ -370,7 +370,7 @@ export default function MuseumBanksy() {
       {/* 消えていく作品について */}
       <section className="space-y-5">
         <div>
-          <span className="inline-block rounded-full bg-violet-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-violet-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Why They Disappear
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight">
@@ -408,7 +408,7 @@ export default function MuseumBanksy() {
       {/* FAQ */}
       <section className="space-y-5">
         <div>
-          <span className="inline-block rounded-full bg-slate-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-slate-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             FAQ
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight">よくある質問</h2>

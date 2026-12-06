@@ -28,7 +28,7 @@ export function ArchiveHeading({
   return (
     <div className="mb-5 flex items-end justify-between gap-4 border-b border-foreground/15 pb-4">
       <div>
-        <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="flex items-center gap-2 text-eyebrow font-bold uppercase text-muted-foreground">
           <span
             className={clsx(
               "h-3 w-0.5 shrink-0 rounded-full",

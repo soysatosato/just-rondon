@@ -84,7 +84,7 @@ export default function BritishEnglishTraits() {
   return (
     <section>
       <div className="mb-5">
-        <span className="inline-block rounded-full bg-red-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+        <span className="inline-block rounded-full bg-red-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
           Basics
         </span>
         <h2 className="mt-3 text-xl font-bold tracking-tight sm:text-2xl">
@@ -111,7 +111,7 @@ export default function BritishEnglishTraits() {
                   <Icon className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <p className="text-eyebrow font-semibold uppercase text-muted-foreground">
                     {trait.label}
                   </p>
                   <h3 className="text-base font-bold leading-snug sm:text-lg">

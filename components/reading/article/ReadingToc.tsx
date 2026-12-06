@@ -37,7 +37,7 @@ export default function ReadingToc({
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="group flex gap-3 rounded-md py-1.5 text-[15px] leading-snug text-body transition-colors hover:text-foreground"
+              className="group flex gap-3 rounded-md py-1.5 text-base leading-snug text-body transition-colors hover:text-foreground"
             >
               <span
                 aria-hidden

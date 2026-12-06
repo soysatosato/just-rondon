@@ -26,7 +26,7 @@ export default function ChangeIssueList({
   return (
     <section className="mb-12">
       <div className="mb-4 border-t-2 border-foreground pt-3">
-        <p className="font-serif text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="font-serif text-eyebrow font-semibold uppercase text-muted-foreground">
           {eng}
         </p>
         <h2 className="mt-1.5 text-lg font-bold tracking-tight sm:text-xl dark:text-white">

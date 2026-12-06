@@ -73,7 +73,7 @@ export default function PriceRow({
   return (
     <li className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-3.5">
       <div className="min-w-0">
-        <p className="text-[15px] font-bold leading-snug dark:text-white">
+        <p className="text-base font-bold leading-snug dark:text-white">
           {item.href ? (
             <Link
               href={item.href}
@@ -126,7 +126,7 @@ export default function PriceRow({
       </div>
 
       <div className="text-right">
-        <p className="whitespace-nowrap text-[15px] font-bold tabular-nums dark:text-white">
+        <p className="whitespace-nowrap text-base font-bold tabular-nums dark:text-white">
           {formatGbp(price, item.from)}
           {per && price !== 0 && (
             <span className="ml-0.5 text-xs font-semibold text-muted-foreground">{per}</span>

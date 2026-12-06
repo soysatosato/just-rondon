@@ -46,7 +46,7 @@ export default function BritishEnglishScenesPage() {
           className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full bg-rose-400/20 blur-3xl dark:bg-rose-500/10"
         />
         <div className="relative">
-          <span className="inline-block rounded-full bg-red-600 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-block rounded-full bg-red-600 px-3 py-1 text-eyebrow font-semibold uppercase text-white">
             Phrasebook
           </span>
           <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">

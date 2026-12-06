@@ -35,7 +35,7 @@ export default function SiteLinks({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="group flex items-center gap-3 py-3 text-[15px]"
+              className="group flex items-center gap-3 py-3 text-base"
             >
               <span className="w-[6.5em] shrink-0 text-xs font-bold text-muted-foreground">
                 {READING_LINK_KIND_LABEL[link.kind]}
