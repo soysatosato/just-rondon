@@ -7,14 +7,17 @@ import { sendAdminMail } from "@/utils/mail";
  * 公式カレンダーから読む。
  *
  * 設計メモ:
- * 1. 公式ページはその月の全日程を HTML の表で載せている(月初には1か月分が
- *    出そろう)。API は無いので表を解析する。週次ダイジェストで手で調べる
- *    より新しく、号が月〜日で区切られる問題も起きない。
+ * 1. 公式ページはその月の全日程を HTML の表で載せている。ふつうは月初までに
+ *    1か月分が出そろうが、2026年12月は8日になっても11月分までだった。
+ *    API は無いので表を解析する。週次ダイジェストで手で調べるより新しく、
+ *    号が月〜日で区切られる問題も起きない。
  * 2. 表は手で編集されたもので、「1<sup>st</sup> Oct」のように序数が
  *    タグで割れている。列の位置は見出し行から決め、並べ替えに耐えるようにする。
  * 3. 表に載っていない日は「その日は何も無い」。日曜は行そのものが無い週が
  *    ある。ただし表の月より先の日は「まだ発表されていない」で、意味が違う。
  *    この2つを取り違えると、未発表の日を「なし」と断言してしまう。
+ *    7日すべてが未発表でも表は出し、理由と直近の月の型を添える
+ *    (fetchGuardSchedule の注記)。
  * 4. 解析に失敗したら表は出さない。古い表や読み違えた表を出すくらいなら、
  *    公式へのリンクだけのほうがよい。表の書き方が変わると黙って失敗するので、
  *    本番では運営者にメールを送る(1日1通まで)。
@@ -79,12 +82,30 @@ export type GuardDay = {
   entries: GuardEntry[];
 };
 
+/**
+ * 公式表に載っている最後の月に、交代式があった曜日と時刻。
+ *
+ * 未発表の日に「参考」として添えるためのもので、予定ではない。翌月も同じ
+ * とは限らないので、画面では必ず「◯月の公式カレンダーでは」と月を添える。
+ */
+export type GuardRecentPattern = {
+  /** 型を取った月 ("YYYY-MM")。 */
+  month: string;
+  /** 交代式があった曜日。["月", "水", "金"] のように日曜始まりで並べる。 */
+  weekdays: string[];
+  /** 開始時刻。その月の中で1つにそろっていれば "11:00"、ばらつけば null。 */
+  time: string | null;
+};
+
 export type GuardScheduleResult =
   | {
       ok: true;
       days: GuardDay[];
       /** 公式ページを取得した時刻(ISO)。ページに「◯時点」として必ず出す。 */
       checkedAt: string;
+      /** 公式表に載っている最後の月 ("YYYY-MM")。未発表の日に「◯月分まで」と出す。 */
+      publishedThrough: string;
+      recentPattern: GuardRecentPattern | null;
     }
   | { ok: false };
 
@@ -130,10 +151,14 @@ function toIso(y: number, m: number, d: number): string | null {
   return date.toISOString().slice(0, 10);
 }
 
-function dayLabel(iso: string): string {
+function weekdayOf(iso: string): number {
   const [y, m, d] = iso.split("-").map(Number);
-  const weekday = new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay();
-  return `${m}月${d}日(${WEEKDAY_JA[weekday]})`;
+  return new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay();
+}
+
+function dayLabel(iso: string): string {
+  const [, m, d] = iso.split("-").map(Number);
+  return `${m}月${d}日(${WEEKDAY_JA[weekdayOf(iso)]})`;
 }
 
 /* ------------------------------------------------------------------ *
@@ -362,6 +387,44 @@ export function buildGuardWindow(
   });
 }
 
+/** 公式表に載っている最後の月 ("YYYY-MM")。"YYYY-MM" は文字列の順で並ぶ。 */
+function latestMonth(schedule: ParsedSchedule): string {
+  return [...schedule.months].sort().at(-1)!;
+}
+
+/**
+ * 最後の月に交代式があった曜日と時刻を拾う。
+ *
+ * 1回しか無かった曜日は数えない。振替や式典で一度だけずれた日を
+ * 「その曜日にもある」と読ませないため。
+ */
+export function recentGuardPattern(
+  schedule: ParsedSchedule,
+): GuardRecentPattern | null {
+  const month = latestMonth(schedule);
+  const changes = schedule.rows.filter(
+    (row) => row.kind === "change" && row.date.startsWith(month),
+  );
+
+  const counts = new Map<number, number>();
+  for (const row of changes) {
+    const weekday = weekdayOf(row.date);
+    counts.set(weekday, (counts.get(weekday) ?? 0) + 1);
+  }
+  const weekdays = [...counts]
+    .filter(([, count]) => count >= 2)
+    .map(([weekday]) => weekday)
+    .sort((a, b) => a - b);
+  if (weekdays.length === 0) return null;
+
+  const times = new Set(changes.map((row) => row.time));
+  return {
+    month,
+    weekdays: weekdays.map((weekday) => WEEKDAY_JA[weekday]),
+    time: times.size === 1 ? changes[0].time : null,
+  };
+}
+
 /* ------------------------------------------------------------------ *
  * 取得
  * ------------------------------------------------------------------ */
@@ -458,11 +521,12 @@ export async function fetchGuardSchedule(): Promise<GuardScheduleResult> {
     return { ok: false };
   }
 
-  const days = buildGuardWindow(schedule, londonToday());
-
   // 月が替わったのに公式が表を更新していないと、7日すべてが未発表になる。
-  // 表の体をなさないので出さない。待てば公式が更新するので知らせもしない。
-  if (days.every((day) => day.status === "unpublished")) return { ok: false };
+  // それでも表は出す。リンクだけに差し替えると、タイトルで予定表を約束した
+  // ページから予定表が消え、読者には「読めない」としか見えない(2026-12 に
+  // 公式の12月分が遅れ、問い合わせが来た)。表の上で「公式は◯月分まで」と
+  // 理由を書き、直近の月の型を参考として添える。
+  const days = buildGuardWindow(schedule, londonToday());
 
   // 取得時刻は応答の Date ヘッダーから取る。fetch の結果はキャッシュから
   // 返ることがあり、そのとき「いま」を書くと実際より新しい時刻を名乗ってしまう。
@@ -472,7 +536,13 @@ export async function fetchGuardSchedule(): Promise<GuardScheduleResult> {
       ? new Date(served).toISOString()
       : new Date().toISOString();
 
-  return { ok: true, days, checkedAt };
+  return {
+    ok: true,
+    days,
+    checkedAt,
+    publishedThrough: latestMonth(schedule),
+    recentPattern: recentGuardPattern(schedule),
+  };
 }
 
 /** 「10/4(日) 9:12」。ロンドン時間の確認時刻を出すのに使う。 */

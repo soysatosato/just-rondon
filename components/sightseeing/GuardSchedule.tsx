@@ -4,6 +4,7 @@ import {
   formatCheckedAt,
   type GuardDay,
   type GuardEntry,
+  type GuardRecentPattern,
   type GuardScheduleResult,
 } from "@/lib/guard/schedule";
 
@@ -11,7 +12,8 @@ import {
  * 衛兵交代式ページの冒頭に出す「今日から7日間の実施予定」。
  *
  * 公式カレンダーが読めなかったときは表を出さず、公式へのリンクだけを
- * 出す(理由は lib/guard/schedule.ts)。確認した時刻は必ず添える——
+ * 出す(理由は lib/guard/schedule.ts)。読めたが公式がまだその月を載せて
+ * いないときは、表を出したまま「未発表」と理由を書く。確認した時刻は必ず添える——
  * 予定は当日に覆ることがあり、いつ時点の情報か分からない表は誤情報になる。
  */
 
@@ -31,23 +33,54 @@ function OfficialLink({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** "2026-11" や "2026-11-30" → "11月" */
+function monthLabel(isoDateOrMonth: string): string {
+  return `${Number(isoDateOrMonth.slice(5, 7))}月`;
+}
+
 /**
  * 表の上に置く1行のまとめ。読者の問いは「どの日に行けば見られるか」なので、
  * 表を目で追わなくても答えが分かるようにする。
+ *
+ * 未発表の日があるときは、どこから先が未発表かも書く。書かないと、
+ * 「未発表」が並ぶ表がこのサイトの不具合に見える。
  */
-function Summary({ days }: { days: GuardDay[] }) {
+function Summary({
+  days,
+  publishedThrough,
+}: {
+  days: GuardDay[];
+  publishedThrough: string;
+}) {
+  const firstUnpublished = days.find((day) => day.status === "unpublished");
+
+  if (firstUnpublished && days.every((day) => day.status === "unpublished")) {
+    return (
+      <p className="mt-2 text-sm leading-relaxed">
+        公式カレンダーは{monthLabel(publishedThrough)}分までの公開で、
+        <span className="font-semibold">
+          {monthLabel(firstUnpublished.date)}分はまだ載っていません
+        </span>
+        。この7日間の実施日は未発表です。
+      </p>
+    );
+  }
+
+  const laterNote = firstUnpublished
+    ? `${firstUnpublished.label}以降は、公式カレンダーにまだ載っていません。`
+    : "";
+
   const changes = days.flatMap((day) =>
     day.entries
       .filter((entry) => entry.kind === "change")
       .map((entry) => ({ label: day.label, time: entry.time })),
   );
-  const hasUnpublished = days.some((day) => day.status === "unpublished");
 
   if (changes.length === 0) {
     return (
       <p className="mt-2 text-sm leading-relaxed">
-        {hasUnpublished
-          ? "公式に発表されている範囲では、この7日間に交代式の予定はありません。"
+        {firstUnpublished
+          ? `公式に発表されている範囲では、交代式の予定はありません。${laterNote}`
           : "この7日間に交代式の予定はありません。"}
       </p>
     );
@@ -65,6 +98,28 @@ function Summary({ days }: { days: GuardDay[] }) {
           .join("、")}
       </span>
       {sameTime ? `。いずれも${sameTime}開始です。` : "です。"}
+      {laterNote}
+    </p>
+  );
+}
+
+/**
+ * 未発表の日に添える、直近の月の型。予定ではないので「参考」と月を必ず添え、
+ * 日ごとの行には書かない(行に書くと、その日に実施があると読めてしまう)。
+ */
+function PatternNote({
+  pattern,
+  unpublishedMonth,
+}: {
+  pattern: GuardRecentPattern;
+  unpublishedMonth: string;
+}) {
+  return (
+    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+      参考: {monthLabel(pattern.month)}の公式カレンダーでは、交代式は
+      {pattern.weekdays.join("・")}
+      {pattern.time ? `の${pattern.time}` : ""}でした。
+      {monthLabel(unpublishedMonth)}も同じとは限りません。
     </p>
   );
 }
@@ -111,15 +166,9 @@ function MainEntry({ entry }: { entry: GuardEntry }) {
 }
 
 function DayCell({ day }: { day: GuardDay }) {
+  // 理由は表の上のまとめに書く。7行すべてに同じ説明を繰り返すと読みにくい。
   if (day.status === "unpublished") {
-    return (
-      <div>
-        <span className="text-muted-foreground">未発表</span>
-        <span className="block text-xs text-muted-foreground">
-          公式カレンダーにまだ載っていません
-        </span>
-      </div>
-    );
+    return <span className="text-muted-foreground">未発表</span>;
   }
 
   const main = day.entries.filter(
@@ -167,7 +216,8 @@ export default function GuardSchedule({
     );
   }
 
-  const { days, checkedAt } = result;
+  const { days, checkedAt, publishedThrough, recentPattern } = result;
+  const firstUnpublished = days.find((day) => day.status === "unpublished");
 
   return (
     <section
@@ -182,7 +232,13 @@ export default function GuardSchedule({
         今日から7日間の実施予定
       </h2>
 
-      <Summary days={days} />
+      <Summary days={days} publishedThrough={publishedThrough} />
+      {firstUnpublished && recentPattern && (
+        <PatternNote
+          pattern={recentPattern}
+          unpublishedMonth={firstUnpublished.date}
+        />
+      )}
 
       <table className="mt-3 w-full text-sm">
         <thead className="sr-only">
