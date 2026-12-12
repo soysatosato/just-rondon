@@ -10,6 +10,7 @@ Project-specific instructions for Claude Code when working in this repository.
 
 ## Commit
 
+- セッションの最初に、作業を始める前に必ず `git pull` で main を最新にする。
 - 作業用ブランチは切らず、mainブランチで直接作業・commitしてよい。
 - タスクが完了したら、都度ユーザーに確認を取らずgit commitまで行ってよい。
 - commit messageは英語で記載。
