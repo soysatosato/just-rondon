@@ -10,6 +10,7 @@ Project-specific instructions for Claude Code when working in this repository.
 
 ## Commit
 
+- 作業用ブランチは切らず、mainブランチで直接作業・commitしてよい。
 - タスクが完了したら、都度ユーザーに確認を取らずgit commitまで行ってよい。
 - commit messageは英語で記載。
 - git push は対象外。明示的に頼まれた時のみ行う。
