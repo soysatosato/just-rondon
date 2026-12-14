@@ -95,7 +95,7 @@ export type ChristmasMarket = {
  * 発表の無いマーケットを「未発表」と書くときの、確かめた日。
  * 全マーケットの公式サイトを見直したら、ここを直す。
  */
-export const LAST_CHECKED = "2026-11-30";
+export const LAST_CHECKED = "2026-12-14";
 
 /** 地図リンク。住所の表記をそのまま検索語にする。 */
 function map(label: string): string {
@@ -148,7 +148,7 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://www.coventgarden.london/experience/christmas-in-covent-garden",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
   },
@@ -256,7 +256,7 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://www.londonbridgecity.co.uk/events/2026/november/winter-by-the-river-2026",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
   },
@@ -295,7 +295,7 @@ export const christmasMarkets: ChristmasMarket[] = [
     editions: [
       // ツリーはウェストミンスター区の催しで、点灯の日と立っている期間は区の案内に、
       // ツリーの下のキャロルの予定はロンドン市(広場を管理する)の案内に出る。
-      // 広場のマーケットは、2026-11-30 の時点でどちらの案内にも載っていない。
+      // 広場のマーケットは、2026-12-14 の時点でもどちらの案内にも載っていない。
       {
         year: 2026,
         start: "2026-12-03",
@@ -316,7 +316,7 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/trafalgar-square/christmas/carol-singing-trafalgar-square",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
   },
@@ -353,15 +353,20 @@ export const christmasMarkets: ChristmasMarket[] = [
         end: "2027-01-03",
         hours: "10:00〜22:00(11月26日までの平日は12:00から)",
         christmasDay: "closed",
+        closedDates: ["2026-12-16"],
+        // 料金は 12-14 の公式ページに出ていなかった。£10〜は 11-30 に確かめたもの。
         price: "リンクは£10〜",
-        notes: ["12月24日は18:00まで(最後の回は17:15)、12月26日と1月1日は12:00から。"],
+        notes: [
+          "12月16日(水)は会場ごと休み。",
+          "12月24日は18:00まで(最後の回は17:15)、12月26日と1月1日は12:00から。",
+        ],
         sources: [
           {
             label: "Skate Leicester Square",
             url: "https://www.skateleicestersquare.co.uk/",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
   },
@@ -417,7 +422,7 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://hydeparkwinterwonderland.com/",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
   },
@@ -487,7 +492,7 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://batterseapowerstation.co.uk/events/curated-makers-christmas-market/",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
   },
@@ -521,16 +526,23 @@ export const christmasMarkets: ChristmasMarket[] = [
       { spot: "harry-potter-shop-platform-934", relation: "nearby" },
     ],
     editions: [
-      // 公式サイトは WebFetch が403。検索エンジン経由の写しで確かめた(2026-11-03)。
-      // 12月25日の営業は書かれていないので christmasDay は省く。
+      // 11-03 は公式サイトが WebFetch に403で、検索エンジン経由の写しで確かめた。
+      // 12-14 は公式のページ(christmas と christmas/markets)が読めた。
+      // 会期は中心のウィンター・マーケット(グラナリー・スクエア)のもの。
       {
         year: 2026,
         start: "2026-11-26",
         end: "2027-01-03",
+        label: "ウィンター・マーケットは",
+        hours: "日〜木 11:00〜20:00、金・土 11:00〜23:00(12月23日まで)",
+        christmasDay: "closed",
+        closedDates: ["2026-12-26", "2027-01-01"],
         notes: [
-          "今年はグラナリー・スクエアに新しくウィンター・マーケットが出る。キングス・クロスに出る7つのクリスマスマーケットは、どれも入場無料。",
-          "ルイス・キュービット・スクエアには有料のローラースケートのリンクが出る(11月26日〜12月22日、11:00〜20:00、要予約)。",
-          "コール・ドロップス・ヤードのアジアの屋台市「Shōtengai」は12月3〜6日と17〜20日だけ開く(木・金12:00〜19:00、土・日11:00〜18:00)。",
+          "年末のウィンター・マーケットは、24日・27日・28日が11:00〜19:00、29・30日と1月2・3日が11:00〜22:00、31日が11:00〜17:00。25・26日と1月1日は休み。",
+          "キングス・クロスに出る7つのクリスマスマーケットは、どれも入場無料。支払いはカードだけ。",
+          "ウェスト・ハンディサイド・キャノピー(屋根の下の広場)の「Christmas Under the Canopy」は12月23日まで(火・水12:00〜19:00、木・金12:00〜20:00、土・日11:00〜18:00、月曜は21日だけ開く)。",
+          "コール・ドロップス・ヤードのアジアの屋台市「Shōtengai」は、残りは12月17〜20日(木・金12:00〜19:00、土・日11:00〜18:00)。",
+          "ルイス・キュービット・スクエアには屋根付きのローラースケートのリンクが出る(12月22日まで、11:00〜20:00、平日£12・週末£14.95、要予約)。",
         ],
         sources: [
           {
@@ -538,11 +550,19 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://www.kingscross.co.uk/christmas",
           },
           {
+            label: "King's Cross – Christmas markets(年末の営業時間)",
+            url: "https://www.kingscross.co.uk/christmas/markets",
+          },
+          {
             label: "King's Cross – Shōtengai pan-Asian Christmas Street Market",
             url: "https://www.kingscross.co.uk/event/shotengai-christmas-market",
           },
+          {
+            label: "King's Cross – Roller Skating Rink",
+            url: "https://www.kingscross.co.uk/event/roller-skating-rink",
+          },
         ],
-        checkedAt: "2026-11-03",
+        checkedAt: "2026-12-14",
       },
     ],
   },
@@ -592,7 +612,7 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://oldspitalfieldsmarket.com/journal/our-christmas-2026-new-year-opening-times",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
   },
@@ -627,7 +647,7 @@ export const christmasMarkets: ChristmasMarket[] = [
         start: "2026-11-12",
         end: "2027-01-03",
         hours:
-          "屋台 10:00〜18:00(木〜土は20:00まで)、飲食とバー 10:00〜21:00(木〜土は22:00、日曜は20:00まで)",
+          "屋台 10:00〜18:00(木〜土は20:00まで)、飲食とバー 10:00〜21:00(木〜土は22:00、日・月曜は20:00まで)",
         christmasDay: "closed",
         notes: [
           "12月24日と26日は、屋台が18:00、飲食とバーが20:00まで。",
@@ -639,7 +659,7 @@ export const christmasMarkets: ChristmasMarket[] = [
             url: "https://www.kingstonchristmasmarket.co.uk/",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
   },

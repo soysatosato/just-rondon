@@ -397,6 +397,10 @@ export default async function ChristmasPage() {
   const bookings = buildBookingRows(items, year, today);
   const sources = collectSources(items, year);
   const railNotices = railNoticesFor(year);
+  // 今日から7日のうちに当たる交通の知らせ(ストライキなど)。暦の「この1週間」の下に出す。
+  const weekNotices = railNotices.filter(
+    (notice) => notice.to >= today && notice.from <= week.weekEnd,
+  );
 
   const sections = [
     { id: "stay", navLabel: "日程で調べる" },
@@ -575,6 +579,29 @@ export default async function ChristmasPage() {
               </div>
             ))}
           </div>
+
+          {weekNotices.length > 0 && (
+            <div className="mt-3 rounded-xl border border-warning-border bg-warning-surface p-4">
+              <p className="text-sm font-bold text-warning-foreground">
+                この1週間の交通
+                <span className="ml-1 text-xs font-normal">
+                  ({formatDay(today)}〜{formatDay(week.weekEnd)})
+                </span>
+              </p>
+              <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-body">
+                {weekNotices.map((notice) => (
+                  <li key={`${notice.from}-${notice.text}`}>
+                    <span className="font-semibold">
+                      {notice.from === notice.to
+                        ? formatDay(notice.from)
+                        : `${formatDay(notice.from)}〜${formatDay(notice.to)}`}
+                    </span>
+                    : {notice.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </XmasSection>
 
         <XmasSection

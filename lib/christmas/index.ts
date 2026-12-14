@@ -38,7 +38,7 @@ export * from "./season";
  * 特集全体を最後に見直した日。全項目の公式サイトを見直したら直す。
  * ページの「基準と出典」に出す。
  */
-export const SEASON_CHECKED = "2026-11-30";
+export const SEASON_CHECKED = "2026-12-14";
 
 export { KIND_LABELS, KIND_ORDER } from "./kinds";
 

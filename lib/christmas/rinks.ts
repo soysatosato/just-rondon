@@ -32,7 +32,7 @@ export const christmasRinks: SeasonItem[] = [
         year: 2026,
         start: "2026-11-11",
         end: "2027-01-10",
-        price: "大人£13〜£28.50、子ども(12歳以下)£11〜£15(1枚につき手数料£1.50)",
+        price: "大人£13〜£28.50、子ども(12歳以下)£11〜£18.75(1枚につき手数料£1.50)",
         christmasDay: "closed",
         booking: {
           status: "9月25日から発売中",
@@ -55,7 +55,7 @@ export const christmasRinks: SeasonItem[] = [
             url: "https://www.somersethouse.org.uk/press/skate-at-somerset-house-with-virgin-holidays-returns-for-an-unforgettable-festive-season",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
     places: [{ spot: "somerset-house", relation: "here" }],

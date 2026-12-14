@@ -210,7 +210,11 @@ export default async function ChristmasDayPage() {
       if (note.source) sources.set(note.source.url, note.source);
     }
   }
-  const railNotices = railNoticesFor(year);
+  // このページが扱うのは12月24日〜1月1日。ストライキなど、その外の日の知らせは
+  // 出典にも入れない(ハブの滞在日の道具と「この1週間」に出る)。
+  const railNotices = railNoticesFor(year).filter(
+    (notice) => notice.to >= `${year}-12-24` && notice.from <= `${year + 1}-01-01`,
+  );
   for (const notice of railNotices) {
     for (const source of notice.sources) sources.set(source.url, source);
   }

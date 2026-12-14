@@ -254,7 +254,7 @@ export default function StayPlanner({ payload }: { payload: StayPayload }) {
                         {dates.length === 1
                           ? formatDay(dates[0])
                           : `${formatDay(dates[0])}〜${formatDay(dates[dates.length - 1])}`}{" "}
-                        鉄道
+                        交通
                       </span>
                       : {notice.text}
                     </li>

@@ -10,23 +10,26 @@ import type { SeasonSource, VenueClosure } from "./types";
  * 「記載なし」のまま——書かれていない日を開館と言い切らない。
  *
  * 載せていない館は「休まない」という意味ではない。年末年始の扱いを公式に
- * 確かめられなかった館(2026-12-04 の時点で、ケンジントン宮殿、スタジオツアー、
- * ザ・シャード、シーライフ)は外してある。12-04 に見たときも、スタジオツアー・
- * ザ・シャード・シーライフの公式の営業日の表は、その日と翌日の時間しか出して
- * いなかった。大英図書館とコートールドは11月に、ソーン美術館は12月に2026年の
- * 案内が出たので足した。年末の営業は12月にかけても出るので、見つけたら足すこと。
+ * 確かめられなかった館(2026-12-14 の時点で、ケンジントン宮殿、スタジオツアー、
+ * ザ・シャード、シーライフ)は外してある。12-14 に見たときも、スタジオツアーは
+ * 日付を選ぶ暦だけ、ザ・シャードはその日の時間だけで、シーライフの営業時間の
+ * ページは404、ケンジントン宮殿(hrp.org.uk)は403だった。大英図書館とコートールドは
+ * 11月に、ソーン美術館は12月に2026年の案内が出たので足した。11月28日に開館した
+ * ロンドン・ミュージアム(スミスフィールド)は12-14 に足した。年末の営業は12月に
+ * かけても出るので、見つけたら足すこと。
  *
  * キュー(kew.org)とハンプトン・コート(hrp.org.uk)、ロイヤル・ミュージアムズ・
  * グリニッジの一部、Royal Mail は WebFetch が403を返すので、2026-10-18 は
  * 検索エンジン経由の写しで確かめた。2026-11-30 に公式ページを読み直せた館は
  * checkedAt を RECHECKED にした。大英博物館・NPG・IWM の3館・交通博物館・
  * HRP・Merlin のサポート・ZSL・キューは403で読めず、10-18 の確認のまま。
- * ウェストミンスター寺院も 11-30 は403で、11-15 の確認のまま。
+ * ウェストミンスター寺院も 11-30 は403で、11-15 の確認のまま。2026-12-14 の
+ * 見直しでも、この顔ぶれは403のままだった。
  */
 
 const CHECKED = "2026-10-18";
-/** 2026-11-30 に公式ページを読み直して、変わっていないことを確かめた。 */
-const RECHECKED = "2026-11-30";
+/** 2026-11-30 と 12-14 に公式ページを読み直して、変わっていないことを確かめた。 */
+const RECHECKED = "2026-12-14";
 const DEC_24_26 = ["12-24", "12-25", "12-26"];
 
 const IWM: SeasonSource = { label: "IWM London", url: "https://www.iwm.org.uk/visits/iwm-london" };
@@ -362,7 +365,27 @@ export const venueClosures: VenueClosure[] = [
       label: "Sir John Soane's Museum – Visit(Christmas and New Year Opening Hours)",
       url: "https://www.soane.org/visit",
     },
-    checkedAt: "2026-12-04",
+    checkedAt: RECHECKED,
+  },
+  {
+    id: "london-museum-smithfield",
+    name: "ロンドン・ミュージアム(スミスフィールド)",
+    group: "museum",
+    closed: DEC_24_26,
+    // 公式は「両館とも12月24〜26日は休み」と書き、開館時間は曜日ごとに毎日を
+    // 示している(日〜木 10:00〜18:00、金・土 10:00〜23:00)。開館した年なので、
+    // 毎年の決まりとは書かず season を付ける。
+    openOtherDays: true,
+    season: 2026,
+    places: [
+      { museum: "london-museum-smithfield", relation: "here" },
+      { spot: "london-museum-smithfield", relation: "here" },
+    ],
+    source: {
+      label: "London Museum – Visit",
+      url: "https://www.londonmuseum.org.uk/visit/",
+    },
+    checkedAt: "2026-12-14",
   },
 
   /* ---------------- 名所・眺め・動物 ---------------- */
@@ -449,7 +472,16 @@ export const venueClosures: VenueClosure[] = [
     name: "スカイガーデン",
     group: "sight",
     closed: ["12-25"],
-    hours: [{ day: "12-24", text: "18:00まで" }],
+    // 31日の早じまいは2026年の貸切の催しのため。その年の休みの表なので season を付ける。
+    season: 2026,
+    hours: [
+      { day: "12-24", text: "18:00まで" },
+      { day: "12-31", text: "16:00まで" },
+    ],
+    notes: [
+      "31日は貸切の催しのため16:00で閉まる。",
+      "1月4日(月)は点検の日で、18:30まで閉まる。",
+    ],
     places: [{ spot: "sky-garden-london", relation: "here" }],
     source: {
       label: "Sky Garden – Closure Dates",

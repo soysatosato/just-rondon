@@ -37,9 +37,15 @@ export const HP_WINTER_FACTS: HpWinterFact[] = [
   },
   {
     title: "ドラマ版がクリスマスに始まる",
-    body: "HBOのドラマ『ハリー・ポッター』の第1シーズン(全8話)は、2026年12月25日に配信が始まると報じられています。英国では、2026年3月に英国で始まった配信サービス HBO Max で配信されます。",
+    body: "HBOのドラマ『ハリー・ポッター』の第1シーズン(全8話)は、2026年12月25日に最初の2話が配信されます。世界で同時に公開され、ロンドンでは25日の朝8時から、2026年3月に英国で始まった配信サービス HBO Max で見られます。残りの6話は、1月3日から2月7日まで毎週1話ずつ配信されます(日付は米国の日曜)。",
     season: 2026,
+    // 配信の時刻と毎週の予定は Variety の報道(Deseret News が引用、2026年12月1日)。
+    // ワーナー・ブラザース・ディスカバリーの発表ページは 12-14 に403で読めなかった。
     sources: [
+      {
+        label: "Deseret News – Harry Potter HBO series release schedule(2026年12月1日、Variety の報道から)",
+        url: "https://www.deseret.com/entertainment/2026/12/01/harry-potter-hbo-series-release-schedule/",
+      },
       {
         label: "TechRadar – HBO Max Harry Potter TV show release date",
         url: "https://www.techradar.com/streaming/hbo-max/hbo-max-dropped-the-harry-potter-tv-show-trailer-after-its-uk-launch-and-the-shows-magical-release-date-will-delight-potterheads",
@@ -49,6 +55,6 @@ export const HP_WINTER_FACTS: HpWinterFact[] = [
         url: "https://www.thewrap.com/media-platforms/tv/hbo-max-uk-ireland-start-date-harry-potter-series/",
       },
     ],
-    checkedAt: "2026-11-15",
+    checkedAt: "2026-12-14",
   },
 ];

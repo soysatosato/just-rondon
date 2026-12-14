@@ -54,6 +54,17 @@ export function tflFestivePublished(season: number): boolean {
   return TFL_PUBLISHED_SEASONS.includes(season);
 }
 
+/**
+ * TfL のストライキの案内。ページは JavaScript で描くので WebFetch では
+ * 見出ししか読めない。日時と文面は、同じ内容を返す TfL の公開 API
+ * (api.tfl.gov.uk/Line/<路線>/Status/<日付>/to/<日付>)で、路線ごとの
+ * 知らせとして読んだ(2026-12-14)。
+ */
+const TFL_STRIKES: SeasonSource = {
+  label: "TfL – Strikes(ストライキの案内)",
+  url: "https://tfl.gov.uk/campaign/strikes",
+};
+
 const NATIONAL_RAIL_BANK_HOLIDAYS: SeasonSource = {
   label: "National Rail – Bank Holiday Information(Elizabeth line)",
   url: "https://www.nationalrail.co.uk/travel-information/bank-holiday-information-elizabeth-line/",
@@ -182,6 +193,10 @@ export const SPECIAL_DAYS: SpecialDay[] = [
  * 旅行者に響くもの(空港との行き来、ロンドンの終着駅)を足す。
  * 12月初めにやること: TfL の発表を見て、中心部と空港に響くものだけを足す
  * (郊外の区間の工事は1件ずつ書かず、ほかにもあると書くにとどめる)。
+ *
+ * 地下鉄のストライキも、TfL が案内しているものはここに入れる(2026-12 から)。
+ * 12月24日〜1月1日の外の日付でも構わない。滞在日を入れる道具と、ハブの
+ * 「この1週間」に出る。中止になったら消すこと。
  */
 export type RailNotice = {
   season: number;
@@ -288,6 +303,40 @@ export const RAIL_NOTICES: RailNotice[] = [
     text: "1日の夜から2日の朝は、ナイト・チューブが走らない。",
     sources: [TFL_FESTIVE],
     checkedAt: "2026-12-04",
+  },
+  // 地下鉄の運転士のストライキ(RMT)。TfL の案内は4回とも同じ文面で、
+  // 「全路線で乱れが出そうだが、大半の路線は動く見込み」。12月21日〜1月3日には無い。
+  {
+    season: 2026,
+    from: "2026-12-17",
+    to: "2026-12-18",
+    text: "地下鉄の運転士のストライキ(17日12:00〜18日11:59)。TfL は、全路線で乱れが出そうだが、大半の路線は動く見込みとしている。エリザベス線・オーバーグラウンド・DLR・バスは対象外。",
+    sources: [TFL_STRIKES],
+    checkedAt: "2026-12-14",
+  },
+  {
+    season: 2026,
+    from: "2026-12-19",
+    to: "2026-12-20",
+    text: "地下鉄の運転士のストライキ(19日12:00〜20日11:59)。TfL は、全路線で乱れが出そうだが、大半の路線は動く見込みとしている。エリザベス線・オーバーグラウンド・DLR・バスは対象外。",
+    sources: [TFL_STRIKES],
+    checkedAt: "2026-12-14",
+  },
+  {
+    season: 2026,
+    from: "2027-01-04",
+    to: "2027-01-05",
+    text: "地下鉄の運転士のストライキ(4日12:00〜5日11:59)。TfL は、全路線で乱れが出そうだが、大半の路線は動く見込みとしている。エリザベス線・オーバーグラウンド・DLR・バスは対象外。",
+    sources: [TFL_STRIKES],
+    checkedAt: "2026-12-14",
+  },
+  {
+    season: 2026,
+    from: "2027-01-06",
+    to: "2027-01-07",
+    text: "地下鉄の運転士のストライキ(6日12:00〜7日11:59)。TfL は、全路線で乱れが出そうだが、大半の路線は動く見込みとしている。エリザベス線・オーバーグラウンド・DLR・バスは対象外。",
+    sources: [TFL_STRIKES],
+    checkedAt: "2026-12-14",
   },
 ];
 

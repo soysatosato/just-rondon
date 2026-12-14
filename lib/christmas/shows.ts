@@ -17,10 +17,15 @@ import type { SeasonItem } from "./types";
 
 const CHECKED = "2026-10-18";
 /**
- * 2026-11-30 に公式の公演日の一覧まで見直したもの。パラディアム(lwtheatres)と
- * ハックニー・エンパイアは 11-30 に403で読めず、それぞれ 10-18・11-15 のまま。
+ * 2026-12-14 に公式の公演日の一覧まで見直したもの。パラディアム(lwtheatres)と
+ * ハックニー・エンパイアは 11-30 と 12-14 に403で読めず、それぞれ 10-18・11-15 のまま。
+ * ディケンズの家の芝居は 12-11 で終わったので、11-30 の確認のまま。
+ *
+ * 12-14 のロイヤル・バレエのページは会期を「14 December 2026 - 13 January 2027」と
+ * 出していたが、これはその日から先の公演の範囲(初日は12月3日)なので start は
+ * 変えていない。スノーマンの「18 December」も同じ。
  */
-const RECHECKED = "2026-11-30";
+const RECHECKED = "2026-12-14";
 
 export const christmasShows: SeasonItem[] = [
   {
@@ -239,9 +244,10 @@ export const christmasShows: SeasonItem[] = [
           "2026-12-28",
           "2027-01-01",
         ],
-        price: "£18〜(別に手数料£4)",
+        // 11-30 は「£18〜」。12-14 の公式ページは、残りの公演で「£30〜」と出している。
+        price: "£30〜(別に手数料£4)",
         booking: {
-          status: "公式サイトで購入できる",
+          status: "公式サイトで購入できる。残りわずかの回が多く、22日11:00は売り切れ",
           url: "https://www.sadlerswells.com/whats-on/the-snowman-2026/",
         },
         notes: [
@@ -291,7 +297,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://dickensmuseum.com/blogs/all-events/a-christmas-carol-dickens-decendents-2026",
           },
         ],
-        checkedAt: RECHECKED,
+        checkedAt: "2026-11-30",
       },
     ],
     places: [{ museum: "charles-dickens-museum", relation: "here" }],

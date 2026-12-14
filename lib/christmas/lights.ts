@@ -77,7 +77,7 @@ export const christmasLights: SeasonItem[] = [
             url: "https://www.regentstreetonline.com/news/festive-spirits-return-for-2026",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: "2026-12-14",
       },
     ],
     places: [
@@ -123,7 +123,7 @@ export const christmasLights: SeasonItem[] = [
             url: "https://tfl.gov.uk/modes/driving/oxford-street",
           },
         ],
-        checkedAt: CHECKED,
+        checkedAt: "2026-12-14",
       },
     ],
     // 2026年は飾りの一部がハリー・ポッター仕様なので、関連のスポットにも出す。

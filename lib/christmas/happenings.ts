@@ -9,8 +9,8 @@ import type { SeasonItem } from "./types";
  *
  * キュー(kew.org)とハンプトン・コート(hrp.org.uk)の公式ページは WebFetch が
  * 403を返すので、2026-10-18 は検索エンジン経由の写しで確かめた。2026-11-15 と
- * 11-30 の見直しでも公式ページは読めず、checkedAt は 10-18 のまま。スタジオ
- * ツアーの催しのページは 11-30 に読めた。
+ * 11-30 と 12-14 の見直しでも公式ページは読めず、checkedAt は 10-18 のまま。
+ * スタジオツアーの催しのページは 11-30 と 12-14 に読めた。
  */
 
 const CHECKED = "2026-10-18";
@@ -87,7 +87,7 @@ export const christmasHappenings: SeasonItem[] = [
             url: "https://www.wbstudiotour.co.uk/the-experience/whats-on/hogwarts-in-the-snow/",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
     places: [
@@ -135,7 +135,7 @@ export const christmasHappenings: SeasonItem[] = [
             url: "https://events.liveit.io/chelsea-winter-village/chelsea-winter-illuminations/",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
   },
@@ -207,7 +207,7 @@ export const christmasHappenings: SeasonItem[] = [
         start: "2026-12-23",
         end: "2026-12-24",
         hours: "12月23日18:00〜19:00、24日16:00〜17:00",
-        // 公式ページは 11-30 に WebFetch が403で読めなかった。券を配る日が過ぎたので
+        // 公式ページは 11-30 と 12-14 に WebFetch が403で読めなかった。券を配る日が過ぎたので
         // 書き方だけ過去にした(残りの有無は確かめていない)。
         booking: {
           status: "無料だが券が要り、11月16日と18日に公式サイトで配った",
@@ -252,12 +252,13 @@ export const christmasHappenings: SeasonItem[] = [
         end: "2026-12-24",
         hours: "両日とも16:00〜17:00",
         booking: {
-          status: "抽選は締め切り。受け取られなかった券を12月に配る(1人2枚まで、日付は未発表)",
+          status:
+            "抽選で受け取られなかった券を、12月10日(木)から公式サイトで予約できる(1回の予約で2枚まで。残りがあるかは予約のページで確かめる)",
           url: "https://www.stpauls.co.uk/whats-on/christmas-carol-service-3",
         },
         notes: [
-          "抽選の結果は12月2日(水)までにメールで届き、当たった人は7日のうちに券を受け取る。",
-          "券なしで入れる礼拝もある。12月12日(土)17:00のブリテン『キャロルの祭典』、13日(日)17:00のメシアン『主の降誕』、20日(日)15:00の飼い葉桶の祝福(大聖堂のツリーの点灯つき)、24日(木)23:00の深夜の聖餐式。",
+          "抽選は締め切った。券は、当たった人が受け取らなかった分を12月10日から一般に出している。",
+          "券なしで入れる礼拝もある。20日(日)15:00の飼い葉桶の祝福(大聖堂のツリーの点灯つき)、24日(木)23:00の深夜の聖餐式、25日(金)11:00の聖餐式と15:00の夕べの祈り。",
           "12月19日(土)11:00の Family Carols も抽選で、申し込みは締め切った。",
         ],
         sources: [
@@ -282,7 +283,7 @@ export const christmasHappenings: SeasonItem[] = [
             url: "https://www.stpauls.co.uk/whats-on/family-carols-2",
           },
         ],
-        checkedAt: "2026-11-30",
+        checkedAt: "2026-12-14",
       },
     ],
     places: [{ spot: "st-pauls-cathedral", relation: "here" }],
