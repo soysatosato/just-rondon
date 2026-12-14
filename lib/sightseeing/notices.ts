@@ -78,6 +78,26 @@ export const SPOT_NOTICES: readonly SpotNotice[] = [
     sources: [{ label: "Royal Collection Trust – Clarence House", url: "https://www.rct.uk/visit/clarence-house" }],
   },
   {
+    // 園は開いている。いちばんの見どころの温室が閉まるので、無駄足になりうる知らせとして出す。
+    // kew.org は403で読めず、Kew の募金の告知を引いた報道で確かめた。空の状態の公開の
+    // 日程が出たら body に足し、改修に入ったら title を「改修で閉館中」にする。
+    slug: "kew-gardens-london",
+    tone: "closing",
+    title: "パーム・ハウスは2027年2月から閉まる",
+    body: "園の象徴の大温室パーム・ハウスは、2027年2月に植物を運び出すために閉まります。夏に中が空の状態で一時的に公開したあと(日程は追って発表)、秋から3〜4年の改修に入ります。園そのものは開いています。",
+    checkedAt: "2026-12-14",
+    sources: [
+      {
+        label: "IanVisits – Kew Gardens to offer rare visits inside its emptied Palm House",
+        url: "https://www.ianvisits.co.uk/articles/kew-gardens-to-offer-rare-visits-inside-its-emptied-palm-house-93064/",
+      },
+      {
+        label: "ITV News – Kew Gardens in public fundraising plea to save historic Palm House",
+        url: "https://www.itv.com/news/london/2026-10-06/kew-gardens-in-public-fundraising-plea-to-save-historic-palm-house",
+      },
+    ],
+  },
+  {
     slug: "peter-harrison-planetarium-greenwich",
     tone: "closed",
     title: "長期休館中",
