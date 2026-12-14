@@ -4,6 +4,7 @@ import {
 } from "@/components/attractions/facts";
 import { distanceKm } from "@/lib/sightseeing/geo";
 import { currentAttractionSlug } from "@/lib/sightseeing/renamed-slugs";
+import { attractionPagePath } from "@/lib/museum-attraction-pairs";
 import type { SpotFareZone } from "@/lib/transport/fare-zones";
 import { formatClosedDays, weekdayIndex } from "./dates";
 
@@ -23,6 +24,15 @@ import { formatClosedDays, weekdayIndex } from "./dates";
 
 /** プランの1行が必要とする列。詳細ページの本文には触れない。 */
 export type PlanSpot = {
+  /**
+   * どちらの表の行か。
+   *
+   * "museum" は美術館の行しか無い館(V&A、ウォレス・コレクションなど)。
+   * 観光側に行を足して同じ事実を2か所に持つ代わりに、プランが美術館の表も
+   * 読む(utils/plan-spots.ts)。観光側と対になる館は "attraction" の行で出る。
+   * 詳細ページの URL が違うので、リンクは planSpotPath を通すこと。
+   */
+  kind: "attraction" | "museum";
   slug: string;
   name: string;
   engName: string | null;
@@ -241,6 +251,13 @@ export function normalizeDays(entries: PlanEntry[]): PlanEntry[] {
 /* ------------------------------------------------------------------ *
  * スポット間の移動
  * ------------------------------------------------------------------ */
+
+/** プランの行の詳細ページ。美術館の行しか無い館は /museums 側にある。 */
+export function planSpotPath(spot: Pick<PlanSpot, "kind" | "slug">): string {
+  return spot.kind === "museum"
+    ? `/museums/${spot.slug}`
+    : attractionPagePath(spot.slug);
+}
 
 /**
  * 住所を持たないスポット。ロンドンパスや市内周遊バスのような商品で、

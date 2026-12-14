@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 
 import db from "@/utils/db";
 import { MAX_SPOTS } from "@/lib/plan";
-import { PLAN_SPOT_SELECT, toPlanSpot } from "@/utils/plan-spots";
+import {
+  PLAN_SPOT_SELECT,
+  fetchMuseumPlanSpots,
+  toPlanSpot,
+} from "@/utils/plan-spots";
 
 /**
  * /plan のスポット一覧(1時間キャッシュ)に無い slug を引き直す。
@@ -41,6 +45,12 @@ export async function GET(req: NextRequest) {
   const spots = rows
     .filter((row) => row.isPublished)
     .map(({ isPublished: _published, ...row }) => toPlanSpot(row));
+
+  // 観光側に無い slug は、美術館の行しか無い館かもしれない(V&A など)。
+  const found = new Set(rows.map((row) => row.slug));
+  const rest = slugs.filter((slug) => !found.has(slug));
+  if (rest.length > 0) spots.push(...(await fetchMuseumPlanSpots(rest)));
+
   const hidden = rows
     .filter((row) => !row.isPublished)
     .map((row) => ({ slug: row.slug, name: row.name }));

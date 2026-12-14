@@ -47,6 +47,11 @@ export type AreaWalkStep = {
   title: string;
   /** DB の Attraction.slug。あればスポット詳細へリンクする。 */
   attractionSlug?: string;
+  /**
+   * 美術館の行しか無い館(V&A など)の Museum.slug。attractionSlug と
+   * 同じく、あれば館のページへリンクし所要時間を添える。両方は書かない。
+   */
+  museumSlug?: string;
   /** ここで何をするか、何分くらいか。1〜3文。 */
   body: string;
   /** 次のステップまでの移動(例: "テムズ川沿いを東へ徒歩10分")。 */

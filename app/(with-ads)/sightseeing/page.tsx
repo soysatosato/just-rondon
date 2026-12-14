@@ -325,7 +325,7 @@ export default async function Page() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             地下鉄で点から点へ飛ぶより、街区ごとにまとめて歩いたほうが速く回れます。
-            6つのエリアについて、半日の回遊ルートと最寄駅、歩く時間の目安をまとめました。
+            {areaGuides.length}つのエリアについて、半日の回遊ルートと最寄駅、歩く時間の目安をまとめました。
           </p>
         </div>
 

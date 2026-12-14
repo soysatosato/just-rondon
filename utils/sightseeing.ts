@@ -123,6 +123,7 @@ export const fetchSightseeingHub = unstable_cache(
       totalSpots,
       weeklyRows,
       allTimeRows,
+      museumAreaCounts,
     ] = await Promise.all([
       db.attraction.findMany({
         // mustSee と★5は重なるが完全には一致しない。ハブの先頭は
@@ -168,6 +169,11 @@ export const fetchSightseeingHub = unstable_cache(
         orderBy: [{ views: "desc" }, { recommendLevel: "desc" }],
         take: RANK_SIZE,
       }),
+      db.museum.groupBy({
+        by: ["area"],
+        where: { area: { not: null } },
+        _count: true,
+      }),
     ]);
 
     const weeklyRanked = orderByIds(weeklyIds, weeklyRows, RANK_SIZE);
@@ -201,6 +207,14 @@ export const fetchSightseeingHub = unstable_cache(
       const entry = (areas[row.area] ??= { count: 0, image: null });
       entry.count += 1;
       if (!entry.image && row.image) entry.image = row.image;
+    }
+    // 美術館の行しか無い館(V&A など)もエリアガイドの一覧に並ぶので、
+    // 件数を /sightseeing/areas(utils/areas.ts の getAreaSpotCounts)と揃える。
+    // 表紙は観光側の推しのままにする。
+    for (const row of museumAreaCounts) {
+      if (!row.area) continue;
+      const entry = (areas[row.area] ??= { count: 0, image: null });
+      entry.count += row._count;
     }
 
     /*

@@ -305,19 +305,18 @@ export default async function MuseumDetailsPage({
         行くと決めた人の次の一手(旅行プランに追加)と、入った館を記録する
         スタンプを1つの行に並べる。本文を読み始める前の位置に置いているのは、
         既に行った人がこのページを開く動機の多くが「記録すること」だから。
-        旅行プランは Attraction を単位にしているので、対になる館にだけ出る。
+        旅行プランには、観光側と対になる館は観光側の slug で、美術館の行しか
+        無い館は美術館の slug で入る(utils/plan-spots.ts)。
         箱ではなくボタンだけの inline にして、本文の前で場所を取らない。
       */}
       <div className="mt-6 flex flex-wrap items-start gap-x-4 gap-y-3">
-        {attraction && (
-          <SafeIsland>
-            <AddToPlanButton
-              slug={attraction.slug}
-              name={attraction.name}
-              variant="detail"
-            />
-          </SafeIsland>
-        )}
+        <SafeIsland>
+          <AddToPlanButton
+            slug={attraction?.slug ?? museum.slug}
+            name={attraction?.name ?? museum.name}
+            variant="detail"
+          />
+        </SafeIsland>
         <StampButton
           variant="inline"
           type="museum"

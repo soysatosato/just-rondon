@@ -469,11 +469,12 @@ module.exports = {
       "/sightseeing/transport/own-bike",
       "/sightseeing/transport/car",
       "/sightseeing/areas",
-      // エリアガイド。/sightseeing/areas をハブとする6本。
+      // エリアガイド。/sightseeing/areas をハブとする7本。
       // 並びは components/sightseeing/areas/areas.ts の
       // areaGuides と一致させること。
       "/sightseeing/areas/westminster",
       "/sightseeing/areas/soho",
+      "/sightseeing/areas/south-kensington",
       "/sightseeing/areas/southbank",
       "/sightseeing/areas/city",
       "/sightseeing/areas/shoreditch",

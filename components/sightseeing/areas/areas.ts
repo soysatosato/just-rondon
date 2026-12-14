@@ -20,6 +20,7 @@ export const AREAS_SECTION_NAME = "エリアガイド";
  */
 export type AreaSlug =
   | "westminster"
+  | "south-kensington"
   | "southbank"
   | "soho"
   | "city"
@@ -44,7 +45,7 @@ export const AREA_CATEGORY_LABELS: Record<AreaCategory, string> = {
 };
 
 export const AREA_CATEGORY_BLURBS: Record<AreaCategory, string> = {
-  core: "滞在が3日以内なら、この2つで足ります。有名なものはほぼここに集まっています。",
+  core: "滞在が3日以内なら、この3つで足ります。有名なものと無料の大きな博物館は、ほぼここに集まっています。",
   riverside:
     "テムズ川の南岸と、金融街から東へ。中心部を歩き終えた2日目以降に効きます。",
   further:
@@ -76,6 +77,10 @@ export type AreaMeta = {
  * 先頭がウェストミンスターなのは、登録スポットが最も多く(19件)、
  * かつ★付きが5件と、初訪問者の「まずどこへ」に最短で答えられるから。
  *
+ * サウス・ケンジントンは 2026-12-14 に足した。国立の博物館3館と
+ * ハイド・パーク・ケンジントン宮殿・ハロッズが徒歩で繋がり、観光側の
+ * 12件に美術館の行しか無い5館(V&A など)を合わせて17件になる。
+ *
  * カムデンとノッティングヒルは意図的に外している。DB のスポットが
  * それぞれ2件・3件しかなく、「半日この辺りを歩く」の記事として
  * 成立しないため。スポットが増えたら追加を検討する。
@@ -103,6 +108,16 @@ export const areaGuides: AreaMeta[] = [
       "大英博物館から劇場街へ。買い物・食事・ミュージカルが一晩で繋がるエリアです。昼と夜で街の顔が変わるので、通す時間帯で体験が別物になります。",
     station: "Leicester Square / Covent Garden / Tottenham Court Road",
     walkTime: "3〜5時間",
+  },
+  {
+    slug: "south-kensington",
+    category: "core",
+    eyebrow: "South Kensington & Knightsbridge",
+    label: "サウス・ケンジントン／ナイツブリッジ",
+    blurb:
+      "自然史博物館・サイエンス・ミュージアム・V&A が一本の通りに並び、どれも常設展は無料。北へ抜ければハイド・パークとケンジントン宮殿、東へ行けばハロッズ。博物館を1館に絞るのが半日で回るコツです。",
+    station: "South Kensington / Knightsbridge / High Street Kensington",
+    walkTime: "4〜5時間",
   },
   {
     slug: "southbank",

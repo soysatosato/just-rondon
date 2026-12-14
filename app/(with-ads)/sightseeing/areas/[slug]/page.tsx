@@ -54,7 +54,7 @@ export default async function AreaGuidePage({
   */
   const walkSlugs =
     article.walk?.steps
-      .map((s) => s.attractionSlug)
+      .map((s) => s.attractionSlug ?? s.museumSlug)
       .filter((s): s is string => Boolean(s)) ?? [];
 
   const [spots, walkSpots] = await Promise.all([

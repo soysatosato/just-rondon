@@ -26,9 +26,9 @@ import {
 import { AREA_AS_OF, AREA_UPDATED_AT, MARKET_DAYS } from "@/lib/sightseeing/areas";
 import { getAreaSpotCounts } from "@/utils/areas";
 
-const TITLE = "ロンドンのエリアガイド｜街区ごとに半日で歩く6つの回遊ルート";
+const TITLE = "ロンドンのエリアガイド｜街区ごとに半日で歩く7つの回遊ルート";
 const DESCRIPTION =
-  "ロンドンをスポット単位ではなく街区単位で歩くためのガイド。ウェストミンスター、ソーホー、サウスバンク、シティ、ショーディッチ、グリニッジの6エリアについて、半日の回遊ルート、最寄駅、所要時間、曜日ごとの違いをまとめています。";
+  "ロンドンをスポット単位ではなく街区単位で歩くためのガイド。ウェストミンスター、ソーホー、サウス・ケンジントン、サウスバンク、シティ、ショーディッチ、グリニッジの7エリアについて、半日の回遊ルート、最寄駅、所要時間、曜日ごとの違いをまとめています。";
 
 // エリアごとのスポット数を DB から数える。
 export const revalidate = 60 * 60 * 24;
@@ -254,8 +254,8 @@ export default async function AreasHubPage() {
             エリア一覧
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            全{areaGuides.length}エリア。中心部の4つは徒歩で繋がるので、
-            隣接するエリア同士を1日で組み合わせられます。
+            全{areaGuides.length}エリア。ウェストミンスターからシティまでの4つは
+            徒歩で繋がるので、隣接するエリア同士を1日で組み合わせられます。
           </p>
         </div>
 

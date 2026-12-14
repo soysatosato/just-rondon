@@ -8,7 +8,11 @@ import {
   distanceKm,
 } from "@/lib/sightseeing/geo";
 import { publishedWhere } from "@/lib/publish-schedule";
-import { PLAN_SPOT_SELECT, toPlanSpot } from "@/utils/plan-spots";
+import {
+  PLAN_SPOT_SELECT,
+  fetchMuseumPlanSpots,
+  toPlanSpot,
+} from "@/utils/plan-spots";
 import { MUSEUM_ATTRACTION_PAIRS } from "@/lib/museum-attraction-pairs";
 
 const getTotalCount = unstable_cache(
@@ -407,16 +411,25 @@ export async function fetchAllAttractions() {
  * /plan の一覧には無い時間ができる。一覧に無い slug は /plan が
  * /api/plan/spots から引き直すので、ここが古くてもプランからは消えない。
  * 列と PlanSpot への直し方は utils/plan-spots.ts に置いてある。
+ *
+ * 美術館の行しか無い館(V&A など)も足して返す。並びは観光側と同じ
+ * 「おすすめ度 → 名前」で、2つの表をまとめてから並べ直す。
  */
 export const fetchPlanSpots = unstable_cache(
   async () => {
-    const rows = await db.attraction.findMany({
-      where: { isPublished: true },
-      select: PLAN_SPOT_SELECT,
-      orderBy: [{ recommendLevel: "desc" }, { name: "asc" }],
-    });
-    return rows.map(toPlanSpot);
+    const [rows, museums] = await Promise.all([
+      db.attraction.findMany({
+        where: { isPublished: true },
+        select: PLAN_SPOT_SELECT,
+      }),
+      fetchMuseumPlanSpots(),
+    ]);
+    return [...rows.map(toPlanSpot), ...museums].sort(
+      (a, b) =>
+        (b.recommendLevel ?? 0) - (a.recommendLevel ?? 0) ||
+        a.name.localeCompare(b.name, "ja"),
+    );
   },
-  ["plan-spots-v3"],
+  ["plan-spots-v4"],
   { revalidate: 60 * 60, tags: ["plan-spots"] },
 );

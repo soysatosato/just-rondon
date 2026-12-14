@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { AreaGuideWalk } from "./types";
 import type { AreaSpot } from "@/utils/areas";
-import { attractionPagePath } from "@/lib/museum-attraction-pairs";
 
 /**
  * 回遊ルート。エリアガイドの中核。
@@ -40,9 +39,8 @@ export default function AreaWalkRoute({
 
         <ol className="mt-6 space-y-0">
           {walk.steps.map((step, i) => {
-            const spot = step.attractionSlug
-              ? spots.get(step.attractionSlug)
-              : undefined;
+            const slug = step.attractionSlug ?? step.museumSlug;
+            const spot = slug ? spots.get(slug) : undefined;
             const isLast = i === walk.steps.length - 1;
 
             return (
@@ -63,7 +61,7 @@ export default function AreaWalkRoute({
                 <div className={isLast ? "pb-0" : "pb-6"}>
                   {spot ? (
                     <Link
-                      href={attractionPagePath(spot.slug)}
+                      href={spot.href}
                       className="text-base font-semibold text-blue-700 hover:opacity-80 dark:text-blue-400"
                     >
                       {step.title}

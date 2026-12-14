@@ -4,6 +4,7 @@ import greenwich from "./greenwich";
 import shoreditch from "./shoreditch";
 import soho from "./soho";
 import southbank from "./southbank";
+import southKensington from "./south-kensington";
 import westminster from "./westminster";
 
 /**
@@ -18,10 +19,11 @@ import westminster from "./westminster";
 export const areaGuideArticles: Record<string, AreaGuideArticle> = {
   westminster,
   soho,
+  "south-kensington": southKensington,
   southbank,
   city,
   shoreditch,
   greenwich,
 };
 
-export { westminster, soho, southbank, city, shoreditch, greenwich };
+export { westminster, soho, southKensington, southbank, city, shoreditch, greenwich };

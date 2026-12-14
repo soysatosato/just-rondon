@@ -170,6 +170,32 @@ const ASSIGNMENTS: Record<string, string[]> = {
     "royal-museums-greenwich-day-pass",
     "cutty-sark-rig-climb-experience",
   ],
+  /**
+   * サウス・ケンジントン／ナイツブリッジ／ケンジントン(2026-12-14 に追加)。
+   *
+   * 3つの国立博物館が並ぶエキシビション・ロードを芯に、北はハイド・パークと
+   * ケンジントン・ガーデンズ、東はナイツブリッジ、西はケンジントン・
+   * ハイストリートまで。美術館の行しか無い V&A・デザイン博物館・
+   * ジャパン・ハウス・レイトン・ハウス・アプスリー・ハウスは
+   * scripts/assign-museum-areas.ts で同じエリアに入れている。
+   */
+  "south-kensington": [
+    "natural-history-museum",
+    "science-museum",
+    "royal-albert-hall",
+    "kensington-palace",
+    "kensington-gardens",
+    "serpentine-galleries",
+    "diana-princess-of-wales-memorial-playground",
+    "hyde-park-london",
+    // 冬だけの催し。会場がハイド・パークなので同じ塊に入れる。
+    "hyde-park-winter-wonderland",
+    "harrods-london",
+    "paradox-museum-london",
+    // 西の端。ケンジントン・ハイストリートの先で、ジャパン・ハウスと
+    // デザイン博物館から歩いて続く。
+    "holland-park-kyoto-garden",
+  ],
 };
 
 /**
@@ -177,16 +203,14 @@ const ASSIGNMENTS: Record<string, string[]> = {
  *
  * - 郊外(ウィンザー城、キューガーデン、ハンプトン・コート、スタジアム群):
  *   そもそも「この辺りを歩く」の対象外。単独で行って帰る目的地。
- * - 市内でも回遊に乗らないもの(ハイドパーク周辺、ケンジントン、
- *   バタシー発電所、帝国戦争博物館など): 6エリアのいずれからも
- *   歩いて外れる。エリアを増やすより null が正しい。
+ * - 市内でも回遊に乗らないもの(バタシー発電所、帝国戦争博物館など):
+ *   どのエリアからも歩いて外れる。エリアを増やすより null が正しい。
  *
- *   ただし null の中に、エリアを足せば成立しそうな塊が2つある:
- *     サウス・ケンジントン … 自然史・科学・V&A・ロイヤル・アルバート・
- *       ホール・ケンジントン宮殿・サーペンタイン。半径1km以内に6件以上
+ *   null の中にあった塊のうち、サウス・ケンジントンは 2026-12-14 に
+ *   エリアにした(上の "south-kensington")。残る候補:
  *     ハムステッド／ハイゲート … ヒース・ケンウッド・ハイゲート墓地・
  *       フェントン・ゴールダーズヒル。徒歩で繋がる
- *   どちらも AreaSlug と areas.ts の記事本体を足す作業になるので、
+ *   AreaSlug と areas.ts の記事本体を足す作業になるので、
  *   スポットを足すたびに増やさず、まとめて判断すること。
  *   リージェンツ・パークとリッチモンド・パークは、周囲に組める相手が
  *   少ないので当面 null のままでよい。

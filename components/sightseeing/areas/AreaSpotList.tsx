@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { isResizableImage } from "@/lib/wikimedia-image";
 import type { AreaSpot } from "@/utils/areas";
-import { attractionPagePath } from "@/lib/museum-attraction-pairs";
 
 /**
  * エリア内のスポット一覧。
@@ -36,7 +35,7 @@ export default function AreaSpotList({
         {spots.map((spot) => (
           <Link
             key={spot.slug}
-            href={attractionPagePath(spot.slug)}
+            href={spot.href}
             className="group flex gap-3 rounded-xl border border-neutral-300 bg-card p-3 transition hover:border-emerald-400 dark:border-neutral-700 dark:hover:border-emerald-500"
           >
             <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md">

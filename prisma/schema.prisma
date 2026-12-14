@@ -290,6 +290,21 @@ model Museum {
   visitFlow MuseumVisitStep[]
 
   /// -------------------------------------------------------------------
+  /// エリアガイド(/sightseeing/areas)用の街区。Attraction.area と同じ値。
+  ///
+  /// ★ 観光側に対になる行がある館(lib/museum-attraction-pairs.js)には
+  ///   入れない。その館の街区は Attraction.area が持つ。両方に書くと
+  ///   エリアのスポット一覧に同じ館が2回並び、改定のたびに片方が残る。
+  ///   ここに入れるのは、美術館の行しか無い館だけ。
+  ///
+  /// 美術館の行しか無い館も、旅行プランとエリアガイドには出す
+  /// (utils/plan-spots.ts、utils/areas.ts)。観光側に行を足して二重に
+  /// 持つ代わりに、読む側が両方の表を見る。付与は
+  /// scripts/assign-museum-areas.ts。未分類は null のまま。
+  /// -------------------------------------------------------------------
+  area String?
+
+  /// -------------------------------------------------------------------
   /// 閲覧の記録。読者には出さない内部データ。
   ///
   /// 用途と注意点は Attraction.views と同じ。加算は /api/views から行う。
@@ -301,6 +316,7 @@ model Museum {
   /// 最終閲覧日時。null は一度も見られていない。
   lastViewedAt DateTime?
 
+  @@index([area])
   @@index([views])
   @@index([lastViewedAt])
 }
