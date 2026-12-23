@@ -100,6 +100,11 @@ export default function HarryPotterWinter({
             today={today}
           >
             {studio.summary}
+            {studio.edition?.notes?.map((note) => (
+              <p key={note} className="mt-1.5">
+                {note}
+              </p>
+            ))}
           </Row>
         )}
         {lights && (

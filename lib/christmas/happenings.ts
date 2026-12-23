@@ -7,13 +7,13 @@ import type { SeasonItem } from "./types";
  * ハイド・パークのウィンター・ワンダーランドはマーケット比較のデータ
  * (markets.ts)が持っていて、特集では hubKind で「催し」の段に置く。
  *
- * キュー(kew.org)とハンプトン・コート(hrp.org.uk)の公式ページは WebFetch が
- * 403を返すので、2026-10-18 は検索エンジン経由の写しで確かめた。2026-11-15 と
- * 11-30 と 12-14 の見直しでも公式ページは読めず、checkedAt は 10-18 のまま。
- * スタジオツアーの催しのページは 11-30 と 12-14 に読めた。
+ * キュー(kew.org)、ハンプトン・コート(hrp.org.uk)、セント・ポール
+ * (stpauls.co.uk)の公式ページは WebFetch が403を返す。2026-12-23 は検索エンジンの
+ * 写しで公式の文面を読み、変わっていないことを確かめた。スタジオツアー、
+ * チェルシー、ウェストミンスター寺院のページはそのまま読めた。
  */
 
-const CHECKED = "2026-10-18";
+const CHECKED = "2026-12-23";
 
 export const christmasHappenings: SeasonItem[] = [
   {
@@ -37,13 +37,16 @@ export const christmasHappenings: SeasonItem[] = [
         closedDates: ["2026-11-16", "2026-11-23", "2026-11-28"],
         christmasDay: "closed",
         hours:
-          "入場は16:20〜19:40の時間指定(門によって違う)、22:00まで。12月24日は21:00まで",
+          "入場は16:20からの時間指定(最後は門によって19:00〜20:00)、22:00まで。12月24日は21:00まで",
         price: "大人£29.50〜£37、子ども(4〜15歳)£20〜£24(予約手数料£1込み)",
         booking: {
           status: "発売中。前売りの予約が必須",
           url: "https://www.kew.org/kew-gardens/whats-on/christmas",
         },
-        notes: ["昼の庭園は12月24・25日が休み。"],
+        notes: [
+          "最後の入場は、ブレントフォード門19:00、エリザベス門19:20、ヴィクトリア門20:00。12月24日は早まり、ブレントフォード門とエリザベス門が18:20、ヴィクトリア門が19:00。",
+          "昼の庭園は12月24・25日が休み。",
+        ],
         sources: [
           {
             label: "Kew – Christmas at Kew",
@@ -77,17 +80,26 @@ export const christmasHappenings: SeasonItem[] = [
         year: 2026,
         start: "2026-11-14",
         end: "2027-01-17",
+        christmasDay: "closed",
+        closedDates: ["2026-12-26"],
         booking: {
           status: "スタジオツアーの券(日時指定)で見られる",
           url: "https://www.wbstudiotour.co.uk/the-experience/whats-on/hogwarts-in-the-snow/",
         },
+        notes: [
+          "12月25日と26日は休み。24日と31日は18:00に閉まり(最後の回は14:30)、1月1日は10:30に開く。",
+        ],
         sources: [
           {
             label: "Warner Bros. Studio Tour London – Hogwarts in the Snow",
             url: "https://www.wbstudiotour.co.uk/the-experience/whats-on/hogwarts-in-the-snow/",
           },
+          {
+            label: "Warner Bros. Studio Tour London – Opening Times",
+            url: "https://www.wbstudiotour.co.uk/plan-your-visit/opening-times/",
+          },
         ],
-        checkedAt: "2026-12-14",
+        checkedAt: CHECKED,
       },
     ],
     places: [
@@ -123,7 +135,7 @@ export const christmasHappenings: SeasonItem[] = [
         },
         notes: [
           "屋台の並ぶウィンター・ビレッジは入場無料で、券が要るのは光の小道だけ。",
-          "今年は会場が病院の敷地内の広い場所に移る。",
+          "今年から会場が病院の敷地内の広い場所に移った。",
         ],
         sources: [
           {
@@ -135,7 +147,7 @@ export const christmasHappenings: SeasonItem[] = [
             url: "https://events.liveit.io/chelsea-winter-village/chelsea-winter-illuminations/",
           },
         ],
-        checkedAt: "2026-12-14",
+        checkedAt: CHECKED,
       },
     ],
   },
@@ -157,7 +169,8 @@ export const christmasHappenings: SeasonItem[] = [
         year: 2026,
         start: "2026-11-28",
         end: "2027-01-03",
-        hours: "10:00〜16:30(延長の日あり)",
+        hours:
+          "10:00〜16:30(最後の入場14:30)、12月19〜30日は19:30まで(最後の入場17:30)",
         christmasDay: "closed",
         closedDates: [
           "2026-11-30",
@@ -207,15 +220,14 @@ export const christmasHappenings: SeasonItem[] = [
         start: "2026-12-23",
         end: "2026-12-24",
         hours: "12月23日18:00〜19:00、24日16:00〜17:00",
-        // 公式ページは 11-30 と 12-14 に WebFetch が403で読めなかった。券を配る日が過ぎたので
-        // 書き方だけ過去にした(残りの有無は確かめていない)。
         booking: {
-          status: "無料だが券が要り、11月16日と18日に公式サイトで配った",
+          status: "券(無料)は配り終わった。入れるのは券を持っている人だけ",
           url: "https://www.westminster-abbey.org/abbey-events/advent-and-christmas/2026/december/lessons-carols-abbey-2026/",
         },
         notes: [
-          "24日18:00には、寺院の隣のセント・マーガレット教会でも同じ礼拝があり、こちらは券なしで入れる。",
-          "寺院は、幼い子ども連れには向かない礼拝だとしている。",
+          "隣のセント・マーガレット教会の礼拝(24日18:00)、24日23:00の深夜の聖餐式、25日10:30の聖餐式も、券が配り終わっている。",
+          "券なしで入れるのは、25日の8:00の聖餐式と15:00の夕べの祈り。",
+          "23日18:00の礼拝、24日18:00のセント・マーガレット教会の礼拝、24日23:00の深夜の聖餐式は、公式サイトで生中継される。キャロルの2つは、あとから30日間見られる。",
         ],
         sources: [
           {
@@ -223,11 +235,16 @@ export const christmasHappenings: SeasonItem[] = [
             url: "https://www.westminster-abbey.org/abbey-events/advent-and-christmas/2026/december/lessons-carols-abbey-2026/",
           },
           {
-            label: "Westminster Abbey – Advent and Christmas",
+            label: "Westminster Abbey – Advent and Christmas(残りの有無)",
             url: "https://www.westminster-abbey.org/worship-and-music/services-and-times/advent-and-christmas",
           },
+          {
+            label:
+              "Westminster Abbey – Lessons and Carols at St Margaret's 2026",
+            url: "https://www.westminster-abbey.org/abbey-events/advent-and-christmas/2026/december/lessons-carols-stms-2026",
+          },
         ],
-        checkedAt: "2026-11-15",
+        checkedAt: CHECKED,
       },
     ],
     places: [{ spot: "westminster-abbey", relation: "here" }],
@@ -253,13 +270,12 @@ export const christmasHappenings: SeasonItem[] = [
         hours: "両日とも16:00〜17:00",
         booking: {
           status:
-            "抽選で受け取られなかった券を、12月10日(木)から公式サイトで予約できる(1回の予約で2枚まで。残りがあるかは予約のページで確かめる)",
+            "券(無料)は抽選で配った。受け取られなかった分は公式サイトで予約できる(1回に2枚まで。残りがあるかは予約のページで確かめる)",
           url: "https://www.stpauls.co.uk/whats-on/christmas-carol-service-3",
         },
         notes: [
-          "抽選は締め切った。券は、当たった人が受け取らなかった分を12月10日から一般に出している。",
-          "券なしで入れる礼拝もある。20日(日)15:00の飼い葉桶の祝福(大聖堂のツリーの点灯つき)、24日(木)23:00の深夜の聖餐式、25日(金)11:00の聖餐式と15:00の夕べの祈り。",
-          "12月19日(土)11:00の Family Carols も抽選で、申し込みは締め切った。",
+          "開場は1時間前の15:00。空席があれば、始まる15分前から券の無い人を入れることがある。",
+          "券なしで入れる礼拝もある。24日(木)23:00の深夜の聖餐式、25日(金)11:00の聖餐式と15:00の夕べの祈り。",
         ],
         sources: [
           {
@@ -278,12 +294,8 @@ export const christmasHappenings: SeasonItem[] = [
             label: "St Paul's Cathedral – Christmas Carol Service(12月24日)",
             url: "https://www.stpauls.co.uk/whats-on/christmas-carol-service-4",
           },
-          {
-            label: "St Paul's Cathedral – Family Carols",
-            url: "https://www.stpauls.co.uk/whats-on/family-carols-2",
-          },
         ],
-        checkedAt: "2026-12-14",
+        checkedAt: CHECKED,
       },
     ],
     places: [{ spot: "st-pauls-cathedral", relation: "here" }],

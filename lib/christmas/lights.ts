@@ -13,7 +13,7 @@ import type { SeasonItem } from "./types";
  * 毎年秋にやること: 各通りの公式サイトで点灯日を確かめ、editions に1件足す。
  */
 
-const CHECKED = "2026-11-30";
+const CHECKED = "2026-12-23";
 
 export const christmasLights: SeasonItem[] = [
   {
@@ -68,7 +68,6 @@ export const christmasLights: SeasonItem[] = [
         start: "2026-11-05",
         label: "点灯は",
         notes: [
-          "12月5日(土)は終日、通りが車両通行止めになる。",
           "2016年に始まった「スピリッツ・オブ・クリスマス」の飾りは今年で10周年。記念の新しい飾りが加わったが、中身は公式も明かしていない。",
         ],
         sources: [
@@ -77,7 +76,7 @@ export const christmasLights: SeasonItem[] = [
             url: "https://www.regentstreetonline.com/news/festive-spirits-return-for-2026",
           },
         ],
-        checkedAt: "2026-12-14",
+        checkedAt: CHECKED,
       },
     ],
     places: [
@@ -123,7 +122,7 @@ export const christmasLights: SeasonItem[] = [
             url: "https://tfl.gov.uk/modes/driving/oxford-street",
           },
         ],
-        checkedAt: "2026-12-14",
+        checkedAt: CHECKED,
       },
     ],
     // 2026年は飾りの一部がハリー・ポッター仕様なので、関連のスポットにも出す。

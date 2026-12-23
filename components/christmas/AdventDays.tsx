@@ -16,14 +16,14 @@ export type AdventTile = {
   headline: string;
   transport: DayNote[];
   life: DayNote[];
-  /** この日に休む館。 */
+  /** この日に休む館や店。 */
   closed: string[];
   /** この日の催し。 */
   happenings: string[];
   links: { href: string; label: string }[];
 };
 
-/** 札に名前を並べる休館の数。残りは早見表へ送る。 */
+/** 札に名前を並べる、休む所の数。残りは早見表へ送る。 */
 const CLOSED_SHOWN = 6;
 
 const HEADER: Record<AdventTile["tone"], string> = {
@@ -83,9 +83,9 @@ export default function AdventDays({ tiles }: { tiles: AdventTile[] }) {
             <NoteList icon={Store} label="店と催し" notes={tile.life.map((n) => n.text)} />
             {tile.closed.length > 0 && (
               <div className="flex gap-2">
-                <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-label="休館" />
+                <Landmark className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-label="休み" />
                 <p>
-                  休館: {tile.closed.slice(0, CLOSED_SHOWN).join("、")}
+                  休み: {tile.closed.slice(0, CLOSED_SHOWN).join("、")}
                   {tile.closed.length > CLOSED_SHOWN && (
                     <>
                       ほか{tile.closed.length - CLOSED_SHOWN}か所(

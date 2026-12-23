@@ -15,7 +15,7 @@ import {
 import { closedOn, venueClosures } from "@/lib/christmas/closures";
 import { TFL_FESTIVE, railNoticesOn } from "@/lib/christmas/days";
 import { formatGuideDate, getEventGuide, pickEdition } from "@/lib/annual-events";
-import { NEW_YEAR_CHECKED, nengaFor } from "@/lib/new-year";
+import { NEW_YEAR_CHECKED, nengaFor, printFor, ukPostFor } from "@/lib/new-year";
 import { SIGHTSEEING_PUBLISHER } from "@/components/sightseeing/jsonld";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { AD_SLOTS } from "@/lib/adsense";
@@ -106,6 +106,15 @@ export default function NewYearPage() {
   const newYearsDay = `${newYear}-01-01`;
 
   const nenga = nengaFor(season);
+  const print = printFor(season);
+  const ukPost = ukPostFor(season);
+  // 元日に届ける手は、日がたつと減る。投函代行の締め切りと、投函の期限で言い方を変える。
+  const howToPost =
+    nenga && today > nenga.postBy
+      ? "この期限は過ぎたので、これから出すなら松の内(1月7日まで)に届くようにするか、寒中見舞いにします。"
+      : print && today >= print.orderBy
+        ? `郵便局のプリントサービスの投函代行は、元日に届く分の注文を${formatDay(print.orderBy)}の13:00(日本時間)で締め切りました。いまから間に合わせるなら、日本の家族や友人に頼みます。`
+        : "ネットの年賀状印刷の投函代行を使うか、日本の家族や友人に頼みます。";
   const nye = getEventGuide("new-years-eve-fireworks");
   const parade = getEventGuide("new-years-day-parade");
   const nyeEdition = nye ? pickEdition(nye, today).edition : null;
@@ -128,9 +137,15 @@ export default function NewYearPage() {
   ];
   const n = (id: string) => sections.findIndex((s) => s.id === id) + 1;
 
+  const nengajoSources = [
+    ...(nenga?.sources ?? []),
+    ...(print ? [print.postingSource] : []),
+    ...(ukPost ? [ukPost.daysSource] : []),
+  ];
+
   // 出典は重ならないように集める。
   const sources = new Map<string, SeasonSource>();
-  for (const source of nenga?.sources ?? []) sources.set(source.url, source);
+  for (const source of nengajoSources) sources.set(source.url, source);
   for (const source of nyeEdition?.sources ?? []) sources.set(source.url, source);
   for (const source of paradeEdition?.sources ?? []) sources.set(source.url, source);
   sources.set(TFL_FESTIVE.url, TFL_FESTIVE);
@@ -211,7 +226,7 @@ export default function NewYearPage() {
                 <p className="mt-2 text-sm leading-relaxed text-body">
                   {newYear}年用の年賀状は{formatDay(nenga.acceptFrom)}から受け付け、
                   <span className="font-semibold">{formatDay(nenga.postBy)}まで</span>
-                  に出せば元日に届きます。ネットの年賀状印刷の投函代行を使うか、日本の家族や友人に頼みます。
+                  に出せば元日に届きます。{howToPost}
                 </p>
               ) : (
                 <p className="mt-2 text-sm leading-relaxed text-body">
@@ -225,6 +240,11 @@ export default function NewYearPage() {
               <p className="mt-2 text-sm leading-relaxed text-body">
                 Royal Mail の国際郵便(航空便)で出します。年内に着かせたいなら、Royal Mail がクリスマス向けに出している日本宛ての最終投函日を目安にします。
               </p>
+              {ukPost && (
+                <p className="mt-2 text-sm leading-relaxed text-body">
+                  日本に着くまでの目安は{ukPost.days}です。{ukPost.arrivalNote}
+                </p>
+              )}
             </div>
           </div>
           <p className="mt-4">
@@ -236,7 +256,7 @@ export default function NewYearPage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </p>
-          {nenga && <SourceLine sources={nenga.sources} checkedAt={nenga.checkedAt} />}
+          {nenga && <SourceLine sources={nengajoSources} checkedAt={nenga.checkedAt} />}
         </FeatureSection>
 
         <AdSenseUnit slot={AD_SLOTS.inArticle} className="my-10" />
@@ -366,7 +386,7 @@ export default function NewYearPage() {
           title="大晦日と元日の営業"
           lead={
             <>
-              美術館・名所・市場の、大晦日と元日の営業です。休みでない日を「開」にしたのは、公式サイトが「この日以外は毎日開く」と書いている館だけです。12月24日〜26日も含めた早見表は
+              美術館・名所・店の、大晦日と元日の営業です。休みでない日を「開」にしたのは、公式サイトが「この日以外は毎日開く」と書いている館だけです。12月24日〜26日も含めた早見表は
               <Link href="/events/christmas/christmas-day#hours" className="mx-1 text-link underline underline-offset-2">
                 12月25日と年末年始のページ
               </Link>
@@ -380,7 +400,7 @@ export default function NewYearPage() {
         <FeatureSection theme="new-year" n={n("basis")} id="basis" title="基準と出典">
           <div className="space-y-2 text-sm leading-relaxed text-body">
             <p>
-              年賀状の受付と元日の配達は日本郵便の{newYear}年用の発表、年越し花火とパレードは主催者の発表、交通は TfL と National Rail の案内、営業は各館の公式サイトによります。予想の日程は入れず、確かめた日を各欄に書いています。
+              年賀状の受付と元日の配達は日本郵便の{newYear}年用の発表、イギリスから出すときの日数は Royal Mail の案内、年越し花火とパレードは主催者の発表、交通は TfL と National Rail の案内、営業は各館の公式サイトによります。予想の日程は入れず、確かめた日を各欄に書いています。
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(NEW_YEAR_CHECKED)}</p>
           </div>

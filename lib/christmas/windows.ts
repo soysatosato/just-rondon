@@ -89,7 +89,7 @@ export const SHOP_WINDOWS: ShopWindow[] = [
         url: "https://www.retailgazette.co.uk/blog/2026/11/liberty-unveils-christmas-chronicles-campaign-and-festive-windows/",
       },
     ],
-    checkedAt: "2026-11-30",
+    checkedAt: "2026-12-23",
   },
   {
     id: "harrods",
