@@ -75,7 +75,7 @@ export const OG_HUBS = {
   "christmas-day": {
     badge: "CHRISTMAS DAY",
     head: "12月25日と年末年始のロンドン",
-    tail: "美術館・名所・市場の年末年始の営業の早見表と、25日の動き方・過ごし方。",
+    tail: "美術館・名所・店の年末年始の営業の早見表と、25日の動き方・過ごし方。",
     glyph: "暦",
     theme: "christmas",
   },

@@ -132,8 +132,14 @@ export type VenueClosure = {
    * ない日は「記載なし」のまま出す(開くとは言い切らない)。
    */
   openOtherDays?: boolean;
-  /** 短縮営業など、その日だけの時間。day は "MM-DD"。 */
-  hours?: { day: string; text: string }[];
+  /**
+   * 短縮営業など、その日だけの時間。day は "MM-DD"。
+   *
+   * 休む日は毎年の決まりでも、時間はその年の案内にしか出ない館が多い。その
+   * ときは season にシーズン年を入れ、ほかの年には使わない(館ごと season を
+   * 付けた館は、そちらで絞られるので要らない)。
+   */
+  hours?: { day: string; text: string; season?: number }[];
   /** 観光の見学はできず、礼拝のためだけに開く日。"MM-DD"。 */
   worshipOnly?: string[];
   /** その年の案内なら、そのシーズン年。毎年の決まりなら省く。 */

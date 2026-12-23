@@ -6,11 +6,12 @@ import type { SeasonItem } from "./types";
  * レスター・スクエアとバタシー発電所のリンクはマーケット比較のデータ
  * (markets.ts)が持っていて、特集では hubKind で「リンク」の段に置く。
  *
- * ハンプトン・コート宮殿の公式ページ(hrp.org.uk)は WebFetch が403を返し、
- * リンクの運営会社のサイトも 425 を返すので、会期と時間は検索エンジン経由の
- * 写しとリッチモンドの観光局(visitrichmond.co.uk)で確かめた(2026-11-15)。
- * 発売の状況と料金は確かめられなかったので、書いていない(2026-11-30 も、
- * リンクのサイトは 425、券売の See Tickets は 403 で読めなかった)。
+ * ハンプトン・コート宮殿の公式ページ(hrp.org.uk)は WebFetch が403を返すので、
+ * 会期はリンクの運営会社のサイト、時間はリッチモンドの観光局
+ * (visitrichmond.co.uk)で確かめた(2026-12-23)。料金はどちらにも出ておらず、
+ * 券売の See Tickets も読めなかったので、書いていない。
+ *
+ * グリニッジのクイーンズ・ハウスのリンクは 2026-12-23 に足した。
  */
 
 export const christmasRinks: SeasonItem[] = [
@@ -55,7 +56,7 @@ export const christmasRinks: SeasonItem[] = [
             url: "https://www.somersethouse.org.uk/press/skate-at-somerset-house-with-virgin-holidays-returns-for-an-unforgettable-festive-season",
           },
         ],
-        checkedAt: "2026-12-14",
+        checkedAt: "2026-12-23",
       },
     ],
     places: [{ spot: "somerset-house", relation: "here" }],
@@ -84,8 +85,15 @@ export const christmasRinks: SeasonItem[] = [
           status: "日時指定の券を、リンクの公式サイトで予約する",
           url: "https://hamptoncourtpalaceicerink.co.uk/",
         },
-        notes: ["リンクの券に宮殿の入場は含まれない。"],
+        notes: [
+          "リンクの券に宮殿の入場は含まれない。",
+          "12月26日は列車が走らない。27・28日は工事でウォータールー駅からの直通が無く、サービトン駅とのあいだを1時間に1本走るだけになる。",
+        ],
         sources: [
+          {
+            label: "Hampton Court Palace Ice Rink(公式サイト)",
+            url: "https://www.hamptoncourtpalaceicerink.co.uk/",
+          },
           {
             label: "Historic Royal Palaces – Hampton Court Palace ice rink",
             url: "https://www.hrp.org.uk/hampton-court-palace/whats-on/hampton-court-palace-ice-rink/",
@@ -95,9 +103,54 @@ export const christmasRinks: SeasonItem[] = [
             url: "https://www.visitrichmond.co.uk/events/hampton-court-palace-ice-rink-p2010711",
           },
         ],
-        checkedAt: "2026-11-15",
+        checkedAt: "2026-12-23",
       },
     ],
     places: [{ spot: "hampton-court-palace", relation: "here" }],
+  },
+  {
+    slug: "queens-house-ice-rink",
+    kind: "rink",
+    title: "クイーンズ・ハウスのスケートリンク(グリニッジ)",
+    shortTitle: "クイーンズ・ハウス(グリニッジ)",
+    engTitle: "The Queen's House Ice Rink",
+    summary:
+      "グリニッジの白い館、クイーンズ・ハウスの前に出る屋外のリンク。カティサークやグリニッジ・パークと同じ日に回れる。",
+    station: "カティ・サーク駅(DLR)",
+    href: "/museums/queens-house",
+    free: false,
+    entry: "有料(日時指定)",
+    usualTiming: "例年11月中旬〜1月上旬",
+    editions: [
+      {
+        year: 2026,
+        start: "2026-11-18",
+        end: "2027-01-03",
+        price: "大人(13歳以上)£15〜£24、子ども(3〜12歳)£10〜£20、家族券£55〜£59(スケート靴の貸し出し込み)",
+        christmasDay: "closed",
+        booking: {
+          status: "日時指定の券を、リンクの公式サイトで予約する",
+          url: "https://thequeenshouseicerink.com/opening-times-prices/",
+        },
+        notes: ["1回45分まで。開く時間は日によって違い、予約のページに出る。"],
+        sources: [
+          {
+            label: "The Queen's House Ice Rink – Opening Times & Prices",
+            url: "https://thequeenshouseicerink.com/opening-times-prices/",
+          },
+          {
+            label: "The Queen's House Ice Rink – FAQ",
+            url: "https://thequeenshouseicerink.com/faq/",
+          },
+        ],
+        checkedAt: "2026-12-23",
+      },
+    ],
+    places: [
+      { spot: "queens-house-greenwich", relation: "here" },
+      { museum: "queens-house", relation: "here" },
+      { spot: "cutty-sark", relation: "nearby" },
+      { museum: "cutty-sark", relation: "nearby" },
+    ],
   },
 ];

@@ -263,9 +263,9 @@ export default function ChristmasLightsPage() {
               />
             </li>
             <li className="card-box p-4 text-sm leading-relaxed">
-              <p className="font-bold">10周年の天使と、車の入らない土曜</p>
+              <p className="font-bold">10周年の天使</p>
               <p className="mt-1 text-body">
-                リージェント・ストリートの天使の灯りは、2016年に始まって今年で10周年です。記念の新しい飾りが加わりましたが、何が新しいかは通りの公式サイトも明かさず、歩いて探してほしいとしています。12月5日(土)は終日、通りが車両通行止めになり、車道まで広がって灯りを見上げられます。
+                リージェント・ストリートの天使の灯りは、2016年に始まって今年で10周年です。記念の新しい飾りが加わりましたが、何が新しいかは通りの公式サイトも明かさず、歩いて探してほしいとしています。
               </p>
               <SourceLine
                 sources={[
