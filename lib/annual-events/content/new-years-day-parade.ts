@@ -18,7 +18,7 @@ export const newYearsDayParade: EventGuide = {
   month: 1,
   usualTiming: "毎年1月1日の昼過ぎ",
   calendarTitles: ["London New Year's Day Parade", "London Parade"],
-  lead: "元日の昼、ピカデリーからホワイトホールまでの約3kmを、世界各地のマーチングバンドやダンサーが練り歩きます。沿道で見るのは無料で、チケットも予約も要りません。要るのは、早めに場所を取ることと、寒さへの備えです。",
+  lead: "元日の昼、ピカデリーからホワイトホールまでの約3.5kmを、世界各地のマーチングバンドやダンサーが練り歩きます。沿道で見るのは無料で、チケットも予約も要りません。要るのは、早めに場所を取ることと、寒さへの備えです。",
   description:
     "ロンドンの元日パレード(London Parade)は沿道なら無料。ピカデリーからホワイトホールまでのルート、出発の時刻、見る場所の選び方、有料の観覧席、通行止めと最寄駅、年越し花火の翌日に行くときの注意をまとめました。",
   titleSuffix: "ルート・時間・見る場所",
@@ -31,7 +31,7 @@ export const newYearsDayParade: EventGuide = {
   ],
   facts: [
     { label: "チケット", value: "不要", sub: "沿道は無料。観覧席は有料" },
-    { label: "ルート", value: "約3.2km", sub: "ピカデリー→ホワイトホール" },
+    { label: "ルート", value: "約3.5km", sub: "ピカデリー→ホワイトホール" },
     { label: "長さ", value: "約3時間半", sub: "先頭の出発から最後尾まで" },
   ],
   editions: [
@@ -52,10 +52,38 @@ export const newYearsDayParade: EventGuide = {
     },
     {
       year: 2027,
-      dates: [{ date: "2027-01-01", time: "出発の時刻は未発表(2026年は13:00)" }],
-      notes: ["出発の時刻と観覧席の値段は、公式サイトで確かめてください。"],
-      sources: [LONDON_PARADE],
-      checkedAt: "2026-10-05",
+      dates: [{ date: "2027-01-01", time: "13:00に出発、16:30ごろ終了" }],
+      // londonparade.com は WebFetch が403を返す。2026-12-23 は、検索エンジンの写しで
+      // 公式のお知らせとルートの案内を読み、London x London などの記事と突き合わせた。
+      //
+      // ピカデリー線のストライキの1行は、中止になったら lib/christmas/days.ts の
+      // RAIL_NOTICES と一緒に消すこと。
+      notes: [
+        "今回で41回目。ピカデリーのリッツ・ホテルの前(グリーン・パーク駅の近く)を出る。",
+        "顔ぶれは、放送開始から30年の年を迎えるテレタビーズ、1970年代のバンドのベイ・シティ・ローラーズ、歌手のガレス・ゲイツなど。",
+        "観覧席のほかに、券の要る見物エリア「Fun Zone」がウォータールー・プレイスに初めてできる。どちらも券を持つ人は12:00から入れる。",
+        "周りの道は、1日の2:00から順に通行止めになる。",
+        "地下鉄ピカデリー線は、司令室の職員のストライキで1日の夕方まで止まる見込み(取りやめになることもある)。グリーン・パーク駅へはジュビリー線かヴィクトリア線、ピカデリー・サーカス駅へはベーカールー線で行ける。",
+      ],
+      sources: [
+        {
+          label: "London Parade – 2027年の開催の案内(公式)",
+          url: "https://londonparade.com/news/london-parade-2027-celebrate-new-years-day-the-london-way/",
+        },
+        {
+          label: "London Parade – ルートと時刻(公式)",
+          url: "https://londonparade.com/parade-location-timing/",
+        },
+        {
+          label: "London x London – 2027年の出演者と道順",
+          url: "https://www.londonxlondon.com/teletubbies-london-new-years-day-parade/",
+        },
+        {
+          label: "IanVisits – 大晦日のピカデリー線のストライキ(2026年12月21日)",
+          url: "https://www.ianvisits.co.uk/articles/london-underground-facing-strike-action-threat-over-nye-95092/",
+        },
+      ],
+      checkedAt: "2026-12-23",
     },
   ],
   tickets: {
@@ -107,7 +135,7 @@ export const newYearsDayParade: EventGuide = {
     },
     {
       time: "13:00〜16:30",
-      body: "1万人近い出演者が順に通ります。1か所で見ていると、最後尾まで3時間ほどかかります。日の入りは16時ごろなので、後半は暗くなります。",
+      body: "8,000人を超える出演者が順に通ります。1か所で見ていると、最後尾まで3時間ほどかかります。日の入りは16時ごろなので、後半は暗くなります。",
     },
     {
       time: "16:30ごろ",
@@ -117,7 +145,7 @@ export const newYearsDayParade: EventGuide = {
   transport: [
     {
       title: "ルートの道は通行止め、バスは迂回",
-      body: "ピカデリー、リージェント・ストリートの南側、パル・メル、トラファルガー広場、ホワイトホールは、元日の朝から夕方まで車が通れず、バスは迂回します。",
+      body: "ピカデリー、リージェント・ストリートの南側、パル・メル、トラファルガー広場、ホワイトホールは、元日の未明から夜まで車が通れず、バスは迂回します。",
     },
     {
       title: "反対側へは簡単に渡れない",

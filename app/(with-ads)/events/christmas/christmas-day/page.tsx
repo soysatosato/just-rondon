@@ -85,6 +85,10 @@ const SOURCES = {
     label: "St Paul's Cathedral – Advent and Christmas",
     url: "https://www.stpauls.co.uk/christmas",
   },
+  abbey: {
+    label: "Westminster Abbey – Advent and Christmas",
+    url: "https://www.westminster-abbey.org/worship-and-music/services-and-times/advent-and-christmas",
+  },
   broadcast: {
     label: "The Royal Family – The Christmas Broadcast",
     url: "https://www.royal.uk/the-christmas-broadcast",
@@ -105,7 +109,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     path: PATH,
     title: `ロンドンの12月25日と年末年始${year}｜交通・美術館と店の営業・過ごし方`,
-    description: `12月25日のロンドンは地下鉄もバスも鉄道も止まり、大型店は法律で休業します。美術館・名所・市場など${venueClosures.length}か所の12/24〜1/1の営業を公式の案内で確かめた早見表、25日の動き方と空港との行き来、この日にできることをまとめました。`,
+    description: `12月25日のロンドンは地下鉄もバスも鉄道も止まり、大型店は法律で休業します。美術館・名所・店など${venueClosures.length}か所の12/24〜1/1の営業を公式の案内で確かめた早見表、25日の動き方と空港との行き来、この日にできることをまとめました。`,
     keywords: [
       "ロンドン 12月25日",
       "ロンドン クリスマス 当日",
@@ -234,7 +238,7 @@ export default async function ChristmasDayPage() {
     "@id": `${SITE_URL}${PATH}#article`,
     headline: `ロンドンの12月25日と年末年始${year}`,
     description:
-      "12月25日のロンドンの交通・営業・過ごし方と、美術館・名所・市場の年末年始の営業の早見表。",
+      "12月25日のロンドンの交通・営業・過ごし方と、美術館・名所・店の年末年始の営業の早見表。",
     inLanguage: "ja",
     mainEntityOfPage: `${SITE_URL}${PATH}`,
     dateModified: `${SEASON_CHECKED}T12:00:00Z`,
@@ -338,7 +342,7 @@ export default async function ChristmasDayPage() {
           n={n("hours")}
           id="hours"
           title="年末年始の営業の早見表"
-          lead={`美術館・名所・市場など${venueClosures.length}か所の、12月24日〜1月1日の営業です。休みでない日を「開」にしたのは、公式サイトが「この日以外は毎日開く」と書いている館だけです。見たい館は23日までか27日以降に入れてください。`}
+          lead={`美術館・名所・店など${venueClosures.length}か所の、12月24日〜1月1日の営業です。休みでない日を「開」にしたのは、公式サイトが「この日以外は毎日開く」と書いている館だけです。見たい館は23日までか27日以降に入れてください。`}
         >
           <HolidayTable closures={venueClosures} dates={dates} />
         </XmasSection>
@@ -403,7 +407,7 @@ export default async function ChristmasDayPage() {
               </p>
               {airportNotices.length > 0 && (
                 <>
-                  <p className="font-semibold text-foreground">{year}年は25日のあとも工事で止まります</p>
+                  <p className="font-semibold text-foreground">{year}年は、25日の前後にも止まる区間があります</p>
                   <ul className="list-disc space-y-1 pl-5">
                     {airportNotices.map((notice) => (
                       <li key={`${notice.from}-${notice.text}`}>
@@ -436,9 +440,11 @@ export default async function ChristmasDayPage() {
                 ハイド・パークのサーペンタイン池では、例年25日の朝9時から、1864年から続く水泳クラブのレース「ピーター・パン・カップ」が開かれます。泳げるのはクラブの会員だけですが、岸から見るのは無料です。カップは『ピーター・パン』の作者J・M・バリーが1904年に贈ったものです。
               </p>
             </Fact>
-            <Fact title="11:00 大聖堂の礼拝に加わる" sources={[SOURCES.stPauls]}>
+            <Fact title="11:00 大聖堂の礼拝に加わる" sources={[SOURCES.stPauls, SOURCES.abbey]}>
               <p>
                 セント・ポール大聖堂では、{year}年は25日の11:00から聖餐式、15:00から夕べの祈りがあり、どちらも無料・予約なしで加われます。前の晩の24日23:00からの深夜の聖餐式も同じです。観光の見学ではなく礼拝なので、終わるまで静かに過ごし、礼拝中の写真は控えてください。ウェストミンスター寺院もこの日は礼拝のためだけに開きます。
+                {year === 2026 &&
+                  "2026年は、10:30の聖餐式の券は配り終わっていて、券なしで加われるのは8:00の聖餐式と15:00の夕べの祈りです。"}
               </p>
             </Fact>
             <Fact title="15:00 国王のクリスマス・メッセージ" sources={[SOURCES.broadcast]}>
@@ -546,7 +552,7 @@ export default async function ChristmasDayPage() {
         <XmasSection n={n("basis")} id="basis" title="基準と出典">
           <div className="space-y-2 text-sm leading-relaxed text-body">
             <p>
-              営業は各館の公式サイトに書かれていることだけを載せています。年末年始の扱いを公式に確かめられなかった館(ケンジントン宮殿、スタジオツアー、ザ・シャードなど)は、表から外しました。年末の営業は12月にかけて出そろうので、出たものから足していきます。
+              営業は各館の公式サイトに書かれていることだけを載せています。年末年始の扱いを公式に確かめられなかった館は、表に入れていません。年末の営業は12月にかけて出そろうので、出たものから足していきます。
             </p>
             <p>
               交通は TfL と National Rail の案内からです。

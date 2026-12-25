@@ -37,13 +37,13 @@ export type SpecialDay = {
 /**
  * いちばん新しい TfL の年末年始の案内。毎年12月初めに差し替える。
  *
- * 2026年の発表ページ(tfl.gov.uk)は WebFetch では見出しと1文しか読めず、
- * 日ごとの運行は、公的機関の発表をそのまま転載する wired-gov.net の写し
- * (2026年12月2日)で読んだ(2026-12-04)。
+ * tfl.gov.uk の発表ページは WebFetch では読めない(403か、見出しだけ)。同じ発表の
+ * 全文が TfL の報道向けのサイト(tfl-newsroom.prgloo.com)に出ていて、こちらは
+ * 読めるので、2026-12-23 に出典を差し替えた。
  */
 export const TFL_FESTIVE: SeasonSource = {
   label: "TfL – 2026年の年末年始の運行(2026年12月1日)",
-  url: "https://tfl.gov.uk/info-for/media/press-releases/2026/december/tfl-ready-to-keep-london-moving-throughout-the-festive-season",
+  url: "https://tfl-newsroom.prgloo.com/news/tfl-ready-to-keep-london-moving-throughout-the-festive-season",
 };
 
 /** TfL がその年の年末年始の運行を発表し、RAIL_NOTICES に反映したシーズン。 */
@@ -55,14 +55,18 @@ export function tflFestivePublished(season: number): boolean {
 }
 
 /**
- * TfL のストライキの案内。ページは JavaScript で描くので WebFetch では
- * 見出ししか読めない。日時と文面は、同じ内容を返す TfL の公開 API
- * (api.tfl.gov.uk/Line/<路線>/Status/<日付>/to/<日付>)で、路線ごとの
- * 知らせとして読んだ(2026-12-14)。
+ * 大晦日のピカデリー線のストライキ。組合(TSSA)の通告と、止まる区間の見込みを
+ * 11月の同じストライキから書いた IanVisits の記事。TfL は 12-23 の時点で、
+ * 区間ごとの運行をまだ出していない。
  */
-const TFL_STRIKES: SeasonSource = {
-  label: "TfL – Strikes(ストライキの案内)",
-  url: "https://tfl.gov.uk/campaign/strikes",
+const TSSA_STRIKE: SeasonSource = {
+  label: "TSSA – 大晦日のストライキの通告(2026年12月21日)",
+  url: "https://www.tssa.org.uk/news-and-events/tssa-news/london-underground-should-ditch-off-the-leash-investigators-and-follow-normal-hr-procedures",
+};
+
+const IANVISITS_STRIKE: SeasonSource = {
+  label: "IanVisits – London Underground facing strike action threat over NYE",
+  url: "https://www.ianvisits.co.uk/articles/london-underground-facing-strike-action-threat-over-nye-95092/",
 };
 
 const NATIONAL_RAIL_BANK_HOLIDAYS: SeasonSource = {
@@ -85,9 +89,44 @@ const NATIONAL_RAIL_GATWICK_EXPRESS: SeasonSource = {
   url: "https://www.nationalrail.co.uk/travel-information/bank-holiday-information-gatwick-express",
 };
 
+const NATIONAL_RAIL_AIRPORTS: SeasonSource = {
+  label: "National Rail – Travel by Train to the Airport on Bank Holidays",
+  url: "https://www.nationalrail.co.uk/travel-information/airport-train-travel-on-bank-holidays/",
+};
+
+const NATIONAL_RAIL_LAST_TRAINS: SeasonSource = {
+  label: "National Rail – Christmas Eve Last Trains From London",
+  url: "https://www.nationalrail.co.uk/travel-information/christmas-eve-last-trains/",
+};
+
+const NATIONAL_RAIL_NYE: SeasonSource = {
+  label: "National Rail – New Year's Eve Overnight Trains From London",
+  url: "https://www.nationalrail.co.uk/travel-information/new-years-eve-overnight-trains-from-london/",
+};
+
+const NATIONAL_RAIL_GWR: SeasonSource = {
+  label: "National Rail – Bank Holiday Information(Great Western Railway)",
+  url: "https://www.nationalrail.co.uk/travel-information/bank-holiday-information-great-western-railway/",
+};
+
+const NATIONAL_RAIL_SWR: SeasonSource = {
+  label: "National Rail – Bank Holiday Information(South Western Railway)",
+  url: "https://www.nationalrail.co.uk/travel-information/bank-holiday-information-south-western-railway/",
+};
+
+const NATIONAL_RAIL_SOUTHEASTERN: SeasonSource = {
+  label: "National Rail – Bank Holiday Information(Southeastern)",
+  url: "https://www.nationalrail.co.uk/travel-information/bank-holiday-information-southeastern/",
+};
+
 const CHRISTMAS_TRADING_ACT: SeasonSource = {
   label: "legislation.gov.uk – Christmas Day (Trading) Act 2004 解説",
   url: "https://www.legislation.gov.uk/ukpga/2004/26/notes",
+};
+
+const OXFORD_STREET_HOURS: SeasonSource = {
+  label: "Oxford Street – Festive opening hours(店ごとの営業時間)",
+  url: "https://www.oxfordstreet.co.uk/whats-happening/festive-opening-hours/",
 };
 
 export const SPECIAL_DAYS: SpecialDay[] = [
@@ -103,6 +142,10 @@ export const SPECIAL_DAYS: SpecialDay[] = [
       },
     ],
     life: [
+      {
+        text: "デパートや中心部の店は、17〜18時ごろに閉まるところが多い。",
+        source: OXFORD_STREET_HOURS,
+      },
       { text: "マーケットやリンクも、多くは夕方で早じまいする。" },
     ],
   },
@@ -147,7 +190,12 @@ export const SPECIAL_DAYS: SpecialDay[] = [
         source: NATIONAL_RAIL_CHRISTMAS,
       },
     ],
-    life: [{ text: "冬のセールの初日で、繁華街は混み合う。" }],
+    life: [
+      {
+        text: "冬のセールの初日で、繁華街は混み合う。デパートも多くは朝から開くが、休む店もある。",
+        source: OXFORD_STREET_HOURS,
+      },
+    ],
   },
   {
     monthDay: "12-31",
@@ -159,6 +207,10 @@ export const SPECIAL_DAYS: SpecialDay[] = [
       {
         text: "テムズ川沿いの年越し花火はチケット制で、チケットの無い人は川沿いの会場に近づけない。夜は会場の周りの道路と駅に規制がかかる。",
       },
+      {
+        text: "中心部の店は、18時ごろに閉まるところが多い。デパートは店によって18〜20時まで。",
+        source: OXFORD_STREET_HOURS,
+      },
     ],
     links: [{ href: "/events/new-years-eve-fireworks", label: "ロンドンの年越し花火" }],
   },
@@ -166,10 +218,13 @@ export const SPECIAL_DAYS: SpecialDay[] = [
     monthDay: "01-01",
     name: "元日",
     tone: "info",
-    headline: "元日のパレード、店は休みか短縮",
+    headline: "元日のパレード、店は遅めに開く",
     transport: [],
     life: [
-      { text: "店や飲食店は休みか短縮営業が多い。" },
+      {
+        text: "デパートや中心部の店は、10〜12時ごろに開くところが多い。休む店や飲食店もあるので、行く前に確かめる。",
+        source: OXFORD_STREET_HOURS,
+      },
     ],
     links: [{ href: "/events/new-years-day-parade", label: "元日のロンドン・パレード" }],
   },
@@ -194,9 +249,10 @@ export const SPECIAL_DAYS: SpecialDay[] = [
  * 12月初めにやること: TfL の発表を見て、中心部と空港に響くものだけを足す
  * (郊外の区間の工事は1件ずつ書かず、ほかにもあると書くにとどめる)。
  *
- * 地下鉄のストライキも、TfL が案内しているものはここに入れる(2026-12 から)。
+ * 地下鉄のストライキも、組合か TfL が日時を出したものはここに入れる(2026-12 から)。
  * 12月24日〜1月1日の外の日付でも構わない。滞在日を入れる道具と、ハブの
- * 「この1週間」に出る。中止になったら消すこと。
+ * 「この1週間」に出る。中止になったら消すこと(2026年は、RMT が12月17〜20日と
+ * 1月4〜7日に予定していた運転士のストライキを12月15日に取りやめたので消した)。
  */
 export type RailNotice = {
   season: number;
@@ -212,22 +268,52 @@ export type RailNotice = {
 };
 
 export const RAIL_NOTICES: RailNotice[] = [
+  /* ---------------- 24日 ---------------- */
   {
     season: 2026,
     from: "2026-12-24",
     to: "2026-12-24",
-    text: "鉄道も多くの路線がいつもより早く終わる。",
-    sources: [NATIONAL_RAIL_CHRISTMAS],
-    checkedAt: "2026-11-15",
+    text: "TfL の地下鉄・バスは18時ごろから本数が減り始める。",
+    sources: [TFL_FESTIVE],
+    checkedAt: "2026-12-23",
   },
+  {
+    season: 2026,
+    from: "2026-12-24",
+    to: "2026-12-24",
+    text: "鉄道も多くの路線がいつもより早く終わる。グレート・ウェスタンの列車(オックスフォード、バース、ウェールズ方面)は21:30までに運行を終え、ウォータールー駅を出る最終は22時ごろになる。",
+    sources: [NATIONAL_RAIL_CHRISTMAS, NATIONAL_RAIL_GWR, NATIONAL_RAIL_SWR],
+    checkedAt: "2026-12-23",
+  },
+  {
+    season: 2026,
+    from: "2026-12-24",
+    to: "2026-12-24",
+    text: "空港行きの直通の最終は、ヒースローがパディントン駅23:25、ガトウィックがロンドン・ブリッジ駅21:35、スタンステッドがリバプール・ストリート駅23:21、ルートンがセント・パンクラス駅20:21。ヒースローから市内へは、ターミナル5を0:07に出るエリザベス線が最後になる。",
+    airport: true,
+    sources: [NATIONAL_RAIL_LAST_TRAINS, NATIONAL_RAIL_BANK_HOLIDAYS],
+    checkedAt: "2026-12-23",
+  },
+
+  /* ---------------- 25日 ---------------- */
+  {
+    season: 2026,
+    from: "2026-12-25",
+    to: "2026-12-25",
+    text: "長距離バスは、ヴィクトリア・コーチ・ステーションからロンドンの空港や英国の主な都市、ヨーロッパへの便が一部だけ出る。",
+    sources: [TFL_FESTIVE],
+    checkedAt: "2026-12-23",
+  },
+
+  /* ---------------- 26日 ---------------- */
   {
     season: 2026,
     from: "2026-12-26",
     to: "2026-12-26",
-    text: "エリザベス線は全線で運休。鉄道で動くのは、サザン、ロンドン・オーバーグラウンド、スタンステッド・エクスプレスなど一部の会社の一部の路線だけ。",
+    text: "エリザベス線は全線で運休。鉄道で動くのは、サザン、チルターン、ロンドン・オーバーグラウンド、スタンステッド・エクスプレスの一部の路線だけ。スタンステッドへはトッテナム・ヘイル駅からしか列車が出ず、ルートンへの列車は無い。",
     airport: true,
-    sources: [NATIONAL_RAIL_CHRISTMAS, NATIONAL_RAIL_BANK_HOLIDAYS],
-    checkedAt: "2026-11-15",
+    sources: [NATIONAL_RAIL_CHRISTMAS, NATIONAL_RAIL_AIRPORTS],
+    checkedAt: "2026-12-23",
   },
   {
     season: 2026,
@@ -236,49 +322,7 @@ export const RAIL_NOTICES: RailNotice[] = [
     text: "ガトウィック・エクスプレスは運休。代わりにサザンの列車が、ヴィクトリア駅とガトウィック空港の間を1時間に1〜2本走る。",
     airport: true,
     sources: [NATIONAL_RAIL_GATWICK_EXPRESS],
-    checkedAt: "2026-11-15",
-  },
-  {
-    season: 2026,
-    from: "2026-12-26",
-    to: "2026-12-30",
-    text: "ヒースロー・エクスプレスは、パディントン〜ヒースロー間の線路の工事で運休(31日から通常どおり)。",
-    airport: true,
-    sources: [NATIONAL_RAIL_HEATHROW_EXPRESS],
-    checkedAt: "2026-11-15",
-  },
-  {
-    season: 2026,
-    from: "2026-12-27",
-    to: "2026-12-30",
-    text: "エリザベス線も、ヒースロー・レディング〜パディントン間が工事で運休。ヒースローとの行き来は地下鉄ピカデリー線になる。",
-    airport: true,
-    sources: [NATIONAL_RAIL_BANK_HOLIDAYS],
-    checkedAt: "2026-11-15",
-  },
-  {
-    season: 2026,
-    from: "2026-12-27",
-    to: "2027-01-03",
-    text: "パディントン駅を発着する列車(西イングランド、南ウェールズ、テムズ・バレー方面)は、スラウ近くの工事で大きく変わる。日帰りの遠出は、乗る前に確かめる。",
-    sources: [NATIONAL_RAIL_CHRISTMAS],
-    checkedAt: "2026-11-15",
-  },
-  {
-    season: 2026,
-    from: "2026-12-24",
-    to: "2026-12-24",
-    text: "TfL の地下鉄・バスは18時ごろから本数が減り始める。",
-    sources: [TFL_FESTIVE],
-    checkedAt: "2026-12-04",
-  },
-  {
-    season: 2026,
-    from: "2026-12-25",
-    to: "2026-12-25",
-    text: "長距離バスは、ヴィクトリア・コーチ・ステーションからロンドンの空港や英国の主な都市、ヨーロッパへの便が一部だけ出る。",
-    sources: [TFL_FESTIVE],
-    checkedAt: "2026-12-04",
+    checkedAt: "2026-12-23",
   },
   {
     season: 2026,
@@ -286,15 +330,90 @@ export const RAIL_NOTICES: RailNotice[] = [
     to: "2026-12-26",
     text: "ロンドン・オーバーグラウンドはリバティ、ライオネス、サフラジェット、ウィーバーの4路線が運休し、ほかにも工事で止まる区間がある。夜通しの地下鉄(ナイト・チューブ)は、26日の夜から27日の朝は走らない。",
     sources: [TFL_FESTIVE],
-    checkedAt: "2026-12-04",
+    checkedAt: "2026-12-23",
+  },
+
+  /* ---------------- 26日から1月3日までの工事 ---------------- */
+  {
+    season: 2026,
+    from: "2026-12-26",
+    to: "2026-12-30",
+    text: "ヒースロー・エクスプレスは、パディントン〜ヒースロー間の線路の工事で運休(31日から通常どおり)。",
+    airport: true,
+    sources: [NATIONAL_RAIL_HEATHROW_EXPRESS],
+    checkedAt: "2026-12-23",
+  },
+  {
+    season: 2026,
+    from: "2026-12-27",
+    to: "2026-12-30",
+    text: "エリザベス線も、ヒースロー・レディング〜パディントン間が工事で運休。ヒースローとの行き来は地下鉄ピカデリー線になる。",
+    airport: true,
+    sources: [NATIONAL_RAIL_BANK_HOLIDAYS, NATIONAL_RAIL_AIRPORTS],
+    checkedAt: "2026-12-23",
+  },
+  {
+    season: 2026,
+    from: "2026-12-27",
+    to: "2026-12-28",
+    text: "ウォータールー駅の列車は工事で減り、ハンプトン・コートへはサービトン駅との間を1時間に1本走るだけになる。チャリング・クロス駅とキャノン・ストリート駅には、鉄道の列車が来ない(地下鉄は動く)。",
+    sources: [NATIONAL_RAIL_SWR, NATIONAL_RAIL_SOUTHEASTERN],
+    checkedAt: "2026-12-23",
+  },
+  {
+    season: 2026,
+    from: "2026-12-27",
+    to: "2027-01-03",
+    text: "パディントン駅からは、スラウ近くの工事でグレート・ウェスタンの列車が出ない。ブリストルと南ウェールズ方面はユーストン駅の発着に変わって時間がかかり、オックスフォードへはマリルボーン駅、ウィンザーへはウォータールー駅から行く。",
+    sources: [NATIONAL_RAIL_GWR, NATIONAL_RAIL_CHRISTMAS],
+    checkedAt: "2026-12-23",
+  },
+
+  /* ---------------- 31日と1日 ---------------- */
+  {
+    season: 2026,
+    from: "2026-12-31",
+    to: "2026-12-31",
+    text: "TfL のほとんどの路線が、ふだんの運賃で夜通し走る。道路の規制は昼から始まり、一部は元日のパレードのあとまで続く。花火のチケットが無い人はヴィクトリア・エンバンクメントの辺りに来ないよう、TfL も呼びかけている。",
+    sources: [TFL_FESTIVE, NATIONAL_RAIL_NYE],
+    checkedAt: "2026-12-23",
   },
   {
     season: 2026,
     from: "2026-12-31",
     to: "2026-12-31",
-    text: "TfL のほとんどの路線が夜通し走る。道路の規制は昼から始まり、一部は元日のパレードのあとまで続く。花火のチケットが無い人はヴィクトリア・エンバンクメントの辺りに来ないよう、TfL も呼びかけている。",
-    sources: [TFL_FESTIVE],
-    checkedAt: "2026-12-04",
+    text: "ロンドンの外へ行く鉄道は、早く終わる路線がある(グレート・ウェスタンは21:30まで)。",
+    sources: [NATIONAL_RAIL_CHRISTMAS, NATIONAL_RAIL_GWR],
+    checkedAt: "2026-12-23",
+  },
+  // 組合の通告は31日16:29〜1日16:29、報道(IanVisits、ITV)は31日正午〜1日正午。
+  // 止まる時間は長いほうに合わせて書く。中止になったら消し、TfL が区間ごとの運行を
+  // 出したら書き直すこと。
+  {
+    season: 2026,
+    from: "2026-12-31",
+    to: "2027-01-01",
+    text: "地下鉄ピカデリー線は、司令室の職員のストライキで、31日の昼から1日の夕方まで全線が止まる見込み。ディストリクト線も、アールズ・コート駅から西のリッチモンド方面とイーリング・ブロードウェイ方面が止まりそうだ。取りやめになることもあるので、前日に TfL の案内を確かめる。",
+    airport: true,
+    sources: [TSSA_STRIKE, IANVISITS_STRIKE],
+    checkedAt: "2026-12-23",
+  },
+  {
+    season: 2026,
+    from: "2026-12-31",
+    to: "2027-01-01",
+    text: "ヒースローへは、31日に運転を再開するエリザベス線かヒースロー・エクスプレスで行ける。大晦日の夜通しの運転では、エリザベス線も空港までは行かない。1日の早朝の便に乗る人は、タクシーか送迎を手配しておく。",
+    airport: true,
+    sources: [NATIONAL_RAIL_AIRPORTS, NATIONAL_RAIL_NYE],
+    checkedAt: "2026-12-23",
+  },
+  {
+    season: 2026,
+    from: "2027-01-01",
+    to: "2027-01-03",
+    text: "チャリング・クロス駅とキャノン・ストリート駅には、工事で鉄道の列車が来ない(地下鉄は動く)。ドーヴァーやヘイスティングス方面の列車は、ヴィクトリア駅の発着になる。",
+    sources: [NATIONAL_RAIL_SOUTHEASTERN],
+    checkedAt: "2026-12-23",
   },
   {
     season: 2026,
@@ -302,41 +421,7 @@ export const RAIL_NOTICES: RailNotice[] = [
     to: "2027-01-01",
     text: "1日の夜から2日の朝は、ナイト・チューブが走らない。",
     sources: [TFL_FESTIVE],
-    checkedAt: "2026-12-04",
-  },
-  // 地下鉄の運転士のストライキ(RMT)。TfL の案内は4回とも同じ文面で、
-  // 「全路線で乱れが出そうだが、大半の路線は動く見込み」。12月21日〜1月3日には無い。
-  {
-    season: 2026,
-    from: "2026-12-17",
-    to: "2026-12-18",
-    text: "地下鉄の運転士のストライキ(17日12:00〜18日11:59)。TfL は、全路線で乱れが出そうだが、大半の路線は動く見込みとしている。エリザベス線・オーバーグラウンド・DLR・バスは対象外。",
-    sources: [TFL_STRIKES],
-    checkedAt: "2026-12-14",
-  },
-  {
-    season: 2026,
-    from: "2026-12-19",
-    to: "2026-12-20",
-    text: "地下鉄の運転士のストライキ(19日12:00〜20日11:59)。TfL は、全路線で乱れが出そうだが、大半の路線は動く見込みとしている。エリザベス線・オーバーグラウンド・DLR・バスは対象外。",
-    sources: [TFL_STRIKES],
-    checkedAt: "2026-12-14",
-  },
-  {
-    season: 2026,
-    from: "2027-01-04",
-    to: "2027-01-05",
-    text: "地下鉄の運転士のストライキ(4日12:00〜5日11:59)。TfL は、全路線で乱れが出そうだが、大半の路線は動く見込みとしている。エリザベス線・オーバーグラウンド・DLR・バスは対象外。",
-    sources: [TFL_STRIKES],
-    checkedAt: "2026-12-14",
-  },
-  {
-    season: 2026,
-    from: "2027-01-06",
-    to: "2027-01-07",
-    text: "地下鉄の運転士のストライキ(6日12:00〜7日11:59)。TfL は、全路線で乱れが出そうだが、大半の路線は動く見込みとしている。エリザベス線・オーバーグラウンド・DLR・バスは対象外。",
-    sources: [TFL_STRIKES],
-    checkedAt: "2026-12-14",
+    checkedAt: "2026-12-23",
   },
 ];
 

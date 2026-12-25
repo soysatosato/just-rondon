@@ -15,8 +15,16 @@ type Props = {
   notice?: string;
 };
 
+/** 本文を入れた状態で X の投稿画面を開く URL。API は使わないので費用はかからない。 */
+function composeUrl(body: string) {
+  return `https://x.com/intent/tweet?text=${encodeURIComponent(body)}`;
+}
+
 export default function TweetDraftCard({ id, body, category, createdAt, notice }: Props) {
   const [copied, setCopied] = useState(false);
+  // 投稿画面を開いただけでは投稿したか分からないので、投稿済みにはせず、
+  // 次に押すボタンを目立たせるだけにする。
+  const [opened, setOpened] = useState(false);
   const [confirmingReject, setConfirmingReject] = useState(false);
   const [isPending, startTransition] = useTransition();
 
@@ -55,13 +63,26 @@ export default function TweetDraftCard({ id, body, category, createdAt, notice }
           {body.length} / 140
         </p>
       </CardContent>
-      <CardFooter className="gap-2">
-        <Button size="sm" onClick={handleCopy}>
+      <CardFooter className="flex-wrap gap-2">
+        {/* 記事の公開前は出さない。いま投稿するとリンク先が404になる。 */}
+        {!notice && (
+          <Button asChild size="sm" variant={opened ? "outline" : "default"}>
+            <a
+              href={composeUrl(body)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpened(true)}
+            >
+              Xで開く
+            </a>
+          </Button>
+        )}
+        <Button size="sm" variant="outline" onClick={handleCopy}>
           {copied ? "コピーしました" : "コピー"}
         </Button>
         <Button
           size="sm"
-          variant="outline"
+          variant={opened ? "default" : "outline"}
           disabled={isPending}
           onClick={handleMarkPosted}
         >

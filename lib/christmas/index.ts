@@ -3,7 +3,7 @@ import { christmasLights } from "./lights";
 import { marketSeasonItems } from "./markets";
 import { christmasRinks } from "./rinks";
 import { christmasShows } from "./shows";
-import { venueClosures } from "./closures";
+import { hoursFor, venueClosures } from "./closures";
 import { revealedLabel, windowsFor } from "./windows";
 import { KIND_ORDER } from "./kinds";
 import {
@@ -38,7 +38,7 @@ export * from "./season";
  * 特集全体を最後に見直した日。全項目の公式サイトを見直したら直す。
  * ページの「基準と出典」に出す。
  */
-export const SEASON_CHECKED = "2026-12-14";
+export const SEASON_CHECKED = "2026-12-23";
 
 export { KIND_LABELS, KIND_ORDER } from "./kinds";
 
@@ -297,7 +297,7 @@ export function seasonBandFor(
           )
           .map((c) => {
             const notes = [
-              ...(c.hours ?? []).map((h) => `${formatMonthDay(h.day)}は${h.text}。`),
+              ...hoursFor(c, year).map((h) => `${formatMonthDay(h.day)}は${h.text}。`),
               ...(c.worshipOnly ?? []).map(
                 (d) => `${formatMonthDay(d)}は礼拝のためだけに開き、観光の見学はできない。`,
               ),

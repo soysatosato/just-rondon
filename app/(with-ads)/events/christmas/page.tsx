@@ -224,7 +224,7 @@ function buildAdventTiles(
                   text: "連休の鉄道工事で、運休・バス代行になる区間がある。乗る前に National Rail で確かめる。",
                 },
               ],
-        life: [{ text: "銀行と役所は休み。店は日曜並みの短縮営業が多い。" }],
+        life: [{ text: "銀行と役所は休み。デパートはふだんに近い時間で開くが、小さな店は休みや短縮営業のことがある。" }],
         closed,
         happenings,
         links: [],
@@ -499,7 +499,7 @@ export default async function ChristmasPage() {
           n={n("stay")}
           id="stay"
           title="滞在日を入れて調べる"
-          lead="着く日と発つ日を入れると、その日程で開いている灯り・マーケット・リンク・催しと、休む館、交通が止まる日が出ます。会期の発表が無いものは「未発表」と出ます。"
+          lead="着く日と発つ日を入れると、その日程で開いている灯り・マーケット・リンク・催しと、休む館や店、交通が止まる日が出ます。会期の発表が無いものは「未発表」と出ます。"
         >
           <StayPlanner
             payload={{

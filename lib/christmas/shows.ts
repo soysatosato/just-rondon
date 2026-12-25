@@ -15,17 +15,15 @@ import type { SeasonItem } from "./types";
  * 毎年秋にやること: 各劇場の新しい年の演目と会期を確かめ、editions に1件足す。
  */
 
-const CHECKED = "2026-10-18";
 /**
- * 2026-12-14 に公式の公演日の一覧まで見直したもの。パラディアム(lwtheatres)と
- * ハックニー・エンパイアは 11-30 と 12-14 に403で読めず、それぞれ 10-18・11-15 のまま。
+ * 2026-12-23 に公式の公演日の一覧まで見直したもの。パラディアム(lwtheatres)と
+ * ハックニー・エンパイアは403で読めないので、検索エンジンの写しで公式の文面を読んだ。
  * ディケンズの家の芝居は 12-11 で終わったので、11-30 の確認のまま。
  *
- * 12-14 のロイヤル・バレエのページは会期を「14 December 2026 - 13 January 2027」と
- * 出していたが、これはその日から先の公演の範囲(初日は12月3日)なので start は
- * 変えていない。スノーマンの「18 December」も同じ。
+ * ロイヤル・バレエとスノーマンのページは、会期を「23 December 2026 - …」のように
+ * その日から先の公演の範囲で出す。初日は変わっていないので start は直さないこと。
  */
-const RECHECKED = "2026-12-14";
+const CHECKED = "2026-12-23";
 
 export const christmasShows: SeasonItem[] = [
   {
@@ -46,6 +44,7 @@ export const christmasShows: SeasonItem[] = [
         year: 2026,
         start: "2026-12-05",
         end: "2027-01-10",
+        price: "£25〜(手数料£2込み)",
         booking: { status: "公式サイトで購入できる", url: "https://lwtheatres.co.uk/whats-on/cinderella/" },
         notes: [
           "2026年の演目は『シンデレラ』。ドーン・フレンチとジェニファー・ソーンダースが意地悪な姉たちを、ジュリアン・クラリーが妖精の名付け親を演じる。",
@@ -75,14 +74,14 @@ export const christmasShows: SeasonItem[] = [
         year: 2026,
         start: "2026-11-21",
         end: "2026-12-31",
-        price: "£10〜£48(1枚につき手数料£1.50)",
+        price: "£10〜£55(ネットと電話は1枚につき手数料£1.50)",
         booking: {
           status: "公式サイトで購入できる",
           url: "https://www.hackneyempire.co.uk/events/jack-and-the-beanstalk",
         },
         notes: [
           "2026年の演目は『ジャックと豆の木』。劇場の125周年の年で、クライヴ・ロウが演出と、デイム(男性が演じる母親役)を務める。",
-          "4歳未満は大人の膝の上で観られる。4歳からは自分の席が要る。",
+          "上演時間は約2時間20分。4歳未満は大人の膝の上で観られる。4歳からは自分の席が要る。",
         ],
         sources: [
           {
@@ -90,7 +89,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://www.hackneyempire.co.uk/events/jack-and-the-beanstalk",
           },
         ],
-        checkedAt: "2026-11-15",
+        checkedAt: CHECKED,
       },
     ],
   },
@@ -113,12 +112,27 @@ export const christmasShows: SeasonItem[] = [
         start: "2026-12-03",
         end: "2027-01-13",
         price: "£36〜£238",
+        christmasDay: "closed",
+        // 12月23日の時点で一覧に残っている公演から。それより前の休演日は入れていない。
+        closedDates: [
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28",
+          "2027-01-01",
+          "2027-01-03",
+          "2027-01-04",
+          "2027-01-06",
+          "2027-01-09",
+          "2027-01-10",
+          "2027-01-11",
+        ],
         booking: {
           status: "公式サイトで購入できる",
           url: "https://www.rbo.org.uk/production/the-nutcracker-peter-wright",
         },
         notes: [
           "上演時間は休憩を含めて約2時間10分。5歳から。",
+          "残りの公演は、12月23日13:30・19:00、24日12:30、29日13:30・19:00、30日19:30、31日14:30、1月2日13:30・19:00、5・7・8・12・13日19:30。",
           "振付のピーター・ライトの生誕100年の年にあたる。",
         ],
         sources: [
@@ -127,7 +141,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://www.rbo.org.uk/production/the-nutcracker-peter-wright",
           },
         ],
-        checkedAt: RECHECKED,
+        checkedAt: CHECKED,
       },
     ],
     places: [{ spot: "royal-ballet-opera-london", relation: "here" }],
@@ -168,7 +182,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://londoncoliseum.org/events/nutcracker-2026/",
           },
         ],
-        checkedAt: RECHECKED,
+        checkedAt: CHECKED,
       },
     ],
   },
@@ -206,7 +220,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://www.oldvictheatre.com/stage/a-christmas-carol-2026/",
           },
         ],
-        checkedAt: RECHECKED,
+        checkedAt: CHECKED,
       },
     ],
   },
@@ -247,13 +261,13 @@ export const christmasShows: SeasonItem[] = [
         // 11-30 は「£18〜」。12-14 の公式ページは、残りの公演で「£30〜」と出している。
         price: "£30〜(別に手数料£4)",
         booking: {
-          status: "公式サイトで購入できる。残りわずかの回が多く、22日11:00は売り切れ",
+          status: "公式サイトで購入できる。23・24日は残りわずかで、26日からの回のほうが空きがある",
           url: "https://www.sadlerswells.com/whats-on/the-snowman-2026/",
         },
         notes: [
           "2026年は新しい演出の初演になる。",
           "上演時間は休憩20分を含めて約1時間40分。年齢の制限はなく、2歳から券が要る。",
-          "12月25日と1月1日は公演がない。週末と年末は1日に2〜3回ある。",
+          "残りの公演は12月23・24・26・27・29〜31日と1月2・3日。25・28日と1月1日は公演がない。",
         ],
         sources: [
           {
@@ -261,7 +275,7 @@ export const christmasShows: SeasonItem[] = [
             url: "https://www.sadlerswells.com/whats-on/the-snowman-2026/",
           },
         ],
-        checkedAt: RECHECKED,
+        checkedAt: CHECKED,
       },
     ],
   },

@@ -5,7 +5,7 @@ import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 import { londonDate } from "@/lib/publish-schedule";
 import { hubOgImage } from "@/lib/og-hubs";
 import { addDays, formatDay, formatFullDate, seasonYear, type SeasonSource } from "@/lib/christmas";
-import { NEW_YEAR_CHECKED, UK_POST_SOURCES, nengaFor, printFor } from "@/lib/new-year";
+import { NEW_YEAR_CHECKED, UK_POST_SOURCES, nengaFor, printFor, ukPostFor } from "@/lib/new-year";
 import { SIGHTSEEING_PUBLISHER } from "@/components/sightseeing/jsonld";
 import AdSenseUnit from "@/components/ads/AdSenseUnit";
 import { AD_SLOTS } from "@/lib/adsense";
@@ -26,17 +26,23 @@ import { cn } from "@/lib/utils";
  *   元日に届けたい → 日本の中で投函してもらう(日本郵便の年賀状の扱いは国内のもの)
  *   着いた日でよい → イギリスから Royal Mail で出す
  *
- * 年ごとの事実(受付開始日・元日に届く差出日・はがきの値段・投函代行の料金)は
- * lib/new-year が出典つきで持つ。2027年用で日付が変わった(12月15日→20日、
- * 25日→27日)ので、前の年の日付を本文に直書きしないこと。
+ * 年ごとの事実(受付開始日・元日に届く差出日・はがきの値段・投函代行の料金・
+ * Royal Mail の料金と日数)は lib/new-year が出典つきで持つ。2027年用で日付が
+ * 変わった(12月15日→20日、25日→27日)ので、前の年の日付を本文に直書きしないこと。
  *
- * Royal Mail の料金と日本宛ての推奨最終投函日は、公式ページが WebFetch に403を
- * 返して確かめられなかった(2026-12-05)。金額と日付は書かず、調べ方を書く。
+ * Royal Mail がクリスマス向けに出す日本宛ての推奨最終投函日は、公式の日付を
+ * 読めていない(2026-12-23)。日付は書かず、調べ方を書く。
  */
 export const revalidate = 60 * 60;
 
 const PATH = "/events/new-year/nengajo";
 const TITLE = "イギリスから日本へ年賀状を送る";
+
+/** 投函代行を使える商品の案内。寒中見舞いは1月の注文だけ使える。 */
+const PRINT_POSTING_SOURCE: SeasonSource = {
+  label: "郵便局のプリントサービス – おうちポスト(投函代行)",
+  url: "https://print.shop.post.japanpost.jp/guide/atena5",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const newYear = seasonYear(londonDate(new Date())) + 1;
@@ -102,6 +108,7 @@ function Card({
 }
 
 const yen = (value: number) => `${value.toLocaleString("ja-JP")}円`;
+const pounds = (value: number) => `£${value.toFixed(2)}`;
 
 export default function NengajoPage() {
   const today = londonDate(new Date());
@@ -109,6 +116,7 @@ export default function NengajoPage() {
   const newYear = season + 1;
   const nenga = nengaFor(season);
   const print = printFor(season);
+  const ukPost = ukPostFor(season);
   const uk = UK_POST_SOURCES;
 
   const sections = [
@@ -159,7 +167,12 @@ export default function NengajoPage() {
     : [];
 
   const sources = new Map<string, SeasonSource>();
-  for (const source of [...(nenga?.sources ?? []), ...(print?.sources ?? []), ...Object.values(uk)]) {
+  for (const source of [
+    ...(nenga?.sources ?? []),
+    ...(print?.sources ?? []),
+    ...(ukPost?.sources ?? []),
+    ...Object.values(uk),
+  ]) {
     sources.set(source.url, source);
   }
 
@@ -238,9 +251,14 @@ export default function NengajoPage() {
                   [
                     "期限",
                     nenga ? `日本で${formatDay(nenga.postBy)}までに投函` : "日本で12月下旬の投函の目安まで",
-                    "年内に着かせるなら、Royal Mail のクリスマスの日本宛ての日付まで",
+                    `年内に着かせるなら、Royal Mail のクリスマスの日本宛ての日付まで${
+                      ukPost ? `。松の内(1月7日)までなら、${formatDay(ukPost.matsunouchiBy)}の投函が目安` : ""
+                    }`,
                   ],
                   ["方法", "ネットの年賀状印刷の投函代行、または家族や友人", "郵便局(Post Office)で切手を買ってポストへ"],
+                  ...(ukPost
+                    ? [["着くまで", "国内の配達", `日本まで${ukPost.days}が目安`]]
+                    : []),
                   ["はがき", nenga ? `日本の年賀はがき(1枚${yen(nenga.cardPrice)})` : "日本の年賀はがき", "好きなカード。日本の年賀はがきも使える(切手を足す)"],
                   ["手書き", "投函代行は印刷のあとそのまま投函されるので、手書きの一言は入らない", "全部手書きで出せる"],
                 ].map(([label, a, b]) => (
@@ -308,6 +326,11 @@ export default function NengajoPage() {
                 まとめて送るときは、封筒が日本に着くまでの日数を見込んで、
                 {nenga ? `${formatDay(nenga.postBy)}` : "期限"}の投函に間に合わせてください。日本へ送る封筒の出し方は、次の節と同じです。
               </p>
+              {print && (
+                <p>
+                  日が迫っているなら、文面だけをネットで印刷し、届け先を家族の住所にして、宛名書きと投函を頼む手もあります。郵便局のプリントサービスでは、{print.shippingNote}
+                </p>
+              )}
             </Card>
           </ul>
         </FeatureSection>
@@ -322,13 +345,20 @@ export default function NengajoPage() {
           lead="Royal Mail の国際郵便(航空便)で出します。はがきでも、カードを封筒に入れても出せます。"
         >
           <ul className="space-y-3">
-            <Card title="切手を買う" sources={[uk.royalMailPrices]}>
-              <p>
-                郵便局(Post Office)の窓口で「Japan」と宛先を伝えれば、大きさと重さに合った料金の切手を出してくれます。料金は Royal Mail の料金表で、国際郵便の手紙・はがきの欄を見てください。
-              </p>
-              <p className="text-xs text-muted-foreground">
-                当サイトは{formatFullDate(NEW_YEAR_CHECKED)}に Royal Mail の公式の料金表を読めず、金額を確かめられなかったので、ここには書いていません。
-              </p>
+            <Card
+              title="切手を買う"
+              sources={ukPost ? ukPost.sources : [uk.royalMailPrices]}
+              checkedAt={ukPost?.checkedAt}
+            >
+              {ukPost ? (
+                <p>
+                  100gまでの手紙かはがきなら、Royal Mail の International Standard が1通{pounds(ukPost.standardLetter)}です({formatFullDate(ukPost.priceFrom)}からの料金)。郵便局(Post Office)の窓口で「Japan」と宛先を伝えれば、大きさと重さに合った切手を出してくれます。
+                </p>
+              ) : (
+                <p>
+                  郵便局(Post Office)の窓口で「Japan」と宛先を伝えれば、大きさと重さに合った料金の切手を出してくれます。料金は Royal Mail の料金表で、国際郵便の手紙・はがきの欄を見てください。
+                </p>
+              )}
             </Card>
             <Card title="宛名の書き方" sources={[uk.postOfficeInternational]}>
               <p>
@@ -348,15 +378,25 @@ export default function NengajoPage() {
                 国際郵便でも、手紙と書類には税関の書類(customs form)が要りません。はがきやカードだけなら、そのまま出せます。品物を一緒に入れると書類が要ります。
               </p>
             </Card>
-            <Card title="いつ出すか" sources={[uk.royalMailLastPosting, uk.postOfficeLastPosting]}>
+            <Card
+              title="いつ出すか"
+              sources={[
+                ...(ukPost ? [ukPost.daysSource] : []),
+                uk.royalMailIncidents,
+                uk.royalMailLastPosting,
+                uk.postOfficeLastPosting,
+              ]}
+            >
+              {ukPost && (
+                <p>
+                  Royal Mail は、International Standard が日本に着くまでを{ukPost.days}としています。{ukPost.arrivalNote}
+                </p>
+              )}
               <p>
                 日本に着いた日に配達されるので、年内に届けば年内に、年明けに届けば年明けに届きます。年内に届けたいなら、Royal Mail がクリスマスに間に合う目安として国ごとに出している日本宛ての最終投函日を目安にしてください。Post Office のページでも、国名を選ぶと出ます。
               </p>
               <p>
-                年明けに届けばよいなら、松の内(1月7日まで)に着くように出せば、年賀状として受け取ってもらえます。12月は郵便が混むので、どちらも早めに出してください。
-              </p>
-              <p className="text-xs text-muted-foreground">
-                {season}年の日本宛ての日付は、当サイトでは Royal Mail の公式ページを読めず確かめられていないため、書いていません。
+                年明けに届けばよいなら、松の内(1月7日まで)に着くように出せば、年賀状として受け取ってもらえます。12月は郵便が混むので、どちらも早めに出してください。災害などで日本の一部の地域への郵便が遅れているときは、Royal Mail の国際郵便の遅れの知らせに出ます。
               </p>
             </Card>
           </ul>
@@ -410,10 +450,19 @@ export default function NengajoPage() {
           lead="松の内(1月7日まで、地域によっては15日まで)を過ぎて届くなら、年賀状ではなく寒中見舞いにします。"
         >
           <ul className="space-y-3">
-            <Card title="寒中見舞いにする">
+            <Card
+              title="寒中見舞いにする"
+              sources={print ? [PRINT_POSTING_SOURCE] : undefined}
+              checkedAt={print?.checkedAt}
+            >
               <p>
                 寒中見舞いは、松の内が明けてから立春(2月4日ごろ)の前までに届ける冬のあいさつです。年賀状を出しそびれたときや、いただいた年賀状への返事が遅れたときにも使えます。「あけましておめでとう」ではなく、寒さの中で相手の体を気づかう言葉にします。
               </p>
+              {print && (
+                <p>
+                  郵便局のプリントサービスでは、1月に注文した寒中見舞いも、宛名を刷って投函するところまで頼めます。
+                </p>
+              )}
             </Card>
             <Card title="クリスマスカードを送る相手には">
               <p>
@@ -432,9 +481,10 @@ export default function NengajoPage() {
           <div className="space-y-2 text-sm leading-relaxed text-body">
             <p>
               年賀状の受付開始日、元日に届く期限、三が日の配達、年賀はがきの値段と販売期間は、日本郵便の{newYear}年用の発表によります。投函代行の料金と投函日は、郵便局のプリントサービスの公式の案内によります。宛名の書き方と税関の書類は、英国の Post Office の案内によります。
+              {ukPost && "イギリスから出すときの料金と日数の目安は、Royal Mail の料金表と日本の案内によります。着く日の目安は、祝日と土日を除いて当サイトで数えたものです。"}
             </p>
             <p>
-              Royal Mail の料金と、日本宛てのクリスマスの最終投函日は、公式ページを読めなかったので数字を書かず、調べ方だけを書いています。松の内と寒中見舞いは郵便の決まりではなく、習わしです。
+              Royal Mail がクリスマス向けに出している日本宛ての最終投函日は、公式の日付を確かめられなかったので、調べ方だけを書いています。松の内と寒中見舞いは郵便の決まりではなく、習わしです。
             </p>
             <p className="font-semibold">最終確認: {formatFullDate(NEW_YEAR_CHECKED)}</p>
           </div>
